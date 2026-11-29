@@ -16,9 +16,10 @@ reaches each one. The listed name is **CashPilot**, package
 ## What a release does
 
 1. Bump `VERSION_NAME` and `VERSION_CODE` in `gradle.properties` in a PR
-   (`VERSION_CODE` = major*10000 + minor*100 + patch). Add
+   (`VERSION_CODE` = major*10000 + minor*100 + patch). In the same PR, add the
+   version's entry to `CHANGELOG.md` and
    `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` for every
-   locale in the same PR.
+   locale. `release.yml` fails a tag that has no `CHANGELOG.md` entry.
 2. Push the tag. `release.yml` refuses a tag that disagrees with
    `gradle.properties`, writes the release notes from `CHANGELOG.md`, builds
    both files with the release key and publishes the GitHub release.
@@ -47,8 +48,8 @@ The recipe is `fdroid/com.cashpilot.android.yml`. It is a copy of
   drop both keys and let F-Droid sign. Users then lose that freedom to switch,
   and existing F-Droid users cannot get it back.
 - **Anti-feature.** `NonFreeAdd`: the install button of an app you do not have
-  opens its sign-up page, several through referral links, and those apps are
-  not free software.
+  opens its sign-up page. Every install link carries our referral code, and
+  those apps are not free software.
 - **Dependency info block.** Off in `app/build.gradle.kts`
   (`dependenciesInfo`), because F-Droid's scanner rejects it.
 
@@ -127,11 +128,12 @@ repository.
 ### Data safety answers
 
 Collection, in Play's sense, means data leaves the phone. Here it leaves only
-for the CashPilot server the user adds, every 15 minutes, never for us.
+for the CashPilot server the user adds, never for us. The report goes every 15
+minutes, when the app opens and when the server details change.
 
 | Data type | Collected | Why |
 |---|---|---|
-| Installed apps | Yes, optional | Install and running state of the 10 watched apps, for the user's server |
+| Installed apps | Yes, optional | Running state of each watched app that is installed and turned on, for the user's server |
 | App interactions | Yes, optional | Last-active time and 24-hour byte counts of those apps |
 | Device or other IDs | Yes, optional | Maker, model and the first 8 characters of the Android ID, to name the phone on the server |
 
@@ -140,6 +142,9 @@ for the CashPilot server the user adds, every 15 minutes, never for us.
   Tailscale addresses, so the answer is no.
 - Notification content: not read. The listener reads only the package name and
   the "ongoing" flag.
+- Android passes the app every notification, and usage and network records for
+  every app. The app keeps only the watched apps' records, drops the rest in
+  memory, and never stores or sends them.
 
 The privacy policy is https://geiserx.github.io/CashPilot-android/privacy/
 (source `docs/privacy.md`). Change it and this table together.
