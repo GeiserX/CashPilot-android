@@ -11,7 +11,7 @@ reaches each one. The listed name is **CashPilot**, package
 | GitHub Releases | **Live.** Every `vX.Y.Z` tag. | `app-release.apk` and `app-release.aab`, signed with our release key |
 | F-Droid | **In review.** fdroiddata MR !56196, recipe at 1.1.0 (10100). | Our signed APK, after F-Droid's own build matches it byte for byte |
 | IzzyOnDroid | **Not requested.** | Would be our signed APK from GitHub Releases |
-| Google Play | **Not created yet.** The developer account exists. | The AAB, re-signed by Google (Play App Signing) |
+| Google Play | **Blocked.** The developer account exists, but Play reports `com.cashpilot.android` as already in use. | The AAB, re-signed by Google (Play App Signing) |
 
 ## What a release does
 
@@ -77,6 +77,12 @@ instructions. It also asks how AI tools were used in development.
 - Inclusion policy: https://izzyondroid.org/docs/general/AppInclusionPolicy/
 
 ## Google Play
+
+**The package name is taken on Play.** On 2026-11-29 Play Console refused
+`com.cashpilot.android` with "this package name is already in use". No app with
+it is public on Play, and the account holds no such app. Play never frees a
+package name, so the Play build needs either that name back from whoever
+registered it or its own `applicationId`.
 
 The app goes in the existing personal developer account. That account is newer
 than November 2023, so each new app must pass a closed test first. At least 12
