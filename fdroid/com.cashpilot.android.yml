@@ -1,7 +1,8 @@
 AntiFeatures:
   NonFreeAdd:
     en-US: Promotes non-free passive-income apps. The install button of an app that
-      is not installed opens its sign-up page, several through referral links.
+      is not installed opens its sign-up page, and every install link carries a referral
+      code.
 Categories:
   - Finance Manager
 License: GPL-3.0-or-later

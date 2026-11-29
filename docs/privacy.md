@@ -21,17 +21,23 @@ The app watches a fixed list of 10 earning apps. For each of them it reads:
 | When was it last in use? | Usage access, if you grant it | Whether the app is alive |
 | How many bytes did it move in the last 24 hours? | Network usage history, covered by usage access | Telling a quiet app from a working one |
 
-The app reads nothing about any other app on the phone. Both access grants are
-optional: without them the app says "Can't see it" for an app instead of
-guessing.
+Android does not filter these records by app. Usage access returns usage and
+network records for every app on the phone, and notification access passes the
+app every notification. The app keeps only the records of the 10 watched apps.
+It drops the rest in memory, and never stores or sends them.
+
+Both access grants are optional. Without them the app says "Can't see it" for an
+app instead of guessing.
 
 ## What the app sends, and to whom
 
 Only when you add a CashPilot server, the app sends a status report to that
-server every 15 minutes. The report holds:
+server. It sends one every 15 minutes, one when you open the app, and one when
+you change the server details. The report holds:
 
-- For each of the 10 apps: installed or not, running or not, the notification
-  flag, bytes sent and received in 24 hours, and the last-active time.
+- One entry for each watched app that is installed and turned on in the app.
+  Each entry says whether the app runs, and holds the notification flag, bytes
+  sent and received in 24 hours, and the last-active time.
 - The phone's maker and model, the Android version, the CPU type and this app's
   version.
 - The first 8 characters of the phone's Android ID, so the server can tell two
@@ -48,8 +54,8 @@ other server, use an `https://` URL. The app refuses `http://` there.
 ## Links you tap
 
 The "Install" button of an app you do not have opens that app's sign-up page or
-store page in your browser. Several of these links carry CashPilot's referral
-code, and the app marks them "Referral". After that, the provider's own privacy
+store page in your browser. Every install link carries CashPilot's referral
+code, and the app marks each one "Referral". After that, the provider's own privacy
 policy applies.
 
 ## Data on the phone
