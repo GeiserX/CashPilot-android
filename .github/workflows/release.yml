@@ -5,11 +5,19 @@ on:
     tags:
       - 'v*'
 
+# Read-only unless a job asks for more.
+permissions:
+  contents: read
+
 jobs:
   release:
     runs-on: ubuntu-latest
     permissions:
+      # The GitHub Release and its files.
       contents: write
+      # Keyless signing of the build provenance for the APK and the AAB.
+      id-token: write
+      attestations: write
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -71,6 +79,30 @@ jobs:
       - name: Remove keystore
         if: always()
         run: rm -f app/release.keystore
+
+      # Build provenance for the two files the release ships, signed keyless
+      # with a certificate that names this workflow. A user checks a download
+      # with: gh attestation verify app-release.apk -R GeiserX/CashPilot-android
+      - name: Attest the APK and the AAB
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            app/build/outputs/apk/release/app-release.apk
+            app/build/outputs/bundle/release/app-release.aab
+
+      # The check a user runs, run here first. The wrong repository must fail,
+      # or the first check proves nothing.
+      - name: Verify the attestation as a user would
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          gh attestation verify "$apk" -R "$GITHUB_REPOSITORY" > /dev/null
+          echo "gh: $apk carries a provenance attestation from $GITHUB_REPOSITORY"
+          if gh attestation verify "$apk" -R GeiserX/CashPilot > /dev/null 2>&1; then
+            echo "::error::the attestation verified for a repository that did not build $apk, so the check above proves nothing"
+            exit 1
+          fi
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
