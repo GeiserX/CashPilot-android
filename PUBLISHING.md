@@ -1,175 +1,161 @@
 # Publishing CashPilot for Android
 
-A runbook for getting this app into F-Droid and Google Play. Written against
-the repository as it actually is, so each section says whether the thing is
-**done**, **missing**, or **a decision**.
+Where the app is published, what each channel still needs, and how a release
+reaches each one. The listed name is **CashPilot**, package
+`com.cashpilot.android`.
 
-The listed name is simply **CashPilot**.
+## Where it stands
 
----
+| Channel | State | What ships there |
+|---|---|---|
+| GitHub Releases | **Live.** Every `vX.Y.Z` tag. | `app-release.apk` and `app-release.aab`, signed with our release key |
+| F-Droid | **In review.** fdroiddata MR !56196, recipe at 1.1.0 (10100). | Our signed APK, after F-Droid's own build matches it byte for byte |
+| IzzyOnDroid | **Not requested.** | Would be our signed APK from GitHub Releases |
+| Google Play | **Not created yet.** The developer account exists. | The AAB, re-signed by Google (Play App Signing) |
 
-## Read this first: the app is not useless without a server
+## What a release does
 
-It is easy to assume a store user installs this, has no CashPilot server, and
-gets nothing. That is not what happens, and it changes what the listing should
-promise.
+1. Bump `VERSION_NAME` and `VERSION_CODE` in `gradle.properties` in a PR
+   (`VERSION_CODE` = major*10000 + minor*100 + patch). Add
+   `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` for every
+   locale in the same PR.
+2. Push the tag. `release.yml` refuses a tag that disagrees with
+   `gradle.properties`, writes the release notes from `CHANGELOG.md`, builds
+   both files with the release key and publishes the GitHub release.
+3. F-Droid, once listed, picks the tag up by itself: the recipe has
+   `UpdateCheckMode: Tags` and `AutoUpdateMode: Version`, and reads the version
+   from `gradle.properties` at the tag. Until then, bump the MR by hand (below).
+4. Google Play, once created, gets the AAB by hand in Play Console.
 
-- The **status board** — which supported apps are installed, which are
-  running, when each was last seen — is gated on **permissions**, not on a
-  server. `AppDetector` uses three Android APIs and makes no network call.
-- The **server** gates exactly one thing: the earnings strip. Without one it
-  reads *"Add a server to see figures"*.
-- A reviewer with none of the supported apps sees *"No supported app on this
-  phone yet"* and can open **Show a demo with sample data**, labelled as
-  sample data on every screen.
+## Store text and graphics
 
-So a store user who grants the two access permissions gets a working
-app-state monitor. Whether that is a listing worth shipping — and whether it
-invites one-star reviews from people who came for earnings — is a **product
-decision**, not a missing feature. Decide it deliberately before submitting.
+`fastlane/metadata/android/` is the one source for F-Droid, IzzyOnDroid and the
+Play listing. `en-US/` holds the title, short and full descriptions, the 512x512
+icon, the 1024x500 feature graphic and five phone screenshots. Twenty locales,
+`en-US` included, have their own text and changelogs. The screenshots show sample data only.
 
----
+## F-Droid
 
-## Already done
+The recipe is `fdroid/com.cashpilot.android.yml`. It is a copy of
+`metadata/com.cashpilot.android.yml` in the MR branch, so change both together.
 
-| Thing | State |
-|---|---|
-| Release signing | **Done.** `app/build.gradle.kts` reads `CASHPILOT_KEYSTORE_PATH`, `_PASSWORD`, `CASHPILOT_KEY_ALIAS`, `_KEY_PASSWORD` from Gradle properties or the environment, and only applies the config when all four are present. The keystore is never in the repository. |
-| Release artifacts | **Done.** `release.yml` builds **both** `app-release.aab` (what Play wants) and `app-release.apk` (what F-Droid and direct installs want). |
-| Version in one place | **Done.** `gradle.properties` holds `VERSION_NAME` and `VERSION_CODE` (major*10000 + minor*100 + patch). `release.yml` runs `scripts/check-release-version.sh` first and refuses a tag that disagrees with the file. F-Droid builds from that file without our `-P` flags, so the two must agree. |
-| Special-use foreground service | **Gone.** The heartbeat runs on WorkManager every 15 minutes, so there is no special-use foreground service to justify. WorkManager's merged manifest still lists `FOREGROUND_SERVICE` for its own optional service, which the app never starts. |
-| Store text and graphics | **Done.** `fastlane/metadata/android/en-US/` has `title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/<versionCode>.txt`, `images/icon.png` (512x512, from `docs/images/icon.svg`) and `images/featureGraphic.png` (1024x500, from `docs/images/banner.svg`). |
-| F-Droid recipe | **Done.** `fdroid/com.cashpilot.android.yml` is the file to place in fdroiddata as `metadata/com.cashpilot.android.yml`. Fill in the tag's full commit sha first. |
-| Licence | **Done.** GPL-3.0, no proprietary dependencies — which is what makes F-Droid possible at all. |
+- **Reproducible build.** `Binaries` points at our GitHub release APK and
+  `AllowedAPKSigningKeys` holds our certificate's SHA-256. F-Droid builds the
+  tag, copies our signature onto its build, and publishes our APK only when the
+  two are identical. Users can then move between the F-Droid, IzzyOnDroid and
+  GitHub installs without uninstalling. If a build ever stops matching, we can
+  drop both keys and let F-Droid sign. Users then lose that freedom to switch,
+  and existing F-Droid users cannot get it back.
+- **Anti-feature.** `NonFreeAdd`: the install button of an app you do not have
+  opens its sign-up page, several through referral links, and those apps are
+  not free software.
+- **Dependency info block.** Off in `app/build.gradle.kts`
+  (`dependenciesInfo`), because F-Droid's scanner rejects it.
 
-## Missing, and required by both stores
+To bump the MR to a new release before it is merged:
 
-**Phone screenshots.** The icon and the feature graphic are in place. The
-screenshots are not:
+1. In the fork's MR branch, set `versionName`, `versionCode`, the tag's full
+   commit sha in `commit:`, `CurrentVersion` and `CurrentVersionCode`. Keep one
+   build entry only. Reviewers ask for the latest version alone.
+2. Push. The MR pipeline runs `fdroid lint`, `checkupdates` and `fdroid build`,
+   and the build job fails if our APK and F-Droid's differ.
+3. Copy the file to `fdroid/com.cashpilot.android.yml` here.
+4. Answer reviewers within days. The first MR, !35850, closed for inactivity.
 
-```
-fastlane/metadata/android/en-US/images/phoneScreenshots/1.png    at least 2, 9:16
-```
+Once the MR is merged, the app appears at
+https://f-droid.org/packages/com.cashpilot.android/ after the next index run,
+usually within a few days.
 
-Take them on a real phone that has several of the monitored apps installed and
-running. An emulator has none of them, and a screenshot of an empty grid is an
-honest picture of a bad first run and will cost installs.
+## IzzyOnDroid
 
----
+IzzyOnDroid ships the APK from our GitHub release, so it needs no build recipe.
+A request is an issue with the "App Inclusion Request" form. The form asks for
+the source link, licence, categories, a summary, a description and build
+instructions. It also asks how AI tools were used in development.
 
-## F-Droid: resubmit, the first attempt closed for inactivity
-
-MR !35850 at https://gitlab.com/fdroid/fdroiddata/-/merge_requests/35850 was
-closed on 2026-07-04 for inactivity. It was not rejected. It had two open items:
-
-1. **The dependency info block.** Fixed: `dependenciesInfo` is off in
-   `app/build.gradle.kts` since v0.1.3.
-2. **"Fix the pipeline".** The root cause was version drift. `gradle.properties`
-   still said `VERSION_NAME=0.2.0` / `VERSION_CODE=200` at tag v0.3.0, while
-   `release.yml` built that tag as 0.3.0 / 300 through `-P` flags. F-Droid builds
-   from `gradle.properties` and then compares its APK with ours (`Binaries`), so
-   the two could never match. Fixed: the file is the only source, and the release
-   refuses a tag that disagrees with it.
-
-The app is still not listed (`f-droid.org/packages/com.cashpilot.android/` is
-404).
-
-We declare the **NonFreeAdd** anti-feature up front, because the install buttons
-promote non-free apps and several open referral links:
-https://f-droid.org/docs/Anti-Features/
-
-We keep our own signature (`Binaries` plus `AllowedAPKSigningKeys`). F-Droid
-publishes our signed APK once its own build matches it byte for byte. Users can
-then move between the F-Droid, IzzyOnDroid and GitHub installs without
-uninstalling. If the rebuild ever stops matching, the fallback is to drop those
-two keys and let F-Droid sign. That costs the interchangeability.
-
-To resubmit:
-
-1. Tag the release whose `gradle.properties` matches (v0.4.0 is the first).
-2. Copy `fdroid/com.cashpilot.android.yml` to `metadata/com.cashpilot.android.yml`
-   in a fork of fdroiddata, and put the tag's full commit sha in `commit:`.
-3. Run `fdroid lint com.cashpilot.android` and
-   `fdroid build -v -l com.cashpilot.android` there, then open the MR and answer
-   reviewers promptly. Inactivity is what closed the last one.
-
-**IzzyOnDroid** is the faster path. It ships our signed APK from the GitHub
-release, and the dependency info block is already off. Inclusion starts with an
-issue on its repository.
-
----
+- Issues: https://codeberg.org/IzzyOnDroid/repodata/issues
+- Inclusion policy: https://izzyondroid.org/docs/general/AppInclusionPolicy/
 
 ## Google Play
 
-### What stands in the way, as of 2026-11
+The app goes in the existing personal developer account. That account is newer
+than November 2023, so each new app must pass a closed test first. At least 12
+testers must stay opted in for 14 days in a row. Then we request production
+access. Recruit
+the testers before anything else, because the 14 days start only when they are
+in.
 
-- **The proxy rule does not apply.** Play's Device and Network Abuse policy
-  limits apps that let third parties use the device as a proxy. This app
-  proxies nothing; it only watches other apps:
+### Signing
+
+Two keys, easy to confuse:
+
+- The **upload key** signs the AAB we upload.
+- The **app signing key** is what Google signs the installed app with.
+
+Play App Signing is mandatory for new apps. The choice is which app signing
+key Google holds:
+
+- **A key Google generates.** Simplest. Play installs then carry a different
+  signature from the F-Droid, IzzyOnDroid and GitHub APKs, so a user who moves
+  between Play and the others must uninstall first.
+- **Our existing release key**, uploaded to Google encrypted with its PEPK tool.
+  Every channel keeps one signature. Google then holds a copy of the key that
+  also signs the F-Droid build.
+
+Choose before the first upload: the app signing key of a Play app cannot be
+swapped later, only rotated for new installs. Keep any keystore out of this
+repository.
+
+### Policy points
+
+- **Proxy rule.** Play's Device and Network Abuse policy limits apps that let
+  third parties use the device as a proxy. This app proxies nothing. It only
+  watches other apps:
   https://support.google.com/googleplay/android-developer/answer/9888379
-  Reviewers who see the names of bandwidth-sharing apps may still be wary,
-  given Google's enforcement against proxy SDKs.
-- **Closed testing first.** A personal developer account created after
-  2023-11-13 must run a closed test with at least 12 testers for 14 days before
-  production. Confirm the current numbers in Play Console.
-- **2 of the 10 monitored apps are not on Play** (Traffmonetizer and ByteBenefit
-  return 404 for their package ids). Linking to apps outside Play from a Play
-  listing invites questions.
-- **Android developer verification.** Google started requiring verified
-  developer identities for sideloaded apps on 2026-09-30 in Brazil, Indonesia,
-  Singapore and Thailand, and plans it globally in 2027. That affects F-Droid,
-  IzzyOnDroid and GitHub installs too, not only Play.
+- **Two of the ten watched apps are not on Play** (Traffmonetizer and
+  ByteBenefit). A reviewer may ask about links to apps outside Play.
+- **No battery-optimisation exemption and no foreground service.** Play
+  restricts both for this kind of app. `BackgroundPolicyTest` fails if either
+  comes back.
 
-### Start the slow thing first
+### Data safety answers
 
-Play Console requires a one-off registration fee **and identity verification
-for individual developers**. Verification takes days to weeks and everything
-else waits behind it. Begin it before writing a single line of listing copy.
+Collection, in Play's sense, means data leaves the phone. Here it leaves only
+for the CashPilot server the user adds, every 15 minutes, never for us.
 
-### App signing
+| Data type | Collected | Why |
+|---|---|---|
+| Installed apps | Yes, optional | Install and running state of the 10 watched apps, for the user's server |
+| App interactions | Yes, optional | Last-active time and 24-hour byte counts of those apps |
+| Device or other IDs | Yes, optional | Maker, model and the first 8 characters of the Android ID, to name the phone on the server |
 
-Two keys, and they are easy to confuse:
+- Shared with third parties: no. Purpose: app functionality.
+- Encrypted in transit: not always. The app allows `http://` to LAN and
+  Tailscale addresses, so the answer is no.
+- Notification content: not read. The listener reads only the package name and
+  the "ongoing" flag.
 
-- the **upload key** — what you sign the AAB with locally, i.e. the keystore
-  the Gradle config above reads;
-- the **app signing key** — what Play re-signs with before distribution, held
-  by Google under Play App Signing.
+The privacy policy is https://geiserx.github.io/CashPilot-android/privacy/
+(source `docs/privacy.md`). Change it and this table together.
 
-Enrol in Play App Signing. It means a lost upload key is recoverable, where a
-lost app signing key would end the listing permanently.
-
-> **Keep the keystore out of the repository** and out of any backup that syncs
-> to a public place. It is already excluded; do not "helpfully" add it.
-
-### The Data Safety form is the hard part
-
-This app requests access Google scrutinises. Each declaration below is
-*genuinely* justified — the access **is** the detection mechanism — but the form
-must say so precisely.
+### Permissions Play asks about
 
 | Access | Why the app needs it |
 |---|---|
-| `PACKAGE_USAGE_STATS` | Special access, granted by the user in system settings. Detects whether a monitored earning app is actually running rather than merely installed. |
-| `BIND_NOTIFICATION_LISTENER_SERVICE` | Special access. Several earning apps report their state only through a persistent notification; reading it is how the app knows they are alive. |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | **Not requested.** Play allows it only for chat, VoIP, safety, automation and peripheral apps. The app opens the battery settings list instead, which needs no permission; `BackgroundPolicyTest` fails if the permission or the direct dialog comes back. |
-| `RECEIVE_BOOT_COMPLETED` | Added by WorkManager, which uses it to restore the heartbeat schedule after a restart. |
-| `READ_NETWORK_USAGE_HISTORY` | **The app genuinely depends on this** — `NetworkStatsManager` is the third of `AppDetector`'s three detection signals (per-app bytes tx/rx, ~2h buckets), alongside usage stats and notifications. Do not drop it to dodge a question; the per-app byte counts are how a running-but-silent app is distinguished from an idle one. Note the effective grant comes from usage access, so expect the reviewer to treat the two together. |
+| `PACKAGE_USAGE_STATS` | Special access the user grants in Settings. When each watched app was last in use. |
+| `READ_NETWORK_USAGE_HISTORY` | Bytes each watched app moved in 24 hours, through `NetworkStatsManager`, covered by the same usage access. |
+| Notification listener | Special access. Whether a watched app has its ongoing notification up, which means it runs. |
+| `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE` | Merged from AndroidX WorkManager, which schedules the 15-minute report. The app starts no foreground service. |
 
-State plainly that notification and usage data are read **on device**, are used
-only to determine app state, and — where a server is paired — that what leaves
-the device is app status, not notification content. If that is not exactly
-true, fix the app rather than the wording.
+### Every year
 
-### Then the treadmill
+Play raises the minimum target API level each year, and an app that falls
+behind stops getting new installs. Keep `targetSdk` current.
 
-Play raises its **minimum target API level** every year, and an app that falls
-behind is delisted from new installs. Publishing is a recurring obligation, not
-a one-off.
+## Android developer verification
 
----
-
-## The question worth asking before any of it
-
-A public listing invites support requests from people who have never run a
-self-hosted service. Decide whether that is wanted before opening the door,
-because closing it again means unpublishing.
+Google now requires a verified developer identity for apps installed outside
+Play on certified Android devices. It started on 2026-09-30 in Brazil,
+Indonesia, Singapore and Thailand, and goes worldwide in 2027. That covers the F-Droid,
+IzzyOnDroid and GitHub installs, so the package must be registered in Play
+Console's Android developer verification before it takes effect worldwide.
