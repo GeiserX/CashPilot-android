@@ -57,3 +57,5 @@ Everything below is on the site, https://geiserx.github.io/CashPilot-android/.
 ## License
 
 [GPL-3.0-or-later](LICENSE)
+
+The "CashPilot" name and logo are not covered by the code license; see the [trademark policy](TRADEMARK.md).
