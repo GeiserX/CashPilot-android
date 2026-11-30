@@ -107,3 +107,27 @@ jobs:
         with:
           files: app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
           fail_ci_if_error: false
+
+      - name: Build signed release APK
+        id: release-apk
+        if: github.repository == 'GeiserX/CashPilot-android' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          CASHPILOT_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          CASHPILOT_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          CASHPILOT_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          CASHPILOT_KEYSTORE_PATH=$(mktemp "$RUNNER_TEMP/cashpilot-release.XXXXXX")
+          export CASHPILOT_KEYSTORE_PATH
+          trap 'rm -f "$CASHPILOT_KEYSTORE_PATH"' EXIT
+          base64 --decode <<< "$KEYSTORE_BASE64" > "$CASHPILOT_KEYSTORE_PATH"
+          unset KEYSTORE_BASE64
+          ./gradlew assembleRelease
+
+      - name: Upload signed release APK
+        if: steps.release-apk.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-release
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
