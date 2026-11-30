@@ -17,8 +17,8 @@ import org.robolectric.annotation.Config
  * res/xml/network_security_config.xml keeps cleartext on at the base: Android
  * can allow plain http per name or domain suffix, never per address range, and
  * the common home setup is a server at http://192.168.x.x. So the config alone
- * would also let the fleet key go to a public host over http. ServerUrlPolicy
- * is the gate that refuses that, in the UI and before every heartbeat.
+ * also permits public HTTP. The shared client enforces ServerUrlPolicy before
+ * sending requests, as covered by ServerHttpClientTest.
  *
  * The config is read through Android's own parser and matcher (the hidden
  * android.security.net.config classes in Robolectric's framework jar), so this
@@ -79,7 +79,7 @@ class NetworkSecurityConfigTest {
     }
 
     @Test
-    fun `the policy, not the config, is what refuses a public host`() {
+    fun `the policy refuses public HTTP hosts permitted by the config`() {
         publicHosts.forEach {
             assertEquals("config alone would allow $it", true, configPermitsCleartext(it))
             assertEquals("policy refuses $it", false, ServerUrlPolicy.allowsCleartext(it))
