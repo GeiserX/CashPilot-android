@@ -23,7 +23,11 @@ Android monitoring agent for CashPilot that tracks passive income apps (EarnApp,
 ./gradlew test
 ```
 
-**No working JVM on either Mac** — the dev machine has no Java, and the other Mac's Temurin 17 crashes at startup (`SIGBUS ... CodeHeap::allocate`, even on `java -version` and in `-Xint`). Use `scripts/remote-gradle.sh test|assembleDebug|lintDebug`, which runs Gradle in `eclipse-temurin:17-jdk` on a build host you name in `CASHPILOT_BUILD_HOST` and `CASHPILOT_BUILD_ROOT` (environment or the git-ignored `scripts/remote-gradle.env`; no defaults) (~26s warm). That is a **faster pre-check, not a replacement for CI** — CI additionally builds the signed release variant and runs lint against the baseline, so never report a green local run as "CI passed". Lint baseline at `app/lint-baseline.xml` — new lint errors are fatal.
+Run Gradle on the build host from a Mac. Use `scripts/remote-gradle.sh` with
+`test`, `assembleDebug`, or `lintDebug`. Set `CASHPILOT_BUILD_HOST` and
+`CASHPILOT_BUILD_ROOT` in the environment or in the git-ignored
+`scripts/remote-gradle.env`. Check GitHub Actions for CI status. New lint errors
+fail the lint task. The baseline lives in `app/lint-baseline.xml`.
 
 ### Goldens
 
@@ -58,7 +62,7 @@ unreachable at font scale 1.3; TalkBack order on the home screen). Contrast is
 - **Package:** `com.cashpilot.android`
 - **Version source of truth:** `gradle.properties` (`VERSION_NAME`, `VERSION_CODE` = major*10000 + minor*100 + patch). Bump it in a PR before tagging: `release.yml` runs `scripts/check-release-version.sh` and refuses a tag that disagrees, because F-Droid builds from this file without our `-P` flags.
 - **Release workflow:** Push a `v*` tag -> GitHub Actions builds signed APK+AAB, creates GitHub Release with the tag's CHANGELOG.md entry as its notes (`scripts/release-notes.sh`; a tag without an entry fails before the build)
-- **CI workflow:** On push to main -> debug APK + lint + signed release APK. On PR -> debug + lint only (no keystore access)
+- **CI workflow (`ci.yml`)** runs unit tests and verifies screenshot goldens. CI runs on upstream `main` also build and upload the signed APK as `app-release`. PR runs skip signing.
 - **Signing keystore:** a JKS file kept outside the repository (alias: `cashpilot`). **The password is NOT recorded here — this repository is public.** It is kept with the maintainer's other credentials. The keystore is base64-encoded in the GitHub secret `KEYSTORE_BASE64`.
 - **F-Droid: submitted, not listed yet.** MR !56196 (fdroiddata) adds the app at 0.4.0. Its recipe uses `UpdateCheckMode: Tags` and `AutoUpdateMode: Version`, so after inclusion F-Droid's checkupdates adds each new `vX.Y.Z` tag by itself, reading the version from `gradle.properties` at that tag; the APK it builds must match our release APK byte for byte. The recipe is `fdroid/com.cashpilot.android.yml`, with NonFreeAdd declared; steps in `PUBLISHING.md`.
 
@@ -118,10 +122,31 @@ Apps removed (APK-only, not on Play Store): Honeygain, PacketStream, Peer2Profit
 
 ## APK Installation via adb
 
-- **ALWAYS install the release-signed APK (`app-release`). NEVER use debug APK.** Switching signatures requires full uninstall (wipes all app data).
-- Download from CI: `gh run download <run-id> --name app-release --dir /tmp/cashpilot-apk`
-- Install: `adb install -r /tmp/cashpilot-apk/app-release.apk`
-- If signature mismatch: `adb uninstall com.cashpilot.android` first
+Install `app-release.apk` signed with the release key. Android requires a
+matching signing key to update an installed app.
+
+Download the latest tagged APK from
+[GitHub Releases](https://github.com/GeiserX/CashPilot-android/releases/latest).
+
+```bash
+unset GITHUB_TOKEN GH_TOKEN
+APK_DIR=$(mktemp -d)
+gh release download --pattern app-release.apk --dir "$APK_DIR"
+```
+
+To test an unreleased build, find a successful run with an `app-release`
+artifact in [CI runs on `main`](https://github.com/GeiserX/CashPilot-android/actions/workflows/ci.yml?query=branch%3Amain).
+Use that run's ID in place of `RUN_ID`. CI artifacts expire.
+
+```bash
+unset GITHUB_TOKEN GH_TOKEN
+APK_DIR=$(mktemp -d)
+gh run download RUN_ID --name app-release --dir "$APK_DIR"
+```
+
+Install the downloaded APK with `adb install -r "$APK_DIR/app-release.apk"`.
+If the signing keys differ, uninstall with `adb uninstall com.cashpilot.android`
+before retrying. Uninstalling erases app data.
 
 ## What NOT to Build Yet
 
