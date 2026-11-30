@@ -17,9 +17,7 @@
 # CI uses (see .github/workflows/ci.yml). The SDK and the Gradle cache are
 # persistent volumes, so only the first run pays the download.
 #
-# It is a FASTER PRE-CHECK, NOT A REPLACEMENT FOR CI. CI remains the authority:
-# it builds the signed release variant and runs lint with a baseline, neither of
-# which this does. Never report a green run here as "CI passed".
+# This pre-check runs the Gradle tasks you pass it. Check GitHub Actions for CI status.
 #
 #   scripts/remote-gradle.sh test
 #   scripts/remote-gradle.sh assembleDebug
@@ -48,8 +46,8 @@ fi
 HOST="${ENV_HOST:-${CASHPILOT_BUILD_HOST:-}}"
 REMOTE_ROOT="${ENV_ROOT:-${CASHPILOT_BUILD_ROOT:-}}"
 if [ -z "$HOST" ] || [ -z "$REMOTE_ROOT" ]; then
-  echo "remote-gradle.sh: set CASHPILOT_BUILD_HOST and CASHPILOT_BUILD_ROOT," >&2
-  echo "in the environment or in scripts/remote-gradle.env (see this script's header)." >&2
+  echo "Usage: CASHPILOT_BUILD_HOST=user@build-host CASHPILOT_BUILD_ROOT=/path/on/host scripts/remote-gradle.sh [task ...]" >&2
+  echo "Set both variables in the environment or in scripts/remote-gradle.env." >&2
   exit 2
 fi
 TASK="${*:-test}"
@@ -61,6 +59,7 @@ TASK="${*:-test}"
 echo "==> syncing $HERE -> $HOST:$REMOTE_ROOT/src"
 rsync -a --delete \
   --exclude '.git' --exclude '.beads' --exclude 'build/' --exclude '.gradle' \
+  --exclude '/scripts/remote-gradle.env' \
   "$HERE/" "$HOST:$REMOTE_ROOT/src/"
 
 # m2/ keeps Robolectric's android-all jar (about 150 MB) between runs. The

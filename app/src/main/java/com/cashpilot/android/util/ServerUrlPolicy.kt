@@ -11,12 +11,9 @@ import io.ktor.http.Url
  * that cannot be public. Decided from the URL's literal host and never from
  * DNS, so the answer does not depend on the network the phone is on.
  *
- * This is the gate. res/xml/network_security_config.xml keeps cleartext on
- * at the base, because Android can allow plain http per name or domain
- * suffix but not per address range, and the common home setup is a server at
- * http://192.168.x.x. NetworkSecurityConfigTest checks that the config does
- * not refuse what this policy allows, and that this policy refuses public
- * hosts the config alone would let through.
+ * [newServerHttpClient] applies this policy before every send. Android's static
+ * network security config accepts individual hosts and domain suffixes. The
+ * base config permits HTTP so phones can reach user-configured LAN IPs.
  */
 object ServerUrlPolicy {
 

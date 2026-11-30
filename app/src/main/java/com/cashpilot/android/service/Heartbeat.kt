@@ -14,11 +14,8 @@ import com.cashpilot.android.model.WorkerHeartbeat
 import com.cashpilot.android.model.WorkerHeartbeatResponse
 import com.cashpilot.android.util.ServerUrlPolicy
 import com.cashpilot.android.util.SettingsStore
-import io.ktor.client.HttpClient
+import com.cashpilot.android.util.newServerHttpClient
 import io.ktor.client.call.body
-import io.ktor.client.engine.okhttp.OkHttp
-import io.ktor.client.plugins.HttpTimeout
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -26,7 +23,6 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
-import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -205,15 +201,6 @@ object Heartbeat {
             .apply()
     }
 
-    private fun newClient() = HttpClient(OkHttp) {
-        install(ContentNegotiation) { json(HeartbeatJson) }
-        install(HttpTimeout) {
-            requestTimeoutMillis = 15_000
-            connectTimeoutMillis = 10_000
-            socketTimeoutMillis = 10_000
-        }
-    }
-
     /**
      * Send one heartbeat if a server is configured, and record the outcome.
      * Settings are read inside the lock, so each run uses what is stored when it
@@ -243,7 +230,7 @@ object Heartbeat {
             Log.w(TAG, "Heartbeat not sent: server URL is not https and not a private address")
             return Outcome.URL_REFUSED
         }
-        val client = newClient()
+        val client = newServerHttpClient()
         return try {
             val apps = AppDetector(context).detectAll(settings.enabledSlugs)
 
