@@ -71,7 +71,7 @@ jobs:
           python3 scripts/i18n_check.py fastlane/metadata/android/en-US \
             fastlane/metadata/android/*/ --hashes-dir i18n/fastlane-hashes --ignore 'changelogs/*'
 
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         if: github.event_name != 'pull_request' || steps.filter.outputs.code == 'true'
         with:
           distribution: temurin
