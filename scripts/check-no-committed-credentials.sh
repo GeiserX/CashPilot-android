@@ -48,6 +48,40 @@ hits=$(git ls-files -z \
   | xargs -0 grep -nEiI -e "$PATTERN_QUOTED" -e "$PATTERN_BARE" 2>/dev/null \
   | grep -viE "$ALLOW" || true)
 
+# Build and properties files get a second pass, WITHOUT the allowlist above.
+#
+# ALLOW exempts storePassword, keyPassword and *_PASSWORD, because in code and
+# prose those names usually carry a variable. In a build or properties file
+# they are exactly where a signing password gets written down, so the first
+# pass can never see one there. GitGuardian cannot either: .gitguardian.yml
+# skips app/build.gradle.kts. So here a key whose name says password, secret,
+# token or API key may only take a value that is not a literal: a variable, an
+# environment or property lookup, a string template, or nothing.
+#
+# Only file:line is printed. CI logs of a public repo are public too, and a
+# second copy of the value helps nobody.
+KEY='[A-Za-z0-9_.-]*(password|passwd|passphrase|secret|token|api[_-]?key)[A-Za-z0-9_.-]*'
+# key=value or key: value with any value at all. Properties have no variables.
+PROP_LITERAL="^[[:space:]]*${KEY}[[:space:]]*[=:][[:space:]]*[^[:space:]]"
+# Kotlin and Groovy: key = "x", key("x"), key.set("x"), key 'x'. The quoted
+# value must not start with $ (a template) or be empty.
+GRADLE_LITERAL="${KEY}[[:space:]]*(=|\(|\.set\(|[[:space:]])[[:space:]]*[\"'][^\"'\$]"
+build_hits=$( {
+  git ls-files -z -- '*.properties' | xargs -0 grep -nEiIH -e "$PROP_LITERAL"
+  git ls-files -z -- '*.gradle' '*.gradle.kts' | xargs -0 grep -nEiIH -e "$GRADLE_LITERAL"
+} 2>/dev/null | cut -d: -f1,2 || true)
+
+if [ -n "$build_hits" ]; then
+  echo "A build or properties file sets a credential to a literal value:" >&2
+  echo "$build_hits" >&2
+  echo >&2
+  echo "Signing passwords come from the environment or -P flags only" >&2
+  echo "(CASHPILOT_KEYSTORE_PASSWORD, CASHPILOT_KEY_PASSWORD; see app/build.gradle.kts)." >&2
+  echo "This repository is PUBLIC. If the value is real, change it and remember" >&2
+  echo "that removing it from HEAD does not clear the history." >&2
+  exit 1
+fi
+
 if [ -n "$hits" ]; then
   echo "A tracked file appears to state a credential literally:" >&2
   echo "$hits" >&2
@@ -57,4 +91,4 @@ if [ -n "$hits" ]; then
   echo "If it is a false positive, add a term to ALLOW in $0." >&2
   exit 1
 fi
-echo "no literal credentials in tracked files"
+echo "no literal credentials in tracked files or build settings"
