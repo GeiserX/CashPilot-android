@@ -365,6 +365,11 @@ class BoardTest {
     fun `a new server address drops the phone's own key, so it never goes to another host`() {
         val enrolled = Settings(serverUrl = "https://a.example", apiKey = "fleet", workerKey = "issued-by-a")
         assertEquals("issued-by-a", enrolled.withServerUrl("https://a.example ").workerKey)
+        // The same server written another way keeps it; a path in another case does not.
+        assertEquals("issued-by-a", enrolled.withServerUrl("https://a.example/").workerKey)
+        assertEquals("issued-by-a", enrolled.withServerUrl("HTTPS://A.example").workerKey)
+        val proxied = enrolled.copy(serverUrl = "https://a.example/Fleet")
+        assertEquals("", proxied.withServerUrl("https://a.example/fleet").workerKey)
         val moved = enrolled.withServerUrl("https://b.example")
         assertEquals("", moved.workerKey)
         assertEquals("fleet", moved.activeKey)

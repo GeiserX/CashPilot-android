@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * Tests the Settings copy/transform patterns used throughout the app
- * (MainViewModel.updateSettings, toggleApp, updateServerUrl, updateApiKey, SetupScreen finishSetup).
+ * (MainViewModel.updateSettings, toggleApp, the server save, finishSetup).
  */
 class SettingsTransformTest {
 

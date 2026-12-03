@@ -32,8 +32,10 @@ app instead of guessing.
 ## What the app sends, and to whom
 
 Only when you add a CashPilot server, the app sends a status report to that
-server. It sends one every 15 minutes, one when you open the app, and one when
-you change the server details. The report holds:
+server. Before the first report to a new address, the app shows what a report
+holds, and sends nothing unless you tap Connect and send. Then it sends one
+every 15 minutes, one when you open the app, and one when you test or check the
+connection. The report holds:
 
 - One entry for each watched app that is installed and turned on in the app.
   Each entry says whether the app runs, and holds the notification flag, bytes
@@ -50,6 +52,8 @@ you change the server details. The report holds:
   start after the update, and sends it only to the server it was set to then,
   in place of the random id. It never reads the Android ID again, and clearing
   the app's data drops the copy.
+- The server key you entered, or the phone's own key once the server issues
+  one, so the server knows the report is yours.
 
 The server is software you run yourself. The developer cannot see it or what it
 stores. To delete the data, delete this phone's worker in your CashPilot

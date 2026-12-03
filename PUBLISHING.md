@@ -237,6 +237,13 @@ Keep any keystore out of this repository.
   characters of its Android ID, copied once and dropped with the app's data. A Play
   install is never such a phone unless it updates an install signed with the
   same key.
+- **In-app disclosure of the report.** Before the first report to an address
+  that gets no reports yet (a new address, or one an older version saved with
+  no key), the app shows the address and what each report sends and never
+  sends, with Connect and send and Not now; nothing is saved or sent before
+  Connect and send. Typing an address saves nothing. A server that version
+  1.1.0 already saved with a key keeps getting reports after the update, with
+  no new disclosure.
 - **No battery-optimisation exemption and no foreground service.** Play
   restricts both for this kind of app. `BackgroundPolicyTest` fails if either
   comes back.

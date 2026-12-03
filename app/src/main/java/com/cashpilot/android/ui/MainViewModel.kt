@@ -20,7 +20,6 @@ import com.cashpilot.android.service.AppDetector
 import com.cashpilot.android.service.Detection
 import com.cashpilot.android.service.AppNotificationListener
 import com.cashpilot.android.service.Heartbeat
-import com.cashpilot.android.service.HeartbeatWorker
 import com.cashpilot.android.ui.board.PairResult
 import com.cashpilot.android.ui.board.pairResultOf
 import com.cashpilot.android.util.SettingsStore
@@ -28,7 +27,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.SharingStarted
@@ -200,31 +198,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private var serverUrlJob: Job? = null
-    private var apiKeyJob: Job? = null
-
-    fun updateServerUrl(url: String) {
-        serverUrlJob?.cancel()
-        serverUrlJob = viewModelScope.launch {
-            delay(500)
-            Heartbeat.awaitStartupRead()
-            SettingsStore.update(getApplication()) { it.withServerUrl(url) }
-            Heartbeat.matchServer(getApplication(), url)
-            // Try the new address now, not on the next 15-minute period.
-            HeartbeatWorker.runNow(getApplication())
-        }
-    }
-
-    fun updateApiKey(key: String) {
-        apiKeyJob?.cancel()
-        apiKeyJob = viewModelScope.launch {
-            delay(500)
-            Heartbeat.awaitStartupRead()
-            SettingsStore.update(getApplication()) { it.withApiKey(key) }
-            HeartbeatWorker.runNow(getApplication())
-        }
-    }
-
     private val _pairResult = MutableStateFlow(PairResult.NONE)
 
     /** What the last connection test said; NONE until one runs or after the fields change. */
@@ -239,14 +212,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
-     * Save the typed server details now and send one real report with them.
+     * Save the typed server details and send one real report with them. This is
+     * the only place the address and key are saved: typing saves nothing, so no
+     * report goes to a half-typed address, and the report disclosure shown
+     * before a new address always comes first.
      *
      * A real report rather than a ping, so "Connected" means exactly what the
      * 15-minute schedule will do: same URL policy, same key, same enrollment.
      */
     fun testConnection(url: String, key: String) {
-        serverUrlJob?.cancel()
-        apiKeyJob?.cancel()
         testJob?.cancel()
         testJob = viewModelScope.launch {
             _pairResult.value = PairResult.TESTING
@@ -268,6 +242,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Send one report with the SAVED server details and show what the server
+     * said, as [testConnection] does, but save nothing first: the home screen's
+     * Check connection asks about what the 15-minute reports use, so it must
+     * not rewrite what is stored.
+     */
+    fun checkSaved() {
+        testJob?.cancel()
+        testJob = viewModelScope.launch {
+            _pairResult.value = PairResult.TESTING
+            val outcome = withContext(Dispatchers.IO) { Heartbeat.sendOnce(getApplication()) }
+            // An edit while the report was out cancelled this job: its answer is
+            // about details that are no longer in the fields, so it is not shown.
+            coroutineContext.ensureActive()
+            _pairResult.value = pairResultOf(outcome)
+        }
+    }
+
     private suspend fun saveServer(url: String, key: String) {
         val app = getApplication<Application>()
         // The startup read must see the settings from before this save.
@@ -277,17 +269,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
-     * Leave onboarding. The pending debounced writes are cancelled, so the
-     * details in the fields are saved here: as typed with a server, cleared
-     * without one, where the cancelled writes cannot put them back.
+     * Leave onboarding. With a server, the details were saved by the connection
+     * test that let Finish show, so nothing else is saved here. Without one, the
+     * server details are cleared.
      */
-    fun finishSetup(keepServer: Boolean, url: String = "", key: String = "") {
-        serverUrlJob?.cancel()
-        apiKeyJob?.cancel()
+    fun finishSetup(keepServer: Boolean) {
         testJob?.cancel()
         viewModelScope.launch {
             if (keepServer) {
-                saveServer(url, key)
                 SettingsStore.update(getApplication()) { it.copy(setupCompleted = true) }
             } else {
                 SettingsStore.update(getApplication()) { it.copy(serverUrl = "", apiKey = "", workerKey = "", setupCompleted = true) }
