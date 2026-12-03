@@ -34,6 +34,7 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
 
 /**
  * The state-to-UI mapping: what the status board says for each situation.
@@ -432,24 +433,34 @@ class BoardTest {
         assertEquals("EarnApp, IPRoyal Pawns, Grass, MystNodes and ${KnownApps.all.size - 4} more", Words.supportedSample(English))
     }
 
+    private val incomePromise = Regex("""(?i)earn up to|guarantee|make money|passive income of|\bget paid\b|free money""")
+
+    private fun incomeCopySources(listings: File): Sequence<File> {
+        val listingNames = setOf("title.txt", "short_description.txt", "full_description.txt")
+        return File("src/main/java/com/cashpilot/android/ui").walkTopDown().filter { it.isFile && it.extension == "kt" } +
+            File("src/main/res").walkTopDown().filter { it.isFile && it.name == "strings.xml" } +
+            listings.walkTopDown().filter { it.isFile && it.name in listingNames }
+    }
+
+    private fun incomePromises(sources: Sequence<File>): List<String> =
+        sources.flatMap { file -> incomePromise.findAll(file.readText()).map { "${file.path}: ${it.value}" } }.toList()
+
     @Test
-    fun `no screen promises income`() {
+    fun `neither screens nor store listings promise income`() {
         // The store listing and the screens describe what the app watches,
         // never what anyone will earn.
-        val promises = Regex("""(?i)earn up to|guarantee|make money|passive income of|\bget paid\b|free money""")
-        // The words live in strings.xml (every language), the code in ui/.
-        val sources = File("src/main/java/com/cashpilot/android/ui").walkTopDown().filter { it.extension == "kt" } +
-            File("src/main/res").walkTopDown().filter { it.name == "strings.xml" }
+        val sources = incomeCopySources(File("../fastlane/metadata/android"))
         assertTrue(sources.any { it.name == "strings.xml" }, "strings.xml not scanned")
-        val offenders = sources
-            .flatMap { f -> promises.findAll(f.readText()).map { "${f.name}: ${it.value}" } }
-            .toList()
-        assertTrue(offenders.isEmpty(), "income promises on screen: $offenders")
+        assertTrue(sources.any { it.name == "full_description.txt" }, "store listing not scanned")
+        val offenders = incomePromises(sources)
+        assertTrue(offenders.isEmpty(), "income promises in screens or store listings: $offenders")
     }
 
     @Test
-    fun `the no-income-promise check can fail`() {
-        // A check that cannot fail is not a check.
-        assertTrue(Regex("""(?i)earn up to""").containsMatchIn("Earn up to \$50"))
+    fun `the income-promise check rejects a promise in a store listing`(@TempDir listings: File) {
+        val listing = listings.resolve("en-US/full_description.txt")
+        listing.parentFile.mkdirs()
+        listing.writeText("Earn up to \$50")
+        assertTrue(incomePromises(incomeCopySources(listings)).contains("${listing.path}: Earn up to"))
     }
 }

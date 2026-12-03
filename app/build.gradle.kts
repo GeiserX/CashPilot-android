@@ -183,6 +183,11 @@ tasks.withType<Test> {
         .withPropertyName("privacyPage")
         .withPathSensitivity(PathSensitivity.RELATIVE)
 
+    // BoardTest checks the listing copy as well as the in-app strings.
+    inputs.files(fileTree(rootProject.file("fastlane/metadata/android")) { include("*/*.txt") })
+        .withPropertyName("storeListingCopy")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+
     // StoreScreenshotRulesTest reads the store screenshots, so a changed image
     // must rerun the tests. Only the phoneScreenshots folders: a text edit in
     // the listing does not.
