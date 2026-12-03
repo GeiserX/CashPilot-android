@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Each app's figure is on its home row.** The 30-day figure your server reports now sits at the end of each app's row, so you no longer open every app to see it. A provider with no reading shows "—", never $0, and a whole-account figure keeps its star.
+- **Each app's figure is on its home row.** The 30-day figure your server reports now sits at the end of each app's row, so you no longer open every app to see it. A provider your server has sent no figure for shows "—", not $0, and a whole-account figure keeps its star.
 
 ### Fixed
 
