@@ -133,7 +133,6 @@
     <string name="pair_unreachable_title">Tidak ada jawaban dari %1$s</string>
     <string name="pair_unreachable_body">Periksa alamatnya, dan pastikan ponsel ini bisa menjangkaunya: di jaringan yang sama, atau lewat VPN Anda.</string>
     <string name="pair_url_refused_title">Alamat ini perlu https://</string>
-    <string name="pair_url_refused_body">CashPilot mengirim kunci lewat http:// hanya ke jaringan Anda sendiri: 192.168.x.x, 10.x.x.x, nama .local atau .lan, atau Tailscale.</string>
     <string name="pair_rejected_title">Server menjawab dengan error</string>
     <string name="pair_rejected_body">Server bisa dijangkau tetapi tidak menerima laporan. Pastikan server menjalankan rilis CashPilot yang baru.</string>
     <string name="pair_not_cashpilot_title">%1$s menjawab, tetapi bukan sebagai CashPilot</string>

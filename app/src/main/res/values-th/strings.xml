@@ -133,7 +133,6 @@
     <string name="pair_unreachable_title">ไม่มีการตอบกลับจาก %1$s</string>
     <string name="pair_unreachable_body">ตรวจสอบที่อยู่ และดูว่าโทรศัพท์เครื่องนี้เข้าถึงได้ โดยอยู่ในเครือข่ายเดียวกันหรือผ่าน VPN</string>
     <string name="pair_url_refused_title">ที่อยู่นี้ต้องใช้ https://</string>
-    <string name="pair_url_refused_body">CashPilot ส่งคีย์ผ่าน http:// เฉพาะในเครือข่ายของคุณเองเท่านั้น ได้แก่ 192.168.x.x, 10.x.x.x, ชื่อ .local หรือ .lan หรือ Tailscale</string>
     <string name="pair_rejected_title">เซิร์ฟเวอร์ตอบกลับพร้อมข้อผิดพลาด</string>
     <string name="pair_rejected_body">เข้าถึงเซิร์ฟเวอร์ได้แต่เซิร์ฟเวอร์ไม่รับรายงาน ตรวจสอบว่าเซิร์ฟเวอร์ใช้ CashPilot รุ่นล่าสุด</string>
     <string name="pair_not_cashpilot_title">%1$s ตอบกลับ แต่ไม่ใช่ CashPilot</string>

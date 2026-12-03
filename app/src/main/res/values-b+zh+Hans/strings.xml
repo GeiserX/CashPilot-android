@@ -133,7 +133,6 @@
     <string name="pair_unreachable_title">%1$s 没有响应</string>
     <string name="pair_unreachable_body">请检查地址，并确认这部手机能访问它：在同一网络中，或通过你的 VPN。</string>
     <string name="pair_url_refused_title">此地址需要 https://</string>
-    <string name="pair_url_refused_body">CashPilot 只在你自己的网络中通过 http:// 发送密钥：192.168.x.x、10.x.x.x、.local 或 .lan 名称，或 Tailscale。</string>
     <string name="pair_rejected_title">服务器返回了错误</string>
     <string name="pair_rejected_body">服务器可以访问，但没有接受报告。请确认它运行的是较新的 CashPilot 版本。</string>
     <string name="pair_not_cashpilot_title">%1$s 有响应，但不是 CashPilot</string>

@@ -469,7 +469,7 @@ fun pairMessage(s: Strings, result: PairResult, host: String, deviceName: String
     PairResult.OK -> PairMessage(Tone.OK, s.get(R.string.pair_ok_title), s.get(R.string.pair_ok_body, deviceName))
     PairResult.KEY_REFUSED -> PairMessage(Tone.BAD, s.get(R.string.pair_key_refused_title), s.get(R.string.pair_key_refused_body))
     PairResult.UNREACHABLE -> PairMessage(Tone.BAD, s.get(R.string.pair_unreachable_title, host), s.get(R.string.pair_unreachable_body))
-    PairResult.URL_REFUSED -> PairMessage(Tone.BAD, s.get(R.string.pair_url_refused_title), s.get(R.string.pair_url_refused_body))
+    PairResult.URL_REFUSED -> PairMessage(Tone.BAD, s.get(R.string.pair_url_refused_title), s.get(R.string.server_address_hint))
     PairResult.REJECTED -> PairMessage(Tone.BAD, s.get(R.string.pair_rejected_title), s.get(R.string.pair_rejected_body))
     PairResult.NOT_CASHPILOT -> PairMessage(Tone.BAD, s.get(R.string.pair_not_cashpilot_title, host), s.get(R.string.pair_not_cashpilot_body))
     PairResult.SAVE_FAILED -> PairMessage(Tone.BAD, s.get(R.string.pair_save_failed_title), s.get(R.string.pair_save_failed_body))

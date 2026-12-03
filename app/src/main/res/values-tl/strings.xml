@@ -145,7 +145,6 @@
     <string name="pair_unreachable_title">Walang sagot mula sa %1$s</string>
     <string name="pair_unreachable_body">Suriin ang address, at kung naaabot ito ng phone na ito: sa parehong network, o sa VPN mo.</string>
     <string name="pair_url_refused_title">Kailangan ng https:// ang address na ito</string>
-    <string name="pair_url_refused_body">Sa sarili mong network lang ipinapadala ng CashPilot ang key sa http://: 192.168.x.x, 10.x.x.x, isang .local o .lan na pangalan, o Tailscale.</string>
     <string name="pair_rejected_title">Sumagot ang server ng error</string>
     <string name="pair_rejected_body">Naaabot ito pero hindi nito tinanggap ang report. Tiyaking bagong release ng CashPilot ang tumatakbo rito.</string>
     <string name="pair_not_cashpilot_title">Sumagot ang %1$s, pero hindi bilang CashPilot</string>

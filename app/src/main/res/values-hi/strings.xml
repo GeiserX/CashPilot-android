@@ -145,7 +145,6 @@
     <string name="pair_unreachable_title">%1$s से कोई जवाब नहीं</string>
     <string name="pair_unreachable_body">पता जाँचें, और यह भी कि यह फ़ोन उस तक पहुँच सकता है: एक ही नेटवर्क पर, या आपके VPN से।</string>
     <string name="pair_url_refused_title">इस पते के लिए https:// ज़रूरी है</string>
-    <string name="pair_url_refused_body">CashPilot कुंजी को http:// से सिर्फ़ आपके अपने नेटवर्क पर भेजता है: 192.168.x.x, 10.x.x.x, .local या .lan नाम, या Tailscale।</string>
     <string name="pair_rejected_title">सर्वर ने एक गड़बड़ी के साथ जवाब दिया</string>
     <string name="pair_rejected_body">सर्वर तक पहुँचा जा सकता है, लेकिन उसने रिपोर्ट स्वीकार नहीं की। जाँचें कि उस पर CashPilot का हाल का रिलीज़ चल रहा है।</string>
     <string name="pair_not_cashpilot_title">%1$s ने जवाब दिया, लेकिन CashPilot के रूप में नहीं</string>

@@ -133,7 +133,6 @@
     <string name="pair_unreachable_title">%1$s から応答がありません</string>
     <string name="pair_unreachable_body">アドレスと、このスマートフォンからアクセスできるかを確認してください。同じネットワーク上にいるか、VPN を経由している必要があります。</string>
     <string name="pair_url_refused_title">このアドレスには https:// が必要です</string>
-    <string name="pair_url_refused_body">CashPilot が http:// でキーを送信するのは自分のネットワーク内だけです（192.168.x.x、10.x.x.x、.local や .lan の名前、Tailscale）。</string>
     <string name="pair_rejected_title">サーバーがエラーを返しました</string>
     <string name="pair_rejected_body">サーバーには接続できますが、レポートを受け入れませんでした。最近の CashPilot リリースが動作しているか確認してください。</string>
     <string name="pair_not_cashpilot_title">%1$s は応答しましたが、CashPilot ではありません</string>

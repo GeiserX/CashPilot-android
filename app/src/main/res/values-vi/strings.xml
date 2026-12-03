@@ -133,7 +133,6 @@
     <string name="pair_unreachable_title">Không có phản hồi từ %1$s</string>
     <string name="pair_unreachable_body">Hãy kiểm tra địa chỉ, và xem điện thoại này có kết nối tới được không: cùng mạng, hoặc qua VPN của bạn.</string>
     <string name="pair_url_refused_title">Địa chỉ này cần https://</string>
-    <string name="pair_url_refused_body">CashPilot chỉ gửi khóa qua http:// trong mạng của riêng bạn: 192.168.x.x, 10.x.x.x, tên .local hoặc .lan, hoặc Tailscale.</string>
     <string name="pair_rejected_title">Máy chủ phản hồi bằng một lỗi</string>
     <string name="pair_rejected_body">Máy chủ kết nối được nhưng không chấp nhận báo cáo. Hãy kiểm tra máy chủ có đang chạy bản phát hành CashPilot mới không.</string>
     <string name="pair_not_cashpilot_title">%1$s đã phản hồi, nhưng không phải CashPilot</string>

@@ -156,7 +156,6 @@
     <string name="pair_unreachable_title">Keine Antwort von %1$s</string>
     <string name="pair_unreachable_body">Prüfe die Adresse und ob dieses Smartphone sie erreicht: im selben Netzwerk oder über dein VPN.</string>
     <string name="pair_url_refused_title">Diese Adresse braucht https://</string>
-    <string name="pair_url_refused_body">CashPilot sendet den Schlüssel über http:// nur in dein eigenes Netzwerk: 192.168.x.x, 10.x.x.x, einen .local- oder .lan-Namen oder Tailscale.</string>
     <string name="pair_rejected_title">Der Server hat mit einem Fehler geantwortet</string>
     <string name="pair_rejected_body">Er ist erreichbar, hat den Bericht aber nicht angenommen. Prüfe, ob er eine aktuelle CashPilot-Version nutzt.</string>
     <string name="pair_not_cashpilot_title">%1$s hat geantwortet, aber nicht als CashPilot</string>

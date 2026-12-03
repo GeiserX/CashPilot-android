@@ -193,7 +193,6 @@
     <string name="pair_unreachable_title">لا استجابة من %1$s</string>
     <string name="pair_unreachable_body">تحقق من العنوان، ومن أن هذا الهاتف يستطيع الوصول إليه: على الشبكة نفسها، أو عبر VPN الخاص بك.</string>
     <string name="pair_url_refused_title">يلزم https:// لهذا العنوان</string>
-    <string name="pair_url_refused_body">يرسل CashPilot المفتاح عبر http:// إلى شبكتك الخاصة فقط: 192.168.x.x أو 10.x.x.x أو اسم ينتهي بـ .local أو .lan أو Tailscale.</string>
     <string name="pair_rejected_title">استجاب الخادم بخطأ</string>
     <string name="pair_rejected_body">يمكن الوصول إلى الخادم لكنه لم يقبل التقرير. تحقق من أنه يشغّل إصدارًا حديثًا من CashPilot.</string>
     <string name="pair_not_cashpilot_title">استجاب %1$s، لكن ليس بوصفه CashPilot</string>

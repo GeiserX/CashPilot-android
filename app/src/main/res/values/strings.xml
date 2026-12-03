@@ -200,7 +200,6 @@
     <string name="pair_unreachable_title">No answer from %1$s</string>
     <string name="pair_unreachable_body">Check the address, and that this phone can reach it: on the same network, or over your VPN.</string>
     <string name="pair_url_refused_title">This address needs https://</string>
-    <string name="pair_url_refused_body">CashPilot sends the key over http:// only to your own network: 192.168.x.x, 10.x.x.x, a .local or .lan name, or Tailscale.</string>
     <string name="pair_rejected_title">The server answered with an error</string>
     <string name="pair_rejected_body">It is reachable but did not accept the report. Check that it runs a recent CashPilot release.</string>
     <string name="pair_not_cashpilot_title">%1$s answered, but not as CashPilot</string>

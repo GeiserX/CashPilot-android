@@ -157,7 +157,6 @@
     <string name="pair_unreachable_title">Aucune réponse de %1$s</string>
     <string name="pair_unreachable_body">Vérifiez l\'adresse, et que ce téléphone peut l\'atteindre : sur le même réseau ou via votre VPN.</string>
     <string name="pair_url_refused_title">Cette adresse exige https://</string>
-    <string name="pair_url_refused_body">CashPilot n\'envoie la clé en http:// que sur votre propre réseau : 192.168.x.x, 10.x.x.x, un nom en .local ou .lan, ou Tailscale.</string>
     <string name="pair_rejected_title">Le serveur a répondu par une erreur</string>
     <string name="pair_rejected_body">Il est joignable mais n\'a pas accepté le rapport. Vérifiez qu\'il utilise une version récente de CashPilot.</string>
     <string name="pair_not_cashpilot_title">%1$s a répondu, mais pas comme CashPilot</string>
