@@ -191,4 +191,30 @@ class HeartbeatIdentityFlowTest {
             Heartbeat.matchServer(app, "")
         }
     }
+
+    @Test
+    fun `a startup read slower than the wait can no longer mark the saved server as known`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        Secure.putString(app.contentResolver, Secure.ANDROID_ID, androidId)
+        val hold = Heartbeat.holdStartupRead()
+        val wait = Heartbeat.startupReadWaitMs
+        try {
+            Heartbeat.startupReadWaitMs = 100
+            SettingsStore.update(app) { Settings() }
+            // A fresh install pairs while the startup read is still out.
+            Heartbeat.awaitStartupRead()
+            SettingsStore.update(app) { Settings(serverUrl = "http://127.0.0.1:9", apiKey = "fleet") }
+            // The read finishes late and sees the server just saved.
+            assertFalse(hold.complete("http://127.0.0.1:9"))
+            Heartbeat.identityWriter(app)
+            val s = SettingsStore.settings(app).first()
+            assertEquals("", s.legacyName)
+            assertEquals(32, s.installId.length)
+        } finally {
+            Heartbeat.startupReadWaitMs = wait
+            hold.complete("")
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
+        }
+    }
 }

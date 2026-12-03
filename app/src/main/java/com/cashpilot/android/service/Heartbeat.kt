@@ -280,17 +280,22 @@ object Heartbeat {
     /**
      * Wait until the startup read has noted the server, so a server saved in the
      * first moments of a fresh install is never taken for one the phone already
-     * reported to. Bounded, so a missing startup call cannot block a save.
+     * reported to. If the read takes too long, the snapshot is settled as "no
+     * server" before the save goes on: a late read then changes nothing, and
+     * the phone uses its install id.
      */
     suspend fun awaitStartupRead() {
-        withTimeoutOrNull(STARTUP_READ_WAIT_MS) { startupServer.await() }
+        val noted = startupServer
+        if (withTimeoutOrNull(startupReadWaitMs) { noted.await() } == null) noted.complete("")
     }
 
     /** Tests: make the startup read pending again; complete the result to release it. */
     @VisibleForTesting
     internal fun holdStartupRead(): CompletableDeferred<String> = CompletableDeferred<String>().also { startupServer = it }
 
-    private const val STARTUP_READ_WAIT_MS = 5_000L
+    /** How long a save waits for the startup read; tests shorten it. */
+    @VisibleForTesting
+    internal var startupReadWaitMs = 5_000L
 
     /** Stores the install id before a report; tests swap it to simulate a failed write. */
     @VisibleForTesting
