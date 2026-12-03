@@ -207,6 +207,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         serverUrlJob?.cancel()
         serverUrlJob = viewModelScope.launch {
             delay(500)
+            Heartbeat.awaitStartupRead()
             SettingsStore.update(getApplication()) { it.withServerUrl(url) }
             Heartbeat.matchServer(getApplication(), url)
             // Try the new address now, not on the next 15-minute period.
@@ -218,6 +219,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         apiKeyJob?.cancel()
         apiKeyJob = viewModelScope.launch {
             delay(500)
+            Heartbeat.awaitStartupRead()
             SettingsStore.update(getApplication()) { it.withApiKey(key) }
             HeartbeatWorker.runNow(getApplication())
         }
@@ -268,6 +270,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private suspend fun saveServer(url: String, key: String) {
         val app = getApplication<Application>()
+        // The startup read must see the settings from before this save.
+        Heartbeat.awaitStartupRead()
         SettingsStore.update(app) { it.withServerUrl(url.trim()).withApiKey(key.trim()) }
         Heartbeat.matchServer(app, url.trim())
     }

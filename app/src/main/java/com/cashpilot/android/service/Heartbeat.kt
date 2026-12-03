@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.sync.withLock
 
 /**
@@ -222,7 +223,13 @@ object Heartbeat {
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             Log.w(TAG, "Could not store the install id: ${e.javaClass.simpleName}")
-            if (reportedServer.isNotBlank()) {
+            // With no report yet, reportedServer is empty: tie the failure to the
+            // configured server, if the settings can still be read.
+            val server = reportedServer.ifBlank {
+                runCatching { SettingsStore.settings(context).first().serverUrl }.getOrDefault("")
+            }
+            if (server.isNotBlank()) {
+                matchServer(context, server)
                 _lastHeartbeatFailed.value = true
                 persist(context)
             }
@@ -269,6 +276,21 @@ object Heartbeat {
             runCatching { ensureIdentity(context) }.onFailure { Log.w(TAG, "Could not store the install id: ${it.javaClass.simpleName}") }
         }
     }
+
+    /**
+     * Wait until the startup read has noted the server, so a server saved in the
+     * first moments of a fresh install is never taken for one the phone already
+     * reported to. Bounded, so a missing startup call cannot block a save.
+     */
+    suspend fun awaitStartupRead() {
+        withTimeoutOrNull(STARTUP_READ_WAIT_MS) { startupServer.await() }
+    }
+
+    /** Tests: make the startup read pending again; complete the result to release it. */
+    @VisibleForTesting
+    internal fun holdStartupRead(): CompletableDeferred<String> = CompletableDeferred<String>().also { startupServer = it }
+
+    private const val STARTUP_READ_WAIT_MS = 5_000L
 
     /** Stores the install id before a report; tests swap it to simulate a failed write. */
     @VisibleForTesting
