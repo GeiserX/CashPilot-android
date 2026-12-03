@@ -177,6 +177,7 @@
     <string name="no_reading_note">عدم وجود قراءة يعني أن خادمك لم يرسل أي رقم لهذا المزوّد. وهذا لا يعني ٠ دولار.</string>
     <string name="app_earnings_needs_server">يحتاج إلى خادم</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s للحساب كله</string>
     <string name="settings_server_none">يبقى كل شيء على هذا الهاتف، أضف خادمًا لرؤية الأرقام</string>
     <string name="settings_server_needs_https">لا يتم الإرسال، يلزم https:// لهذا العنوان</string>
     <string name="settings_server_failing_never">لا تصل التقارير، لا يوجد تقرير بعد</string>

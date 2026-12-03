@@ -162,6 +162,7 @@
     <string name="no_reading_note">Brak odczytu oznacza, że twój serwer nie wysłał żadnej kwoty dla tego dostawcy. To nie jest 0 $.</string>
     <string name="app_earnings_needs_server">Wymaga serwera</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s dla całego konta</string>
 
     <string name="settings_server_none">Wszystko zostaje na tym telefonie · dodaj serwer, aby widzieć kwoty</string>
     <string name="settings_server_needs_https">Nie wysyła · ten adres wymaga https://</string>

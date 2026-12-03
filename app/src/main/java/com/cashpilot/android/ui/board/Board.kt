@@ -423,6 +423,8 @@ fun Board.rowMoney(s: Strings, a: AppRow): RowMoney? = when {
     !paired || !EarningsPresentation.showsPerAppEarnings(a.state) -> null
     // A missing reading is not zero. The footnote under the strip says so.
     a.usd == null -> RowMoney("—", s.get(R.string.nothing_read_yet), isFigure = false)
+    // The star means nothing out loud, so a whole-account figure says so in words.
+    a.shared -> RowMoney(appEarnings(s, a), s.get(R.string.row_figure_shared_spoken, Words.money(s, a.usd)), isFigure = true)
     else -> appEarnings(s, a).let { RowMoney(it, it, isFigure = true) }
 }
 

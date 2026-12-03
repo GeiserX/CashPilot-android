@@ -141,6 +141,7 @@
     <string name="no_reading_note">Aucune valeur signifie que votre serveur n\'a envoyé aucun montant pour ce fournisseur. Ce n\'est pas 0 $.</string>
     <string name="app_earnings_needs_server">Serveur requis</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s pour tout le compte</string>
     <string name="settings_server_none">Tout reste sur ce téléphone · ajoutez un serveur pour les montants</string>
     <string name="settings_server_needs_https">Aucun envoi · cette adresse exige https://</string>
     <string name="settings_server_failing_never">Rien n\'arrive · aucun rapport pour l\'instant</string>

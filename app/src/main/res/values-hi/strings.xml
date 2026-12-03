@@ -129,6 +129,7 @@
     <string name="no_reading_note">कोई आँकड़ा न होने का मतलब है कि आपके सर्वर ने उस प्रदाता का कोई आँकड़ा नहीं भेजा। इसका मतलब $0 नहीं है।</string>
     <string name="app_earnings_needs_server">सर्वर ज़रूरी है</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s, पूरे खाते का</string>
     <string name="settings_server_none">सब कुछ इसी फ़ोन पर रहता है · आँकड़ों के लिए सर्वर जोड़ें</string>
     <string name="settings_server_needs_https">नहीं भेजा जा रहा · इस पते के लिए https:// ज़रूरी है</string>
     <string name="settings_server_failing_never">नहीं पहुँच रहा · अभी तक कोई रिपोर्ट नहीं</string>

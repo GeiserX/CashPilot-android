@@ -138,6 +138,7 @@
     <string name="no_reading_note">Kein Wert heißt: Dein Server hat für diesen Anbieter keine Zahl gesendet. Es bedeutet nicht 0 $.</string>
     <string name="app_earnings_needs_server">Braucht einen Server</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s für das ganze Konto</string>
 
     <string name="settings_server_none">Alles bleibt auf diesem Smartphone · füge für Zahlen einen Server hinzu</string>
     <string name="settings_server_needs_https">Sendet nicht · diese Adresse braucht https://</string>

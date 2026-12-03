@@ -179,6 +179,7 @@
     <string name="app_earnings_needs_server">Needs a server</string>
     <!-- A whole-account figure, starred to point at shared_footnote -->
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s for the whole account</string>
 
     <!-- The server row in Settings -->
     <string name="settings_server_none">Everything stays on this phone · add a server for figures</string>

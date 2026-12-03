@@ -117,6 +117,7 @@
     <string name="no_reading_note">Tanpa data berarti server Anda belum mengirim angka untuk penyedia itu. Itu bukan US$0.</string>
     <string name="app_earnings_needs_server">Perlu server</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s untuk seluruh akun</string>
     <string name="settings_server_none">Semuanya tetap di ponsel ini · tambahkan server untuk melihat angka</string>
     <string name="settings_server_needs_https">Tidak mengirim · alamat ini perlu https://</string>
     <string name="settings_server_failing_never">Tidak sampai · belum ada laporan</string>

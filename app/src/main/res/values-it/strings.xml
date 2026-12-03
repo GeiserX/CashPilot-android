@@ -141,6 +141,7 @@
     <string name="no_reading_note">Nessuna lettura significa che il tuo server non ha inviato alcun importo per quel fornitore. Non significa 0 $.</string>
     <string name="app_earnings_needs_server">Serve un server</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s per l\'intero account</string>
     <string name="settings_server_none">Tutto resta su questo telefono · aggiungi un server per gli importi</string>
     <string name="settings_server_needs_https">Nessun invio · questo indirizzo richiede https://</string>
     <string name="settings_server_failing_never">Non arriva · ancora nessun report</string>

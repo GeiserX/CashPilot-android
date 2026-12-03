@@ -289,7 +289,7 @@ class BoardTest {
                 assertFalse(money.isFigure)
             } else {
                 assertEquals(b.appEarnings(English, a), money!!.text)
-                assertEquals(money.text, money.spoken)
+                assertEquals(if (a.shared) "${Words.money(English, a.usd)} for the whole account" else money.text, money.spoken)
                 assertTrue(money.isFigure)
             }
         }
@@ -314,13 +314,17 @@ class BoardTest {
     fun `an app the phone cannot see keeps the figure the server sent`() {
         // Earnings arrived, but this phone has no reading for earnapp, so it
         // reads UNKNOWN. The figure is the account's and still true.
+        // Notification access off: the phone cannot see earnapp run, yet the
+        // board is not blind, so the rows are on screen.
         val b = Situations.board(
             Situations.apps(mapOf("iproyal" to Situations.running("iproyal", 655, 41)), setOf("earnapp", "iproyal")),
+            notif = false,
         )
         val earnapp = b.apps.first { it.slug == "earnapp" }
         assertEquals(AppState.UNKNOWN, earnapp.state)
         assertEquals("$4.12", b.appEarnings(English, earnapp))
         assertEquals("$4.12", b.rowMoney(English, earnapp)!!.text)
+        assertFalse(b.blind)
     }
 
     // ---- Settings and pairing -------------------------------------------------

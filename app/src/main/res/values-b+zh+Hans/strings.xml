@@ -117,6 +117,7 @@
     <string name="no_reading_note">没有读数表示你的服务器尚未发送该提供商的数据，并不代表 0 美元。</string>
     <string name="app_earnings_needs_server">需要服务器</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s，整个账户</string>
     <string name="settings_server_none">所有数据都留在这部手机上 · 添加服务器即可查看数据</string>
     <string name="settings_server_needs_https">未发送 · 此地址需要 https://</string>
     <string name="settings_server_failing_never">无法送达 · 尚无报告</string>

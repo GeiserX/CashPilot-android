@@ -162,6 +162,7 @@
     <string name="no_reading_note">Немає даних — отже, ваш сервер не надіслав суму для цього провайдера. Це не 0 $.</string>
     <string name="app_earnings_needs_server">Потрібен сервер</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s для всього акаунта</string>
 
     <string name="settings_server_none">Усе залишається на цьому телефоні · додайте сервер, щоб бачити суми</string>
     <string name="settings_server_needs_https">Не надсилається · цій адресі потрібен https://</string>

@@ -162,6 +162,7 @@
     <string name="no_reading_note">Нет данных — значит, ваш сервер не прислал сумму по этому провайдеру. Это не 0 $.</string>
     <string name="app_earnings_needs_server">Нужен сервер</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s на весь аккаунт</string>
 
     <string name="settings_server_none">Всё остаётся на этом телефоне · добавьте сервер, чтобы видеть суммы</string>
     <string name="settings_server_needs_https">Не отправляется · этому адресу нужен https://</string>
