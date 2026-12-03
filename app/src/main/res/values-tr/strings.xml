@@ -260,7 +260,7 @@
         <item quantity="one">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir.</item>
         <item quantity="other">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir.</item>
     </plurals>
-    <string name="disclose_notif_never">Herhangi bir bildirimin metni ve başka herhangi bir uygulamadan gelen herhangi bir şey. Dışarı yalnızca iki şey gider, o da yalnızca eklerseniz kendi sunucunuza: bu uygulamaların her birinde o bildirimin açık olup olmadığı ve çalışıp çalışmadığı.</string>
+    <string name="disclose_notif_never">Herhangi bir bildirimin metni ve başka herhangi bir uygulamadan gelen herhangi bir şey. Kendi sunucunuzu eklemediğiniz sürece okudukları bu telefonda kalır.</string>
     <plurals name="disclose_usage_reads">
         <item quantity="one">Yalnızca aşağıdaki %1$d uygulama için: her birinin en son ne zaman kullanıldığı ve son 24 saatte ne kadar veri gönderip aldığı.</item>
         <item quantity="other">Yalnızca aşağıdaki %1$d uygulama için: her birinin en son ne zaman kullanıldığı ve son 24 saatte ne kadar veri gönderip aldığı.</item>
@@ -272,7 +272,16 @@
     <string name="settings_section_server">Sunucu</string>
     <string name="settings_no_server">Sunucu yok</string>
     <string name="settings_key_stored">%1$s · yalnızca bu telefonda saklanır</string>
-    <string name="settings_test_hint">Şimdi bir rapor gönderir ve sunucunun yanıtını gösterir.</string>
+    <string name="settings_test_hint">Adresi ve anahtarı kaydeder, şimdi bir rapor gönderir ve sunucunun yanıtını gösterir. Yalnızca yazmak hiçbir şeyi kaydetmez.</string>
+    <string name="report_title">İlk rapordan önce</string>
+    <string name="report_lead">Bağlandığınızda %1$s adresine şimdi ve ardından 15 dakikada bir rapor gönderilir. Raporu yalnızca o sunucu alır.</string>
+    <string name="report_sends">Her rapor şunları gönderir</string>
+    <string name="report_sends_apps">Burada yüklü ve açık olan her izlenen uygulama için: çalışıp çalışmadığı, bildiriminin görünüp görünmediği, 24 saatte ne kadar veri gönderip aldığı ve en son ne zaman kullanıldığı.</string>
+    <string name="report_sends_phone">Telefonun üreticisi ve modeli, Android sürümü ve CPU türü, bu uygulamanın sürümü ve bir kimlik: bu uygulamanın oluşturduğu rastgele bir kimlik ya da bu telefonun uygulamanın 1.1.0 veya daha eski sürümüyle kullandığı sunucu için o sunucunun zaten bildiği, telefonun Android kimliğinin (Android ID) ilk 8 karakterini içeren ad.</string>
+    <string name="report_sends_key">Girdiğiniz sunucu anahtarı ya da sunucu bir anahtar verdiğinde telefonun kendi anahtarı; böylece sunucu raporun size ait olduğunu bilir.</string>
+    <string name="report_never">Asla göndermedikleri</string>
+    <string name="report_never_body">Bildirim metinleri, kişileriniz, konumunuz veya diğer uygulamalar hakkında herhangi bir şey. Geliştiriciye hiçbir şey gitmez.</string>
+    <string name="report_continue">Bağlan ve gönder</string>
     <string name="settings_section_phone">Bu telefon</string>
     <string name="settings_notif_off">Kapalı · çalışan uygulamalar görülemiyor</string>
     <string name="settings_usage_off">Kapalı · son görülme zamanı yok</string>

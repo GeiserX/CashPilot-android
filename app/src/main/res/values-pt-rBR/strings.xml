@@ -257,7 +257,7 @@
         <item quantity="many">Só se um dos %1$d apps abaixo está ou não mostrando uma notificação contínua agora. Essa notificação é como esses apps mostram que estão em execução.</item>
         <item quantity="other">Só se um dos %1$d apps abaixo está ou não mostrando uma notificação contínua agora. Essa notificação é como esses apps mostram que estão em execução.</item>
     </plurals>
-    <string name="disclose_notif_never">O texto de qualquer notificação e qualquer coisa de outro app. Só duas informações saem, e só para o seu próprio servidor, se você adicionar um: se cada um desses apps está mostrando essa notificação e se está em execução.</string>
+    <string name="disclose_notif_never">O texto de qualquer notificação e qualquer coisa de outro app. O que ele lê fica neste celular, a menos que você adicione seu próprio servidor.</string>
     <plurals name="disclose_usage_reads">
         <item quantity="one">Só para o %1$d app abaixo: quando ele foi usado pela última vez e quantos dados enviou e recebeu nas últimas 24 horas.</item>
         <item quantity="many">Só para os %1$d apps abaixo: quando cada um foi usado pela última vez e quantos dados enviou e recebeu nas últimas 24 horas.</item>
@@ -269,7 +269,16 @@
     <string name="settings_section_server">Servidor</string>
     <string name="settings_no_server">Sem servidor</string>
     <string name="settings_key_stored">%1$s · guardada só neste celular</string>
-    <string name="settings_test_hint">Envia um relatório agora e mostra o que o servidor respondeu.</string>
+    <string name="settings_test_hint">Salva o endereço e a chave, envia um relatório agora e mostra o que o servidor respondeu. Só digitar não salva nada.</string>
+    <string name="report_title">Antes do primeiro relatório</string>
+    <string name="report_lead">Ao conectar, um relatório é enviado para %1$s agora e depois a cada 15 minutos. Só esse servidor o recebe.</string>
+    <string name="report_sends">Cada relatório envia</string>
+    <string name="report_sends_apps">Para cada app monitorado que está instalado e ativado aqui: se está em execução, se a notificação dele está aparecendo, quantos dados enviou e recebeu em 24 horas e quando foi usado pela última vez.</string>
+    <string name="report_sends_phone">O fabricante e o modelo do celular, a versão do Android e o tipo de CPU, a versão deste app e um ID: um aleatório que este app criou ou, para o servidor que este celular usava com o app 1.1.0 ou anterior, o nome que esse servidor já conhece, que contém os 8 primeiros caracteres do ID do Android do celular.</string>
+    <string name="report_sends_key">A chave do servidor que você digitou, ou a chave própria do celular assim que o servidor emitir uma, para que o servidor saiba que o relatório é seu.</string>
+    <string name="report_never">Ele nunca envia</string>
+    <string name="report_never_body">O texto das notificações, seus contatos, sua localização ou qualquer coisa sobre outros apps. Nada vai para o desenvolvedor.</string>
+    <string name="report_continue">Conectar e enviar</string>
     <string name="settings_section_phone">Este celular</string>
     <string name="settings_notif_off">Desativado · não vê os apps em execução</string>
     <string name="settings_usage_off">Desativado · sem horário de última atividade</string>

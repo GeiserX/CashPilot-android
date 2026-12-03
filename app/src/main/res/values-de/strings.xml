@@ -260,7 +260,7 @@
         <item quantity="one">Nur, ob die %1$d App unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigt die App, dass sie läuft.</item>
         <item quantity="other">Nur, ob eine der %1$d Apps unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigen diese Apps, dass sie laufen.</item>
     </plurals>
-    <string name="disclose_notif_never">Den Text einer Benachrichtigung und alles von anderen Apps. Nur zwei Dinge gehen raus, und nur an deinen eigenen Server, falls du einen hinzufügst: ob jede dieser Apps diese Benachrichtigung zeigt und ob sie läuft.</string>
+    <string name="disclose_notif_never">Den Text einer Benachrichtigung und alles von anderen Apps. Was es liest, bleibt auf diesem Smartphone, außer du fügst deinen eigenen Server hinzu.</string>
     <plurals name="disclose_usage_reads">
         <item quantity="one">Nur für die %1$d App unten: wann sie zuletzt genutzt wurde und wie viele Daten sie in den letzten 24 Stunden gesendet und empfangen hat.</item>
         <item quantity="other">Nur für die %1$d Apps unten: wann jede zuletzt genutzt wurde und wie viele Daten sie in den letzten 24 Stunden gesendet und empfangen hat.</item>
@@ -272,7 +272,16 @@
     <string name="settings_section_server">Server</string>
     <string name="settings_no_server">Kein Server</string>
     <string name="settings_key_stored">%1$s · nur auf diesem Smartphone gespeichert</string>
-    <string name="settings_test_hint">Sendet jetzt einen Bericht und zeigt, was der Server geantwortet hat.</string>
+    <string name="settings_test_hint">Speichert Adresse und Schlüssel, sendet jetzt einen Bericht und zeigt, was der Server geantwortet hat. Nur Eintippen speichert nichts.</string>
+    <string name="report_title">Vor dem ersten Bericht</string>
+    <string name="report_lead">Beim Verbinden geht jetzt ein Bericht an %1$s und danach alle 15 Minuten. Nur dieser Server erhält ihn.</string>
+    <string name="report_sends">Jeder Bericht sendet</string>
+    <string name="report_sends_apps">Für jede überwachte App, die hier installiert und eingeschaltet ist: ob sie läuft, ob ihre Benachrichtigung angezeigt wird, wie viele Daten sie in 24 Stunden gesendet und empfangen hat und wann sie zuletzt genutzt wurde.</string>
+    <string name="report_sends_phone">Hersteller und Modell des Smartphones, seine Android-Version und seinen CPU-Typ, die Version dieser App und eine ID: eine zufällige, die diese App erzeugt hat, oder, für den Server, den dieses Smartphone mit App-Version 1.1.0 oder älter genutzt hat, den Namen, den dieser Server schon kennt und der die ersten 8 Zeichen der Android-ID des Smartphones enthält.</string>
+    <string name="report_sends_key">Den Server-Schlüssel, den du eingegeben hast, oder den eigenen Schlüssel des Smartphones, sobald der Server einen ausstellt, damit der Server weiß, dass der Bericht von dir ist.</string>
+    <string name="report_never">Es sendet nie</string>
+    <string name="report_never_body">Den Text von Benachrichtigungen, deine Kontakte, deinen Standort oder irgendetwas über andere Apps. Nichts geht an den Entwickler.</string>
+    <string name="report_continue">Verbinden und senden</string>
     <string name="settings_section_phone">Dieses Smartphone</string>
     <string name="settings_notif_off">Aus · sieht keine laufenden Apps</string>
     <string name="settings_usage_off">Aus · keine Zeiten der letzten Nutzung</string>

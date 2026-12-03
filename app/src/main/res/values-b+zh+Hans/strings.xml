@@ -219,7 +219,7 @@
     <plurals name="disclose_notif_reads">
         <item quantity="other">只读取下方 %1$d 个应用中是否有应用此刻正在显示常驻通知。这些应用正是通过这条通知表明自己正在运行。</item>
     </plurals>
-    <string name="disclose_notif_never">任何通知的文字，以及其他任何应用的任何内容。只有两项信息会发出，而且只会发往你自己的服务器（如果你添加了的话）：这些应用是否显示着那条通知，以及它们是否在运行。</string>
+    <string name="disclose_notif_never">任何通知的文字，以及其他任何应用的任何内容。它读取的内容会留在这部手机上，除非你添加了自己的服务器。</string>
     <plurals name="disclose_usage_reads">
         <item quantity="other">仅限下方 %1$d 个应用：每个应用上次使用的时间，以及它在过去 24 小时内发送和接收了多少数据。</item>
     </plurals>
@@ -229,7 +229,16 @@
     <string name="settings_section_server">服务器</string>
     <string name="settings_no_server">无服务器</string>
     <string name="settings_key_stored">%1$s · 只保存在这部手机上</string>
-    <string name="settings_test_hint">立即发送一份报告，并显示服务器的回应。</string>
+    <string name="settings_test_hint">保存地址和密钥，立即发送一份报告，并显示服务器的回应。仅输入不会保存任何内容。</string>
+    <string name="report_title">发送第一份报告之前</string>
+    <string name="report_lead">连接后，会立即向 %1$s 发送一份报告，之后每 15 分钟发送一次。只有该服务器会收到。</string>
+    <string name="report_sends">每份报告发送</string>
+    <string name="report_sends_apps">对于此处已安装并已开启监视的每个应用：它是否在运行、它的通知是否显示着、它在 24 小时内发送和接收了多少数据，以及它上次使用的时间。</string>
+    <string name="report_sends_phone">手机的制造商和型号、Android 版本和 CPU 类型、本应用的版本，以及一个 ID：本应用生成的随机 ID；或者，对于这部手机在 1.1.0 及更早版本的应用中使用过的服务器，是该服务器已知的名称，其中包含手机 Android ID 的前 8 个字符。</string>
+    <string name="report_sends_key">你输入的服务器密钥，或者在服务器签发密钥后使用手机自己的密钥，让服务器知道这份报告是你的。</string>
+    <string name="report_never">它从不发送</string>
+    <string name="report_never_body">通知文字、你的联系人、你的位置，或有关其他应用的任何内容。不会向开发者发送任何内容。</string>
+    <string name="report_continue">连接并发送</string>
     <string name="settings_section_phone">这部手机</string>
     <string name="settings_notif_off">关闭 · 无法查看运行中的应用</string>
     <string name="settings_usage_off">关闭 · 无上次活动时间</string>
