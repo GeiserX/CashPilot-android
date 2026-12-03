@@ -11,6 +11,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Assert.assertThrows
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -155,31 +156,13 @@ class IconGoldenTest {
         assert(stale.isEmpty()) { "goldens for icons the app no longer draws: $stale" }
     }
 
-    private val materialIconReference = Regex("""\bIcons(?:\.\w+)+""")
-
-    @Test
-    fun theMaterialIconGuardCoversEveryStyle() {
-        val styles = listOf("Default", "Filled", "Outlined", "Rounded", "Sharp", "TwoTone", "AutoMirrored.Rounded")
-        val missed = styles.filterNot { materialIconReference.containsMatchIn("Icons.$it.ArrowBack") }
-        assert(missed.isEmpty()) { "the guard missed Material Icon styles: $missed" }
-        assert(!materialIconReference.containsMatchIn("OtherIcons.Rounded.ArrowBack"))
-    }
-
     @Test
     fun theFrozenIconLibraryIsGone() {
-        // The point of the whole migration.
-        //
-        // Belt and braces, and worth saying which is which: with the dependency
-        // removed, a stray `Icons.` reference does not compile at all
-        // ("Unresolved reference 'Icons'" -- verified by putting one back). This
-        // test catches the case that DOES compile: someone re-adds the
-        // dependency and the usage together, which would restore the frozen
-        // library without failing anything else.
-        val offenders = materialIconReference
-            .findAll(sourceText())
-            .map { it.value }
-            .toSet()
-        assert(offenders.isEmpty()) { "the app still draws Material Icons: $offenders" }
+        // Guard the dependency itself. Any icon style, alias or direct import
+        // needs it, while a source comment does not.
+        assertThrows("the Material Icons dependency returned", ClassNotFoundException::class.java) {
+            Class.forName("androidx.compose.material.icons.Icons", false, javaClass.classLoader)
+        }
     }
 
     @Test
@@ -208,9 +191,7 @@ class IconGoldenTest {
     /**
      * Every Kotlin source file under `app/src/main`, concatenated.
      *
-     * Read from disk rather than from a compiled artifact because the point is to
-     * catch a NEW `Icons.` reference, which by definition is not in this test's
-     * own classpath knowledge.
+     * The drawable checks compare source references with the golden list.
      */
     private fun sourceText(): String {
         val root = File("src/main/java")
