@@ -104,8 +104,8 @@ scan_tracked hits "$ALLOW" "" "$PATTERN_QUOTED" "$PATTERN_BARE" -- \
 # ALLOW exempts storePassword, keyPassword and *_PASSWORD, because in code and
 # prose those names usually carry a variable. In a build or properties file
 # they are exactly where a signing password gets written down, so the first
-# pass can never see one there. GitGuardian cannot either: .gitguardian.yml
-# skips app/build.gradle.kts. So here a key whose name ENDS in password, secret,
+# pass can never see one there, and GitGuardian may miss low-entropy passwords.
+# Here a key whose name ENDS in password, secret,
 # token or API key may only take a value that is not a literal: a variable, an
 # environment or property lookup, a string with a template in it, or nothing.
 KEY='[A-Za-z0-9_.-]*(password|passwd|pwd|passphrase|storepass|keypass|secret|token|api[_-]?key)'
