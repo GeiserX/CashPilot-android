@@ -138,6 +138,7 @@
     <string name="no_reading_note">Değer yoksa sunucunuz bu sağlayıcı için hiç rakam göndermemiştir. Bu 0 $ demek değildir.</string>
     <string name="app_earnings_needs_server">Sunucu gerekli</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">tüm hesap için %1$s</string>
 
     <string name="settings_server_none">Her şey bu telefonda kalır · rakamlar için sunucu ekleyin</string>
     <string name="settings_server_needs_https">Gönderilmiyor · bu adres https:// gerektirir</string>

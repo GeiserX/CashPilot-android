@@ -129,6 +129,7 @@
     <string name="no_reading_note">Kapag walang reading, ibig sabihin ay walang numerong ipinadala ang server mo para sa provider na iyon. Hindi ito $0.</string>
     <string name="app_earnings_needs_server">Kailangan ng server</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s para sa buong account</string>
     <string name="settings_server_none">Nananatili ang lahat sa phone na ito · magdagdag ng server para sa mga numero</string>
     <string name="settings_server_needs_https">Hindi nagpapadala · kailangan ng https:// ang address na ito</string>
     <string name="settings_server_failing_never">Hindi nakakarating · wala pang report</string>

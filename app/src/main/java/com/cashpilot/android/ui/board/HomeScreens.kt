@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -38,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cashpilot.android.R
@@ -212,15 +214,27 @@ private fun BoardRow(a: AppRow, money: RowMoney?, now: Long, actions: BoardActio
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(a.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                // Start, not the text's own direction: a Latin name stays beside its
+                // mark in a right-to-left layout.
+                Text(a.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, textAlign = TextAlign.Start, modifier = Modifier.weight(1f))
                 if (money != null) {
+                    // Measured before the name and pushed to the end of the line, but
+                    // never wider than half of it, so a long figure wraps instead of
+                    // squeezing the name to nothing.
                     Text(
                         money.text,
                         style = MaterialTheme.typography.bodyMedium.merge(Tnum),
+                        textAlign = TextAlign.End,
                         fontWeight = FontWeight.SemiBold,
                         color = if (money.isFigure) c.text else c.muted,
                         // Silent here: the line below speaks it, after the state.
-                        modifier = Modifier.padding(start = 8.dp).clearAndSetSemantics {},
+                        modifier = Modifier
+                            .layout { m, k ->
+                                val p = m.measure(k.copy(maxWidth = k.maxWidth / 2))
+                                layout(p.width, p.height) { p.place(0, 0) }
+                            }
+                            .padding(start = 8.dp)
+                            .clearAndSetSemantics {},
                     )
                 }
             }

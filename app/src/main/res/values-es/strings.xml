@@ -141,6 +141,7 @@
     <string name="no_reading_note">Sin lectura significa que tu servidor no ha enviado ninguna cifra de ese proveedor. No equivale a 0 $.</string>
     <string name="app_earnings_needs_server">Necesita un servidor</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s de toda la cuenta</string>
     <string name="settings_server_none">Todo se queda en este teléfono · añade un servidor para ver cifras</string>
     <string name="settings_server_needs_https">No se envía · esta dirección necesita https://</string>
     <string name="settings_server_failing_never">No llega · aún no hay ningún informe</string>

@@ -117,6 +117,7 @@
     <string name="no_reading_note">값이 없다는 것은 서버가 해당 제공업체의 수치를 보내지 않았다는 뜻입니다. 0달러라는 뜻이 아닙니다.</string>
     <string name="app_earnings_needs_server">서버 필요</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s(계정 전체)</string>
     <string name="settings_server_none">모든 데이터가 이 휴대전화에만 남음 · 수치를 보려면 서버 추가</string>
     <string name="settings_server_needs_https">전송하지 않음 · 이 주소에는 https://가 필요함</string>
     <string name="settings_server_failing_never">전달되지 않음 · 아직 보고 없음</string>

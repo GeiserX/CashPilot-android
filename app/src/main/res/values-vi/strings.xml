@@ -117,6 +117,7 @@
     <string name="no_reading_note">Không có số liệu nghĩa là máy chủ của bạn chưa gửi con số nào cho nhà cung cấp đó. Không phải là 0 đô la.</string>
     <string name="app_earnings_needs_server">Cần máy chủ</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s cho cả tài khoản</string>
     <string name="settings_server_none">Mọi thứ ở lại trên điện thoại này · thêm máy chủ để xem số liệu</string>
     <string name="settings_server_needs_https">Không gửi · địa chỉ này cần https://</string>
     <string name="settings_server_failing_never">Không đến được · chưa có báo cáo</string>

@@ -117,6 +117,7 @@
     <string name="no_reading_note">ไม่มีค่าหมายความว่าเซิร์ฟเวอร์ยังไม่ได้ส่งตัวเลขของผู้ให้บริการรายนั้น ไม่ได้หมายถึง 0 ดอลลาร์</string>
     <string name="app_earnings_needs_server">ต้องมีเซิร์ฟเวอร์</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s ของทั้งบัญชี</string>
     <string name="settings_server_none">ทุกอย่างอยู่ในโทรศัพท์เครื่องนี้ · เพิ่มเซิร์ฟเวอร์เพื่อดูตัวเลข</string>
     <string name="settings_server_needs_https">ไม่ได้ส่ง · ที่อยู่นี้ต้องใช้ https://</string>
     <string name="settings_server_failing_never">ส่งไม่ถึง · ยังไม่มีรายงาน</string>

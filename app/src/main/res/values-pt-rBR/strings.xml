@@ -141,6 +141,7 @@
     <string name="no_reading_note">Sem leitura significa que seu servidor não enviou nenhum valor desse provedor. Não é US$ 0.</string>
     <string name="app_earnings_needs_server">Precisa de um servidor</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s da conta inteira</string>
     <string name="settings_server_none">Tudo fica neste celular · adicione um servidor para ver os valores</string>
     <string name="settings_server_needs_https">Não está enviando · este endereço precisa de https://</string>
     <string name="settings_server_failing_never">Não está chegando · nenhum relatório ainda</string>

@@ -129,6 +129,7 @@
     <string name="no_reading_note">Geen meting betekent dat je server geen bedrag voor die aanbieder heeft gestuurd. Het is niet $ 0.</string>
     <string name="app_earnings_needs_server">Server nodig</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s voor het hele account</string>
     <string name="settings_server_none">Alles blijft op deze telefoon · voeg een server toe voor bedragen</string>
     <string name="settings_server_needs_https">Niets verstuurd · dit adres heeft https:// nodig</string>
     <string name="settings_server_failing_never">Komt niet aan · nog geen rapport</string>

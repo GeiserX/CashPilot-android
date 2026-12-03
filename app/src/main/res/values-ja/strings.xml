@@ -117,6 +117,7 @@
     <string name="no_reading_note">数値がない場合は、そのプロバイダーの数値がサーバーからまだ送られていないという意味です。0 ドルという意味ではありません。</string>
     <string name="app_earnings_needs_server">サーバーが必要です</string>
     <string name="app_earnings_shared">%1$s *</string>
+    <string name="row_figure_shared_spoken">%1$s（アカウント全体）</string>
     <string name="settings_server_none">すべてこのスマートフォン内に保存 · サーバーを追加すると数値を表示</string>
     <string name="settings_server_needs_https">送信していません · このアドレスには https:// が必要です</string>
     <string name="settings_server_failing_never">届いていません · レポートはまだありません</string>
