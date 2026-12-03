@@ -23,11 +23,16 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 
 /**
@@ -53,7 +58,7 @@ object Heartbeat {
      * answered": the first means copy the key again, the second means check the
      * address or the network.
      */
-    enum class Outcome { SENT, NOT_CONFIGURED, URL_REFUSED, KEY_REFUSED, REJECTED, NOT_CASHPILOT, UNREACHABLE }
+    enum class Outcome { SENT, NOT_CONFIGURED, URL_REFUSED, KEY_REFUSED, REJECTED, NOT_CASHPILOT, UNREACHABLE, SAVE_FAILED }
 
     /**
      * Whether a 2xx answer came from a CashPilot server that registered this
@@ -207,6 +212,15 @@ object Heartbeat {
      * starts, not what was stored when it was queued.
      */
     suspend fun sendOnce(context: Context): Outcome = sendLock.withLock {
+        // The install id is stored before any report goes, so every report names
+        // the phone the same way. A failed write sends nothing; the next run retries.
+        try {
+            ensureIdentity(context)
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            Log.w(TAG, "Could not store the install id: ${e.javaClass.simpleName}")
+            return@withLock Outcome.SAVE_FAILED
+        }
         val settings = SettingsStore.settings(context).first()
         matchServer(context, settings.serverUrl)
         if (settings.serverUrl.isBlank() || settings.activeKey.isBlank()) return@withLock Outcome.NOT_CONFIGURED
@@ -220,6 +234,40 @@ object Heartbeat {
     /** Record the outcome only if the server did not change while the request was out. */
     private inline fun ifStillServer(settings: Settings, block: () -> Unit) {
         synchronized(this) { if (reportedServer == settings.serverUrl) block() }
+    }
+
+    /**
+     * The server this phone was set to report to when the process started, ""
+     * if none. Read before anything in this process can change the settings,
+     * so on the first start after the update it is the server that already
+     * knows the phone. A fresh install starts with no server, so its first
+     * pairing never keeps the old name.
+     */
+    @Volatile private var startupServer = CompletableDeferred<String>()
+    private val identityScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /**
+     * Called once at process start: note the server the settings point at, then
+     * give this install its id. A failed read counts as no server, so the
+     * install id is used rather than the old name.
+     */
+    fun prepareIdentity(context: Context) {
+        val noted = CompletableDeferred<String>()
+        startupServer = noted
+        identityScope.launch {
+            val url = runCatching {
+                SettingsStore.settings(context).first().let { if (it.serverUrl.isNotBlank() && it.activeKey.isNotBlank()) it.serverUrl else "" }
+            }.getOrDefault("")
+            noted.complete(url)
+            runCatching { ensureIdentity(context) }.onFailure { Log.w(TAG, "Could not store the install id: ${it.javaClass.simpleName}") }
+        }
+    }
+
+    private suspend fun ensureIdentity(context: Context) {
+        val startedWith = startupServer.await()
+        SettingsStore.update(context) {
+            PhoneIdentity.migrated(it, PhoneIdentity::newInstallId, { legacyName(context) }, startedWith)
+        }
     }
 
     private suspend fun send(context: Context, settings: Settings, retried: Boolean = false): Outcome {
@@ -253,7 +301,7 @@ object Heartbeat {
             }
 
             val heartbeat = WorkerHeartbeat(
-                name = "${Build.MANUFACTURER} ${Build.MODEL} (${deviceId(context)})",
+                name = PhoneIdentity.name("${Build.MANUFACTURER} ${Build.MODEL}", settings),
                 containers = containers,
                 apps = apps,
                 systemInfo = SystemInfo(
@@ -263,6 +311,7 @@ object Heartbeat {
                     deviceType = "android",
                     version = BuildConfig.VERSION_NAME,
                 ),
+                clientId = PhoneIdentity.clientId(settings),
             )
 
             val response: HttpResponse = client.post(url) {
@@ -303,9 +352,13 @@ object Heartbeat {
                     SettingsStore.update(context) { current -> settingsAfterRejected(current, settings) }
                     Log.i(TAG, "Auth rejected (401): cleared the per-worker key to re-enroll")
                     // Enroll now with the fleet key rather than in 15 minutes, for
-                    // example after the phone moved to another server.
-                    if (!retried && settings.apiKey.isNotBlank()) {
-                        return send(context, settings.copy(workerKey = ""), retried = true)
+                    // example after the phone moved to another server. Only if the
+                    // user has not changed or removed the server meanwhile.
+                    val now = SettingsStore.settings(context).first()
+                    if (!retried && now.apiKey.isNotBlank() &&
+                        now.serverUrl == settings.serverUrl && now.apiKey == settings.apiKey
+                    ) {
+                        return send(context, now.copy(workerKey = ""), retried = true)
                     }
                 }
                 outcomeOf(response.status.value)
@@ -320,7 +373,10 @@ object Heartbeat {
         }
     }
 
-    /** Short unique device ID from ANDROID_ID (per app+device, no permissions needed). */
-    private fun deviceId(context: Context): String =
-        Secure.getString(context.contentResolver, Secure.ANDROID_ID)?.take(8) ?: "unknown"
+    /**
+     * The name a phone paired before the install id was known by. The only read
+     * of the Android ID, made once, at the update, by [PhoneIdentity.migrated].
+     */
+    private fun legacyName(context: Context): String =
+        "${Build.MANUFACTURER} ${Build.MODEL} (${Secure.getString(context.contentResolver, Secure.ANDROID_ID)?.take(8) ?: "unknown"})"
 }

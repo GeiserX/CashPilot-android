@@ -26,6 +26,9 @@ object SettingsStore {
     private val HEARTBEAT_INTERVAL = intPreferencesKey("heartbeat_interval")
     private val ENABLED_SLUGS = stringSetPreferencesKey("enabled_slugs")
     private val SETUP_COMPLETED = booleanPreferencesKey("setup_completed")
+    private val INSTALL_ID = stringPreferencesKey("install_id")
+    private val LEGACY_NAME = stringPreferencesKey("legacy_name")
+    private val LEGACY_SERVER = stringPreferencesKey("legacy_server")
 
     fun settings(context: Context): Flow<Settings> =
         context.dataStore.data.map { prefs ->
@@ -38,6 +41,9 @@ object SettingsStore {
                 // Migration: mark as completed only if both URL and key were configured before this field existed
                 setupCompleted = prefs[SETUP_COMPLETED]
                     ?: (prefs[SERVER_URL]?.isNotEmpty() == true && prefs[API_KEY]?.isNotEmpty() == true),
+                installId = prefs[INSTALL_ID] ?: "",
+                legacyName = prefs[LEGACY_NAME] ?: "",
+                legacyServer = prefs[LEGACY_SERVER] ?: "",
             )
         }
 
@@ -51,6 +57,9 @@ object SettingsStore {
                 enabledSlugs = prefs[ENABLED_SLUGS] ?: KnownApps.all.map { it.slug }.toSet(),
                 setupCompleted = prefs[SETUP_COMPLETED]
                     ?: (prefs[SERVER_URL]?.isNotEmpty() == true && prefs[API_KEY]?.isNotEmpty() == true),
+                installId = prefs[INSTALL_ID] ?: "",
+                legacyName = prefs[LEGACY_NAME] ?: "",
+                legacyServer = prefs[LEGACY_SERVER] ?: "",
             )
             val updated = transform(current)
             prefs[SERVER_URL] = updated.serverUrl
@@ -59,6 +68,9 @@ object SettingsStore {
             prefs[HEARTBEAT_INTERVAL] = updated.heartbeatIntervalSeconds
             prefs[ENABLED_SLUGS] = updated.enabledSlugs
             prefs[SETUP_COMPLETED] = updated.setupCompleted
+            prefs[INSTALL_ID] = updated.installId
+            prefs[LEGACY_NAME] = updated.legacyName
+            prefs[LEGACY_SERVER] = updated.legacyServer
         }
     }
 }

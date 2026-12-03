@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **The store listing says which links carry CashPilot's referral code.** Links marked Referral on the Supported apps screen include it, and the listing now says so in all 20 languages.
+- **The phone names itself by a random install id, not its Android ID.** A reinstall or clearing the app's data makes a new one. A phone already set to a server keeps sending that server the name it shows, copied once at the first start after the update, so it stays the same worker there; any other server gets the install id. The app no longer reads the Android ID after that copy.
 
 ### Fixed
 
