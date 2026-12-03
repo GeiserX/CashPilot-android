@@ -40,8 +40,16 @@ you change the server details. The report holds:
   sent and received in 24 hours, and the last-active time.
 - The phone's maker and model, the Android version, the CPU type and this app's
   version.
-- The first 8 characters of the phone's Android ID, so the server can tell two
-  phones of the same model apart.
+- A random id the app makes once, so the server can tell two phones of the
+  same model apart. It is not a hardware or Android ID. Reinstalling the app or
+  clearing its data makes a new one, and the server then lists the phone as a
+  new worker.
+- On a phone updated from app 1.1.0 or older, the name its server already
+  knows it by, which holds the first 8 characters of its Android ID, so the
+  phone keeps its place there. The app copied that name once, at the first
+  start after the update, and sends it only to the server it was set to then,
+  in place of the random id. It never reads the Android ID again, and clearing
+  the app's data drops the copy.
 
 The server is software you run yourself. The developer cannot see it or what it
 stores. To delete the data, delete this phone's worker in your CashPilot

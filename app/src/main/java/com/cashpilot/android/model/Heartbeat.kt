@@ -30,6 +30,8 @@ data class WorkerHeartbeat(
     /** Android app statuses (empty for Docker workers). */
     val apps: List<AppStatus> = emptyList(),
     @SerialName("system_info") val systemInfo: SystemInfo = SystemInfo(),
+    /** This install's random id, which the server keys the phone on. Absent for a phone its server knows by [name]. */
+    @SerialName("client_id") val clientId: String? = null,
 )
 
 /** Maps an Android app to the server's container-like representation.

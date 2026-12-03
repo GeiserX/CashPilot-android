@@ -458,6 +458,7 @@ fun pairResultOf(outcome: Heartbeat.Outcome): PairResult = when (outcome) {
     Heartbeat.Outcome.REJECTED -> PairResult.REJECTED
     Heartbeat.Outcome.NOT_CASHPILOT -> PairResult.NOT_CASHPILOT
     Heartbeat.Outcome.NOT_CONFIGURED -> PairResult.NONE
+    Heartbeat.Outcome.SAVE_FAILED -> PairResult.SAVE_FAILED
 }
 
 data class PairMessage(val tone: Tone, val title: String, val body: String)

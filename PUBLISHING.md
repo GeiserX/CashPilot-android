@@ -215,9 +215,10 @@ To keep one signature on every channel:
 3. Before a rollout, compare the certificate of an APK Play delivers with the
    GitHub one.
 
-The signing key also scopes the Android ID the app reads, so a Play install
-signed with another key shows up on the server as a different phone. Keep any
-keystore out of this repository.
+A Play install that replaces an install signed with another key starts with
+empty settings, so it makes a new install id and shows up on the server as a
+new phone. An update signed with the same key keeps its settings and its id.
+Keep any keystore out of this repository.
 
 ### Policy points
 
@@ -227,12 +228,15 @@ keystore out of this repository.
   https://support.google.com/googleplay/android-developer/answer/9888379
 - **Two of the ten watched apps are not on Play** (Traffmonetizer and
   ByteBenefit). A reviewer may ask about links to apps outside Play.
-- **Plain HTTP and the Android ID.** The app allows `http://` to LAN and
-  Tailscale addresses, and the report pairs the watched apps' state with the
-  first 8 characters of the Android ID. Play's User Data policy asks for modern
-  encryption for sensitive data and limits linking a persistent identifier to
-  it. Settle both before submitting: HTTPS for pairing and reports, and an ID
-  the user can reset, keeping each phone's place on the server.
+- **Plain HTTP and the phone ID.** The app allows `http://` to LAN and
+  Tailscale addresses. Play's User Data policy asks for modern encryption for
+  sensitive data, so settle HTTPS for pairing and reports before submitting.
+  The report names the phone by a random install id that a reinstall or a
+  data clear resets. A phone updated from 1.1.0 or older keeps sending the
+  server it was set to at the update its old name, with the first 8
+  characters of its Android ID, copied once and dropped with the app's data. A Play
+  install is never such a phone unless it updates an install signed with the
+  same key.
 - **No battery-optimisation exemption and no foreground service.** Play
   restricts both for this kind of app. `BackgroundPolicyTest` fails if either
   comes back.
@@ -247,7 +251,7 @@ minutes, when the app opens and when the server details change.
 |---|---|---|
 | Installed apps | Yes, optional | Running state of each watched app that is installed and turned on, for the user's server |
 | App interactions | Yes, optional | Last-active time and 24-hour byte counts of those apps |
-| Device or other IDs | Yes, optional | Maker, model and the first 8 characters of the Android ID, to name the phone on the server |
+| Device or other IDs | Yes, optional | Maker, model and a random install id, to name the phone on the server. A phone updated from 1.1.0 or older keeps sending the server it was set to at the update its earlier name, with the first 8 characters of the Android ID, copied once, in place of the install id |
 
 - Shared with third parties: no. Purpose: app functionality.
 - Encrypted in transit: not always. The app allows `http://` to LAN and

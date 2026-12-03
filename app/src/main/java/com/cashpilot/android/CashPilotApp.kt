@@ -22,6 +22,7 @@ class CashPilotApp : Application(), Configuration.Provider {
         // listener after a reboot: restore what the last heartbeat said, and make
         // sure the periodic schedule exists (KEEP, so this never resets it).
         Heartbeat.restore(this)
+        Heartbeat.prepareIdentity(this)
         HeartbeatWorker.schedule(this)
     }
 }
