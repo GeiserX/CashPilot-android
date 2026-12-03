@@ -93,14 +93,19 @@ ssh "$HOST" "docker run --rm \
 
 # Bring back the SOURCE-TREE artefacts the build writes, which are the only
 # outputs that belong under version control: the Roborazzi goldens
-# (`recordRoborazziDebug` writes them), the diff images a failed
-# `verifyRoborazziDebug` leaves behind, and the store screenshots
-# (StoreScreenshots writes them). Without this the record task appears to
+# (`recordRoborazziDebug` writes them) and the diff images a failed
+# `verifyRoborazziDebug` leaves behind. Without this the record task appears to
 # do nothing -- the images exist, on a machine you are not looking at.
+# The store screenshots come back only with STORE_SCREENSHOTS=1, the one run
+# that writes them; any other run would only copy the same files back.
 #
 # Everything under build/ is deliberately NOT synced back: it is large,
 # regenerable, and not the point.
-for dir in app/src/test/screenshots app/build/outputs/roborazzi fastlane/metadata/android/en-US/images/phoneScreenshots; do
+FETCH_DIRS="app/src/test/screenshots app/build/outputs/roborazzi"
+if [ "${STORE_SCREENSHOTS:-}" = "1" ]; then
+  FETCH_DIRS="$FETCH_DIRS fastlane/metadata/android/en-US/images/phoneScreenshots"
+fi
+for dir in $FETCH_DIRS; do
   if ssh "$HOST" "test -d '$REMOTE_ROOT/src/$dir'"; then
     echo "==> fetching $dir"
     mkdir -p "$HERE/$dir"
