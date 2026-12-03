@@ -35,6 +35,20 @@ Play listing. `en-US/` holds the title, short and full descriptions, the 512x512
 icon, the 1024x500 feature graphic and five phone screenshots. Twenty locales,
 `en-US` included, have their own text and changelogs. The screenshots show sample data only.
 
+The five phone screenshots are the dark screens of the goldens, at 1080x1920
+(9:16, the size Play wants for promotion), saved as RGB PNG with no alpha
+channel. Play refuses a screenshot with alpha, a side outside 320 to 3840 px,
+or a long side more than twice the short one. `StoreScreenshotRulesTest` fails
+on any such file in any locale. To render them again after a screen changes:
+
+```
+STORE_SCREENSHOTS=1 ./scripts/remote-gradle.sh testDebugUnitTest --tests com.cashpilot.android.board.StoreScreenshots
+```
+
+The test that writes them, `board/StoreScreenshots.kt`, lists which screen
+goes in which file. Without `STORE_SCREENSHOTS=1` it is skipped, so CI never
+compares these pixels. Look at the five images before you commit them.
+
 ## F-Droid
 
 The recipe is `fdroid/com.cashpilot.android.yml`. It is a copy of

@@ -77,10 +77,12 @@ rsync -a --delete \
 # otherwise pile up in the cache (2.1 GB after one day of screen tests).
 # CATALOG_DRIFT=1 turns on KnownAppsTest's web catalog check. The container
 # starts with a clean environment, so without passing it on the check is
-# skipped and the run still reports BUILD SUCCESSFUL.
+# skipped and the run still reports BUILD SUCCESSFUL. STORE_SCREENSHOTS=1
+# makes StoreScreenshots write the store images, the same way.
 echo "==> gradle $TASK"
 ssh "$HOST" "docker run --rm \
   -e CATALOG_DRIFT=${CATALOG_DRIFT:-} \
+  -e STORE_SCREENSHOTS=${STORE_SCREENSHOTS:-} \
   -v $REMOTE_ROOT/sdk:/sdk \
   -v $REMOTE_ROOT/src:/src \
   -v $REMOTE_ROOT/gradle:/root/.gradle \
@@ -91,13 +93,14 @@ ssh "$HOST" "docker run --rm \
 
 # Bring back the SOURCE-TREE artefacts the build writes, which are the only
 # outputs that belong under version control: the Roborazzi goldens
-# (`recordRoborazziDebug` writes them) and the diff images a failed
-# `verifyRoborazziDebug` leaves behind. Without this the record task appears to
+# (`recordRoborazziDebug` writes them), the diff images a failed
+# `verifyRoborazziDebug` leaves behind, and the store screenshots
+# (StoreScreenshots writes them). Without this the record task appears to
 # do nothing -- the images exist, on a machine you are not looking at.
 #
 # Everything under build/ is deliberately NOT synced back: it is large,
 # regenerable, and not the point.
-for dir in app/src/test/screenshots app/build/outputs/roborazzi; do
+for dir in app/src/test/screenshots app/build/outputs/roborazzi fastlane/metadata/android/en-US/images/phoneScreenshots; do
   if ssh "$HOST" "test -d '$REMOTE_ROOT/src/$dir'"; then
     echo "==> fetching $dir"
     mkdir -p "$HERE/$dir"
