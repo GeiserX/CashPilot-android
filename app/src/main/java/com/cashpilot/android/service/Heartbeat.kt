@@ -1,6 +1,7 @@
 package com.cashpilot.android.service
 
 import android.content.Context
+import androidx.annotation.VisibleForTesting
 import android.os.Build
 import android.provider.Settings.Secure
 import android.util.Log
@@ -214,11 +215,17 @@ object Heartbeat {
     suspend fun sendOnce(context: Context): Outcome = sendLock.withLock {
         // The install id is stored before any report goes, so every report names
         // the phone the same way. A failed write sends nothing; the next run retries.
+        // The board shows the failure too, or scheduled reports would stop
+        // while it still showed the last one that went through.
         try {
-            ensureIdentity(context)
+            identityWriter(context)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             Log.w(TAG, "Could not store the install id: ${e.javaClass.simpleName}")
+            if (reportedServer.isNotBlank()) {
+                _lastHeartbeatFailed.value = true
+                persist(context)
+            }
             return@withLock Outcome.SAVE_FAILED
         }
         val settings = SettingsStore.settings(context).first()
@@ -262,6 +269,10 @@ object Heartbeat {
             runCatching { ensureIdentity(context) }.onFailure { Log.w(TAG, "Could not store the install id: ${it.javaClass.simpleName}") }
         }
     }
+
+    /** Stores the install id before a report; tests swap it to simulate a failed write. */
+    @VisibleForTesting
+    internal var identityWriter: suspend (Context) -> Unit = { ensureIdentity(it) }
 
     private suspend fun ensureIdentity(context: Context) {
         val startedWith = startupServer.await()
