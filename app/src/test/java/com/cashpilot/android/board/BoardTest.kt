@@ -21,6 +21,7 @@ import com.cashpilot.android.ui.board.measuredUse
 import com.cashpilot.android.ui.board.pairMessage
 import com.cashpilot.android.ui.board.pairResultOf
 import com.cashpilot.android.ui.board.rowLine
+import com.cashpilot.android.ui.board.rowMoney
 import com.cashpilot.android.ui.board.serverLine
 import com.cashpilot.android.ui.board.serverSetting
 import com.cashpilot.android.ui.board.tasks
@@ -29,6 +30,7 @@ import com.cashpilot.android.ui.board.verdict
 import java.io.File
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -272,6 +274,53 @@ class BoardTest {
     fun `an app that is not installed shows no figure`() {
         val b = Situations.healthy
         assertEquals("—", b.appEarnings(English, b.apps.first { it.state == AppState.NOT_INSTALLED }))
+        assertNull(b.rowMoney(English, b.apps.first { it.state == AppState.NOT_INSTALLED }))
+    }
+
+    @Test
+    fun `each home row carries the same figure as its detail screen`() {
+        val b = Situations.healthy
+        for (a in b.watched) {
+            val money = b.rowMoney(English, a)
+            assertNotNull(money, a.slug)
+            if (a.usd == null) {
+                assertEquals("—", money!!.text)
+                assertEquals("Nothing read yet", money.spoken)
+                assertFalse(money.isFigure)
+            } else {
+                assertEquals(b.appEarnings(English, a), money!!.text)
+                assertEquals(money.text, money.spoken)
+                assertTrue(money.isFigure)
+            }
+        }
+        assertEquals("$6.40 *", b.rowMoney(English, b.apps.first { it.slug == "mysterium" })!!.text)
+        assertEquals("$4.12", b.rowMoney(English, b.apps.first { it.slug == "earnapp" })!!.text)
+    }
+
+    @Test
+    fun `a stopped app keeps its figure on the row`() {
+        val b = Situations.problems
+        assertEquals("$1.05", b.rowMoney(English, b.apps.first { it.slug == "traffmonetizer" })!!.text)
+    }
+
+    @Test
+    fun `no server, no figure on any row`() {
+        val b = Situations.standalone
+        assertTrue(b.watched.isNotEmpty())
+        assertTrue(b.watched.all { b.rowMoney(English, it) == null })
+    }
+
+    @Test
+    fun `an app the phone cannot see keeps the figure the server sent`() {
+        // Earnings arrived, but this phone has no reading for earnapp, so it
+        // reads UNKNOWN. The figure is the account's and still true.
+        val b = Situations.board(
+            Situations.apps(mapOf("iproyal" to Situations.running("iproyal", 655, 41)), setOf("earnapp", "iproyal")),
+        )
+        val earnapp = b.apps.first { it.slug == "earnapp" }
+        assertEquals(AppState.UNKNOWN, earnapp.state)
+        assertEquals("$4.12", b.appEarnings(English, earnapp))
+        assertEquals("$4.12", b.rowMoney(English, earnapp)!!.text)
     }
 
     // ---- Settings and pairing -------------------------------------------------

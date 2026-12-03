@@ -52,12 +52,17 @@ object EarningsPresentation {
             FormatUtils.earningsAreStale(asOfMillis, nowMillis)
 
     /**
-     * Whether a per-app figure belongs on this app's card.
+     * Whether a per-app figure belongs beside this app.
      *
      * Only for apps actually on the device and switched on. Beside a
      * NOT_INSTALLED app it would be noise; beside a DISABLED one it is stale by
      * design, because the app was deliberately switched off.
+     *
+     * UNKNOWN keeps its figure. UNKNOWN means this phone lacks the access to
+     * see the app run; the figure is the server's reading of the provider
+     * account, which does not depend on that access. Hiding it would hide a
+     * true number for a reason that has nothing to do with it.
      */
     fun showsPerAppEarnings(state: AppState): Boolean =
-        state == AppState.RUNNING || state == AppState.STOPPED
+        state == AppState.RUNNING || state == AppState.STOPPED || state == AppState.UNKNOWN
 }
