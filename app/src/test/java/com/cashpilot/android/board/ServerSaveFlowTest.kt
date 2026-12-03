@@ -1,0 +1,338 @@
+package com.cashpilot.android.board
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
+import android.provider.Settings.Secure
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import androidx.work.WorkQuery
+import com.cashpilot.android.R
+import com.cashpilot.android.model.KnownApps
+import com.cashpilot.android.model.Settings
+import com.cashpilot.android.service.AppNotificationListener
+import com.cashpilot.android.service.Heartbeat
+import com.cashpilot.android.ui.MainViewModel
+import com.cashpilot.android.ui.board.BoardApp
+import com.cashpilot.android.ui.board.hasDraft
+import com.cashpilot.android.ui.board.needsReportDisclosure
+import com.cashpilot.android.ui.theme.CashPilotTheme
+import com.cashpilot.android.util.SettingsStore
+import com.sun.net.httpserver.HttpServer
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+import java.net.InetSocketAddress
+import java.util.concurrent.CopyOnWriteArrayList
+
+/**
+ * Typing a server address saves nothing and sends nothing: a half-typed
+ * address must never get the key. The report disclosure comes before the
+ * first report to an address that gets no reports yet, and only Connect and
+ * send, or Test connection for an address that already gets them, saves and
+ * sends. Every report goes to a local server that records it, so each test
+ * proves what was sent, not only what was stored.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = PHONE)
+class ServerSaveFlowTest {
+
+    @get:Rule
+    val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val app get() = RuntimeEnvironment.getApplication()
+    private val installId = "0123456789abcdef0123456789abcdef"
+
+    /**
+     * A local CashPilot that accepts every report and records its Authorization
+     * header. It answers under [base], so a server behind a path can be tested.
+     */
+    private class Fake(base: String = "") {
+        val bearers = CopyOnWriteArrayList<String?>()
+        private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
+            createContext("$base/api/workers/heartbeat") { ex ->
+                ex.requestBody.readBytes()
+                bearers += ex.requestHeaders.getFirst("Authorization")
+                val bytes = """{"status":"ok","worker_id":1}""".toByteArray()
+                ex.responseHeaders.set("Content-Type", "application/json")
+                ex.sendResponseHeaders(200, bytes.size.toLong())
+                ex.responseBody.use { it.write(bytes) }
+            }
+            start()
+        }
+        val url = "http://127.0.0.1:${server.address.port}$base"
+        fun stop() = server.stop(0)
+    }
+
+    /**
+     * Runs [body] against a fresh [Fake], with [saved] (given the fake's URL)
+     * in storage. With [home], one watched app is installed and notification
+     * access is on, so the home screen shows. [failing] makes the last report
+     * a failed one, so home offers Check connection. Heartbeat and the
+     * settings are process-wide in this sandbox, so both are reset before and
+     * after.
+     */
+    private fun withServer(failing: Boolean = false, home: Boolean = true, base: String = "", saved: (String) -> Settings, body: (Fake) -> Unit) {
+        val fake = Fake(base)
+        try {
+            // No scheduled report may land on the fake while the test counts.
+            val work = WorkManager.getInstance(app)
+            work.cancelAllWork().result.get()
+            val deadline = System.currentTimeMillis() + 5_000
+            while (work.getWorkInfos(WorkQuery.fromStates(WorkInfo.State.RUNNING)).get().isNotEmpty() &&
+                System.currentTimeMillis() < deadline
+            ) {
+                Thread.sleep(50)
+            }
+            val s = saved(fake.url)
+            runBlocking { SettingsStore.update(app) { s } }
+            Heartbeat.matchServer(app, "")
+            Heartbeat.matchServer(app, s.serverUrl)
+            if (failing) {
+                app.getSharedPreferences(Heartbeat.PREFS, Context.MODE_PRIVATE).edit()
+                    .putBoolean("last_heartbeat_failed", true).putString("server_url", s.serverUrl).commit()
+                Heartbeat.restore(app)
+            }
+            if (home) {
+                val pkg = KnownApps.all.first().packageName
+                shadowOf(app.packageManager).installPackage(
+                    PackageInfo().apply { packageName = pkg; applicationInfo = ApplicationInfo().apply { packageName = pkg } },
+                )
+                Secure.putString(
+                    app.contentResolver, "enabled_notification_listeners",
+                    ComponentName(app, AppNotificationListener::class.java).flattenToString(),
+                )
+            }
+            val vm = MainViewModel(app)
+            if (home) vm.refreshStatuses()
+            rule.setContent { CashPilotTheme(darkTheme = true) { BoardApp(vm) } }
+            body(fake)
+        } finally {
+            fake.stop()
+            runBlocking { SettingsStore.update(app) { Settings() } }
+            Heartbeat.matchServer(app, "")
+        }
+    }
+
+    private fun saved() = runBlocking { SettingsStore.settings(app).first() }
+    private fun field(label: String) = rule.onNode(hasSetTextAction() and hasText(label))
+    private fun shown(text: String) = rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+    private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000) { ShadowLooper.idleMainLooper(); what() }
+
+    /** Let anything a tap started run, including a report on the IO pool. */
+    private fun settle() {
+        rule.waitForIdle()
+        Thread.sleep(1_000)
+        ShadowLooper.idleMainLooper()
+        rule.waitForIdle()
+    }
+
+    private fun back() {
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
+    }
+
+    private fun openSettings() {
+        waitFor { rule.onAllNodesWithContentDescription("Settings").fetchSemanticsNodes().isNotEmpty() }
+        rule.onAllNodesWithContentDescription("Settings").onFirst().performClick()
+        waitFor { shown("Test connection") }
+    }
+
+    /** Onboarding's button sits in a fixed bottom bar; Settings scrolls to it. */
+    private fun testConnection(scroll: Boolean = true) {
+        val button = rule.onNodeWithText("Test connection")
+        if (scroll) button.performScrollTo()
+        button.performClick()
+    }
+
+    @Test
+    fun onboardingSendsNothingUntilConnectAndSend() = withServer(home = false, base = "/fleet", saved = { Settings(installId = installId) }) { fake ->
+        // Typed with spaces around it and a slash at the end: the disclosure
+        // and the save use the address trimmed, and nothing else changes.
+        val address = fake.url + "/"
+        rule.onNodeWithText("Get started").performClick()
+        rule.onNodeWithText("Continue without them").performClick()
+        field("Server address").performTextInput("  $address  ")
+        field("API key").performTextInput("fleet-key")
+        // Longer than the old 500 ms debounce that used to save and send as you typed.
+        rule.mainClock.advanceTimeBy(2_000)
+        settle()
+        assertEquals(0, fake.bearers.size)
+        assertEquals("", saved().serverUrl)
+
+        testConnection(scroll = false)
+        rule.onNodeWithText("Before the first report").assertExists()
+        // The address as typed and trimmed: port and path included, not only the host.
+        rule.onNodeWithText(app.getString(R.string.report_lead, address)).assertExists()
+        rule.onNodeWithText("Not now").performClick()
+        settle()
+        assertEquals(0, fake.bearers.size)
+        assertEquals("", saved().serverUrl)
+        assertEquals("", saved().apiKey)
+
+        testConnection(scroll = false)
+        rule.onNodeWithText("Before the first report").assertExists()
+        back()
+        settle()
+        assertFalse(shown("Before the first report"))
+        assertEquals(0, fake.bearers.size)
+        assertEquals("", saved().serverUrl)
+
+        testConnection(scroll = false)
+        rule.onNodeWithText("Connect and send").performClick()
+        waitFor { fake.bearers.size == 1 }
+        settle()
+        assertEquals(listOf("Bearer fleet-key"), fake.bearers.toList())
+        assertEquals(address, saved().serverUrl)
+        assertEquals("fleet-key", saved().apiKey)
+        assertFalse(saved().setupCompleted)
+    }
+
+    @Test
+    fun aNewKeyForAReportingServerGoesStraightToTheTest() = withServer(
+        saved = { Settings(serverUrl = it, apiKey = "old-key", setupCompleted = true, installId = installId) },
+    ) { fake ->
+        openSettings()
+        field("API key").performTextReplacement("new-key")
+        settle()
+        assertEquals(0, fake.bearers.size)
+        assertEquals("old-key", saved().apiKey)
+
+        testConnection()
+        waitFor { fake.bearers.size == 1 }
+        assertFalse(shown("Before the first report"))
+        settle()
+        assertEquals(listOf("Bearer new-key"), fake.bearers.toList())
+        assertEquals("new-key", saved().apiKey)
+    }
+
+    @Test
+    fun aSavedAddressWithNoKeyGetsTheDisclosure() = withServer(
+        // Version 1.1.0 saved the address as it was typed, with no key yet.
+        saved = { Settings(serverUrl = it, setupCompleted = true, installId = installId) },
+    ) { fake ->
+        openSettings()
+        field("API key").performTextInput("fleet-key")
+        testConnection()
+        settle()
+        rule.onNodeWithText("Before the first report").assertExists()
+        assertEquals(0, fake.bearers.size)
+        assertEquals("", saved().apiKey)
+
+        rule.onNodeWithText("Not now").performClick()
+        settle()
+        assertEquals(0, fake.bearers.size)
+
+        testConnection()
+        rule.onNodeWithText("Connect and send").performClick()
+        waitFor { fake.bearers.size == 1 }
+        settle()
+        assertEquals(listOf("Bearer fleet-key"), fake.bearers.toList())
+        assertEquals("fleet-key", saved().apiKey)
+    }
+
+    @Test
+    fun aTrailingSlashKeepsTheServerAndItsWorkerKey() = withServer(
+        saved = { Settings(serverUrl = it, apiKey = "fleet", workerKey = "own-key", setupCompleted = true, installId = installId) },
+    ) { fake ->
+        openSettings()
+        field("Server address").performTextReplacement(fake.url + "/")
+        testConnection()
+        waitFor { fake.bearers.size == 1 }
+        assertFalse(shown("Before the first report"))
+        settle()
+        assertEquals(listOf("Bearer own-key"), fake.bearers.toList())
+        assertEquals("own-key", saved().workerKey)
+        assertEquals(fake.url + "/", saved().serverUrl)
+    }
+
+    @Test
+    fun checkConnectionWithAnUnsavedEditSendsNothingAndKeepsIt() = withServer(
+        failing = true,
+        saved = { Settings(serverUrl = it, apiKey = "fleet", setupCompleted = true, installId = installId) },
+    ) { fake ->
+        openSettings()
+        field("API key").performTextReplacement("draft-key")
+        back()
+        waitFor { shown("Check connection") }
+        rule.onNodeWithText("Check connection").performScrollTo().performClick()
+        waitFor { shown("Test connection") }
+        settle()
+        assertEquals(0, fake.bearers.size)
+        assertEquals("fleet", saved().apiKey)
+        // The draft is still in the field: Test connection would send it.
+        testConnection()
+        waitFor { fake.bearers.size == 1 }
+        assertEquals(listOf("Bearer draft-key"), fake.bearers.toList())
+    }
+
+    @Test
+    fun checkConnectionWithNoEditSendsOneReportAndWritesNothing() = withServer(
+        failing = true,
+        // A key saved by version 1.1.0 with a space at the end, as it was typed.
+        saved = { Settings(serverUrl = it, apiKey = "fleet ", setupCompleted = true, installId = installId) },
+    ) { fake ->
+        waitFor { saved().apiKey == "fleet " }
+        val before = saved()
+        waitFor { shown("Check connection") }
+        rule.onNodeWithText("Check connection").performScrollTo().performClick()
+        waitFor { fake.bearers.size == 1 }
+        waitFor { shown("Connected") }
+        settle()
+        assertEquals(1, fake.bearers.size)
+        assertEquals(before, saved())
+    }
+
+    @Test
+    fun onlyAServerThatGetsNoReportsYetNeedsTheDisclosure() {
+        val reporting = Settings(serverUrl = "https://a.example/Fleet", apiKey = "fleet")
+        assertTrue(needsReportDisclosure("https://a.example", Settings()))
+        assertTrue(needsReportDisclosure("https://b.example", reporting))
+        // Version 1.1.0 saved the address as typed: saved, but no report ever went.
+        assertTrue(needsReportDisclosure("https://a.example/Fleet", Settings(serverUrl = "https://a.example/Fleet")))
+        // A path that differs in case is another server.
+        assertTrue(needsReportDisclosure("https://a.example/fleet", reporting))
+        // The same server written another way, or with a new key: no disclosure.
+        assertFalse(needsReportDisclosure(" https://a.example/Fleet ", reporting))
+        assertFalse(needsReportDisclosure("https://A.EXAMPLE/Fleet/", reporting))
+        assertFalse(needsReportDisclosure("https://a.example/Fleet", reporting.copy(apiKey = "", workerKey = "own")))
+        assertFalse(needsReportDisclosure("", reporting))
+    }
+
+    @Test
+    fun onlyAnEditedFieldIsADraft() {
+        val s = Settings(serverUrl = "https://a.example", apiKey = "fleet ")
+        assertFalse(hasDraft("https://a.example", true, "fleet ", true, s))
+        assertFalse(hasDraft("https://a.example ", true, "fleet", true, s))
+        // A field not yet filled from storage holds no edit.
+        assertFalse(hasDraft("", false, "", false, s))
+        assertTrue(hasDraft("https://b.example", true, "fleet", true, s))
+        assertTrue(hasDraft("https://a.example", true, "other", true, s))
+        assertTrue(hasDraft("", true, "fleet", true, s))
+    }
+}

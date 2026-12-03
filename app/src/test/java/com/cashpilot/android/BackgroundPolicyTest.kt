@@ -156,6 +156,16 @@ class BackgroundPolicyTest {
 
         Heartbeat.matchServer(context, "https://a.example") // same server: kept
         assertEquals(3.0, Heartbeat.earnings.value?.totalUsd)
+        Heartbeat.matchServer(context, "HTTPS://A.example/") // the same server written another way: kept
+        assertEquals(3.0, Heartbeat.earnings.value?.totalUsd)
+        // Only the stored spelling moves: each report's outcome is kept only if
+        // it was sent to exactly this spelling.
+        assertEquals(
+            "HTTPS://A.example/",
+            context.getSharedPreferences(Heartbeat.PREFS, Context.MODE_PRIVATE).getString("server_url", null),
+        )
+        Heartbeat.restore(context) // and what it keeps survives a restart
+        assertEquals(3.0, Heartbeat.earnings.value?.totalUsd)
 
         Heartbeat.matchServer(context, "https://b.example")
         assertNull(Heartbeat.earnings.value)

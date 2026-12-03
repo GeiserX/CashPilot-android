@@ -1,7 +1,7 @@
 package com.cashpilot.android.service
 
 import com.cashpilot.android.model.Settings
-import java.net.URI
+import com.cashpilot.android.util.ServerUrlPolicy
 import java.util.UUID
 
 /**
@@ -26,27 +26,8 @@ object PhoneIdentity {
 
     fun newInstallId(): String = UUID.randomUUID().toString().replace("-", "")
 
-    /**
-     * Two server addresses the user would call the same: scheme and host
-     * compared without case, the rest (path, query, fragment) as typed, a
-     * trailing slash ignored. A path keeps its case, because a proxy may route
-     * /A and /a apart.
-     */
-    fun sameServer(a: String, b: String): Boolean {
-        val x = normal(a) ?: return false
-        return x == normal(b)
-    }
-
-    private fun normal(url: String): String? {
-        val t = url.trim().trimEnd('/')
-        if (t.isEmpty()) return null
-        val u = runCatching { URI(t) }.getOrNull() ?: return t
-        val scheme = u.scheme ?: return t
-        val host = u.host ?: return t
-        val port = if (u.port == -1) "" else ":${u.port}"
-        val rest = (u.rawPath ?: "") + (u.rawQuery?.let { "?$it" } ?: "") + (u.rawFragment?.let { "#$it" } ?: "")
-        return "${scheme.lowercase()}://${host.lowercase()}$port$rest"
-    }
+    /** Two server addresses the user would call the same; see [ServerUrlPolicy.sameServer]. */
+    fun sameServer(a: String, b: String): Boolean = ServerUrlPolicy.sameServer(a, b)
 
     /**
      * [current] with an install id. A phone that already has one is returned

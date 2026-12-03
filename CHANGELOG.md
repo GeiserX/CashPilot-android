@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Each app's figure is on its home row.** The 30-day figure your server reports now sits at the end of each app's row, so you no longer open every app to see it. A provider your server has sent no figure for shows "—", not $0, and a whole-account figure keeps its star.
 
+- **The app says what a report sends before the first one goes.** Before the first report to a server that gets no reports yet (a new address, or one saved with no key), the app shows the address, what each report holds and what it never holds. Nothing is saved or sent until you tap Connect and send. A server that version 1.1.0 already saved with a key keeps getting reports after the update, with no new disclosure.
+
 - **Settings links the privacy policy.** Settings > About opens the page that says what the app reads on your phone and what it sends where.
 
 ### Changed
@@ -21,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **The store screenshots have the format Google Play asks for.** They are now 1080x1920 PNGs in 8-bit RGB with no transparency. The first set had transparency and a long side 2.17 times the short one. A test checks every committed screenshot: 2 to 8 per language, at most 8 MB each, 8-bit RGB PNG with no transparency chunk or baseline RGB JPEG, each side 320 to 3840 px, and a long side at most twice the short one. Google's help pages give both 2:1 and 2.3:1, so 2:1 is our conservative limit.
+- **Typing a server address no longer sends it your key.** The address and key were saved half a second after each keystroke, and a report went out straight away, so a half-typed address could get a report with the key. Typing now saves nothing; only Test connection saves the details and sends a report. For a server that gets no reports yet, it first shows what a report holds, and only Connect and send saves and sends. A server that version 1.1.0 already saved with a key keeps reporting after the update, with no new disclosure.
 - **An app the phone can't see keeps its figure.** Without notification or usage access an app reads "Can't see it", and its figure was hidden too. The figure comes from the provider account through your server, so it now shows.
 
 ## [1.1.0] - 2026-11-27

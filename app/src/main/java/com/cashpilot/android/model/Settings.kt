@@ -1,5 +1,7 @@
 package com.cashpilot.android.model
 
+import com.cashpilot.android.util.ServerUrlPolicy
+
 /** In-memory representation of user settings (persisted via DataStore). */
 data class Settings(
     val serverUrl: String = "",
@@ -32,10 +34,11 @@ data class Settings(
     /**
      * The settings with a new server address. A different address drops this
      * phone's own key: it was issued by the old server and must never be sent
-     * to the new one.
+     * to the new one. The same server written another way (a trailing slash,
+     * the host in capitals) keeps it.
      */
     fun withServerUrl(url: String): Settings =
-        if (url.trim() == serverUrl.trim()) copy(serverUrl = url) else copy(serverUrl = url, workerKey = "")
+        if (url.trim() == serverUrl.trim() || ServerUrlPolicy.sameServer(url, serverUrl)) copy(serverUrl = url) else copy(serverUrl = url, workerKey = "")
 
     /**
      * The settings with a new shared key typed in. A different key drops this

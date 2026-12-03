@@ -27,7 +27,9 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.cashpilot.android.BuildConfig
+import com.cashpilot.android.model.Settings
 import com.cashpilot.android.ui.MainViewModel
+import com.cashpilot.android.util.ServerUrlPolicy
 import kotlinx.coroutines.delay
 
 /** The device name the server lists this phone under, minus the short id it appends. */
@@ -62,9 +64,9 @@ fun BoardApp(vm: MainViewModel) {
     var demo by rememberSaveable { mutableStateOf(false) }
     var step by rememberSaveable { mutableStateOf(0) }
 
-    // The server fields as typed. Written through the ViewModel's debounced
-    // setters; filled from storage once, and never after the user has typed in
-    // that field, so a slow DataStore read cannot overwrite the newer input.
+    // The server fields as typed. Typing saves nothing: only a connection test
+    // saves them. Filled from storage once, and never after the user has typed
+    // in that field, so a slow DataStore read cannot overwrite the newer input.
     var url by rememberSaveable { mutableStateOf("") }
     var key by rememberSaveable { mutableStateOf("") }
     var urlSynced by rememberSaveable { mutableStateOf(false) }
@@ -99,16 +101,21 @@ fun BoardApp(vm: MainViewModel) {
         allowNotifications = { push(DISCLOSE + Access.NOTIFICATIONS.name) },
         allowUsage = { push(DISCLOSE + Access.USAGE.name) },
         openBattery = { openSystem(context, AndroidSettings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS) },
-        // The fields as typed: an edit still inside its debounce is what Settings
-        // will show, so it is what gets tested.
-        checkServer = { push(SETTINGS); vm.testConnection(url.ifEmpty { settings.serverUrl }, key.ifEmpty { settings.apiKey }) },
+        // Check what is saved, because that is what the 15-minute reports use,
+        // and write nothing. An unsaved edit in the fields is kept and nothing
+        // is sent: Settings opens, and the user decides with Test connection.
+        checkServer = {
+            push(SETTINGS)
+            if (!hasDraft(url, urlSynced, key, keySynced, settings)) vm.checkSaved()
+        },
         startDemo = { demo = true; stack.clear(); stack.add(HOME) },
         toggleApp = { if (!demo) vm.toggleApp(it) },
     )
     val settingsActions = SettingsActions(
-        onUrl = { url = it; urlSynced = true; vm.clearPairResult(); vm.updateServerUrl(it) },
-        onKey = { key = it; keySynced = true; vm.clearPairResult(); vm.updateApiKey(it) },
-        testConnection = { vm.testConnection(url, key) },
+        onUrl = { url = it; urlSynced = true; vm.clearPairResult() },
+        onKey = { key = it; keySynced = true; vm.clearPairResult() },
+        // An address that gets no reports yet gets the report disclosure first; the test runs from it.
+        testConnection = { if (needsReportDisclosure(url, settings)) push(REPORT) else vm.testConnection(url, key) },
         openUrl = { openUri(context, it) },
         openLanguage = { push(LANGUAGE) },
     )
@@ -138,6 +145,15 @@ fun BoardApp(vm: MainViewModel) {
             )
             return@Box
         }
+        if (route == REPORT) {
+            ReportDisclosureScreen(
+                url.trim(),
+                cleartext = url.trim().startsWith("http://", ignoreCase = true),
+                onContinue = { pop(); vm.testConnection(url, key) },
+                onNotNow = ::pop,
+            )
+            return@Box
+        }
         if (!settings.setupCompleted && !demo) {
             when (step) {
                 0 -> OnboardWelcome { step = 1 }
@@ -148,7 +164,7 @@ fun BoardApp(vm: MainViewModel) {
                 else -> OnboardServer(
                     url, key, settingsActions.onUrl, settingsActions.onKey, pair, deviceName,
                     onTest = settingsActions.testConnection,
-                    onFinish = { vm.finishSetup(keepServer = true, url = url, key = key) },
+                    onFinish = { vm.finishSetup(keepServer = true) },
                     onSkip = { url = ""; key = ""; vm.finishSetup(keepServer = false) },
                 )
             }
@@ -192,6 +208,26 @@ private const val SUPPORTED = "supported"
 private const val SUPPORTED_ALL = "supported/all"
 private const val APP = "app/"
 private const val DISCLOSE = "disclose/"
+private const val REPORT = "report"
+
+/**
+ * Whether connecting to [typed] needs the report disclosure first: it does
+ * unless [typed] is the same server as the saved one and the saved settings
+ * have a key, so that server already gets the scheduled reports. A new key for
+ * such a server sends the same report to the same place, so it goes straight
+ * to the test. A saved address with no key (version 1.1.0 saved the address as
+ * it was typed) has never been sent a report, so it gets the disclosure.
+ */
+fun needsReportDisclosure(typed: String, saved: Settings): Boolean =
+    typed.isNotBlank() && !(ServerUrlPolicy.sameServer(typed, saved.serverUrl) && saved.activeKey.isNotBlank())
+
+/**
+ * Whether the server fields hold an edit that is not saved. A field not yet
+ * filled from storage holds no edit, and neither does a space at either end:
+ * Test connection saves the fields trimmed.
+ */
+fun hasDraft(url: String, urlSynced: Boolean, key: String, keySynced: Boolean, saved: Settings): Boolean =
+    (urlSynced && url.trim() != saved.serverUrl.trim()) || (keySynced && key.trim() != saved.apiKey.trim())
 
 private fun openSystem(context: Context, action: String) {
     runCatching { context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

@@ -20,6 +20,7 @@ import com.cashpilot.android.ui.board.BoardActions
 import com.cashpilot.android.ui.board.Demo
 import com.cashpilot.android.ui.board.DemoFrame
 import com.cashpilot.android.ui.board.DisclosureScreen
+import com.cashpilot.android.ui.board.ReportDisclosureScreen
 import com.cashpilot.android.ui.board.HomeScreen
 import com.cashpilot.android.ui.board.LanguageScreen
 import com.cashpilot.android.ui.board.OnboardPermissions
@@ -115,6 +116,8 @@ object Screens {
         }
         addAll(both("disclose_notifications") { DisclosureScreen(Access.NOTIFICATIONS, {}, {}) })
         addAll(both("disclose_usage") { DisclosureScreen(Access.USAGE, {}, {}) })
+        addAll(both("report_disclosure_https") { ReportDisclosureScreen("https://cashpilot.home.example", cleartext = false, {}, {}) })
+        addAll(both("report_disclosure_http") { ReportDisclosureScreen("http://192.168.1.10:8080", cleartext = true, {}, {}) })
         addAll(both("home_no_apps") { HomeScreen(Situations.empty, none) })
         addAll(both("home_demo") { DemoFrame({}) { HomeScreen(Demo.board(NOW), none) } })
         addAll(both("language_system") { LanguageScreen("", {}) {} })
@@ -126,11 +129,13 @@ object Screens {
             add(Shot("settings_healthy_${tag}_light", false, locale = tag) { SettingsScreen(Situations.healthy, form(Situations.healthy), VERSION, DEVICE, "", none, SettingsActions()) {} })
             add(Shot("onboard_2_permissions_${tag}_dark", true, locale = tag) { OnboardPermissions(false, false, false, {}, {}, {}) {} })
             add(Shot("disclose_notifications_${tag}_light", false, locale = tag) { DisclosureScreen(Access.NOTIFICATIONS, {}, {}) })
+            add(Shot("report_disclosure_${tag}_dark", true, locale = tag) { ReportDisclosureScreen("http://cashpilot.local:8080/fleet", cleartext = true, {}, {}) })
         }
         // Font scale 1.3: the screens with the most text, so a layout that only
         // fits at the default size shows up here first.
         add(Shot("font130_home_problems_dark", true, 1.3f) { HomeScreen(Situations.problems, none) })
         add(Shot("font130_onboard_2_permissions_dark", true, 1.3f) { OnboardPermissions(false, false, false, {}, {}, {}) {} })
+        add(Shot("font130_report_disclosure_dark", true, 1.3f) { ReportDisclosureScreen("http://cashpilot.local:8080/fleet", cleartext = true, {}, {}) })
         add(Shot("font130_settings_healthy_light", false, 1.3f) { SettingsScreen(Situations.healthy, form(Situations.healthy), VERSION, DEVICE, "", none, SettingsActions()) {} })
     }
 }

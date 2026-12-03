@@ -333,3 +333,52 @@ fun DisclosureScreen(kind: Access, onContinue: () -> Unit, onNotNow: () -> Unit)
         Text(Words.supportedNames(strings()), style = MaterialTheme.typography.bodySmall, color = c.muted)
     }
 }
+
+/**
+ * Shown before the first report goes to an address that gets no reports yet,
+ * BEFORE anything is saved or sent. [address] is the address as typed,
+ * trimmed: scheme, host, port and path, so the user sees exactly where the
+ * reports go. Google Play asks for an in-app disclosure of what leaves the
+ * phone, shown before it does, with a choice not to send it.
+ */
+@Composable
+fun ReportDisclosureScreen(address: String, cleartext: Boolean, onContinue: () -> Unit, onNotNow: () -> Unit) {
+    val c = LocalPalette.current
+    val locale = textLocale()
+    OnboardFrame(
+        -1,
+        stringResource(R.string.report_title),
+        stringResource(R.string.report_lead, address),
+        bottom = {
+            // The http warning sits with the buttons, not in the body: the body
+            // scrolls and can run past the fold on a short screen, in a long
+            // language or at a large font, while Connect stays on screen.
+            if (cleartext) {
+                Text(stringResource(R.string.server_address_cleartext), style = MaterialTheme.typography.bodySmall, color = c.warn)
+                Gap(10)
+            }
+            Primary(stringResource(R.string.report_continue), onContinue, Modifier.fillMaxWidth())
+            Gap(8)
+            Secondary(stringResource(R.string.disclose_not_now), onNotNow, Modifier.fillMaxWidth())
+        },
+    ) {
+        Box(
+            Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(c.accentSoft).clearAndSetSemantics { },
+            contentAlignment = Alignment.Center,
+        ) { Ic(R.drawable.ic_cloud, tint = c.accent, size = 26) }
+        Gap(16)
+        Panel {
+            Text(stringResource(R.string.report_sends).uppercase(locale), style = MaterialTheme.typography.labelMedium, color = c.ok, fontWeight = FontWeight.SemiBold)
+            Gap(4)
+            Text(stringResource(R.string.report_sends_apps), style = MaterialTheme.typography.bodyMedium)
+            Gap(8)
+            Text(stringResource(R.string.report_sends_phone), style = MaterialTheme.typography.bodyMedium)
+            Gap(8)
+            Text(stringResource(R.string.report_sends_key), style = MaterialTheme.typography.bodyMedium)
+            Gap(14)
+            Text(stringResource(R.string.report_never).uppercase(locale), style = MaterialTheme.typography.labelMedium, color = c.bad, fontWeight = FontWeight.SemiBold)
+            Gap(4)
+            Text(stringResource(R.string.report_never_body), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}

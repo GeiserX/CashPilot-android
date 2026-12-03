@@ -186,11 +186,21 @@ object Heartbeat {
      * cleared, so the dashboard never shows one server's report time or
      * earnings under another server, or with no server at all. Called as soon
      * as the URL is saved, because the next report may wait for a network.
+     *
+     * The same server written another way (a trailing slash, the host in
+     * capitals) keeps what its last report said; only the stored spelling
+     * moves, because [ifStillServer] compares it exactly with the URL each
+     * report was sent to.
      */
     @Synchronized
     fun matchServer(context: Context, serverUrl: String) {
         if (serverUrl == reportedServer) return
+        val same = ServerUrlPolicy.sameServer(serverUrl, reportedServer)
         reportedServer = serverUrl
+        if (same) {
+            persist(context)
+            return
+        }
         _lastHeartbeat.value = 0L
         _lastHeartbeatFailed.value = false
         _earnings.value = null

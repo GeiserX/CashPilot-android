@@ -61,7 +61,7 @@ Settings, **Demo mode** (or the button on the empty home screen) shows the home 
 
 The gear icon on the home screen opens Settings, grouped by what you are checking:
 
-- **Server:** its state, the API key masked to its last four characters, the address and key fields, and **Test connection**, which sends one report now and says what the server answered ([Configuration](configuration.md)).
+- **Server:** its state, the API key masked to its last four characters, the address and key fields, and **Test connection**, which saves the address and key, sends one report now and says what the server answered. Typing alone saves nothing, and an address that gets no reports yet gets the report disclosure first ([Configuration](configuration.md)).
 - **This phone:** notification access, usage access and battery optimisation, each with its current state. Tap one to change it.
 - **Apps to watch:** a switch per installed app, and the full list of supported apps.
 - **About:** the version and source code, the CashPilot server project, the sponsor page, and demo mode.
