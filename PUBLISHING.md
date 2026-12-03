@@ -36,10 +36,20 @@ icon, the 1024x500 feature graphic and five phone screenshots. Twenty locales,
 `en-US` included, have their own text and changelogs. The screenshots show sample data only.
 
 The five phone screenshots are the dark screens of the goldens, at 1080x1920
-(9:16, the size Play wants for promotion), saved as RGB PNG with no alpha
-channel. Play refuses a screenshot with alpha, a side outside 320 to 3840 px,
-or a long side more than twice the short one. `StoreScreenshotRulesTest` fails
-on any such file in any locale. To render them again after a screen changes:
+(9:16, the size Play recommends for promotion), saved as 8-bit RGB PNG with no
+alpha channel and no transparency chunk. `StoreScreenshotRulesTest` checks every
+locale that has a `phoneScreenshots` folder for the format we verified:
+
+- 2 to 8 images per locale, `en-US` required;
+- at most 8 MB per file;
+- PNG with colour type 2 (RGB) and bit depth 8 and no `tRNS` chunk, or a
+  baseline JPEG with 3 components;
+- each side 320 to 3840 px, and the long side at most twice the short side.
+  Google's help pages give 2:1 in one place and 2.3:1 in another, so 2:1 is our
+  conservative limit.
+
+A green test rules out these known failures; it does not prove Play will take
+the files. To render them again after a screen changes:
 
 ```
 STORE_SCREENSHOTS=1 ./scripts/remote-gradle.sh testDebugUnitTest --tests com.cashpilot.android.board.StoreScreenshots
@@ -263,7 +273,7 @@ this table together.
 | Form | Answer |
 |---|---|
 | App access | Nothing needs a login. A reviewer reaches the demo with sample data through Get started > Continue without them > Use without a server > Show a demo with sample data, or later through Settings > About > Demo mode. The demo cannot open or install apps and does not pair with a server. To review pairing and reports, the reviewer needs a CashPilot server; give Google a test server address and key in the review notes. |
-| Ads | The app has no ad SDK and shows no ad placements. Each install button opens the provider's sign-up page with our referral code, and the list labels those links **Referral**. Say so in the full store description before submitting (the text in `fastlane/metadata` does not yet), and answer the Ads question with that in mind. |
+| Ads | The app has no ad SDK and shows no ad placements. An install link marked **Referral** opens the provider's sign-up page with our referral code. The full store description already says so in every language, and the disclosure applies only to links marked Referral. Answer the Ads question with that in mind. |
 | Advertising ID | No. The app does not declare `AD_ID` and has no ads or analytics SDK. |
 | Financial features | None. The app shows figures the user's own server reports. It grants no rewards, holds no wallet and makes no transactions. |
 | Target audience | 18 and over. `docs/privacy.md` says the app is not meant for children. |

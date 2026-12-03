@@ -13,10 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Settings links the privacy policy.** Settings > About opens the page that says what the app reads on your phone and what it sends where.
 
+### Changed
+
+- **The store listing says which links carry CashPilot's referral code.** Links marked Referral on the Supported apps screen include it, and the listing now says so in all 20 languages.
+
 ### Fixed
 
-- **The store screenshots meet Google Play's rules.** They are now 1080x1920 with no transparency, so Play accepts them, and a test fails on any screenshot Play would refuse.
-- **The store listing says which links carry CashPilot's referral code.** Links marked Referral on the Supported apps screen include it, and the listing now says so in all 20 languages.
+- **The store screenshots have the format Google Play asks for.** They are now 1080x1920 PNGs in 8-bit RGB with no transparency. The first set had transparency and a long side 2.17 times the short one. A test checks every committed screenshot: 2 to 8 per language, at most 8 MB each, 8-bit RGB PNG with no transparency chunk or baseline RGB JPEG, each side 320 to 3840 px, and a long side at most twice the short one. Google's help pages give both 2:1 and 2.3:1, so 2:1 is our conservative limit.
 - **An app the phone can't see keeps its figure.** Without notification or usage access an app reads "Can't see it", and its figure was hidden too. The figure comes from the provider account through your server, so it now shows.
 
 ## [1.1.0] - 2026-11-27
