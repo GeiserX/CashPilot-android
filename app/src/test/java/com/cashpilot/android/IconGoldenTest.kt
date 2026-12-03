@@ -155,6 +155,16 @@ class IconGoldenTest {
         assert(stale.isEmpty()) { "goldens for icons the app no longer draws: $stale" }
     }
 
+    private val materialIconReference = Regex("""\bIcons(?:\.\w+)+""")
+
+    @Test
+    fun theMaterialIconGuardCoversEveryStyle() {
+        val styles = listOf("Default", "Filled", "Outlined", "Rounded", "Sharp", "TwoTone", "AutoMirrored.Rounded")
+        val missed = styles.filterNot { materialIconReference.containsMatchIn("Icons.$it.ArrowBack") }
+        assert(missed.isEmpty()) { "the guard missed Material Icon styles: $missed" }
+        assert(!materialIconReference.containsMatchIn("OtherIcons.Rounded.ArrowBack"))
+    }
+
     @Test
     fun theFrozenIconLibraryIsGone() {
         // The point of the whole migration.
@@ -165,7 +175,7 @@ class IconGoldenTest {
         // test catches the case that DOES compile: someone re-adds the
         // dependency and the usage together, which would restore the frozen
         // library without failing anything else.
-        val offenders = Regex("""Icons\.(?:AutoMirrored\.)?(?:Filled|Outlined|Default)\.""")
+        val offenders = materialIconReference
             .findAll(sourceText())
             .map { it.value }
             .toSet()
