@@ -33,16 +33,18 @@ class HeartbeatIdentityFlowTest {
 
     /**
      * A local CashPilot that accepts the fleet [key] and any worker key it
-     * issued, and records each body with whether it was accepted.
+     * issued, and records each body, its bearer and whether it was accepted.
      */
     private class Fake(val key: String, val reply: String) {
         val bodies = mutableListOf<JsonObject>()
         val accepted = mutableListOf<Boolean>()
+        val bearers = mutableListOf<String?>()
         private val issued = Json.parseToJsonElement(reply).jsonObject["worker_key"]?.jsonPrimitive?.content
         private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
             createContext("/api/workers/heartbeat") { ex ->
                 bodies += Json.parseToJsonElement(ex.requestBody.readBytes().decodeToString()).jsonObject
                 val bearer = ex.requestHeaders.getFirst("Authorization")
+                bearers += bearer
                 val ok = bearer == "Bearer $key" || (issued != null && bearer == "Bearer $issued")
                 accepted += ok
                 val bytes = (if (ok) reply else """{"detail":"no"}""").toByteArray()
@@ -81,6 +83,7 @@ class HeartbeatIdentityFlowTest {
             val id = stored().installId
             assertEquals(id, fresh.bodies.single().str("client_id"))
             assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            assertEquals(listOf("Bearer fleet", "Bearer own1"), fresh.bearers)
             assertEquals(listOf(true, true), fresh.accepted)
             assertEquals(id, fresh.bodies.last().str("client_id"))
             assertFalse(fresh.bodies.first().str("name")!!.contains(prefix))
