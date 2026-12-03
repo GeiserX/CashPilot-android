@@ -36,7 +36,9 @@ Usage Access covers two of the three signals (foreground time and traffic), so w
 
 ## What a heartbeat carries
 
-- A name: the phone's maker and model plus the first 8 characters of its Android ID, for example `Google Pixel 8 (a1b2c3d4)`. The Android ID is specific to this app on this phone and needs no permission.
+- `client_id`: a random install id the app makes once. It never leaves the phone in a backup, so reinstalling the app or clearing its data makes a new one. The app reads no hardware or Android ID for it.
+- A name: the phone's maker and model plus the first 8 characters of that id, for example `Google Pixel 8 (a1b2c3d4)`.
+- A phone updated from app 1.1.0 or older sends the server it was set to at the update its earlier name instead of `client_id`, so that server keeps seeing the same worker. The name holds the first 8 characters of the phone's Android ID: the app copied it once, at the first start after the update, and never reads the Android ID again. Clearing the app's data drops the copy. Any other server gets the install id.
 - For each installed, switched-on app: its slug, the running answer, whether its ongoing notification is showing, bytes uploaded and downloaded over the last 24 hours, and its last foreground time.
 - The same apps again as `containers`, the shape older CashPilot servers read, so they still list the phone.
 - `system_info`: `Android`, the Android version and API level, the CPU architecture, `device_type: android` and this app's version, which lets the fleet page flag phones on an old build.

@@ -16,6 +16,15 @@ data class Settings(
      * `Settings` destructuring in tests.
      */
     val workerKey: String = "",
+    /** A random id made once per install. See [com.cashpilot.android.service.PhoneIdentity]. */
+    val installId: String = "",
+    /**
+     * The name [legacyServer] knew this phone by before the install id existed,
+     * copied once so that server keeps seeing the same worker. Empty otherwise.
+     */
+    val legacyName: String = "",
+    /** The server that knows this phone by [legacyName]; no other server is sent it. */
+    val legacyServer: String = "",
 ) {
     /** The key to authenticate heartbeats with: our own once enrolled, else the shared bootstrap key. */
     val activeKey: String get() = workerKey.ifBlank { apiKey }

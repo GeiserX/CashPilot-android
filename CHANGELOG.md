@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Settings links the privacy policy.** Settings > About opens the page that says what the app reads on your phone and what it sends where.
 
+### Changed
+
+- **The phone names itself by a random install id, not its Android ID.** A reinstall or clearing the app's data makes a new one. A phone already set to a server keeps sending that server the name it shows, copied once at the first start after the update, so it stays the same worker there; any other server gets the install id. The app no longer reads the Android ID after that copy.
+
 ### Fixed
 
 - **An app the phone can't see keeps its figure.** Without notification or usage access an app reads "Can't see it", and its figure was hidden too. The figure comes from the provider account through your server, so it now shows.
