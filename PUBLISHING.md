@@ -11,7 +11,7 @@ reaches each one. The listed name is **CashPilot**, package
 | GitHub Releases | **Live.** Every `vX.Y.Z` tag. | `app-release.apk` and `app-release.aab`, signed with our release key |
 | F-Droid | **In review.** fdroiddata MR !56196, recipe at 1.1.0 (10100). | Our signed APK, after F-Droid's own build matches it byte for byte |
 | IzzyOnDroid | **Not requested.** | Would be our signed APK from GitHub Releases |
-| Google Play | **Blocked.** The developer account exists, but Play reports `com.cashpilot.android` as already in use. | The AAB, re-signed by Google (Play App Signing) |
+| Google Play | **Blocked.** Play reports `com.cashpilot.android` as already in use. We keep the name and are recovering it (below). | The AAB, re-signed by Google (Play App Signing) |
 
 ## What a release does
 
@@ -81,9 +81,62 @@ instructions. It also asks how AI tools were used in development.
 
 **The package name is taken on Play.** On 2026-11-29 Play Console refused
 `com.cashpilot.android` with "this package name is already in use". No app with
-it is public on Play, and the account holds no such app. Play never frees a
-package name, so the Play build needs either that name back from whoever
-registered it or its own `applicationId`.
+it is public on Play, and our account holds no such app.
+
+We keep `com.cashpilot.android` on every channel and recover it on Play. A
+second application ID would split the users: a Play install could never update
+an F-Droid or GitHub install, or the other way round.
+
+### Recovering the package name
+
+Play never frees a package name, and Google does not say who holds one. Since
+March 2026 the Create app form also checks the name against Android developer
+verification. The exact message tells the two cases apart:
+
+- "**is already in use on Android.** To register this package name, you need to
+  prove ownership of an existing signing key" means the name is known from
+  installs outside Play. We fix it ourselves by proving our release key.
+- "**This package name is already in use.** Use a different package name" means
+  another developer account holds it. Only Google or that account can move it.
+
+Work through these in order, and stop at the first that settles it:
+
+1. **Read the exact message.** Start Create app again with
+   `com.cashpilot.android` and save a screenshot of the error.
+2. **Check our own consoles.** In every Play Console and Android Developer
+   Console account we control, open Android developer verification >
+   Package names, and All apps with deleted apps shown. The name may already be
+   ours in another account. If it is, an app transfer moves it
+   (https://support.google.com/googleplay/android-developer/answer/6230247).
+3. **Ask the registration status API.** With a Google Cloud API key that has
+   the Android Developer ID Status API turned on:
+
+   ```
+   curl -H "X-Goog-Api-Key: $KEY" "https://androiddeveloperidstatus.googleapis.com/v1/packages/com.cashpilot.android/packageRegistrationStatus:check?certificateFingerprint=6ecaaf97d35ea59e18a70cb88d8928bd9d3e6dd27f78ee0d859439b06bf058da"
+   ```
+
+   `REGISTERED` means it is ours already. `REGISTERED_WITH_ANOTHER_CERTIFICATE_FINGERPRINT`
+   means another verified developer holds it. `NOT_REGISTERED` means the block
+   is a Play app record in another account; that account may not be verified, so
+   the API cannot see it.
+   (https://developer.android.com/developer-verification/guides/check-registration-status)
+4. **Prove the release key**, when the message asks for it. In Android developer
+   verification, add the release certificate (SHA-256 above) and copy the
+   snippet Google shows into `app/src/main/assets/adi-registration.properties`.
+   Release a version with it, so the F-Droid build carries it too, then upload
+   that release APK in Play Console. Google gives the name to the key with the
+   most known installs, or to the first to register when no key has 50
+   (https://support.google.com/googleplay/android-developer/answer/16761053).
+5. **Open a package registration case**, when another account holds the name:
+   https://support.google.com/android-developer-console/contact/package_registration_issue
+   Ask whether the holding account is active, and for a transfer or a request
+   to register. Cite what proves we are the app's author: this repository, every
+   signed GitHub release since 2026-04-04 with the certificate above, and the
+   F-Droid merge request with its reproducible build. Google may answer that it
+   cannot move the name; we then decide again.
+
+The same registration covers the installs outside Play, so step 4 or 5 also
+settles [Android developer verification](#android-developer-verification).
 
 The app goes in the existing personal developer account. That account is newer
 than November 2023, so each new app must pass a closed test first. At least 12
@@ -109,9 +162,14 @@ key Google holds:
   Every channel keeps one signature. Google then holds a copy of the key that
   also signs the F-Droid build.
 
-Choose before the first upload: the app signing key of a Play app cannot be
-swapped later, only rotated for new installs. Keep any keystore out of this
-repository.
+A new app gets a key Google generates unless we choose otherwise. The key can
+still change until the first open-testing or production release; after that it
+can only be rotated for new installs. Choose before uploading the first AAB:
+`release.yml` signs the AAB with the release key, so uploading it makes that key
+the upload key, and moving it to the app signing key later needs an upload-key
+reset. The key also changes the Android ID the app sees, so a Play install shows
+up on the server as a different phone from a GitHub install. Keep any keystore
+out of this repository.
 
 ### Policy points
 
@@ -145,9 +203,23 @@ minutes, when the app opens and when the server details change.
 - Android passes the app every notification, and usage and network records for
   every app. The app keeps only the watched apps' records, drops the rest in
   memory, and never stores or sends them.
+- Data deletion: the app has no account. Uninstalling it deletes everything it
+  stores. What reached the user's server is deleted on that server.
 
 The privacy policy is https://geiserx.github.io/CashPilot-android/privacy/
-(source `docs/privacy.md`). Change it and this table together.
+(source `docs/privacy.md`), also linked from Settings in the app. Change it and
+this table together.
+
+### Other App content answers
+
+| Form | Answer |
+|---|---|
+| App access | All of the app works without a login. The reviewer can use the demo with sample data: "Show a demo with sample data" on the home screen when none of the watched apps is installed, or Settings > Demo mode. A real report needs a self-hosted CashPilot server. |
+| Ads | No ad SDK and no ads. The install buttons open each provider's sign-up page with our referral code. The F-Droid `NonFreeAdd` says so; the store text in `fastlane/metadata` does not yet. |
+| Advertising ID | No. The app does not declare `AD_ID` and has no ads or analytics SDK. |
+| Financial features | None. The app shows earnings the user's server reports; it moves no money. |
+| Target audience | 18 and over. `docs/privacy.md` says the app is not meant for children. |
+| Content rating | No violence, sexual content, gambling, user-generated content or location sharing. |
 
 ### Permissions Play asks about
 
