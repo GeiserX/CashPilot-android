@@ -35,6 +35,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -101,7 +103,7 @@ fun HomeScreen(b: Board, actions: BoardActions) {
                 Panel(pad = PaddingValues(vertical = 4.dp)) {
                     b.watched.forEachIndexed { i, a ->
                         if (i > 0) Divider(Modifier.padding(start = 70.dp))
-                        BoardRow(a, b.now, actions)
+                        BoardRow(a, b.rowMoney(s, a), b.now, actions)
                     }
                 }
             } else {
@@ -196,7 +198,7 @@ private fun TaskCard(t: Task, first: Boolean, numbered: Boolean, index: Int, b: 
 }
 
 @Composable
-private fun BoardRow(a: AppRow, now: Long, actions: BoardActions) {
+private fun BoardRow(a: AppRow, money: RowMoney?, now: Long, actions: BoardActions) {
     val c = LocalPalette.current
     val s = strings()
     Row(
@@ -209,17 +211,38 @@ private fun BoardRow(a: AppRow, now: Long, actions: BoardActions) {
         AppMark(a.name)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(a.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(a.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                if (money != null) {
+                    Text(
+                        money.text,
+                        style = MaterialTheme.typography.bodyMedium.merge(Tnum),
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (money.isFigure) c.text else c.muted,
+                        // Silent here: the line below speaks it, after the state.
+                        modifier = Modifier.padding(start = 8.dp).clearAndSetSemantics {},
+                    )
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Dot(toneColor(a.state.tone()), 7)
                 Spacer(Modifier.width(6.dp))
+                val line = a.rowLine(s, now)
                 Text(
-                    a.rowLine(s, now),
+                    line,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (a.state == AppState.STOPPED) c.bad else c.text2,
+                    // TalkBack hears name, state, then the figure: the answer
+                    // first, the money after, and "Nothing read yet" for a "—".
+                    modifier = if (money == null) {
+                        Modifier
+                    } else {
+                        Modifier.clearAndSetSemantics { text = AnnotatedString(line + s.get(R.string.list_separator) + money.spoken) }
+                    },
                 )
             }
         }
+        Spacer(Modifier.width(8.dp))
         if (a.state == AppState.STOPPED) {
             val openApp = stringResource(R.string.action_open_app, a.name)
             SmallAction(stringResource(R.string.action_open), { actions.openApp(a) }, filled = true, modifier = Modifier.semantics { contentDescription = openApp })

@@ -408,6 +408,24 @@ fun Board.appEarnings(s: Strings, a: AppRow): String = when {
     else -> Words.money(s, a.usd)
 }
 
+/**
+ * The figure at the end of a home row: what [appEarnings] says on the detail
+ * screen, shortened to fit a row. [text] is what the row shows and [spoken] is
+ * what TalkBack reads, because a bare "—" means nothing out loud.
+ *
+ * Null when no figure belongs on the row: no server (the strip under the rows
+ * already asks for one), or an app whose state carries no figure. The row and
+ * the detail screen use one rule, so they can never disagree.
+ */
+data class RowMoney(val text: String, val spoken: String, val isFigure: Boolean)
+
+fun Board.rowMoney(s: Strings, a: AppRow): RowMoney? = when {
+    !paired || !EarningsPresentation.showsPerAppEarnings(a.state) -> null
+    // A missing reading is not zero. The footnote under the strip says so.
+    a.usd == null -> RowMoney("—", s.get(R.string.nothing_read_yet), isFigure = false)
+    else -> appEarnings(s, a).let { RowMoney(it, it, isFigure = true) }
+}
+
 /** The Server row at the top of Settings. */
 fun Board.serverSetting(s: Strings): Line = when (server) {
     ServerState.NONE -> Line(Tone.MUTED, s.get(R.string.settings_server_none))

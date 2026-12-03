@@ -110,6 +110,13 @@ class EarningsPresentationTest {
     }
 
     @Test
+    fun `an app this phone cannot see keeps the server's figure`() {
+        // UNKNOWN is about this phone's access. The figure is the provider
+        // account's, read by the server, and true either way.
+        assertTrue(EarningsPresentation.showsPerAppEarnings(AppState.UNKNOWN))
+    }
+
+    @Test
     fun `an app that is not installed shows no figure`() {
         assertFalse(EarningsPresentation.showsPerAppEarnings(AppState.NOT_INSTALLED))
     }
