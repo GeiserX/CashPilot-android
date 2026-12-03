@@ -25,8 +25,8 @@ const val STORE_PHONE = "w360dp-h640dp-xxhdpi"
 /**
  * Writes the five store screenshots in fastlane/metadata/android/en-US/images/phoneScreenshots:
  * the same fake-data screens as the goldens (server cashpilot.home.example, no real
- * figure), dark, at 1080 x 1920, as RGB PNG with no alpha channel, which is what
- * Google Play accepts. StoreScreenshotRulesTest checks the files Play would refuse.
+ * figure), dark, at 1080 x 1920, as 8-bit RGB PNG with no alpha channel.
+ * StoreScreenshotRulesTest checks that format, the count and the sizes.
  *
  * It runs only with STORE_SCREENSHOTS=1, so CI never compares these pixels:
  *
