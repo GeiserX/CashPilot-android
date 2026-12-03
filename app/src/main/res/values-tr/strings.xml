@@ -156,7 +156,6 @@
     <string name="pair_unreachable_title">%1$s yanıt vermiyor</string>
     <string name="pair_unreachable_body">Adresi ve bu telefonun ona erişebildiğini denetleyin: aynı ağda veya VPN üzerinden.</string>
     <string name="pair_url_refused_title">Bu adres https:// gerektirir</string>
-    <string name="pair_url_refused_body">CashPilot anahtarı http:// üzerinden yalnızca kendi ağınıza gönderir: 192.168.x.x, 10.x.x.x, .local veya .lan adı ya da Tailscale.</string>
     <string name="pair_rejected_title">Sunucu bir hatayla yanıt verdi</string>
     <string name="pair_rejected_body">Sunucuya erişiliyor ama raporu kabul etmedi. Güncel bir CashPilot sürümü çalıştırdığını denetleyin.</string>
     <string name="pair_not_cashpilot_title">%1$s yanıt verdi, ama CashPilot olarak değil</string>

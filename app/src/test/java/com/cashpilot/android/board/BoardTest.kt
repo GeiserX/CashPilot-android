@@ -1,5 +1,6 @@
 package com.cashpilot.android.board
 
+import com.cashpilot.android.R
 import com.cashpilot.android.board.Situations.NOW
 import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.model.Settings
@@ -351,6 +352,12 @@ class BoardTest {
         assertEquals(PairResult.NOT_CASHPILOT, pairResultOf(Heartbeat.Outcome.NOT_CASHPILOT))
         val titles = PairResult.entries.mapNotNull { pairMessage(English, it, "h", "Phone")?.title }
         assertEquals(titles.size, titles.toSet().size, "two results share a message: $titles")
+    }
+
+    @Test
+    fun `pairing refusal uses the same address examples as onboarding`() {
+        val refusal = pairMessage(English, PairResult.URL_REFUSED, "example.com", "Phone")
+        assertEquals(English.get(R.string.server_address_hint), refusal?.body)
     }
 
     @Test

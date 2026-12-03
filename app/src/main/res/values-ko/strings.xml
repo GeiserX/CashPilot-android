@@ -133,7 +133,6 @@
     <string name="pair_unreachable_title">%1$s에서 응답 없음</string>
     <string name="pair_unreachable_body">주소를 확인하고, 이 휴대전화가 같은 네트워크에 있거나 VPN을 통해 그 주소에 연결할 수 있는지 확인하세요.</string>
     <string name="pair_url_refused_title">이 주소에는 https://가 필요합니다</string>
-    <string name="pair_url_refused_body">CashPilot은 내 네트워크에서만 http://로 키를 전송합니다. 192.168.x.x, 10.x.x.x, .local 또는 .lan 이름, Tailscale이 해당됩니다.</string>
     <string name="pair_rejected_title">서버가 오류로 응답했습니다</string>
     <string name="pair_rejected_body">서버에 연결할 수 있지만 보고를 받아들이지 않았습니다. 최신 CashPilot 릴리스를 실행하고 있는지 확인하세요.</string>
     <string name="pair_not_cashpilot_title">%1$s에서 응답했지만 CashPilot이 아닙니다</string>

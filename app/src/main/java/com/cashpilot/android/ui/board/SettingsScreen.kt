@@ -97,7 +97,10 @@ fun SettingsScreen(
                 SettingRow(stringResource(R.string.api_key), if (form.savedKey.isNotBlank()) stringResource(R.string.settings_key_stored, masked) else masked)
                 Divider()
                 Column(Modifier.padding(16.dp)) {
-                    ServerFields(form.url, form.key, settings.onUrl, settings.onKey)
+                    ServerFields(
+                        form.url, form.key, settings.onUrl, settings.onKey,
+                        showAddressHint = form.result != PairResult.URL_REFUSED,
+                    )
                     Gap(12)
                     Secondary(
                         stringResource(if (form.result == PairResult.TESTING) R.string.testing else R.string.action_test_connection),

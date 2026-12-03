@@ -180,7 +180,6 @@
     <string name="pair_unreachable_title">Немає відповіді від %1$s</string>
     <string name="pair_unreachable_body">Перевірте адресу і те, що цей телефон може до неї дістатися: у тій самій мережі або через ваш VPN.</string>
     <string name="pair_url_refused_title">Цій адресі потрібен https://</string>
-    <string name="pair_url_refused_body">CashPilot надсилає ключ через http:// лише у вашій власній мережі: 192.168.x.x, 10.x.x.x, ім\'я .local чи .lan або Tailscale.</string>
     <string name="pair_rejected_title">Сервер відповів помилкою</string>
     <string name="pair_rejected_body">Він доступний, але не прийняв звіт. Перевірте, що на ньому встановлено свіжу версію CashPilot.</string>
     <string name="pair_not_cashpilot_title">%1$s відповів, але не як CashPilot</string>

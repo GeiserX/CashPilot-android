@@ -145,7 +145,6 @@
     <string name="pair_unreachable_title">Geen antwoord van %1$s</string>
     <string name="pair_unreachable_body">Controleer het adres, en of deze telefoon het kan bereiken: op hetzelfde netwerk of via je VPN.</string>
     <string name="pair_url_refused_title">Dit adres heeft https:// nodig</string>
-    <string name="pair_url_refused_body">CashPilot verstuurt de sleutel alleen via http:// binnen je eigen netwerk: 192.168.x.x, 10.x.x.x, een .local- of .lan-naam, of Tailscale.</string>
     <string name="pair_rejected_title">De server antwoordde met een fout</string>
     <string name="pair_rejected_body">Hij is bereikbaar, maar heeft het rapport niet geaccepteerd. Controleer of hij een recente CashPilot-versie draait.</string>
     <string name="pair_not_cashpilot_title">%1$s antwoordde, maar niet als CashPilot</string>

@@ -189,7 +189,13 @@ fun OnboardPermissions(
 
 /** The address and key fields, shared by onboarding and Settings so both enforce the same rules. */
 @Composable
-fun ServerFields(url: String, key: String, onUrl: (String) -> Unit, onKey: (String) -> Unit) {
+fun ServerFields(
+    url: String,
+    key: String,
+    onUrl: (String) -> Unit,
+    onKey: (String) -> Unit,
+    showAddressHint: Boolean,
+) {
     val c = LocalPalette.current
     val refused = url.isNotBlank() && "://" in url && !ServerUrlPolicy.allowsToken(url)
     val cleartext = !refused && url.trim().startsWith("http://", ignoreCase = true)
@@ -219,12 +225,14 @@ fun ServerFields(url: String, key: String, onUrl: (String) -> Unit, onKey: (Stri
         supportingText = { Text(stringResource(R.string.api_key_where)) },
         modifier = Modifier.fillMaxWidth(),
     )
-    Gap(4)
-    Text(
-        stringResource(R.string.server_address_hint),
-        style = MaterialTheme.typography.bodySmall,
-        color = c.muted,
-    )
+    if (showAddressHint) {
+        Gap(4)
+        Text(
+            stringResource(R.string.server_address_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = c.muted,
+        )
+    }
 }
 
 @Composable
@@ -270,7 +278,7 @@ fun OnboardServer(
         Secondary(stringResource(R.string.server_skip), onSkip, Modifier.fillMaxWidth())
     },
 ) {
-    ServerFields(url, key, onUrl, onKey)
+    ServerFields(url, key, onUrl, onKey, showAddressHint = result != PairResult.URL_REFUSED)
     Gap(16)
     PairNotice(result, Board.hostOf(url), deviceName)
 }
