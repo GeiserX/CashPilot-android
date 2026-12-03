@@ -17,4 +17,6 @@ Setup takes three steps and explains each permission before Android asks for it.
 
 Privacy: no account, no analytics, no ads. Data goes only to the server you set. The app makes no other request.
 
+Supported apps: links marked Referral include CashPilot's referral code, which supports CashPilot's development. The others go to the app store.
+
 CashPilot is free software under the GPL-3.0-or-later license.

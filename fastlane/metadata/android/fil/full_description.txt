@@ -17,4 +17,6 @@ Tatlong hakbang ang setup at ipinapaliwanag nito ang bawat pahintulot bago ito h
 
 Privacy: walang account, walang analytics, walang ads. Sa server lang na itinakda mo napupunta ang data. Walang ibang request na ginagawa ang app.
 
+Mga suportadong app: may kasamang referral code ng CashPilot ang mga link na may markang Referral, na sumusuporta sa pag-develop ng CashPilot. Sa app store pumupunta ang iba.
+
 Ang CashPilot ay free software sa ilalim ng lisensyang GPL-3.0-or-later.

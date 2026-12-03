@@ -17,4 +17,6 @@ EarnApp, IPRoyal Pawns, MystNodes, Traffmonetizer, Bytelixir, ByteBenefit, Grass
 
 개인정보 보호: 계정 없음, 분석 없음, 광고 없음. 데이터는 설정한 서버로만 전송됩니다. 앱은 그 밖의 요청을 하지 않습니다.
 
+지원되는 앱: 추천으로 표시된 링크에는 CashPilot의 추천 코드가 포함되어 있으며, CashPilot 개발을 지원합니다. 다른 링크는 앱 스토어로 연결됩니다.
+
 CashPilot은 GPL-3.0-or-later 라이선스의 자유 소프트웨어입니다.

@@ -17,4 +17,6 @@ Penyiapan terdiri dari tiga langkah dan menjelaskan setiap izin sebelum Android 
 
 Privasi: tanpa akun, tanpa analitik, tanpa iklan. Data hanya dikirim ke server yang Anda atur. Aplikasi tidak membuat permintaan lain apa pun.
 
+Aplikasi yang didukung: tautan bertanda Referal menyertakan kode referal CashPilot, yang mendukung pengembangan CashPilot. Tautan lainnya mengarah ke toko aplikasi.
+
 CashPilot adalah perangkat lunak bebas dengan lisensi GPL-3.0-or-later.

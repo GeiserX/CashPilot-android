@@ -17,4 +17,6 @@ Kurulum üç adımdan oluşur ve her izni Android istemeden önce açıklar. İz
 
 Gizlilik: hesap yok, analiz yok, reklam yok. Veriler yalnızca belirlediğiniz sunucuya gider. Uygulama başka hiçbir istek yapmaz.
 
+Desteklenen uygulamalar: Referans olarak işaretli bağlantılar, CashPilot geliştirmesini destekleyen CashPilot referans kodunu içerir. Diğerleri uygulama mağazasına gider.
+
 CashPilot, GPL-3.0-or-later lisansı altında özgür bir yazılımdır.

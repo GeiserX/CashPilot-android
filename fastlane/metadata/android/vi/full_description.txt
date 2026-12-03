@@ -17,4 +17,6 @@ Thiết lập gồm ba bước và giải thích từng quyền trước khi And
 
 Quyền riêng tư: không tài khoản, không phân tích, không quảng cáo. Dữ liệu chỉ được gửi đến máy chủ bạn đặt. Ứng dụng không gửi yêu cầu nào khác.
 
+Ứng dụng được hỗ trợ: các liên kết có nhãn Giới thiệu chứa mã giới thiệu của CashPilot, giúp hỗ trợ việc phát triển CashPilot. Các liên kết khác dẫn đến cửa hàng ứng dụng.
+
 CashPilot là phần mềm tự do theo giấy phép GPL-3.0-or-later.
