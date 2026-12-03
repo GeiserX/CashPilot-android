@@ -66,6 +66,9 @@ jobs:
       - name: The credential check catches what it should
         run: ./scripts/test-check-no-committed-credentials.sh
 
+      - name: Check release version validation
+        run: ./scripts/test-check-release-version.sh
+
       # Every English string exists in all 19 translations with the same
       # placeholders and plural "other" form. scripts/i18n_check.py is the
       # shared CashPilot check, copied unchanged from the CashPilot repo.
