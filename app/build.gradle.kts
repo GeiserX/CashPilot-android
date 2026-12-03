@@ -183,6 +183,22 @@ tasks.withType<Test> {
         .withPropertyName("privacyPage")
         .withPathSensitivity(PathSensitivity.RELATIVE)
 
+    // StoreScreenshotRulesTest reads the store screenshots, so a changed image
+    // must rerun the tests.
+    inputs.dir(rootProject.file("fastlane/metadata/android"))
+        .withPropertyName("storeMetadata")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+
+    // STORE_SCREENSHOTS=1 makes StoreScreenshots write the store images (see
+    // PUBLISHING.md). Like CATALOG_DRIFT below, Gradle does not see the
+    // variable, so with it on the task always runs.
+    val storeScreenshots = System.getenv("STORE_SCREENSHOTS") == "1"
+    inputs.property("storeScreenshots", storeScreenshots)
+    if (storeScreenshots) {
+        outputs.upToDateWhen { false }
+        outputs.cacheIf { false }
+    }
+
     // CATALOG_DRIFT=1 turns on KnownAppsTest's catalog check, which reads the web
     // catalog over the network. Gradle does not see an environment variable, so
     // an earlier run without it would leave the task UP-TO-DATE and the check
