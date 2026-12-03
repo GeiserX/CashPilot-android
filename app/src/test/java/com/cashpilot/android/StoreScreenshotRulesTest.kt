@@ -121,8 +121,20 @@ class StoreScreenshotRulesTest {
             out += "a $format file named .$ext"
         }
         out += if (format == "png") pngProblems(f) else jpegProblems(f)
-        val image = ImageIO.read(f) ?: return out + "unreadable $format"
-        val (w, h) = image.width to image.height
+        // Width and height come from the header; the pixels are never decoded,
+        // so a small file that would expand to a huge image cannot exhaust memory.
+        val (w, h) = ImageIO.createImageInputStream(f).use { input ->
+            val reader = ImageIO.getImageReaders(input).asSequence().firstOrNull()
+                ?: return out + "unreadable $format"
+            try {
+                reader.input = input
+                reader.getWidth(0) to reader.getHeight(0)
+            } catch (e: java.io.IOException) {
+                return out + "unreadable $format"
+            } finally {
+                reader.dispose()
+            }
+        }
         if (w !in 320..3840 || h !in 320..3840) out += "${w}x$h: each side must be 320 to 3840 px"
         if (maxOf(w, h) > 2 * minOf(w, h)) out += "${w}x$h: the long side is more than twice the short side"
         return out
