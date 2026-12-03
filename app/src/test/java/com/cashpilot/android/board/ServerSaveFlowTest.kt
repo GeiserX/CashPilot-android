@@ -257,6 +257,24 @@ class ServerSaveFlowTest {
     }
 
     @Test
+    fun clearingTheAddressAndTestingStopsReports() = withServer(
+        saved = { Settings(serverUrl = it, apiKey = "fleet", workerKey = "own-key", setupCompleted = true, installId = installId) },
+    ) { fake ->
+        openSettings()
+        field("Server address").performTextReplacement("")
+        settle()
+        // Clearing alone saves nothing: reports still go to the saved server.
+        assertEquals(fake.url, saved().serverUrl)
+
+        testConnection()
+        settle()
+        assertFalse(shown("Before the first report"))
+        assertEquals(0, fake.bearers.size)
+        assertEquals("", saved().serverUrl)
+        assertEquals("", saved().workerKey)
+    }
+
+    @Test
     fun aTrailingSlashKeepsTheServerAndItsWorkerKey() = withServer(
         saved = { Settings(serverUrl = it, apiKey = "fleet", workerKey = "own-key", setupCompleted = true, installId = installId) },
     ) { fake ->
