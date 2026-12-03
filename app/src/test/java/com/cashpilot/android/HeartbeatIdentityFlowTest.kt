@@ -144,4 +144,51 @@ class HeartbeatIdentityFlowTest {
             Heartbeat.matchServer(app, "")
         }
     }
+
+    @Test
+    fun `a failed identity write before any report still marks the report as failed`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val saved = Heartbeat.identityWriter
+        try {
+            // A restored state with no report yet: nothing is tied to a server.
+            Heartbeat.matchServer(app, "")
+            SettingsStore.update(app) { Settings(serverUrl = "http://127.0.0.1:9", apiKey = "fleet") }
+            Heartbeat.identityWriter = { throw java.io.IOException("disk full") }
+            assertEquals(Heartbeat.Outcome.SAVE_FAILED, Heartbeat.sendOnce(app))
+            assertTrue(Heartbeat.lastHeartbeatFailed.value)
+            Heartbeat.restore(app)
+            assertTrue(Heartbeat.lastHeartbeatFailed.value)
+        } finally {
+            Heartbeat.identityWriter = saved
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
+        }
+    }
+
+    @Test
+    fun `a connection test waits for the startup read before it saves`() {
+        val app = RuntimeEnvironment.getApplication()
+        val hold = Heartbeat.holdStartupRead()
+        try {
+            runBlocking { SettingsStore.update(app) { Settings() } }
+            val vm = com.cashpilot.android.ui.MainViewModel(app)
+            vm.testConnection("http://127.0.0.1:9", "fleet")
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+            Thread.sleep(300)
+            org.robolectric.shadows.ShadowLooper.idleMainLooper()
+            assertEquals("", runBlocking { SettingsStore.settings(app).first().serverUrl })
+
+            hold.complete("")
+            val deadline = System.currentTimeMillis() + 5_000
+            while (runBlocking { SettingsStore.settings(app).first().serverUrl }.isEmpty() && System.currentTimeMillis() < deadline) {
+                org.robolectric.shadows.ShadowLooper.idleMainLooper()
+                Thread.sleep(50)
+            }
+            assertEquals("http://127.0.0.1:9", runBlocking { SettingsStore.settings(app).first().serverUrl })
+        } finally {
+            hold.complete("")
+            runBlocking { SettingsStore.update(app) { Settings() } }
+            Heartbeat.matchServer(app, "")
+        }
+    }
 }
