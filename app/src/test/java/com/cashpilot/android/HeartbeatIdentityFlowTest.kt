@@ -67,7 +67,8 @@ class HeartbeatIdentityFlowTest {
         val prefix = androidId.take(8)
         suspend fun stored() = SettingsStore.settings(app).first()
         suspend fun start(s: Settings) {
-            // The app's own startup read must see the state from before this write.
+            // Settle the app's startup snapshot first, so it can never take the
+            // server written here for one the phone already reported to.
             Heartbeat.awaitStartupRead()
             SettingsStore.update(app) { s }
             Heartbeat.matchServer(app, s.serverUrl)
