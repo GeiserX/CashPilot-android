@@ -31,13 +31,20 @@ import java.net.InetSocketAddress
 class HeartbeatIdentityFlowTest {
     private val androidId = "a1b2c3d4e5f60718"
 
-    /** A local CashPilot that accepts only [key] and records each body. */
+    /**
+     * A local CashPilot that accepts the fleet [key] and any worker key it
+     * issued, and records each body with whether it was accepted.
+     */
     private class Fake(val key: String, val reply: String) {
         val bodies = mutableListOf<JsonObject>()
+        val accepted = mutableListOf<Boolean>()
+        private val issued = Json.parseToJsonElement(reply).jsonObject["worker_key"]?.jsonPrimitive?.content
         private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
             createContext("/api/workers/heartbeat") { ex ->
                 bodies += Json.parseToJsonElement(ex.requestBody.readBytes().decodeToString()).jsonObject
-                val ok = ex.requestHeaders.getFirst("Authorization") == "Bearer $key"
+                val bearer = ex.requestHeaders.getFirst("Authorization")
+                val ok = bearer == "Bearer $key" || (issued != null && bearer == "Bearer $issued")
+                accepted += ok
                 val bytes = (if (ok) reply else """{"detail":"no"}""").toByteArray()
                 ex.responseHeaders.set("Content-Type", "application/json")
                 ex.sendResponseHeaders(if (ok) 200 else 401, bytes.size.toLong())
@@ -62,45 +69,50 @@ class HeartbeatIdentityFlowTest {
             Heartbeat.matchServer(app, s.serverUrl)
         }
 
-        // 1. A fresh install pairs: its details are saved just before the first
-        // report. No report carries the Android ID.
-        val fresh = Fake("fleet", """{"status":"ok","worker_id":1,"worker_key":"own1"}""")
-        start(Settings(serverUrl = fresh.url, apiKey = "fleet"))
-        assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
-        val id = stored().installId
-        assertEquals(id, fresh.bodies.single().str("client_id"))
-        Heartbeat.sendOnce(app)
-        assertEquals(id, fresh.bodies.last().str("client_id"))
-        assertFalse(fresh.bodies.first().str("name")!!.contains(prefix))
-        assertEquals("", stored().legacyName)
-        fresh.stop()
+        val fakes = mutableListOf<Fake>()
+        fun fake(key: String, reply: String) = Fake(key, reply).also { fakes += it }
+        try {
+            // 1. A fresh install pairs: its details are saved just before the
+            // first report. No report carries the Android ID, and the second
+            // report, sent with the worker key the server issued, is accepted.
+            val fresh = fake("fleet", """{"status":"ok","worker_id":1,"worker_key":"own1"}""")
+            start(Settings(serverUrl = fresh.url, apiKey = "fleet"))
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            val id = stored().installId
+            assertEquals(id, fresh.bodies.single().str("client_id"))
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            assertEquals(listOf(true, true), fresh.accepted)
+            assertEquals(id, fresh.bodies.last().str("client_id"))
+            assertFalse(fresh.bodies.first().str("name")!!.contains(prefix))
+            assertEquals("", stored().legacyName)
 
-        // 2. A phone that reported before the update, here from before
-        // per-worker keys: the first process start after the update finds its
-        // server set, and that server keeps getting the name it knows.
-        val a = Fake("fleet", """{"status":"ok","worker_id":2}""")
-        start(Settings(serverUrl = a.url, apiKey = "fleet"))
-        Heartbeat.prepareIdentity(app)
-        assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
-        assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
-        val oldName = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} ($prefix)"
-        for (body in a.bodies) {
-            assertEquals(oldName, body.str("name"))
-            assertFalse("client_id" in body)
+            // 2. A phone that reported before the update, here from before
+            // per-worker keys: the first process start after the update finds
+            // its server set, and that server keeps getting the name it knows.
+            val a = fake("fleet", """{"status":"ok","worker_id":2}""")
+            start(Settings(serverUrl = a.url, apiKey = "fleet"))
+            Heartbeat.prepareIdentity(app)
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            val oldName = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} ($prefix)"
+            for (body in a.bodies) {
+                assertEquals(oldName, body.str("name"))
+                assertFalse("client_id" in body)
+            }
+
+            // 3. Another server never gets that name, only the install id.
+            val b = fake("fleet", """{"status":"ok","worker_id":3,"worker_key":"own3"}""")
+            SettingsStore.update(app) { it.withServerUrl(b.url) }
+            Heartbeat.matchServer(app, b.url)
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            val toB = b.bodies.single()
+            assertEquals(stored().installId, toB.str("client_id"))
+            assertFalse(toB.str("name")!!.contains(prefix))
+        } finally {
+            fakes.forEach { it.stop() }
+            // Heartbeat is a process-wide object that other test classes share
+            // in this sandbox: leave it with no server and no failed report.
+            start(Settings())
         }
-
-        // 3. Another server never gets that name, only the install id.
-        val b = Fake("fleet", """{"status":"ok","worker_id":3,"worker_key":"own3"}""")
-        SettingsStore.update(app) { it.withServerUrl(b.url) }
-        Heartbeat.matchServer(app, b.url)
-        assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
-        val toB = b.bodies.single()
-        assertEquals(stored().installId, toB.str("client_id"))
-        assertFalse(toB.str("name")!!.contains(prefix))
-        a.stop()
-        b.stop()
-        // Heartbeat is a process-wide object that other test classes share in
-        // this sandbox: leave it with no server and no failed report.
-        start(Settings())
     }
 }
