@@ -298,7 +298,7 @@
         <item quantity="many">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają.</item>
         <item quantity="other">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają.</item>
     </plurals>
-    <string name="disclose_notif_never">Treści żadnego powiadomienia ani niczego z innych aplikacji. Wychodzą tylko dwie informacje i tylko do twojego własnego serwera, jeśli go dodasz: czy każda z tych aplikacji ma to powiadomienie i czy działa.</string>
+    <string name="disclose_notif_never">Treści żadnego powiadomienia ani niczego z innych aplikacji. To, co odczytuje, zostaje na tym telefonie, chyba że dodasz własny serwer.</string>
     <plurals name="disclose_usage_reads">
         <item quantity="one">Tylko dla %1$d aplikacji poniżej: kiedy była ostatnio używana i ile danych wysłała i odebrała w ciągu ostatnich 24 godzin.</item>
         <item quantity="few">Tylko dla %1$d aplikacji poniżej: kiedy każda była ostatnio używana i ile danych wysłała i odebrała w ciągu ostatnich 24 godzin.</item>
@@ -312,7 +312,16 @@
     <string name="settings_section_server">Serwer</string>
     <string name="settings_no_server">Brak serwera</string>
     <string name="settings_key_stored">%1$s · przechowywany tylko na tym telefonie</string>
-    <string name="settings_test_hint">Wysyła teraz raport i pokazuje odpowiedź serwera.</string>
+    <string name="settings_test_hint">Zapisuje adres i klucz, wysyła teraz raport i pokazuje odpowiedź serwera. Samo wpisanie niczego nie zapisuje.</string>
+    <string name="report_title">Przed pierwszym raportem</string>
+    <string name="report_lead">Połączenie wysyła raport do %1$s teraz, a potem co 15 minut. Otrzymuje go tylko ten serwer.</string>
+    <string name="report_sends">Każdy raport wysyła</string>
+    <string name="report_sends_apps">Dla każdej obserwowanej aplikacji, która jest tu zainstalowana i włączona: czy działa, czy wyświetla swoje powiadomienie, ile danych wysłała i odebrała w ciągu 24 godzin i kiedy była ostatnio używana.</string>
+    <string name="report_sends_phone">Producenta i model telefonu, jego wersję Androida i typ procesora, wersję tej aplikacji oraz identyfikator: losowy, utworzony przez tę aplikację, albo, dla serwera, którego ten telefon używał z aplikacją w wersji 1.1.0 lub starszej, nazwę, którą ten serwer już zna i która zawiera pierwsze 8 znaków Android ID telefonu.</string>
+    <string name="report_sends_key">Wpisany przez ciebie klucz serwera albo własny klucz telefonu, gdy serwer go wyda, aby serwer wiedział, że raport jest twój.</string>
+    <string name="report_never">Nigdy nie wysyła</string>
+    <string name="report_never_body">Treści powiadomień, twoich kontaktów, twojej lokalizacji ani niczego o innych aplikacjach. Nic nie trafia do dewelopera.</string>
+    <string name="report_continue">Połącz i wyślij</string>
     <string name="settings_section_phone">Ten telefon</string>
     <string name="settings_notif_off">Wyłączony · nie widzi działających aplikacji</string>
     <string name="settings_usage_off">Wyłączony · brak czasów ostatniej aktywności</string>

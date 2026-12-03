@@ -257,7 +257,7 @@
         <item quantity="many">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche.</item>
         <item quantity="other">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche.</item>
     </plurals>
-    <string name="disclose_notif_never">Le texte des notifications, ni quoi que ce soit d\'une autre application. Seules deux informations sortent, et seulement vers votre propre serveur si vous en ajoutez un : si chacune de ces applications affiche cette notification, et si elle est en marche.</string>
+    <string name="disclose_notif_never">Le texte des notifications, ni quoi que ce soit d\'une autre application. Ce qu\'il lit reste sur ce téléphone, sauf si vous ajoutez votre propre serveur.</string>
     <plurals name="disclose_usage_reads">
         <item quantity="one">Pour l\'application ci-dessous (%1$d) uniquement : quand elle a été utilisée pour la dernière fois, et combien de données elle a envoyées et reçues ces dernières 24 heures.</item>
         <item quantity="many">Pour les %1$d applications ci-dessous uniquement : quand chacune a été utilisée pour la dernière fois, et combien de données elle a envoyées et reçues ces dernières 24 heures.</item>
@@ -269,7 +269,16 @@
     <string name="settings_section_server">Serveur</string>
     <string name="settings_no_server">Aucun serveur</string>
     <string name="settings_key_stored">%1$s · enregistrée uniquement sur ce téléphone</string>
-    <string name="settings_test_hint">Envoie un rapport maintenant et affiche la réponse du serveur.</string>
+    <string name="settings_test_hint">Enregistre l\'adresse et la clé, envoie un rapport maintenant et affiche la réponse du serveur. La saisie seule n\'enregistre rien.</string>
+    <string name="report_title">Avant le premier rapport</string>
+    <string name="report_lead">La connexion envoie un rapport à %1$s maintenant, puis toutes les 15 minutes. Seul ce serveur le reçoit.</string>
+    <string name="report_sends">Ce que chaque rapport envoie</string>
+    <string name="report_sends_apps">Pour chaque application surveillée, installée et activée ici : si elle est en marche, si sa notification est affichée, combien de données elle a envoyées et reçues en 24 heures, et quand elle a été utilisée pour la dernière fois.</string>
+    <string name="report_sends_phone">Le fabricant et le modèle du téléphone, sa version d\'Android et son type de processeur, la version de cette application, et un identifiant : un identifiant aléatoire créé par cette application ou, pour le serveur que ce téléphone utilisait avec l\'application 1.1.0 ou antérieure, le nom que ce serveur connaît déjà, qui contient les 8 premiers caractères de l\'identifiant Android du téléphone.</string>
+    <string name="report_sends_key">La clé du serveur que vous avez saisie, ou la clé propre au téléphone dès que le serveur en émet une, pour que le serveur sache que le rapport vient de vous.</string>
+    <string name="report_never">Ce qu\'il n\'envoie jamais</string>
+    <string name="report_never_body">Le texte des notifications, vos contacts, votre position, ni quoi que ce soit sur les autres applications. Rien ne va au développeur.</string>
+    <string name="report_continue">Connecter et envoyer</string>
     <string name="settings_section_phone">Ce téléphone</string>
     <string name="settings_notif_off">Désactivé · applications en marche invisibles</string>
     <string name="settings_usage_off">Désactivé · pas de dernière activité</string>

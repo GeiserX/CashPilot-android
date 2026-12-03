@@ -219,7 +219,7 @@
     <plurals name="disclose_notif_reads">
         <item quantity="other">Chỉ việc một trong %1$d ứng dụng dưới đây có đang hiện thông báo liên tục ngay lúc này hay không. Thông báo đó là cách các ứng dụng này cho biết chúng đang chạy.</item>
     </plurals>
-    <string name="disclose_notif_never">Nội dung của bất kỳ thông báo nào, và mọi thứ từ bất kỳ ứng dụng nào khác. Chỉ hai thông tin được gửi đi, và chỉ đến máy chủ của riêng bạn nếu bạn thêm: mỗi ứng dụng này có đang hiện thông báo đó không, và nó có đang chạy không.</string>
+    <string name="disclose_notif_never">Nội dung của bất kỳ thông báo nào, và mọi thứ từ bất kỳ ứng dụng nào khác. Những gì nó đọc ở lại trên điện thoại này, trừ khi bạn thêm máy chủ của riêng mình.</string>
     <plurals name="disclose_usage_reads">
         <item quantity="other">Chỉ với %1$d ứng dụng dưới đây: lần cuối mỗi ứng dụng được dùng, và lượng dữ liệu nó đã gửi và nhận trong 24 giờ qua.</item>
     </plurals>
@@ -229,7 +229,16 @@
     <string name="settings_section_server">Máy chủ</string>
     <string name="settings_no_server">Không có máy chủ</string>
     <string name="settings_key_stored">%1$s · chỉ lưu trên điện thoại này</string>
-    <string name="settings_test_hint">Gửi một báo cáo ngay và cho thấy máy chủ đã trả lời gì.</string>
+    <string name="settings_test_hint">Lưu địa chỉ và khóa, gửi một báo cáo ngay và cho thấy máy chủ đã trả lời gì. Chỉ gõ thôi thì không lưu gì cả.</string>
+    <string name="report_title">Trước báo cáo đầu tiên</string>
+    <string name="report_lead">Khi kết nối, một báo cáo được gửi đến %1$s ngay bây giờ và sau đó cứ 15 phút một lần. Chỉ máy chủ đó nhận được.</string>
+    <string name="report_sends">Mỗi báo cáo gửi</string>
+    <string name="report_sends_apps">Với mỗi ứng dụng được theo dõi đã cài đặt và đang bật ở đây: nó có đang chạy không, thông báo của nó có đang hiện không, nó đã gửi và nhận bao nhiêu dữ liệu trong 24 giờ, và lần cuối nó được dùng.</string>
+    <string name="report_sends_phone">Hãng sản xuất và kiểu máy của điện thoại, phiên bản Android và loại CPU, phiên bản của ứng dụng này, và một ID: một ID ngẫu nhiên do ứng dụng này tạo, hoặc, với máy chủ mà điện thoại này đã dùng với ứng dụng phiên bản 1.1.0 trở về trước, tên mà máy chủ đó đã biết, chứa 8 ký tự đầu của Android ID của điện thoại.</string>
+    <string name="report_sends_key">Khóa máy chủ bạn đã nhập, hoặc khóa riêng của điện thoại khi máy chủ cấp một khóa, để máy chủ biết báo cáo là của bạn.</string>
+    <string name="report_never">Không bao giờ gửi</string>
+    <string name="report_never_body">Nội dung thông báo, danh bạ, vị trí của bạn, hay bất kỳ điều gì về các ứng dụng khác. Không có gì được gửi đến nhà phát triển.</string>
+    <string name="report_continue">Kết nối và gửi</string>
     <string name="settings_section_phone">Điện thoại này</string>
     <string name="settings_notif_off">Tắt · không thấy ứng dụng đang chạy</string>
     <string name="settings_usage_off">Tắt · không có thời điểm hoạt động gần nhất</string>

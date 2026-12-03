@@ -219,7 +219,7 @@
     <plurals name="disclose_notif_reads">
         <item quantity="other">下の %1$d 個のアプリが、今、常駐通知を表示しているかどうかだけです。これらのアプリは、この通知で実行中であることを示します。</item>
     </plurals>
-    <string name="disclose_notif_never">通知の本文や、ほかのアプリの情報は一切読み取りません。送信されるのは 2 つの情報だけで、ご自身でサーバーを追加した場合に、そのサーバーにのみ送信されます。各アプリにその通知が表示されているかどうかと、実行中かどうかです。</string>
+    <string name="disclose_notif_never">通知の本文や、ほかのアプリの情報は一切読み取りません。読み取った情報は、ご自身のサーバーを追加しない限り、このスマートフォン内にとどまります。</string>
     <plurals name="disclose_usage_reads">
         <item quantity="other">下の %1$d 個のアプリについてのみ、それぞれが最後に使われた時刻と、過去 24 時間に送受信したデータ量です。</item>
     </plurals>
@@ -229,7 +229,16 @@
     <string name="settings_section_server">サーバー</string>
     <string name="settings_no_server">サーバーなし</string>
     <string name="settings_key_stored">%1$s · このスマートフォンにのみ保存</string>
-    <string name="settings_test_hint">今すぐレポートを送信し、サーバーの応答を表示します。</string>
+    <string name="settings_test_hint">アドレスとキーを保存し、今すぐレポートを送信して、サーバーの応答を表示します。入力しただけでは何も保存されません。</string>
+    <string name="report_title">最初のレポートの前に</string>
+    <string name="report_lead">接続すると、今すぐ %1$s にレポートが送信され、その後は 15 分ごとに送信されます。受け取るのはそのサーバーだけです。</string>
+    <string name="report_sends">各レポートで送信するもの</string>
+    <string name="report_sends_apps">ここにインストールされ、監視がオンになっている各アプリについて、実行中かどうか、通知が表示されているかどうか、24 時間に送受信したデータ量、最後に使われた時刻。</string>
+    <string name="report_sends_phone">スマートフォンのメーカーとモデル、Android のバージョンと CPU の種類、このアプリのバージョン、そして ID。ID は、このアプリが作成したランダムな ID か、このスマートフォンがアプリ 1.1.0 以前で使っていたサーバーに対しては、そのサーバーが既に知っている名前で、この名前にはスマートフォンの Android ID の先頭 8 文字が含まれます。</string>
+    <string name="report_sends_key">入力したサーバーのキー、またはサーバーがキーを発行した後はスマートフォン自身のキー。レポートがあなたのものだとサーバーが分かるようにするためです。</string>
+    <string name="report_never">送信しないもの</string>
+    <string name="report_never_body">通知の本文、連絡先、位置情報、ほかのアプリに関する情報は一切送信しません。開発者には何も送信されません。</string>
+    <string name="report_continue">接続して送信</string>
     <string name="settings_section_phone">このスマートフォン</string>
     <string name="settings_notif_off">オフ · 実行中のアプリを確認できません</string>
     <string name="settings_usage_off">オフ · 最終使用時刻なし</string>

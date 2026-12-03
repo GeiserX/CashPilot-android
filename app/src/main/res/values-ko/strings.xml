@@ -219,7 +219,7 @@
     <plurals name="disclose_notif_reads">
         <item quantity="other">아래 앱 %1$d개 중 하나가 지금 진행 중 알림을 표시하고 있는지 여부만 읽습니다. 이 앱들은 그 알림으로 실행 중임을 표시합니다.</item>
     </plurals>
-    <string name="disclose_notif_never">모든 알림의 내용, 그리고 다른 앱의 모든 정보. 직접 추가한 서버가 있을 때 그 서버로만 두 가지 정보가 전송됩니다. 각 앱에 그 알림이 표시되어 있는지, 그리고 실행 중인지입니다.</string>
+    <string name="disclose_notif_never">모든 알림의 내용, 그리고 다른 앱의 모든 정보. 읽은 정보는 직접 서버를 추가하지 않는 한 이 휴대전화에만 남습니다.</string>
     <plurals name="disclose_usage_reads">
         <item quantity="other">아래 앱 %1$d개에 대해서만, 각 앱이 마지막으로 사용된 시간과 최근 24시간 동안 보내고 받은 데이터 양을 읽습니다.</item>
     </plurals>
@@ -229,7 +229,16 @@
     <string name="settings_section_server">서버</string>
     <string name="settings_no_server">서버 없음</string>
     <string name="settings_key_stored">%1$s · 이 휴대전화에만 저장됨</string>
-    <string name="settings_test_hint">지금 보고를 보내고 서버의 응답을 보여 줍니다.</string>
+    <string name="settings_test_hint">주소와 키를 저장하고, 지금 보고를 보낸 뒤 서버의 응답을 보여 줍니다. 입력만 해서는 아무것도 저장되지 않습니다.</string>
+    <string name="report_title">첫 보고 전에</string>
+    <string name="report_lead">연결하면 지금 %1$s에 보고를 보내고, 그 후 15분마다 보냅니다. 그 서버만 보고를 받습니다.</string>
+    <string name="report_sends">보고마다 보내는 정보</string>
+    <string name="report_sends_apps">여기에 설치되어 감시가 켜져 있는 각 앱에 대해: 실행 중인지, 알림이 표시되어 있는지, 24시간 동안 보내고 받은 데이터 양, 마지막으로 사용된 시간.</string>
+    <string name="report_sends_phone">휴대전화의 제조사와 모델, Android 버전과 CPU 유형, 이 앱의 버전, 그리고 ID. ID는 이 앱이 만든 임의의 ID이거나, 이 휴대전화가 앱 1.1.0 이하 버전에서 사용하던 서버의 경우 그 서버가 이미 알고 있는 이름이며, 이 이름에는 휴대전화 Android ID의 처음 8자가 들어 있습니다.</string>
+    <string name="report_sends_key">입력한 서버 키, 또는 서버가 키를 발급한 뒤에는 휴대전화 자체의 키. 서버가 이 보고가 사용자의 것임을 알 수 있도록 함께 보냅니다.</string>
+    <string name="report_never">절대 보내지 않는 정보</string>
+    <string name="report_never_body">알림 내용, 연락처, 위치, 그리고 다른 앱에 관한 모든 정보. 개발자에게는 아무것도 전송되지 않습니다.</string>
+    <string name="report_continue">연결하고 보내기</string>
     <string name="settings_section_phone">이 휴대전화</string>
     <string name="settings_notif_off">꺼짐 · 실행 중인 앱을 확인할 수 없음</string>
     <string name="settings_usage_off">꺼짐 · 마지막 사용 시간 없음</string>

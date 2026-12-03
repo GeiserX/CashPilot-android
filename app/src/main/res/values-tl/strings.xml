@@ -238,7 +238,7 @@
         <item quantity="one">Tanging kung nagpapakita ngayon ng tuloy-tuloy na notification ang alinman sa %1$d app sa ibaba. Ang notification na iyon ang paraan ng mga app na ito para ipakitang tumatakbo sila.</item>
         <item quantity="other">Tanging kung nagpapakita ngayon ng tuloy-tuloy na notification ang alinman sa %1$d app sa ibaba. Ang notification na iyon ang paraan ng mga app na ito para ipakitang tumatakbo sila.</item>
     </plurals>
-    <string name="disclose_notif_never">Ang text ng anumang notification, at anumang bagay mula sa ibang app. Dalawang bagay lang ang lumalabas, at sa sarili mong server lang kung magdadagdag ka: kung may ganoong notification ang bawat isa sa mga app na ito, at kung tumatakbo ito.</string>
+    <string name="disclose_notif_never">Ang text ng anumang notification, at anumang bagay mula sa ibang app. Nananatili sa phone na ito ang binabasa nito, maliban kung magdadagdag ka ng sarili mong server.</string>
     <plurals name="disclose_usage_reads">
         <item quantity="one">Para lang sa %1$d app sa ibaba: kung kailan huling ginamit ang bawat isa, at gaano karaming data ang ipinadala at natanggap nito sa huling 24 oras.</item>
         <item quantity="other">Para lang sa %1$d app sa ibaba: kung kailan huling ginamit ang bawat isa, at gaano karaming data ang ipinadala at natanggap nito sa huling 24 oras.</item>
@@ -249,7 +249,16 @@
     <string name="settings_section_server">Server</string>
     <string name="settings_no_server">Walang server</string>
     <string name="settings_key_stored">%1$s · sa phone na ito lang naka-store</string>
-    <string name="settings_test_hint">Nagpapadala ng report ngayon at ipinapakita ang sinabi ng server.</string>
+    <string name="settings_test_hint">Sine-save ang address at key, nagpapadala ng report ngayon at ipinapakita ang sinabi ng server. Walang nase-save kung magta-type ka lang.</string>
+    <string name="report_title">Bago ang unang report</string>
+    <string name="report_lead">Kapag kumonekta ka, magpapadala ng report sa %1$s ngayon at pagkatapos ay kada 15 minuto. Ang server na iyon lang ang tatanggap nito.</string>
+    <string name="report_sends">Ipinapadala ng bawat report</string>
+    <string name="report_sends_apps">Para sa bawat binabantayang app na naka-install at naka-on dito: kung tumatakbo ito, kung nakalabas ang notification nito, gaano karaming data ang ipinadala at natanggap nito sa 24 oras, at kung kailan ito huling ginamit.</string>
+    <string name="report_sends_phone">Ang gumawa at model ng phone, ang bersyon ng Android at uri ng CPU nito, ang bersyon ng app na ito, at isang ID: isang random na ID na ginawa ng app na ito, o, para sa server na ginamit ng phone na ito sa app 1.1.0 o mas luma, ang pangalang kilala na ng server na iyon, na naglalaman ng unang 8 character ng Android ID ng phone.</string>
+    <string name="report_sends_key">Ang server key na inilagay mo, o ang sariling key ng phone kapag nagbigay na ang server ng isa, para malaman ng server na sa iyo ang report.</string>
+    <string name="report_never">Hindi nito kailanman ipinapadala</string>
+    <string name="report_never_body">Ang text ng notification, ang mga contact mo, ang lokasyon mo, o anumang bagay tungkol sa ibang app. Walang napupunta sa developer.</string>
+    <string name="report_continue">Ikonekta at ipadala</string>
     <string name="settings_section_phone">Ang phone na ito</string>
     <string name="settings_notif_off">Naka-off · hindi makita ang mga tumatakbong app</string>
     <string name="settings_usage_off">Naka-off · walang oras ng huling paggamit</string>

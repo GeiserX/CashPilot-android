@@ -238,7 +238,7 @@
         <item quantity="one">Alleen of de %1$d app hieronder nu een doorlopende melding toont. Met die melding laat die app zien dat hij actief is.</item>
         <item quantity="other">Alleen of een van de %1$d apps hieronder nu een doorlopende melding toont. Met die melding laten die apps zien dat ze actief zijn.</item>
     </plurals>
-    <string name="disclose_notif_never">De tekst van meldingen, of wat dan ook van andere apps. Er gaan maar twee dingen naar buiten, en alleen naar je eigen server als je die toevoegt: of elk van deze apps die melding toont, en of hij actief is.</string>
+    <string name="disclose_notif_never">De tekst van meldingen, of wat dan ook van andere apps. Wat het leest blijft op deze telefoon, tenzij je je eigen server toevoegt.</string>
     <plurals name="disclose_usage_reads">
         <item quantity="one">Alleen voor de %1$d app hieronder: wanneer hij voor het laatst is gebruikt, en hoeveel data hij de afgelopen 24 uur heeft verstuurd en ontvangen.</item>
         <item quantity="other">Alleen voor de %1$d apps hieronder: wanneer elk ervan voor het laatst is gebruikt, en hoeveel data ze de afgelopen 24 uur hebben verstuurd en ontvangen.</item>
@@ -249,7 +249,16 @@
     <string name="settings_section_server">Server</string>
     <string name="settings_no_server">Geen server</string>
     <string name="settings_key_stored">%1$s · alleen op deze telefoon opgeslagen</string>
-    <string name="settings_test_hint">Stuurt nu een rapport en laat zien wat de server antwoordde.</string>
+    <string name="settings_test_hint">Slaat het adres en de sleutel op, stuurt nu een rapport en laat zien wat de server antwoordde. Alleen typen slaat niets op.</string>
+    <string name="report_title">Vóór het eerste rapport</string>
+    <string name="report_lead">Verbinden stuurt nu een rapport naar %1$s en daarna elke 15 minuten. Alleen die server krijgt het.</string>
+    <string name="report_sends">Elk rapport stuurt</string>
+    <string name="report_sends_apps">Voor elke gevolgde app die hier geïnstalleerd is en aanstaat: of hij actief is, of zijn melding zichtbaar is, hoeveel data hij in 24 uur heeft verstuurd en ontvangen, en wanneer hij voor het laatst is gebruikt.</string>
+    <string name="report_sends_phone">De fabrikant en het model van de telefoon, de Android-versie en het CPU-type, de versie van deze app en een ID: een willekeurige die deze app heeft gemaakt, of, voor de server die deze telefoon met app 1.1.0 of ouder gebruikte, de naam die die server al kent, met daarin de eerste 8 tekens van de Android-ID van de telefoon.</string>
+    <string name="report_sends_key">De serversleutel die je hebt ingevoerd, of de eigen sleutel van de telefoon zodra de server er een uitgeeft, zodat de server weet dat het rapport van jou is.</string>
+    <string name="report_never">Het stuurt nooit</string>
+    <string name="report_never_body">De tekst van meldingen, je contacten, je locatie of wat dan ook over andere apps. Niets gaat naar de ontwikkelaar.</string>
+    <string name="report_continue">Verbinden en versturen</string>
     <string name="settings_section_phone">Deze telefoon</string>
     <string name="settings_notif_off">Uit · kan actieve apps niet zien</string>
     <string name="settings_usage_off">Uit · geen laatst-gezien-tijden</string>
