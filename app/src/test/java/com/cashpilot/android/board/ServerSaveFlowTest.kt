@@ -267,6 +267,7 @@ class ServerSaveFlowTest {
         assertEquals(fake.url, saved().serverUrl)
 
         testConnection()
+        waitFor { saved().serverUrl.isEmpty() }
         settle()
         assertFalse(shown("Before the first report"))
         assertEquals(0, fake.bearers.size)
