@@ -246,6 +246,8 @@
     <string name="settings_section_about">关于</string>
     <string name="settings_about_app">CashPilot for Android %1$s</string>
     <string name="settings_about_source">源代码和许可证 (GPL-3.0)</string>
+    <string name="settings_about_privacy">隐私政策</string>
+    <string name="settings_about_privacy_body">应用读取哪些内容，又把哪些内容发送到哪里</string>
     <string name="settings_about_server">CashPilot 服务器</string>
     <string name="settings_about_server_body">此应用向其报告的自托管仪表板</string>
     <string name="settings_about_sponsor">赞助此项目</string>

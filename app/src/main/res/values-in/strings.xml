@@ -246,6 +246,8 @@
     <string name="settings_section_about">Tentang</string>
     <string name="settings_about_app">CashPilot untuk Android %1$s</string>
     <string name="settings_about_source">Kode sumber dan lisensi (GPL-3.0)</string>
+    <string name="settings_about_privacy">Kebijakan privasi</string>
+    <string name="settings_about_privacy_body">Apa yang dibaca aplikasi, dan apa yang dikirim ke mana</string>
     <string name="settings_about_server">Server CashPilot</string>
     <string name="settings_about_server_body">Dasbor self-hosted yang menerima laporan dari aplikasi ini</string>
     <string name="settings_about_sponsor">Sponsori proyek ini</string>

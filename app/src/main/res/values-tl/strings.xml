@@ -267,6 +267,8 @@
     <string name="settings_section_about">Tungkol dito</string>
     <string name="settings_about_app">CashPilot para sa Android %1$s</string>
     <string name="settings_about_source">Source code at lisensya (GPL-3.0)</string>
+    <string name="settings_about_privacy">Patakaran sa privacy</string>
+    <string name="settings_about_privacy_body">Ano ang binabasa ng app, at ano ang ipinapadala nito at saan</string>
     <string name="settings_about_server">CashPilot server</string>
     <string name="settings_about_server_body">Ang self-hosted na dashboard na pinagre-reportan ng app na ito</string>
     <string name="settings_about_sponsor">I-sponsor ang proyekto</string>

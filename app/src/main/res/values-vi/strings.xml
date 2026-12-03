@@ -246,6 +246,8 @@
     <string name="settings_section_about">Thông tin</string>
     <string name="settings_about_app">CashPilot cho Android %1$s</string>
     <string name="settings_about_source">Mã nguồn và giấy phép (GPL-3.0)</string>
+    <string name="settings_about_privacy">Chính sách quyền riêng tư</string>
+    <string name="settings_about_privacy_body">Ứng dụng đọc gì, và gửi gì đến đâu</string>
     <string name="settings_about_server">Máy chủ CashPilot</string>
     <string name="settings_about_server_body">Bảng điều khiển tự lưu trữ mà ứng dụng này gửi báo cáo đến</string>
     <string name="settings_about_sponsor">Tài trợ cho dự án</string>

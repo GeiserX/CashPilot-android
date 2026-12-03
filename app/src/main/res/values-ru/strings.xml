@@ -332,6 +332,8 @@
     <string name="settings_section_about">О приложении</string>
     <string name="settings_about_app">CashPilot для Android %1$s</string>
     <string name="settings_about_source">Исходный код и лицензия (GPL-3.0)</string>
+    <string name="settings_about_privacy">Политика конфиденциальности</string>
+    <string name="settings_about_privacy_body">Что приложение читает и что и куда отправляет</string>
     <string name="settings_about_server">Сервер CashPilot</string>
     <string name="settings_about_server_body">Панель на вашем собственном сервере, куда это приложение отправляет отчёты</string>
     <string name="settings_about_sponsor">Поддержать проект</string>
