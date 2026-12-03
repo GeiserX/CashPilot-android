@@ -17,4 +17,6 @@ La configurazione richiede tre passaggi e spiega ogni autorizzazione prima che A
 
 Privacy: nessun account, nessuna analisi, nessuna pubblicità. I dati vanno solo al server che imposti. L'app non fa nessun'altra richiesta.
 
+App supportate: i link contrassegnati con Referral includono il codice referral di CashPilot, che sostiene lo sviluppo di CashPilot. Gli altri portano allo store.
+
 CashPilot è software libero con licenza GPL-3.0-or-later.

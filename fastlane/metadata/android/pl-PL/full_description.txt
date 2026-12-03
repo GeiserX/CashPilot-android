@@ -17,4 +17,6 @@ Konfiguracja ma trzy kroki i wyjaśnia każde uprawnienie, zanim Android o nie p
 
 Prywatność: bez konta, bez analityki, bez reklam. Dane trafiają tylko na serwer, który ustawisz. Aplikacja nie wysyła żadnych innych żądań.
 
+Obsługiwane aplikacje: linki oznaczone jako Polecenie zawierają kod polecający CashPilot, który wspiera rozwój CashPilot. Pozostałe prowadzą do sklepu z aplikacjami.
+
 CashPilot to wolne oprogramowanie na licencji GPL-3.0-or-later.

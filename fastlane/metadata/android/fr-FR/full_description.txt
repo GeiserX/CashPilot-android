@@ -17,4 +17,6 @@ La configuration se fait en trois étapes et explique chaque autorisation avant 
 
 Confidentialité : pas de compte, pas de mesure d'audience, pas de publicité. Les données vont uniquement au serveur que vous définissez. L'app n'envoie aucune autre requête.
 
+Applications compatibles : les liens marqués Parrainage contiennent le code de parrainage de CashPilot, qui soutient le développement de CashPilot. Les autres mènent à la boutique d'applications.
+
 CashPilot est un logiciel libre sous licence GPL-3.0-or-later.

@@ -17,4 +17,6 @@ Die Einrichtung hat drei Schritte und erklärt jede Berechtigung, bevor Android 
 
 Datenschutz: kein Konto, keine Analyse, keine Werbung. Daten gehen nur an den Server, den du festlegst. Die App stellt keine andere Anfrage.
 
+Unterstützte Apps: Links mit „Empfehlung“ enthalten den Empfehlungscode von CashPilot, der die Entwicklung von CashPilot unterstützt. Die anderen führen zum App-Store.
+
 CashPilot ist freie Software unter der Lizenz GPL-3.0-or-later.

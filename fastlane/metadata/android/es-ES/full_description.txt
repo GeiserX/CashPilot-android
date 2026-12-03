@@ -17,4 +17,6 @@ La configuración tiene tres pasos y explica cada permiso antes de que Android l
 
 Privacidad: sin cuenta, sin analíticas, sin anuncios. Los datos van solo al servidor que configures. La app no hace ninguna otra petición.
 
+Apps compatibles: los enlaces marcados como Referido incluyen el código de referido de CashPilot, que apoya el desarrollo de CashPilot. Los demás llevan a la tienda de apps.
+
 CashPilot es software libre bajo la licencia GPL-3.0-or-later.

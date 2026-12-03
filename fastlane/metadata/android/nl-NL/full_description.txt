@@ -17,4 +17,6 @@ De installatie heeft drie stappen en legt elke toestemming uit voordat Android e
 
 Privacy: geen account, geen analytics, geen advertenties. Gegevens gaan alleen naar de server die je instelt. De app doet geen enkel ander verzoek.
 
+Ondersteunde apps: links met het label Doorverwijzing bevatten de verwijzingscode van CashPilot, die de ontwikkeling van CashPilot steunt. De andere gaan naar de appwinkel.
+
 CashPilot is vrije software onder de licentie GPL-3.0-or-later.
