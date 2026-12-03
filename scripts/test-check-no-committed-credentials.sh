@@ -68,6 +68,9 @@ printf 'app/build.gradle.kts\t        %s.set("%s")\n' "$SP" "$v" | run_case kts-
 printf 'app/build.gradle.kts\t        %s = """%s"""\n' "$SP" "$v" | run_case kts-triple-quoted 1 || fail
 printf 'app/build.gradle.kts\t        %s = "%s\\$x"\n' "$SP" "$v" | run_case kts-escaped-dollar 1 || fail
 printf 'app/build.gradle.kts\textra["RELEASE_%s"] = "%s"\n' "$AK" "$v" | run_case kts-extra-map 1 || fail
+printf 'app/build.gradle.kts\t    val keystorePass: String = "%s"\n' "$v" | run_case kts-typed-val 1 || fail
+printf 'app/build.gradle.kts\t        %s = "%s" /* signing */\n' "$SP" "$v" | run_case kts-trailing-block-comment 1 || fail
+printf 'app/build.gradle.kts\t    /* signing */ %s = "%s"\n' "$SP" "$v" | run_case kts-leading-closed-comment 1 || fail
 printf "app/build.gradle\t    %s '%s'\n" "$SP" "$v" | run_case groovy-single-quoted 1 || fail
 printf "app/build.gradle\t    %s '\$%s'\n" "$SP" "$v" | run_case groovy-single-quoted-dollar 1 || fail
 printf 'app/build.gradle\t    %s("%s")\n' "$KP" "$v" | run_case groovy-call 1 || fail
@@ -118,6 +121,10 @@ run_case this-repo 0 app/build.gradle.kts build.gradle.kts settings.gradle.kts \
   printf 'gradle.properties\t%s =\n' "$SP"
   printf 'gradle.properties\t%s :\n' "$KP"
   printf 'gradle.properties\tsystemProp.https.proxyPassword=\n'
+  printf 'app/build.gradle.kts\t    val keystorePass: String = System.getenv("X") ?: ""\n'
+  printf 'app/build.gradle.kts\t    val releaseToken = "Bearer " /* prefix */ + System.getenv("RELEASE_TOKEN")\n'
+  printf 'app/build.gradle.kts\t/* %s = "an example in an open comment\n' "$SP"
+  printf 'app/build.gradle.kts\t * %s = "an example inside a block comment"\n' "$SP"
 } | run_case not-literals 0 || fail
 
 if [ "$failures" -ne 0 ]; then

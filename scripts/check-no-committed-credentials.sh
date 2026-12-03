@@ -113,19 +113,21 @@ KEY='[A-Za-z0-9_.-]*(password|passwd|pwd|passphrase|storepass|keypass|secret|tok
 # properties file has no variables, so every value there is a literal. An
 # empty value is no credential.
 PROP_LITERAL="^[[:space:]]*${KEY}[[:space:]]*([=:][[:space:]]*[^[:space:]]|[[:space:]][^=:[:space:]])"
-# Kotlin and Groovy: key = "x", key: "x", key("x"), key.set("x"), key 'x',
-# extra["key"] = "x". The value must be one whole literal that ends the
+# Kotlin and Groovy: key = "x", key: String = "x", key: "x", key("x"),
+# key.set("x"), key 'x', extra["key"] = "x". A /* comment */ may follow. The value must be one whole literal that ends the
 # expression: a triple-quoted, double-quoted or slashy string with no $ in it
 # (a $ makes it a template), or any single-quoted string (Groovy never
 # interpolates those). A literal followed by + is part of a computed value,
 # and an empty string is no credential.
-GRADLE_KEYSEP='(["'"'"']\])?[[:space:]]*(=|:|\(|\.set\(|[[:space:]])[[:space:]]*'
+GRADLE_KEYSEP='(["'"'"']\])?[[:space:]]*(:[[:space:]]*[A-Za-z_][A-Za-z0-9_.<>?]*[[:space:]]*)?(=|:|\(|\.set\(|[[:space:]])[[:space:]]*'
 GRADLE_VALUE='("""([^"$\\]|\\.)+"""|"([^"$\\]|\\.)+"|'"'"'([^'"'"'\\]|\\.)+'"'"'|/[^/*$][^/$]*/)'
-GRADLE_END='[[:space:]]*([])},;]|//|$)'
+GRADLE_END='[[:space:]]*(/\*([^*]|\*+[^*/])*\*+/[[:space:]]*)*([])},;]|//|$)'
 GRADLE_LITERAL="${KEY}${GRADLE_KEYSEP}${GRADLE_VALUE}${GRADLE_END}"
-# A commented-out line is an example, not a setting. The first pass still reads
-# comments with its own rules.
-COMMENT='^[[:space:]]*(//|/?\*|#|!)'
+# A commented-out line is an example, not a setting: one that starts with //,
+# #, ! or * (inside a block comment), or opens a /* comment it does not close.
+# A line that closes its comment and goes on is code. The first pass still
+# reads comments with its own rules.
+COMMENT='^[[:space:]]*(//|#|!|\*|/\*([^*]|\*+[^*/])*\**$)'
 scan_tracked prop_hits "" "$COMMENT" "$PROP_LITERAL" -- '*.properties'
 scan_tracked gradle_hits "" "$COMMENT" "$GRADLE_LITERAL" -- '*.gradle' '*.gradle.kts'
 build_hits="$prop_hits$gradle_hits"
