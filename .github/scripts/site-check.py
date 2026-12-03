@@ -64,7 +64,7 @@ import sys
 import tomllib
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urlsplit
 
 SWALLOW = {"title", "textarea", "xmp", "plaintext", "noembed", "noframes"}
 # HTML ignores the slash in <x/> except on these and in SVG/MathML: <textarea/> opens a textarea.
@@ -212,7 +212,7 @@ class Page(HTMLParser):
 def url_path(url: str) -> str:
     """The path of a URL, or "" when there is none or the URL cannot be parsed."""
     try:
-        return urlparse(url.strip()).path
+        return urlsplit(url.strip()).path
     except ValueError:
         return ""
 
@@ -303,11 +303,11 @@ def main(site_dir: str, config_path: str) -> int:
     from_canonical = not cfg.get("site_url")
     site_url = str(cfg.get("site_url") or parse(index).canonical or "")
     try:
-        origin = urlparse(site_url)
+        origin = urlsplit(site_url)
         origin_port = origin.port
     except ValueError:
         errors.add(f"site_url {site_url!r} is not a valid URL")
-        origin, origin_port, site_url = urlparse(""), None, ""
+        origin, origin_port, site_url = urlsplit(""), None, ""
     if site_url and (origin.scheme not in ("http", "https") or not origin.hostname):
         errors.add(f"site_url {site_url!r} is not an absolute http(s) URL")
     host = (origin.hostname or "").lower()
@@ -325,7 +325,9 @@ def main(site_dir: str, config_path: str) -> int:
         "BAD" for a URL that cannot be parsed, else the file the URL lands on."""
         url = url.strip()
         try:
-            u = urlparse(url)
+            # Keep a semicolon in the last path component. It can name a
+            # different file on the host, even when the shorter path exists.
+            u = urlsplit(url)
             port = u.port
         except ValueError:
             return "BAD"
@@ -400,7 +402,7 @@ def main(site_dir: str, config_path: str) -> int:
                     errors.add(f"{rel}: {url} links a Markdown source, not a page URL (raw HTML link?)")
                 # A text directive (#id:~:text=...) is not part of the id; #top needs no id. A
                 # redirect stub's ids are not checked: the browser lands on the stub's target.
-                frag = unquote(urlparse(url.strip()).fragment).split(":~:", 1)[0]
+                frag = unquote(urlsplit(url.strip()).fragment).split(":~:", 1)[0]
                 if tag in ("a", "area") and frag and frag.lower() != "top" and t.suffix == ".html" \
                         and not parse(t).stub and frag not in parse(t).ids:
                     errors.add(f"{rel}: {url} -> no id {frag!r} on {t.relative_to(site)}")

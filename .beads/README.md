@@ -57,12 +57,10 @@ Issues in Beads are:
 
 ## Get Started with Beads
 
-Try Beads in your own projects:
+Install Beads from the [published releases](https://github.com/gastownhall/beads/releases).
+Then initialize it in your own repository.
 
 ```bash
-# Install Beads
-curl -sSL https://raw.githubusercontent.com/steveyegge/beads/main/scripts/install.sh | bash
-
 # Initialize in your repo
 bd init
 
@@ -72,7 +70,7 @@ bd create "Try out Beads"
 
 ## Learn More
 
-- **Documentation**: [github.com/steveyegge/beads/docs](https://github.com/steveyegge/beads/tree/main/docs)
+- **Documentation**: [Beads documentation](https://github.com/gastownhall/beads/tree/main/docs)
 - **Quick Start Guide**: Run `bd quickstart`
 - **Examples**: [github.com/steveyegge/beads/examples](https://github.com/steveyegge/beads/tree/main/examples)
 
