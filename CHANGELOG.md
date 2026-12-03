@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **The store screenshots meet Google Play's rules.** They are now 1080x1920 with no transparency, so Play accepts them, and a test fails on any screenshot Play would refuse.
+- **The store listing says which links carry CashPilot's referral code.** Links marked Referral on the Supported apps screen include it, and the listing now says so in all 20 languages.
 - **An app the phone can't see keeps its figure.** Without notification or usage access an app reads "Can't see it", and its figure was hidden too. The figure comes from the provider account through your server, so it now shows.
 
 ## [1.1.0] - 2026-11-27
