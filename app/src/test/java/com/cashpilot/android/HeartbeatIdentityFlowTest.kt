@@ -115,4 +115,30 @@ class HeartbeatIdentityFlowTest {
             start(Settings())
         }
     }
+
+    @Test
+    fun `a failed identity write marks the last report as failed`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val server = Fake("fleet", """{"status":"ok","worker_id":4}""")
+        val saved = Heartbeat.identityWriter
+        try {
+            SettingsStore.update(app) { Settings(serverUrl = server.url, apiKey = "fleet") }
+            Heartbeat.matchServer(app, server.url)
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            assertFalse(Heartbeat.lastHeartbeatFailed.value)
+
+            Heartbeat.identityWriter = { throw java.io.IOException("disk full") }
+            assertEquals(Heartbeat.Outcome.SAVE_FAILED, Heartbeat.sendOnce(app))
+            assertTrue(Heartbeat.lastHeartbeatFailed.value)
+            // A new process shows it too.
+            Heartbeat.restore(app)
+            assertTrue(Heartbeat.lastHeartbeatFailed.value)
+            assertEquals(1, server.bodies.size)
+        } finally {
+            Heartbeat.identityWriter = saved
+            server.stop()
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
+        }
+    }
 }
