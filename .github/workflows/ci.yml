@@ -9,6 +9,7 @@ on:
       - '*.gradle*'
       - 'gradle.properties'
       - '.github/workflows/ci.yml'
+      - 'fastlane/metadata/android/*/images/phoneScreenshots/**'
   # Every PR runs this workflow, so "test" can be a required check. The
   # filter step below decides whether the Gradle steps run; on a PR that
   # touches none of these paths they are skipped and the check passes fast.
@@ -45,6 +46,7 @@ jobs:
               - '*.gradle*'
               - 'gradle.properties'
               - '.github/workflows/ci.yml'
+              - 'fastlane/metadata/android/*/images/phoneScreenshots/**'
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
