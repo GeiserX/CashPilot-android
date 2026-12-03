@@ -104,38 +104,47 @@ Work through these in order, and stop at the first that settles it:
 1. **Read the exact message.** Start Create app again with
    `com.cashpilot.android` and save a screenshot of the error.
 2. **Check our own consoles.** In every Play Console and Android Developer
-   Console account we control, open Android developer verification >
-   Package names, and All apps with deleted apps shown. The name may already be
-   ours in another account. If it is, an app transfer moves it
-   (https://support.google.com/googleplay/android-developer/answer/6230247).
-3. **Ask the registration status API.** With a Google Cloud API key that has
-   the Android Developer ID Status API turned on:
-
-   ```
-   curl -H "X-Goog-Api-Key: $KEY" "https://androiddeveloperidstatus.googleapis.com/v1/packages/com.cashpilot.android/packageRegistrationStatus:check?certificateFingerprint=6ecaaf97d35ea59e18a70cb88d8928bd9d3e6dd27f78ee0d859439b06bf058da"
-   ```
-
-   `REGISTERED` means it is ours already. `REGISTERED_WITH_ANOTHER_CERTIFICATE_FINGERPRINT`
-   means another verified developer holds it. `NOT_REGISTERED` means the block
-   is a Play app record in another account; that account may not be verified, so
-   the API cannot see it.
-   (https://developer.android.com/developer-verification/guides/check-registration-status)
-4. **Prove the release key**, when the message asks for it. In Android developer
+   Console account we control, look under All apps (deleted apps too) and under
+   Android developer verification > Package names. If one of our accounts holds
+   the app, an app transfer moves it
+   (https://support.google.com/googleplay/android-developer/answer/6230247). A
+   deleted app must be restored first, within its seven-day window. Deleting an
+   app frees the name for anyone only when it never had an install, so deletion
+   is no way to move it
+   (https://support.google.com/googleplay/android-developer/answer/16483176).
+3. **Prove the release key**, when the message asks for it. In Android developer
    verification, add the release certificate (SHA-256 above) and copy the
-   snippet Google shows into `app/src/main/assets/adi-registration.properties`.
-   Release a version with it, so the F-Droid build carries it too, then upload
-   that release APK in Play Console. Google gives the name to the key with the
-   most known installs, or to the first to register when no key has 50
+   snippet Google shows into `assets/adi-registration.properties` of a small
+   throwaway project with the same package name. Sign that APK with the release
+   key and upload it where Google asks. The snippet belongs to our account, so
+   it stays out of this repository and out of every release. Google decides
+   between keys by known installs: a key with over half of them has priority;
+   without one, every key with at least 50 qualifies; when no key has 50, the
+   first to register wins. A key that does not qualify can still ask, with the
+   proof and a reason
    (https://support.google.com/googleplay/android-developer/answer/16761053).
-5. **Open a package registration case**, when another account holds the name:
+4. **Open a package registration case**, when another account holds the name:
    https://support.google.com/android-developer-console/contact/package_registration_issue
-   Ask whether the holding account is active, and for a transfer or a request
-   to register. Cite what proves we are the app's author: this repository, every
-   signed GitHub release since 2026-04-04 with the certificate above, and the
-   F-Droid merge request with its reproducible build. Google may answer that it
-   cannot move the name; we then decide again.
+   Attach the screenshot and ask which recovery route applies. Cite what proves
+   we are the app's author: this repository, every signed GitHub release since
+   2026-04-04 with the certificate above, and the F-Droid merge request with its
+   reproducible build. Offer to upload a proof APK signed with that key. Google
+   may answer that it cannot move the name; we then decide again.
 
-The same registration covers the installs outside Play, so step 4 or 5 also
+A cross-check, not a verdict: the Android Developer ID Status API says whether a
+certificate is registered for the name in developer verification. It cannot see
+a Play app record in another account.
+
+```
+curl -H "X-Goog-Api-Key: $KEY" "https://androiddeveloperidstatus.googleapis.com/v1/packages/com.cashpilot.android/packageRegistrationStatus:check?certificateFingerprint=6ecaaf97d35ea59e18a70cb88d8928bd9d3e6dd27f78ee0d859439b06bf058da"
+```
+
+`REGISTERED` means our certificate is registered for it,
+`REGISTERED_WITH_ANOTHER_CERTIFICATE_FINGERPRINT` that another one is, and
+`NOT_REGISTERED` settles nothing about Play
+(https://developer.android.com/developer-verification/guides/check-registration-status).
+
+The same registration covers the installs outside Play, so step 3 or 4 also
 settles [Android developer verification](#android-developer-verification).
 
 The app goes in the existing personal developer account. That account is newer
@@ -162,14 +171,26 @@ key Google holds:
   Every channel keeps one signature. Google then holds a copy of the key that
   also signs the F-Droid build.
 
-A new app gets a key Google generates unless we choose otherwise. The key can
-still change until the first open-testing or production release; after that it
-can only be rotated for new installs. Choose before uploading the first AAB:
-`release.yml` signs the AAB with the release key, so uploading it makes that key
-the upload key, and moving it to the app signing key later needs an upload-key
-reset. The key also changes the Android ID the app sees, so a Play install shows
-up on the server as a different phone from a GitHub install. Keep any keystore
-out of this repository.
+A new app gets a key Google generates unless we choose otherwise. Play builds
+the installed APKs from our AAB and signs them with the app signing key, so that
+key decides whether a Play install can update an F-Droid or GitHub install, and
+the other way round. It can still change until the first open-testing or
+production release. A later key upgrade can affect updates as well as new
+installs, depending on the Android version
+(https://support.google.com/googleplay/android-developer/answer/9842756).
+
+To keep one signature on every channel:
+
+1. Before the first upload, give Google our release key with PEPK as the app
+   signing key.
+2. Sign the uploads with a separate upload key. `release.yml` signs the AAB with
+   the release key today, so the first Play upload needs its own signing step.
+3. Before a rollout, compare the certificate of an APK Play delivers with the
+   GitHub one.
+
+The signing key also scopes the Android ID the app reads, so a Play install
+signed with another key shows up on the server as a different phone. Keep any
+keystore out of this repository.
 
 ### Policy points
 
@@ -179,6 +200,12 @@ out of this repository.
   https://support.google.com/googleplay/android-developer/answer/9888379
 - **Two of the ten watched apps are not on Play** (Traffmonetizer and
   ByteBenefit). A reviewer may ask about links to apps outside Play.
+- **Plain HTTP and the Android ID.** The app allows `http://` to LAN and
+  Tailscale addresses, and the report pairs the watched apps' state with the
+  first 8 characters of the Android ID. Play's User Data policy asks for modern
+  encryption for sensitive data and limits linking a persistent identifier to
+  it. Settle both before submitting: HTTPS for pairing and reports, and an ID
+  the user can reset, keeping each phone's place on the server.
 - **No battery-optimisation exemption and no foreground service.** Play
   restricts both for this kind of app. `BackgroundPolicyTest` fails if either
   comes back.
@@ -203,8 +230,12 @@ minutes, when the app opens and when the server details change.
 - Android passes the app every notification, and usage and network records for
   every app. The app keeps only the watched apps' records, drops the rest in
   memory, and never stores or sends them.
-- Data deletion: the app has no account. Uninstalling it deletes everything it
-  stores. What reached the user's server is deleted on that server.
+- Data deletion: the app has no account, so there is no account to delete.
+  Uninstalling it deletes everything it stores. To remove a phone from the
+  server, disconnect or uninstall the app first, then remove the worker on the
+  server; a phone still reporting adds itself again. What the server keeps, and
+  for how long, is up to whoever runs it. We receive nothing, so we have no
+  data to delete.
 
 The privacy policy is https://geiserx.github.io/CashPilot-android/privacy/
 (source `docs/privacy.md`), also linked from Settings in the app. Change it and
@@ -214,10 +245,10 @@ this table together.
 
 | Form | Answer |
 |---|---|
-| App access | All of the app works without a login. The reviewer can use the demo with sample data: "Show a demo with sample data" on the home screen when none of the watched apps is installed, or Settings > Demo mode. A real report needs a self-hosted CashPilot server. |
-| Ads | No ad SDK and no ads. The install buttons open each provider's sign-up page with our referral code. The F-Droid `NonFreeAdd` says so; the store text in `fastlane/metadata` does not yet. |
+| App access | Nothing needs a login. A reviewer reaches the demo with sample data through Get started > Continue without them > Use without a server > Show a demo with sample data, or later through Settings > About > Demo mode. The demo cannot open or install apps and does not pair with a server. To review pairing and reports, the reviewer needs a CashPilot server; give Google a test server address and key in the review notes. |
+| Ads | The app has no ad SDK and shows no ad placements. Each install button opens the provider's sign-up page with our referral code, and the list labels those links **Referral**. Say so in the full store description before submitting (the text in `fastlane/metadata` does not yet), and answer the Ads question with that in mind. |
 | Advertising ID | No. The app does not declare `AD_ID` and has no ads or analytics SDK. |
-| Financial features | None. The app shows earnings the user's server reports; it moves no money. |
+| Financial features | None. The app shows figures the user's own server reports. It grants no rewards, holds no wallet and makes no transactions. |
 | Target audience | 18 and over. `docs/privacy.md` says the app is not meant for children. |
 | Content rating | No violence, sexual content, gambling, user-generated content or location sharing. |
 
