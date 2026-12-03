@@ -59,6 +59,11 @@ jobs:
       - name: No credentials in tracked files
         run: ./scripts/check-no-committed-credentials.sh
 
+      # The check above must go red on a signing password in a build or
+      # properties file. These fixtures prove it still does.
+      - name: The credential check catches what it should
+        run: ./scripts/test-check-no-committed-credentials.sh
+
       # Every English string exists in all 19 translations with the same
       # placeholders and plural "other" form. scripts/i18n_check.py is the
       # shared CashPilot check, copied unchanged from the CashPilot repo.
