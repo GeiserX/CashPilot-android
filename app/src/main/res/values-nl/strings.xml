@@ -267,6 +267,8 @@
     <string name="settings_section_about">Over</string>
     <string name="settings_about_app">CashPilot voor Android %1$s</string>
     <string name="settings_about_source">Broncode en licentie (GPL-3.0)</string>
+    <string name="settings_about_privacy">Privacybeleid</string>
+    <string name="settings_about_privacy_body">Wat de app leest, en wat hij waarheen stuurt</string>
     <string name="settings_about_server">CashPilot-server</string>
     <string name="settings_about_server_body">Het zelfgehoste dashboard waaraan deze app rapporteert</string>
     <string name="settings_about_sponsor">Sponsor het project</string>

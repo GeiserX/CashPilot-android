@@ -290,6 +290,8 @@
     <string name="settings_section_about">Hakkında</string>
     <string name="settings_about_app">Android için CashPilot %1$s</string>
     <string name="settings_about_source">Kaynak kodu ve lisans (GPL-3.0)</string>
+    <string name="settings_about_privacy">Gizlilik politikası</string>
+    <string name="settings_about_privacy_body">Uygulama neyi okur, neyi nereye gönderir</string>
     <string name="settings_about_server">CashPilot sunucusu</string>
     <string name="settings_about_server_body">Bu uygulamanın rapor gönderdiği, kendi barındırdığınız pano</string>
     <string name="settings_about_sponsor">Projeye sponsor olun</string>

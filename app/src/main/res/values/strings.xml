@@ -351,6 +351,8 @@
     <!-- %1$s is the version, such as "1.0.3" -->
     <string name="settings_about_app">CashPilot for Android %1$s</string>
     <string name="settings_about_source">Source code and licence (GPL-3.0)</string>
+    <string name="settings_about_privacy">Privacy policy</string>
+    <string name="settings_about_privacy_body">What the app reads, and what it sends where</string>
     <string name="settings_about_server">CashPilot server</string>
     <string name="settings_about_server_body">The self-hosted dashboard this app reports to</string>
     <string name="settings_about_sponsor">Sponsor the project</string>

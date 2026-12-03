@@ -42,6 +42,8 @@ data class SettingsActions(
 data class ServerForm(val url: String, val key: String, val savedKey: String, val result: PairResult)
 
 const val SOURCE_URL = "https://github.com/GeiserX/CashPilot-android"
+/** docs/privacy.md on the project site. */
+const val PRIVACY_URL = "https://geiserx.github.io/CashPilot-android/privacy/"
 const val SERVER_PROJECT_URL = "https://github.com/GeiserX/CashPilot"
 const val SPONSOR_URL = "https://github.com/sponsors/GeiserX"
 
@@ -165,6 +167,8 @@ fun SettingsScreen(
             SectionLabel(stringResource(R.string.settings_section_about))
             Panel(pad = PaddingValues(0.dp)) {
                 SettingRow(stringResource(R.string.settings_about_app, version), stringResource(R.string.settings_about_source), onClick = { settings.openUrl(SOURCE_URL) })
+                Divider()
+                SettingRow(stringResource(R.string.settings_about_privacy), stringResource(R.string.settings_about_privacy_body), onClick = { settings.openUrl(PRIVACY_URL) })
                 Divider()
                 SettingRow(stringResource(R.string.settings_about_server), stringResource(R.string.settings_about_server_body), onClick = { settings.openUrl(SERVER_PROJECT_URL) })
                 Divider()

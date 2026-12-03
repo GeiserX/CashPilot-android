@@ -177,6 +177,12 @@ tasks.withType<Test> {
         .withPropertyName("roborazziGoldens")
         .withPathSensitivity(PathSensitivity.RELATIVE)
 
+    // SettingsLinksTest reads the site config and the privacy page, so a change
+    // to either must rerun the tests.
+    inputs.files(rootProject.file("zensical.toml"), rootProject.file("docs/privacy.md"))
+        .withPropertyName("privacyPage")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+
     // CATALOG_DRIFT=1 turns on KnownAppsTest's catalog check, which reads the web
     // catalog over the network. Gradle does not see an environment variable, so
     // an earlier run without it would leave the task UP-TO-DATE and the check
