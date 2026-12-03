@@ -144,8 +144,11 @@ curl -H "X-Goog-Api-Key: $KEY" "https://androiddeveloperidstatus.googleapis.com/
 `NOT_REGISTERED` settles nothing about Play
 (https://developer.android.com/developer-verification/guides/check-registration-status).
 
-The same registration covers the installs outside Play, so step 3 or 4 also
-settles [Android developer verification](#android-developer-verification).
+The installs outside Play need the same registration. Count
+[Android developer verification](#android-developer-verification) as settled
+only when Package names shows `com.cashpilot.android` registered to our account
+with the release certificate, or the status API answers `REGISTERED`. A
+rejected request or a "cannot move" answer registers nothing.
 
 The app goes in the existing personal developer account. That account is newer
 than November 2023, so each new app must pass a closed test first. At least 12
