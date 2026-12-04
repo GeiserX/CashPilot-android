@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The phone can pin your server.** Settings and setup have an optional **Server key** field: the server's `CASHPILOT_UI_KEY`. With it, and the `https://` address of the server's fleet port, each report goes over TLS 1.3 and only to a server whose certificate is signed by that key. No certificate authority is needed, and nothing is sent to a server holding another key. Android 8 and 9 get TLS 1.3 through the bundled Conscrypt. Needs CashPilot 3.5.0 or later on the server.
+
 - **Each app's figure is on its home row.** The 30-day figure your server reports now sits at the end of each app's row, so you no longer open every app to see it. A provider your server has sent no figure for shows "—", not $0, and a whole-account figure keeps its star.
 
 - **The app says what a report sends before the first one goes.** Before the first report to a server that gets no reports yet (a new address, or one saved with no key), the app shows the address, what each report holds and what it never holds. Nothing is saved or sent until you tap Connect and send. A server that version 1.1.0 already saved with a key keeps getting reports after the update, with no new disclosure.

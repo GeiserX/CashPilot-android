@@ -163,6 +163,8 @@
     <string name="pair_not_cashpilot_body">Autre chose répond à cette adresse, comme une page de connexion ou une autre application. Utilisez l\'adresse à laquelle vous ouvrez le tableau de bord CashPilot.</string>
     <string name="pair_save_failed_title">Impossible d\'enregistrer les informations</string>
     <string name="pair_save_failed_body">Android n\'a pas enregistré l\'adresse et la clé, donc rien n\'a été envoyé. Réessayez.</string>
+    <string name="pair_pin_refused_title">%1$s n\'est pas le serveur de cette clé</string>
+    <string name="pair_pin_refused_body">Rien n\'a été envoyé. Vérifiez la clé du serveur, et que l\'adresse est celle de CASHPILOT_UI_FLEET_URL.</string>
     <plurals name="home_tasks_heading">
         <item quantity="one">%1$d point demande votre attention</item>
         <item quantity="many">%1$d points demandent votre attention</item>
@@ -241,6 +243,10 @@
     <string name="server_address_cleartext">http:// non chiffré sur votre propre réseau : la clé et la liste des applications y circulent en clair.</string>
     <string name="api_key">Clé d\'API</string>
     <string name="api_key_where">Sur votre serveur : Parc → Afficher la clé d\'API. Enregistrée uniquement sur ce téléphone.</string>
+    <string name="ui_key">Clé du serveur (facultative)</string>
+    <string name="ui_key_where">Sur votre serveur : Parc, la ligne CASHPILOT_UI_KEY. Avec elle, ce téléphone envoie ses rapports uniquement à ce serveur, en TLS 1.3.</string>
+    <string name="ui_key_invalid">Collez les 64 caractères qui suivent CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">Avec une clé du serveur, utilisez l\'adresse https:// de la ligne CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">Utilisez https://. Le http:// non chiffré ne fonctionne que pour une adresse de votre propre réseau, comme 192.168.x.x ou un nom en .local ou Tailscale.</string>
     <string name="server_title">Connectez votre serveur</string>
     <string name="server_lead">Facultatif. Sans serveur, vous voyez toujours quelles applications sont en marche et lesquelles se sont arrêtées. Un serveur ajoute les montants qu\'affichent les comptes de ses fournisseurs et ajoute ce téléphone à votre parc.</string>

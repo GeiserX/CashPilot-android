@@ -33,13 +33,14 @@ import com.cashpilot.android.ui.theme.LocalPalette
 data class SettingsActions(
     val onUrl: (String) -> Unit = {},
     val onKey: (String) -> Unit = {},
+    val onUiKey: (String) -> Unit = {},
     val testConnection: () -> Unit = {},
     val openUrl: (String) -> Unit = {},
     val openLanguage: () -> Unit = {},
 )
 
 /** The server fields as typed, and what the last test said. */
-data class ServerForm(val url: String, val key: String, val savedKey: String, val result: PairResult)
+data class ServerForm(val url: String, val key: String, val savedKey: String, val result: PairResult, val uiKey: String = "")
 
 const val SOURCE_URL = "https://github.com/GeiserX/CashPilot-android"
 /** docs/privacy.md on the project site. */
@@ -100,6 +101,8 @@ fun SettingsScreen(
                     ServerFields(
                         form.url, form.key, settings.onUrl, settings.onKey,
                         showAddressHint = form.result != PairResult.URL_REFUSED,
+                        uiKey = form.uiKey,
+                        onUiKey = settings.onUiKey,
                     )
                     Gap(12)
                     Secondary(

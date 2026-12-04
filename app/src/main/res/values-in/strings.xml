@@ -139,6 +139,8 @@
     <string name="pair_not_cashpilot_body">Ada hal lain yang menjawab di alamat ini, misalnya halaman login atau aplikasi lain. Gunakan alamat yang Anda pakai untuk membuka dasbor CashPilot.</string>
     <string name="pair_save_failed_title">Tidak dapat menyimpan detail</string>
     <string name="pair_save_failed_body">Android tidak menyimpan alamat dan kunci, jadi tidak ada yang dikirim. Coba lagi.</string>
+    <string name="pair_pin_refused_title">%1$s bukan server dengan kunci ini</string>
+    <string name="pair_pin_refused_body">Tidak ada yang dikirim. Periksa kunci server, dan pastikan alamatnya sama dengan CASHPILOT_UI_FLEET_URL.</string>
     <plurals name="home_tasks_heading">
         <item quantity="other">%1$d hal perlu perhatian Anda</item>
     </plurals>
@@ -205,6 +207,10 @@
     <string name="server_address_cleartext">http:// biasa di jaringan Anda sendiri: kunci dan daftar aplikasi dikirim tanpa enkripsi di jaringan itu.</string>
     <string name="api_key">Kunci API</string>
     <string name="api_key_where">Di server Anda: Armada → Tampilkan kunci API. Hanya disimpan di ponsel ini.</string>
+    <string name="ui_key">Kunci server (opsional)</string>
+    <string name="ui_key_where">Di server Anda: Armada, baris CASHPILOT_UI_KEY. Dengan kunci ini, ponsel ini mengirim laporan hanya ke server itu, lewat TLS 1.3.</string>
+    <string name="ui_key_invalid">Tempel 64 karakter setelah CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">Dengan kunci server, gunakan alamat https:// dari baris CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">Gunakan https://. http:// biasa hanya berfungsi untuk alamat di jaringan Anda sendiri, seperti 192.168.x.x atau nama .local atau Tailscale.</string>
     <string name="server_title">Hubungkan server Anda</string>
     <string name="server_lead">Opsional. Tanpa server, Anda tetap melihat aplikasi mana yang berjalan dan mana yang berhenti. Server menambahkan angka yang ditunjukkan akun di penyedianya, dan mencantumkan ponsel ini di armada Anda.</string>

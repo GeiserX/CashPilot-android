@@ -8,6 +8,7 @@ import com.cashpilot.android.service.Heartbeat
 import com.cashpilot.android.ui.AppDisplayInfo
 import com.cashpilot.android.ui.AppState
 import com.cashpilot.android.ui.EarningsPresentation
+import com.cashpilot.android.util.FleetPin
 import com.cashpilot.android.util.FormatUtils
 import com.cashpilot.android.util.ServerUrlPolicy
 import java.net.URI
@@ -448,7 +449,7 @@ fun Board.serverSetting(s: Strings): Line = when (server) {
 // Pairing: what a connection test says.
 // ---------------------------------------------------------------------------
 
-enum class PairResult { NONE, TESTING, OK, KEY_REFUSED, UNREACHABLE, URL_REFUSED, REJECTED, NOT_CASHPILOT, SAVE_FAILED }
+enum class PairResult { NONE, TESTING, OK, KEY_REFUSED, UNREACHABLE, URL_REFUSED, REJECTED, NOT_CASHPILOT, SAVE_FAILED, PIN_REFUSED }
 
 fun pairResultOf(outcome: Heartbeat.Outcome): PairResult = when (outcome) {
     Heartbeat.Outcome.SENT -> PairResult.OK
@@ -459,9 +460,26 @@ fun pairResultOf(outcome: Heartbeat.Outcome): PairResult = when (outcome) {
     Heartbeat.Outcome.NOT_CASHPILOT -> PairResult.NOT_CASHPILOT
     Heartbeat.Outcome.NOT_CONFIGURED -> PairResult.NONE
     Heartbeat.Outcome.SAVE_FAILED -> PairResult.SAVE_FAILED
+    Heartbeat.Outcome.PIN_REFUSED -> PairResult.PIN_REFUSED
 }
 
 data class PairMessage(val tone: Tone, val title: String, val body: String)
+
+/** What is wrong with a typed server key, or null when it is empty or usable. */
+enum class UiKeyIssue { INVALID, NEEDS_HTTPS }
+
+/**
+ * The server key field's state. Empty is fine: the key is optional. A key that
+ * is not 64 hex characters is [UiKeyIssue.INVALID]. A valid key with an address
+ * that is not https:// is [UiKeyIssue.NEEDS_HTTPS], because the pin is checked
+ * only in a TLS handshake.
+ */
+fun uiKeyIssue(url: String, uiKey: String): UiKeyIssue? = when {
+    uiKey.isBlank() -> null
+    FleetPin.parseEndpointId(uiKey) == null -> UiKeyIssue.INVALID
+    url.isNotBlank() && !url.trim().startsWith("https://", ignoreCase = true) -> UiKeyIssue.NEEDS_HTTPS
+    else -> null
+}
 
 fun pairMessage(s: Strings, result: PairResult, host: String, deviceName: String): PairMessage? = when (result) {
     PairResult.NONE -> null
@@ -473,4 +491,5 @@ fun pairMessage(s: Strings, result: PairResult, host: String, deviceName: String
     PairResult.REJECTED -> PairMessage(Tone.BAD, s.get(R.string.pair_rejected_title), s.get(R.string.pair_rejected_body))
     PairResult.NOT_CASHPILOT -> PairMessage(Tone.BAD, s.get(R.string.pair_not_cashpilot_title, host), s.get(R.string.pair_not_cashpilot_body))
     PairResult.SAVE_FAILED -> PairMessage(Tone.BAD, s.get(R.string.pair_save_failed_title), s.get(R.string.pair_save_failed_body))
+    PairResult.PIN_REFUSED -> PairMessage(Tone.BAD, s.get(R.string.pair_pin_refused_title, host), s.get(R.string.pair_pin_refused_body))
 }

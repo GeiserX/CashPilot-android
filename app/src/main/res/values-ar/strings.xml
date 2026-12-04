@@ -199,6 +199,8 @@
     <string name="pair_not_cashpilot_body">يستجيب شيء آخر على هذا العنوان، مثل صفحة تسجيل دخول أو تطبيق آخر. استخدم العنوان الذي تفتح به لوحة التحكم في CashPilot.</string>
     <string name="pair_save_failed_title">تعذّر حفظ التفاصيل</string>
     <string name="pair_save_failed_body">لم يحفظ Android العنوان والمفتاح، لذا لم يُرسَل أي شيء. حاول مرة أخرى.</string>
+    <string name="pair_pin_refused_title">%1$s ليس الخادم صاحب هذا المفتاح</string>
+    <string name="pair_pin_refused_body">لم يُرسَل شيء. تحقّق من مفتاح الخادم، ومن أن العنوان هو الموجود في CASHPILOT_UI_FLEET_URL.</string>
     <plurals name="home_tasks_heading">
         <item quantity="zero">%1$d أمر يحتاج إليك</item>
         <item quantity="one">%1$d أمر يحتاج إليك</item>
@@ -295,6 +297,10 @@
     <string name="server_address_cleartext">http:// عادي على شبكتك الخاصة: ينتقل المفتاح وقائمة التطبيقات عليها دون تشفير.</string>
     <string name="api_key">مفتاح API</string>
     <string name="api_key_where">على خادمك: الأسطول ← إظهار مفتاح API. يُحفظ على هذا الهاتف فقط.</string>
+    <string name="ui_key">مفتاح الخادم (اختياري)</string>
+    <string name="ui_key_where">على خادمك: الأسطول، سطر CASHPILOT_UI_KEY. معه يرسل هذا الهاتف التقارير إلى ذلك الخادم فقط، عبر TLS 1.3.</string>
+    <string name="ui_key_invalid">الصق الأحرف الـ 64 التي تلي CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">مع مفتاح الخادم، استخدم عنوان https:// من سطر CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">استخدم https://. لا يعمل http:// العادي إلا مع عنوان على شبكتك الخاصة، مثل 192.168.x.x أو اسم .local أو Tailscale.</string>
     <string name="server_title">اربط خادمك</string>
     <string name="server_lead">اختياري. من دون خادم سترى أيضًا التطبيقات التي تعمل والتي توقفت. يضيف الخادم الأرقام التي تعرضها حسابات المزوّدين، ويُدرج هذا الهاتف في أسطولك.</string>

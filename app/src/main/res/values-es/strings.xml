@@ -163,6 +163,8 @@
     <string name="pair_not_cashpilot_body">En esta dirección responde otra cosa, como una página de inicio de sesión u otra app. Usa la dirección con la que abres el panel de CashPilot.</string>
     <string name="pair_save_failed_title">No se han podido guardar los datos</string>
     <string name="pair_save_failed_body">Android no ha guardado la dirección ni la clave, así que no se ha enviado nada. Inténtalo de nuevo.</string>
+    <string name="pair_pin_refused_title">%1$s no es el servidor de esta clave</string>
+    <string name="pair_pin_refused_body">No se ha enviado nada. Revisa la clave del servidor y que la dirección sea la de CASHPILOT_UI_FLEET_URL.</string>
     <plurals name="home_tasks_heading">
         <item quantity="one">%1$d cosa necesita tu atención</item>
         <item quantity="many">%1$d cosas necesitan tu atención</item>
@@ -241,6 +243,10 @@
     <string name="server_address_cleartext">http:// sin cifrar en tu propia red: la clave y la lista de apps viajan por ella sin cifrar.</string>
     <string name="api_key">Clave de API</string>
     <string name="api_key_where">En tu servidor: Flota → Mostrar clave de API. Se guarda solo en este teléfono.</string>
+    <string name="ui_key">Clave del servidor (opcional)</string>
+    <string name="ui_key_where">En tu servidor: Flota, la línea CASHPILOT_UI_KEY. Con ella, este teléfono envía los informes solo a ese servidor, por TLS 1.3.</string>
+    <string name="ui_key_invalid">Pega los 64 caracteres que siguen a CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">Con una clave del servidor, usa la dirección https:// de la línea CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">Usa https://. http:// sin cifrar solo funciona con una dirección de tu propia red, como 192.168.x.x o un nombre .local o de Tailscale.</string>
     <string name="server_title">Conecta tu servidor</string>
     <string name="server_lead">Opcional. Sin él sigues viendo qué apps funcionan y cuáles se han detenido. Un servidor añade las cifras que muestran las cuentas de los proveedores y muestra este teléfono en tu flota.</string>

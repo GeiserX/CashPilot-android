@@ -13,6 +13,7 @@ import com.cashpilot.android.model.Settings
 import com.cashpilot.android.model.SystemInfo
 import com.cashpilot.android.model.WorkerHeartbeat
 import com.cashpilot.android.model.WorkerHeartbeatResponse
+import com.cashpilot.android.util.FleetPin
 import com.cashpilot.android.util.ServerUrlPolicy
 import com.cashpilot.android.util.SettingsStore
 import com.cashpilot.android.util.newServerHttpClient
@@ -60,7 +61,31 @@ object Heartbeat {
      * answered": the first means copy the key again, the second means check the
      * address or the network.
      */
-    enum class Outcome { SENT, NOT_CONFIGURED, URL_REFUSED, KEY_REFUSED, REJECTED, NOT_CASHPILOT, UNREACHABLE, SAVE_FAILED }
+    enum class Outcome { SENT, NOT_CONFIGURED, URL_REFUSED, KEY_REFUSED, REJECTED, NOT_CASHPILOT, UNREACHABLE, SAVE_FAILED, PIN_REFUSED }
+
+    /**
+     * The pin a report to [settings] must use: null with no server key, the 32
+     * bytes of a valid one. [Pin.Invalid] for a key that does not parse, and
+     * [Pin.NeedsHttps] for a key with a plain http:// address, which would send
+     * without the check. Pure, so it is unit-tested.
+     */
+    sealed interface Pin {
+        data object None : Pin
+        data object Invalid : Pin
+        data object NeedsHttps : Pin
+        class Key(val bytes: ByteArray) : Pin
+    }
+
+    fun pinFor(settings: Settings): Pin {
+        if (settings.uiKey.isBlank()) return Pin.None
+        val bytes = FleetPin.parseEndpointId(settings.uiKey) ?: return Pin.Invalid
+        if (!settings.serverUrl.trim().startsWith("https://", ignoreCase = true)) return Pin.NeedsHttps
+        return Pin.Key(bytes)
+    }
+
+    /** Whether a failed request failed because the server's chain did not match the pin. */
+    fun pinRefused(e: Throwable): Boolean =
+        generateSequence(e) { it.cause }.take(16).any { it is FleetPin.PinMismatch }
 
     /**
      * Whether a 2xx answer came from a CashPilot server that registered this
@@ -142,12 +167,12 @@ object Heartbeat {
 
     /**
      * What to store after the server accepted a report sent with [used]: the
-     * issued key, applied to the [current] settings, and only if the server URL
-     * and the key in use are still the ones the request carried. Otherwise the
+     * issued key, applied to the [current] settings, and only if the server URL,
+     * the server key and the key in use are still the ones the request carried. Otherwise the
      * user changed them while the request was out, and [current] wins.
      */
     fun settingsAfterAccepted(current: Settings, used: Settings, body: WorkerHeartbeatResponse): Settings =
-        if (current.serverUrl != used.serverUrl || current.activeKey != used.activeKey) {
+        if (current.serverUrl != used.serverUrl || current.activeKey != used.activeKey || current.uiKey != used.uiKey) {
             current
         } else {
             settingsAfterHeartbeat(current, body) ?: current
@@ -326,7 +351,21 @@ object Heartbeat {
             Log.w(TAG, "Heartbeat not sent: server URL is not https and not a private address")
             return Outcome.URL_REFUSED
         }
-        val client = newServerHttpClient()
+        val pin = when (val p = pinFor(settings)) {
+            Pin.None -> null
+            is Pin.Key -> p.bytes
+            Pin.Invalid -> {
+                ifStillServer(settings) { _lastHeartbeatFailed.value = true }
+                Log.w(TAG, "Heartbeat not sent: the server key is not 64 hex characters")
+                return Outcome.PIN_REFUSED
+            }
+            Pin.NeedsHttps -> {
+                ifStillServer(settings) { _lastHeartbeatFailed.value = true }
+                Log.w(TAG, "Heartbeat not sent: a server key needs an https:// address")
+                return Outcome.URL_REFUSED
+            }
+        }
+        val client = newServerHttpClient(pin)
         return try {
             val apps = AppDetector(context).detectAll(settings.enabledSlugs)
 
@@ -404,7 +443,7 @@ object Heartbeat {
                     // user has not changed or removed the server meanwhile.
                     val now = SettingsStore.settings(context).first()
                     if (!retried && now.apiKey.isNotBlank() &&
-                        now.serverUrl == settings.serverUrl && now.apiKey == settings.apiKey
+                        now.serverUrl == settings.serverUrl && now.apiKey == settings.apiKey && now.uiKey == settings.uiKey
                     ) {
                         return send(context, now.copy(workerKey = ""), retried = true)
                     }
@@ -415,7 +454,7 @@ object Heartbeat {
             if (e is kotlinx.coroutines.CancellationException) throw e
             ifStillServer(settings) { _lastHeartbeatFailed.value = true }
             Log.w(TAG, "Heartbeat failed: ${e.message}")
-            Outcome.UNREACHABLE
+            if (pinRefused(e)) Outcome.PIN_REFUSED else Outcome.UNREACHABLE
         } finally {
             client.close()
         }

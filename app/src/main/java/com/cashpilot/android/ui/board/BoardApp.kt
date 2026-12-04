@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.cashpilot.android.BuildConfig
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.ui.MainViewModel
+import com.cashpilot.android.util.FleetPin
 import com.cashpilot.android.util.ServerUrlPolicy
 import kotlinx.coroutines.delay
 
@@ -71,11 +72,16 @@ fun BoardApp(vm: MainViewModel) {
     var key by rememberSaveable { mutableStateOf("") }
     var urlSynced by rememberSaveable { mutableStateOf(false) }
     var keySynced by rememberSaveable { mutableStateOf(false) }
+    var uiKey by rememberSaveable { mutableStateOf("") }
+    var uiKeySynced by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(settings.serverUrl) {
         if (!urlSynced && settings.serverUrl.isNotEmpty()) { url = settings.serverUrl; urlSynced = true }
     }
     LaunchedEffect(settings.apiKey) {
         if (!keySynced && settings.apiKey.isNotEmpty()) { key = settings.apiKey; keySynced = true }
+    }
+    LaunchedEffect(settings.uiKey) {
+        if (!uiKeySynced && settings.uiKey.isNotEmpty()) { uiKey = settings.uiKey; uiKeySynced = true }
     }
 
     // Ages and the stale-earnings label move while the screen stays open.
@@ -106,7 +112,7 @@ fun BoardApp(vm: MainViewModel) {
         // is sent: Settings opens, and the user decides with Test connection.
         checkServer = {
             push(SETTINGS)
-            if (!hasDraft(url, urlSynced, key, keySynced, settings)) vm.checkSaved()
+            if (!hasDraft(url, urlSynced, key, keySynced, settings, uiKey, uiKeySynced)) vm.checkSaved()
         },
         startDemo = { demo = true; stack.clear(); stack.add(HOME) },
         toggleApp = { if (!demo) vm.toggleApp(it) },
@@ -114,8 +120,9 @@ fun BoardApp(vm: MainViewModel) {
     val settingsActions = SettingsActions(
         onUrl = { url = it; urlSynced = true; vm.clearPairResult() },
         onKey = { key = it; keySynced = true; vm.clearPairResult() },
+        onUiKey = { uiKey = it; uiKeySynced = true; vm.clearPairResult() },
         // An address that gets no reports yet gets the report disclosure first; the test runs from it.
-        testConnection = { if (needsReportDisclosure(url, settings)) push(REPORT) else vm.testConnection(url, key) },
+        testConnection = { if (needsReportDisclosure(url, settings)) push(REPORT) else vm.testConnection(url, key, uiKey) },
         openUrl = { openUri(context, it) },
         openLanguage = { push(LANGUAGE) },
     )
@@ -149,7 +156,7 @@ fun BoardApp(vm: MainViewModel) {
             ReportDisclosureScreen(
                 url.trim(),
                 cleartext = url.trim().startsWith("http://", ignoreCase = true),
-                onContinue = { pop(); vm.testConnection(url, key) },
+                onContinue = { pop(); vm.testConnection(url, key, uiKey) },
                 onNotNow = ::pop,
             )
             return@Box
@@ -165,7 +172,9 @@ fun BoardApp(vm: MainViewModel) {
                     url, key, settingsActions.onUrl, settingsActions.onKey, pair, deviceName,
                     onTest = settingsActions.testConnection,
                     onFinish = { vm.finishSetup(keepServer = true) },
-                    onSkip = { url = ""; key = ""; vm.finishSetup(keepServer = false) },
+                    onSkip = { url = ""; key = ""; uiKey = ""; vm.finishSetup(keepServer = false) },
+                    uiKey = uiKey,
+                    onUiKey = settingsActions.onUiKey,
                 )
             }
             return@Box
@@ -173,7 +182,7 @@ fun BoardApp(vm: MainViewModel) {
         val screen: @Composable () -> Unit = {
             when {
                 route == SETTINGS -> SettingsScreen(
-                    board, ServerForm(url, key, settings.apiKey, pair), BuildConfig.VERSION_NAME, deviceName,
+                    board, ServerForm(url, key, settings.apiKey, pair, uiKey), BuildConfig.VERSION_NAME, deviceName,
                     language, actions, settingsActions, ::pop,
                 )
                 // A pick that changes the language recreates the activity, and the
@@ -224,10 +233,19 @@ fun needsReportDisclosure(typed: String, saved: Settings): Boolean =
 /**
  * Whether the server fields hold an edit that is not saved. A field not yet
  * filled from storage holds no edit, and neither does a space at either end:
- * Test connection saves the fields trimmed.
+ * Test connection saves the fields trimmed, and the server key lowercase too.
  */
-fun hasDraft(url: String, urlSynced: Boolean, key: String, keySynced: Boolean, saved: Settings): Boolean =
-    (urlSynced && url.trim() != saved.serverUrl.trim()) || (keySynced && key.trim() != saved.apiKey.trim())
+fun hasDraft(
+    url: String,
+    urlSynced: Boolean,
+    key: String,
+    keySynced: Boolean,
+    saved: Settings,
+    uiKey: String = "",
+    uiKeySynced: Boolean = false,
+): Boolean =
+    (urlSynced && url.trim() != saved.serverUrl.trim()) || (keySynced && key.trim() != saved.apiKey.trim()) ||
+        (uiKeySynced && FleetPin.normalise(uiKey) != saved.uiKey)
 
 private fun openSystem(context: Context, action: String) {
     runCatching { context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

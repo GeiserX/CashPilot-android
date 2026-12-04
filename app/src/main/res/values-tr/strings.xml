@@ -162,6 +162,8 @@
     <string name="pair_not_cashpilot_body">Bu adreste başka bir şey yanıt veriyor; örneğin bir giriş sayfası veya başka bir uygulama. CashPilot panosunu açtığınız adresi kullanın.</string>
     <string name="pair_save_failed_title">Bilgiler kaydedilemedi</string>
     <string name="pair_save_failed_body">Android adresi ve anahtarı kaydetmedi, bu yüzden hiçbir şey gönderilmedi. Yeniden deneyin.</string>
+    <string name="pair_pin_refused_title">%1$s bu anahtarın sunucusu değil</string>
+    <string name="pair_pin_refused_body">Hiçbir şey gönderilmedi. Sunucu anahtarını ve adresin CASHPILOT_UI_FLEET_URL içindeki adres olduğunu kontrol edin.</string>
 
     <plurals name="home_tasks_heading">
         <item quantity="one">İlgilenmeniz gereken %1$d konu</item>
@@ -243,6 +245,10 @@
     <string name="server_address_cleartext">Kendi ağınızda düz http://: anahtar ve uygulama listesi bu ağda şifrelenmeden gider.</string>
     <string name="api_key">API anahtarı</string>
     <string name="api_key_where">Sunucunuzda: Filo → API anahtarını göster. Yalnızca bu telefonda saklanır.</string>
+    <string name="ui_key">Sunucu anahtarı (isteğe bağlı)</string>
+    <string name="ui_key_where">Sunucunuzda: Filo, CASHPILOT_UI_KEY satırı. Bununla bu telefon raporları yalnızca o sunucuya, TLS 1.3 üzerinden gönderir.</string>
+    <string name="ui_key_invalid">CASHPILOT_UI_KEY= sonrasındaki 64 karakteri yapıştırın.</string>
+    <string name="ui_key_needs_https">Sunucu anahtarıyla CASHPILOT_UI_FLEET_URL satırındaki https:// adresini kullanın.</string>
     <string name="server_address_hint">https:// kullanın. Düz http:// yalnızca kendi ağınızdaki bir adres için çalışır; örneğin 192.168.x.x ya da bir .local veya Tailscale adı.</string>
 
     <string name="server_title">Sunucunuzu bağlayın</string>

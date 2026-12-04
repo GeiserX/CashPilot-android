@@ -8,12 +8,28 @@ Everything the app stores, where you set it, and what it does. There are no conf
 |---|---|---|---|---|
 | Server address | Setup step 3, or Settings, Server | `server_url` | empty | Base URL of your CashPilot server. Heartbeats go to `<url>/api/workers/heartbeat`; a trailing `/` is ignored. Empty means standalone: no heartbeats, no earnings. |
 | API key | Setup step 3, or Settings, Server | `api_key` | empty | The server's `CASHPILOT_API_KEY`. Used only until the phone has its own key (next section). |
+| Server key | Setup step 3, or Settings, Server | `ui_key` | empty | Optional. The server's endpoint id, the `CASHPILOT_UI_KEY` line on its Fleet page. With it, reports go only to a server that proves it holds that key ([next section](#the-server-key-pinning-the-fleet-port)). |
 | Per-worker key | Nothing to set: the server issues it | `worker_key` | empty | This phone's own key, received on its first heartbeat and used for every heartbeat after that. Saving a different API key or another server with **Test connection** drops it, so the next heartbeat enrolls again with the key you entered. The same server written with a trailing `/` or the host in capitals keeps it. |
 | Watched apps | Settings, Apps to watch, or an app's detail page | `enabled_slugs` | all 10 on | Which apps the home screen and the heartbeat include. A switched-off app leaves both. |
 | Heartbeat interval | No control in the app | `heartbeat_interval` | 30 seconds | Stored but no longer used. Heartbeats run every 15 minutes, the shortest period Android's WorkManager allows. |
 | Setup completed | Finishing the three setup steps | `setup_completed` | false | Whether setup is shown at launch. An install that already had a URL and a key before this setting existed counts as set up. |
 
 Typing saves nothing. **Test connection** saves the address and the key and sends one report. When reports do not go to that address yet (a new address, or one saved with no key), it first shows what a report holds: **Connect and send** saves and sends, **Not now** saves nothing. A new key for an address that already gets reports goes straight to the test. **Check connection** on the home screen sends one report with what is saved and does not change the saved address or key; if the fields hold an unsaved edit, it only opens Settings. Like every scheduled report, it may store the per-worker key the server issues, or replace the stored one with a new one, and it deletes the per-worker key if the server refuses it with 401. To stop reports, clear the address and press **Test connection**: it saves the empty address, sends nothing and drops the per-worker key. **Use without a server** at the end of setup clears both. The heartbeat reads the settings again every time it runs, so a change takes effect on the next one; no restart is needed.
+
+## The server key: pinning the fleet port
+
+A CashPilot server from 3.5.0 on also listens on its fleet port, `8443` by default, for boxes and phones. The port speaks TLS 1.3 only and sends a self-signed certificate made from the server's own key. To use it, copy two lines from the server's Fleet page, under **Add a box**:
+
+- `CASHPILOT_UI_FLEET_URL`, for example `https://192.168.1.10:8443`, goes in **Server address**;
+- `CASHPILOT_UI_KEY`, 64 hex characters, goes in **Server key**.
+
+With a server key, each report checks the server before it sends anything. The server's certificate chain must be signed by exactly that key ([the check](https://geiserx.github.io/CashPilot/fleet-transport/#52-verifying-by-pin)). No certificate authority and no host name play a part, so a self-signed server on a LAN address works. A server holding another key gets nothing: Test connection says **… is not the server with this key**, and the home screen shows the report as failed. Android 8 and 9 have no TLS 1.3 of their own, so the app brings Conscrypt for this connection.
+
+- The field accepts exactly the 64 characters, in either case. Anything else turns it red, and no report is sent.
+- A server key needs an `https://` address. With an `http://` address the field turns red, and no report is sent.
+- Changing the server key drops the per-worker key, so the next report enrolls again with the API key.
+- The phone must reach the fleet port: on the same network, or over your VPN. The server publishes it on the same interface as its dashboard (`CASHPILOT_BIND_ADDR`).
+- Without a server key, an `https://` address is checked the usual way, against the certificate authorities Android trusts. That is the setting for a server behind a reverse proxy with a public certificate. A proxy that ends TLS cannot sit in front of the fleet port: it replaces the server's certificate, so the pin refuses it.
 
 ## The server URL: use https
 

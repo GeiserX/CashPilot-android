@@ -220,13 +220,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * A real report rather than a ping, so "Connected" means exactly what the
      * 15-minute schedule will do: same URL policy, same key, same enrollment.
      */
-    fun testConnection(url: String, key: String) {
+    fun testConnection(url: String, key: String, uiKey: String = "") {
         testJob?.cancel()
         testJob = viewModelScope.launch {
             _pairResult.value = PairResult.TESTING
             val app = getApplication<Application>()
             try {
-                saveServer(url, key)
+                saveServer(url, key, uiKey)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -260,11 +260,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private suspend fun saveServer(url: String, key: String) {
+    private suspend fun saveServer(url: String, key: String, uiKey: String) {
         val app = getApplication<Application>()
         // The startup read must see the settings from before this save.
         Heartbeat.awaitStartupRead()
-        SettingsStore.update(app) { it.withServerUrl(url.trim()).withApiKey(key.trim()) }
+        SettingsStore.update(app) { it.withServerUrl(url.trim()).withApiKey(key.trim()).withUiKey(uiKey) }
         Heartbeat.matchServer(app, url.trim())
     }
 
@@ -279,7 +279,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             if (keepServer) {
                 SettingsStore.update(getApplication()) { it.copy(setupCompleted = true) }
             } else {
-                SettingsStore.update(getApplication()) { it.copy(serverUrl = "", apiKey = "", workerKey = "", setupCompleted = true) }
+                SettingsStore.update(getApplication()) { it.copy(serverUrl = "", apiKey = "", workerKey = "", uiKey = "", setupCompleted = true) }
                 Heartbeat.matchServer(getApplication(), "")
             }
             _pairResult.value = PairResult.NONE

@@ -206,6 +206,8 @@
     <string name="pair_not_cashpilot_body">Something else answers at this address, such as a login page or another app. Use the address you open the CashPilot dashboard at.</string>
     <string name="pair_save_failed_title">Couldn\'t save the details</string>
     <string name="pair_save_failed_body">Android didn\'t store the address and key, so nothing was sent. Try again.</string>
+    <string name="pair_pin_refused_title">%1$s is not the server with this key</string>
+    <string name="pair_pin_refused_body">Nothing was sent. Check the server key, and that the address is the one in CASHPILOT_UI_FLEET_URL.</string>
 
     <!-- Home screen -->
     <plurals name="home_tasks_heading">
@@ -298,6 +300,10 @@
     <string name="server_address_cleartext">Plain http:// on your own network: the key and app list travel unencrypted on it.</string>
     <string name="api_key">API key</string>
     <string name="api_key_where">On your server: Fleet → Reveal API Key. Stored only on this phone.</string>
+    <string name="ui_key">Server key (optional)</string>
+    <string name="ui_key_where">On your server: Fleet, the CASHPILOT_UI_KEY line. With it, this phone sends reports only to that server, over TLS 1.3.</string>
+    <string name="ui_key_invalid">Paste the 64 characters after CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">With a server key, use the https:// address from the CASHPILOT_UI_FLEET_URL line.</string>
     <string name="server_address_hint">Use https://. Plain http:// works only for an address on your own network, such as 192.168.x.x or a .local or Tailscale name.</string>
 
     <string name="server_title">Connect your server</string>

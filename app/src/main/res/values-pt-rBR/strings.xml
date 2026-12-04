@@ -163,6 +163,8 @@
     <string name="pair_not_cashpilot_body">Outra coisa responde neste endereço, como uma página de login ou outro app. Use o endereço em que você abre o painel do CashPilot.</string>
     <string name="pair_save_failed_title">Não foi possível salvar os dados</string>
     <string name="pair_save_failed_body">O Android não salvou o endereço e a chave, então nada foi enviado. Tente de novo.</string>
+    <string name="pair_pin_refused_title">%1$s não é o servidor desta chave</string>
+    <string name="pair_pin_refused_body">Nada foi enviado. Confira a chave do servidor e se o endereço é o de CASHPILOT_UI_FLEET_URL.</string>
     <plurals name="home_tasks_heading">
         <item quantity="one">%1$d coisa precisa de você</item>
         <item quantity="many">%1$d coisas precisam de você</item>
@@ -241,6 +243,10 @@
     <string name="server_address_cleartext">http:// simples na sua própria rede: a chave e a lista de apps trafegam nela sem criptografia.</string>
     <string name="api_key">Chave de API</string>
     <string name="api_key_where">No seu servidor: Frota → Mostrar chave de API. Fica guardada só neste celular.</string>
+    <string name="ui_key">Chave do servidor (opcional)</string>
+    <string name="ui_key_where">No seu servidor: Frota, a linha CASHPILOT_UI_KEY. Com ela, este celular envia relatórios só para esse servidor, por TLS 1.3.</string>
+    <string name="ui_key_invalid">Cole os 64 caracteres depois de CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">Com uma chave do servidor, use o endereço https:// da linha CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">Use https://. http:// simples só funciona para um endereço da sua própria rede, como 192.168.x.x ou um nome .local ou do Tailscale.</string>
     <string name="server_title">Conecte seu servidor</string>
     <string name="server_lead">Opcional. Sem ele, você continua vendo quais apps estão em execução e quais pararam. Um servidor adiciona os valores que as contas dos provedores mostram e lista este celular na sua frota.</string>
