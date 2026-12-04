@@ -139,6 +139,8 @@
     <string name="pair_not_cashpilot_body">Có thứ khác đang phản hồi ở địa chỉ này, như trang đăng nhập hoặc một ứng dụng khác. Hãy dùng địa chỉ bạn dùng để mở bảng điều khiển CashPilot.</string>
     <string name="pair_save_failed_title">Không lưu được thông tin</string>
     <string name="pair_save_failed_body">Android chưa lưu địa chỉ và khóa, nên chưa có gì được gửi. Hãy thử lại.</string>
+    <string name="pair_pin_refused_title">%1$s không phải máy chủ của khóa này</string>
+    <string name="pair_pin_refused_body">Chưa gửi gì cả. Hãy kiểm tra khóa máy chủ, và xem địa chỉ có đúng là địa chỉ trong CASHPILOT_UI_FLEET_URL không.</string>
     <plurals name="home_tasks_heading">
         <item quantity="other">%1$d việc cần bạn xử lý</item>
     </plurals>
@@ -205,6 +207,10 @@
     <string name="server_address_cleartext">http:// thông thường trong mạng của riêng bạn: khóa và danh sách ứng dụng được truyền không mã hóa trong mạng đó.</string>
     <string name="api_key">Khóa API</string>
     <string name="api_key_where">Trên máy chủ của bạn: Đội máy → Hiện khóa API. Chỉ được lưu trên điện thoại này.</string>
+    <string name="ui_key">Khóa máy chủ (không bắt buộc)</string>
+    <string name="ui_key_where">Trên máy chủ của bạn: Đội máy, dòng CASHPILOT_UI_KEY. Khi có khóa này, điện thoại chỉ gửi báo cáo đến máy chủ đó, qua TLS 1.3.</string>
+    <string name="ui_key_invalid">Dán 64 ký tự sau CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">Khi có khóa máy chủ, hãy dùng địa chỉ https:// từ dòng CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">Hãy dùng https://. http:// thông thường chỉ hoạt động với địa chỉ trong mạng của riêng bạn, như 192.168.x.x hoặc tên .local hay Tailscale.</string>
     <string name="server_title">Kết nối máy chủ của bạn</string>
     <string name="server_lead">Không bắt buộc. Không có máy chủ, bạn vẫn thấy ứng dụng nào đang chạy và ứng dụng nào đã dừng. Máy chủ bổ sung số liệu mà tài khoản nhà cung cấp hiển thị, và liệt kê điện thoại này trong đội máy của bạn.</string>

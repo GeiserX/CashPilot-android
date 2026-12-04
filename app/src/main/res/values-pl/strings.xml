@@ -186,6 +186,8 @@
     <string name="pair_not_cashpilot_body">Pod tym adresem odpowiada coś innego, na przykład strona logowania lub inna aplikacja. Użyj adresu, pod którym otwierasz panel CashPilot.</string>
     <string name="pair_save_failed_title">Nie udało się zapisać danych</string>
     <string name="pair_save_failed_body">Android nie zapisał adresu i klucza, więc nic nie zostało wysłane. Spróbuj ponownie.</string>
+    <string name="pair_pin_refused_title">%1$s nie jest serwerem z tym kluczem</string>
+    <string name="pair_pin_refused_body">Nic nie zostało wysłane. Sprawdź klucz serwera i czy adres to ten z CASHPILOT_UI_FLEET_URL.</string>
 
     <plurals name="home_tasks_heading">
         <item quantity="one">%1$d sprawa wymaga twojej uwagi</item>
@@ -279,6 +281,10 @@
     <string name="server_address_cleartext">Zwykłe http:// w twojej sieci: klucz i lista aplikacji przechodzą przez nią bez szyfrowania.</string>
     <string name="api_key">Klucz API</string>
     <string name="api_key_where">Na twoim serwerze: Flota → Pokaż klucz API. Przechowywany tylko na tym telefonie.</string>
+    <string name="ui_key">Klucz serwera (opcjonalny)</string>
+    <string name="ui_key_where">Na twoim serwerze: Flota, wiersz CASHPILOT_UI_KEY. Z nim ten telefon wysyła raporty tylko do tego serwera, przez TLS 1.3.</string>
+    <string name="ui_key_invalid">Wklej 64 znaki po CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">Z kluczem serwera użyj adresu https:// z wiersza CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">Używaj https://. Zwykłe http:// działa tylko dla adresu w twojej sieci, na przykład 192.168.x.x albo nazwy .local lub Tailscale.</string>
 
     <string name="server_title">Połącz swój serwer</string>

@@ -151,6 +151,8 @@
     <string name="pair_not_cashpilot_body">Iba ang sumasagot sa address na ito, gaya ng login page o ibang app. Gamitin ang address na binubuksan mo para sa CashPilot dashboard.</string>
     <string name="pair_save_failed_title">Hindi na-save ang mga detalye</string>
     <string name="pair_save_failed_body">Hindi na-store ng Android ang address at key, kaya walang naipadala. Subukan ulit.</string>
+    <string name="pair_pin_refused_title">Hindi ang %1$s ang server ng key na ito</string>
+    <string name="pair_pin_refused_body">Walang naipadala. Tingnan ang server key, at kung ang address ay ang nasa CASHPILOT_UI_FLEET_URL.</string>
     <plurals name="home_tasks_heading">
         <item quantity="one">%1$d bagay ang kailangan mong asikasuhin</item>
         <item quantity="other">%1$d bagay ang kailangan mong asikasuhin</item>
@@ -223,6 +225,10 @@
     <string name="server_address_cleartext">Plain http:// sa sarili mong network: hindi naka-encrypt ang key at ang listahan ng app habang dumadaan dito.</string>
     <string name="api_key">API key</string>
     <string name="api_key_where">Sa server mo: Fleet → Ipakita ang API key. Sa phone na ito lang naka-store.</string>
+    <string name="ui_key">Server key (opsyonal)</string>
+    <string name="ui_key_where">Sa server mo: Fleet, ang linyang CASHPILOT_UI_KEY. Kapag may ganito, sa server na iyon lang nagpapadala ng report ang phone na ito, sa TLS 1.3.</string>
+    <string name="ui_key_invalid">I-paste ang 64 na character pagkatapos ng CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">Kapag may server key, gamitin ang https:// na address mula sa linyang CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">Gumamit ng https://. Gumagana lang ang plain http:// para sa address sa sarili mong network, gaya ng 192.168.x.x o isang .local o Tailscale na pangalan.</string>
     <string name="server_title">Ikonekta ang server mo</string>
     <string name="server_lead">Opsyonal. Kahit wala nito, makikita mo pa rin kung aling mga app ang tumatakbo at alin ang huminto. Nagdadagdag ang server ng mga numerong ipinapakita ng mga account sa provider nito, at inililista ang phone na ito sa fleet mo.</string>

@@ -1,5 +1,6 @@
 package com.cashpilot.android.model
 
+import com.cashpilot.android.util.FleetPin
 import com.cashpilot.android.util.ServerUrlPolicy
 
 /** In-memory representation of user settings (persisted via DataStore). */
@@ -27,6 +28,12 @@ data class Settings(
     val legacyName: String = "",
     /** The server that knows this phone by [legacyName]; no other server is sent it. */
     val legacyServer: String = "",
+    /**
+     * The server's endpoint id (`CASHPILOT_UI_KEY`), 64 hex characters, or
+     * empty. When set, reports go only over TLS 1.3 to a server that proves it
+     * holds this key ([com.cashpilot.android.util.FleetPin]).
+     */
+    val uiKey: String = "",
 ) {
     /** The key to authenticate heartbeats with: our own once enrolled, else the shared bootstrap key. */
     val activeKey: String get() = workerKey.ifBlank { apiKey }
@@ -46,4 +53,13 @@ data class Settings(
      * connection test proves that key, not the one issued earlier.
      */
     fun withApiKey(key: String): Settings = if (key.trim() == apiKey.trim()) copy(apiKey = key) else copy(apiKey = key, workerKey = "")
+
+    /**
+     * The settings with a server key typed in, stored trimmed and lowercase. A
+     * different key drops this phone's own key: it may belong to another server.
+     */
+    fun withUiKey(key: String): Settings {
+        val k = FleetPin.normalise(key)
+        return if (k == uiKey) copy(uiKey = k) else copy(uiKey = k, workerKey = "")
+    }
 }

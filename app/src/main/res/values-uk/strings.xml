@@ -186,6 +186,8 @@
     <string name="pair_not_cashpilot_body">За цією адресою відповідає щось інше, наприклад сторінка входу чи інший застосунок. Використайте адресу, за якою ви відкриваєте панель CashPilot.</string>
     <string name="pair_save_failed_title">Не вдалося зберегти дані</string>
     <string name="pair_save_failed_body">Android не зберіг адресу й ключ, тому нічого не надіслано. Спробуйте ще раз.</string>
+    <string name="pair_pin_refused_title">%1$s — не сервер із цим ключем</string>
+    <string name="pair_pin_refused_body">Нічого не надіслано. Перевірте ключ сервера і що адресу взято з CASHPILOT_UI_FLEET_URL.</string>
 
     <plurals name="home_tasks_heading">
         <item quantity="one">%1$d пункт потребує вашої уваги</item>
@@ -279,6 +281,10 @@
     <string name="server_address_cleartext">Звичайний http:// у вашій мережі: ключ і список застосунків передаються нею без шифрування.</string>
     <string name="api_key">API-ключ</string>
     <string name="api_key_where">На вашому сервері: «Парк» → «Показати API-ключ». Зберігається лише на цьому телефоні.</string>
+    <string name="ui_key">Ключ сервера (необов\'язково)</string>
+    <string name="ui_key_where">На вашому сервері: «Парк», рядок CASHPILOT_UI_KEY. З ним телефон надсилає звіти лише цьому серверу, через TLS 1.3.</string>
+    <string name="ui_key_invalid">Вставте 64 символи після CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">З ключем сервера вкажіть адресу https:// з рядка CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">Використовуйте https://. Звичайний http:// працює лише для адреси у вашій мережі, як-от 192.168.x.x або ім\'я .local чи Tailscale.</string>
 
     <string name="server_title">Підключіть сервер</string>

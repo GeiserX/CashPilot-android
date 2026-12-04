@@ -151,6 +151,8 @@
     <string name="pair_not_cashpilot_body">Op dit adres antwoordt iets anders, zoals een inlogpagina of een andere app. Gebruik het adres waarop je het CashPilot-dashboard opent.</string>
     <string name="pair_save_failed_title">Kan de gegevens niet opslaan</string>
     <string name="pair_save_failed_body">Android heeft het adres en de sleutel niet opgeslagen, dus er is niets verstuurd. Probeer het opnieuw.</string>
+    <string name="pair_pin_refused_title">%1$s is niet de server met deze sleutel</string>
+    <string name="pair_pin_refused_body">Er is niets verstuurd. Controleer de serversleutel, en of het adres dat uit CASHPILOT_UI_FLEET_URL is.</string>
     <plurals name="home_tasks_heading">
         <item quantity="one">%1$d ding vraagt je aandacht</item>
         <item quantity="other">%1$d dingen vragen je aandacht</item>
@@ -223,6 +225,10 @@
     <string name="server_address_cleartext">Gewone http:// op je eigen netwerk: de sleutel en de lijst met apps gaan daar onversleuteld over.</string>
     <string name="api_key">API-sleutel</string>
     <string name="api_key_where">Op je server: Vloot → API-sleutel tonen. Alleen op deze telefoon opgeslagen.</string>
+    <string name="ui_key">Serversleutel (optioneel)</string>
+    <string name="ui_key_where">Op je server: Vloot, de regel CASHPILOT_UI_KEY. Hiermee stuurt deze telefoon rapporten alleen naar die server, via TLS 1.3.</string>
+    <string name="ui_key_invalid">Plak de 64 tekens na CASHPILOT_UI_KEY=.</string>
+    <string name="ui_key_needs_https">Gebruik met een serversleutel het https://-adres uit de regel CASHPILOT_UI_FLEET_URL.</string>
     <string name="server_address_hint">Gebruik https://. Gewone http:// werkt alleen voor een adres op je eigen netwerk, zoals 192.168.x.x of een .local- of Tailscale-naam.</string>
     <string name="server_title">Verbind je server</string>
     <string name="server_lead">Optioneel. Zonder server zie je nog steeds welke apps actief zijn en welke gestopt zijn. Een server voegt de bedragen toe die de accounts bij de aanbieders laten zien, en zet deze telefoon in je vloot.</string>

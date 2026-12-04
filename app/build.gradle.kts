@@ -135,6 +135,8 @@ dependencies {
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.conscrypt.android)
+    implementation(libs.bouncycastle.prov)
 
     debugImplementation(libs.androidx.ui.tooling)
 
@@ -149,6 +151,7 @@ dependencies {
     testImplementation(libs.junit4)
     testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.14.4")
     testImplementation(libs.robolectric)
+    testImplementation(libs.bouncycastle.pkix)
     testImplementation(libs.androidx.work.testing)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)

@@ -29,6 +29,7 @@ object SettingsStore {
     private val INSTALL_ID = stringPreferencesKey("install_id")
     private val LEGACY_NAME = stringPreferencesKey("legacy_name")
     private val LEGACY_SERVER = stringPreferencesKey("legacy_server")
+    private val UI_KEY = stringPreferencesKey("ui_key")
 
     fun settings(context: Context): Flow<Settings> =
         context.dataStore.data.map { prefs ->
@@ -44,6 +45,7 @@ object SettingsStore {
                 installId = prefs[INSTALL_ID] ?: "",
                 legacyName = prefs[LEGACY_NAME] ?: "",
                 legacyServer = prefs[LEGACY_SERVER] ?: "",
+                uiKey = prefs[UI_KEY] ?: "",
             )
         }
 
@@ -60,6 +62,7 @@ object SettingsStore {
                 installId = prefs[INSTALL_ID] ?: "",
                 legacyName = prefs[LEGACY_NAME] ?: "",
                 legacyServer = prefs[LEGACY_SERVER] ?: "",
+                uiKey = prefs[UI_KEY] ?: "",
             )
             val updated = transform(current)
             prefs[SERVER_URL] = updated.serverUrl
@@ -71,6 +74,7 @@ object SettingsStore {
             prefs[INSTALL_ID] = updated.installId
             prefs[LEGACY_NAME] = updated.legacyName
             prefs[LEGACY_SERVER] = updated.legacyServer
+            prefs[UI_KEY] = updated.uiKey
         }
     }
 }

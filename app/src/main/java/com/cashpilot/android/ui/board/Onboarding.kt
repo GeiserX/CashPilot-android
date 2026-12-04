@@ -195,6 +195,8 @@ fun ServerFields(
     onUrl: (String) -> Unit,
     onKey: (String) -> Unit,
     showAddressHint: Boolean,
+    uiKey: String = "",
+    onUiKey: (String) -> Unit = {},
 ) {
     val c = LocalPalette.current
     val refused = url.isNotBlank() && "://" in url && !ServerUrlPolicy.allowsToken(url)
@@ -223,6 +225,28 @@ fun ServerFields(
         visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         supportingText = { Text(stringResource(R.string.api_key_where)) },
+        modifier = Modifier.fillMaxWidth(),
+    )
+    Gap(12)
+    val keyIssue = uiKeyIssue(url, uiKey)
+    OutlinedTextField(
+        value = uiKey,
+        onValueChange = onUiKey,
+        label = { Text(stringResource(R.string.ui_key)) },
+        singleLine = true,
+        isError = keyIssue != null,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
+        supportingText = {
+            Text(
+                stringResource(
+                    when (keyIssue) {
+                        UiKeyIssue.INVALID -> R.string.ui_key_invalid
+                        UiKeyIssue.NEEDS_HTTPS -> R.string.ui_key_needs_https
+                        null -> R.string.ui_key_where
+                    },
+                ),
+            )
+        },
         modifier = Modifier.fillMaxWidth(),
     )
     if (showAddressHint) {
@@ -259,6 +283,8 @@ fun OnboardServer(
     onTest: () -> Unit,
     onFinish: () -> Unit,
     onSkip: () -> Unit,
+    uiKey: String = "",
+    onUiKey: (String) -> Unit = {},
 ) = OnboardFrame(
     2,
     stringResource(R.string.server_title),
@@ -278,7 +304,7 @@ fun OnboardServer(
         Secondary(stringResource(R.string.server_skip), onSkip, Modifier.fillMaxWidth())
     },
 ) {
-    ServerFields(url, key, onUrl, onKey, showAddressHint = result != PairResult.URL_REFUSED)
+    ServerFields(url, key, onUrl, onKey, showAddressHint = result != PairResult.URL_REFUSED, uiKey = uiKey, onUiKey = onUiKey)
     Gap(16)
     PairNotice(result, Board.hostOf(url), deviceName)
 }

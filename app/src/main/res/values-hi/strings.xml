@@ -151,6 +151,8 @@
     <string name="pair_not_cashpilot_body">इस पते पर कुछ और जवाब दे रहा है, जैसे कोई लॉगिन पेज या दूसरा ऐप। वही पता इस्तेमाल करें जिससे आप CashPilot डैशबोर्ड खोलते हैं।</string>
     <string name="pair_save_failed_title">जानकारी सेव नहीं हो सकी</string>
     <string name="pair_save_failed_body">Android ने पता और कुंजी सेव नहीं की, इसलिए कुछ नहीं भेजा गया। फिर से कोशिश करें।</string>
+    <string name="pair_pin_refused_title">%1$s इस कुंजी वाला सर्वर नहीं है</string>
+    <string name="pair_pin_refused_body">कुछ नहीं भेजा गया। सर्वर कुंजी जाँचें, और यह कि पता वही है जो CASHPILOT_UI_FLEET_URL में है।</string>
     <plurals name="home_tasks_heading">
         <item quantity="one">%1$d काम आपका इंतज़ार कर रहा है</item>
         <item quantity="other">%1$d काम आपका इंतज़ार कर रहे हैं</item>
@@ -223,6 +225,10 @@
     <string name="server_address_cleartext">आपके अपने नेटवर्क पर सादा http://: कुंजी और ऐप सूची उस नेटवर्क पर बिना एन्क्रिप्शन के जाती हैं।</string>
     <string name="api_key">API कुंजी</string>
     <string name="api_key_where">आपके सर्वर पर: फ़्लीट → API कुंजी दिखाएँ। सिर्फ़ इसी फ़ोन पर सेव रहती है।</string>
+    <string name="ui_key">सर्वर कुंजी (वैकल्पिक)</string>
+    <string name="ui_key_where">अपने सर्वर पर: फ़्लीट, CASHPILOT_UI_KEY वाली लाइन। इसके साथ यह फ़ोन रिपोर्ट सिर्फ़ उसी सर्वर को, TLS 1.3 पर भेजता है।</string>
+    <string name="ui_key_invalid">CASHPILOT_UI_KEY= के बाद के 64 अक्षर पेस्ट करें।</string>
+    <string name="ui_key_needs_https">सर्वर कुंजी के साथ CASHPILOT_UI_FLEET_URL वाली लाइन का https:// पता इस्तेमाल करें।</string>
     <string name="server_address_hint">https:// इस्तेमाल करें। सादा http:// सिर्फ़ आपके अपने नेटवर्क के पते पर काम करता है, जैसे 192.168.x.x या कोई .local या Tailscale नाम।</string>
     <string name="server_title">अपना सर्वर कनेक्ट करें</string>
     <string name="server_lead">ज़रूरी नहीं। सर्वर के बिना भी आप देख सकते हैं कि कौन-से ऐप चल रहे हैं और कौन-से रुके हैं। सर्वर उसके प्रदाता खातों में दिखने वाले आँकड़े जोड़ता है, और इस फ़ोन को आपके फ़्लीट में दिखाता है।</string>
