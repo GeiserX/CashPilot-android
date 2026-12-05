@@ -142,7 +142,7 @@
     <string name="task_late_title">Отчёты опаздывают</string>
     <string name="task_late_body">Отчёты не отправлялись %1$s. Android сдерживает фоновую работу, особенно при включённой оптимизации батареи или без сети.</string>
     <string name="task_https_title">Отчёты не отправляются</string>
-    <string name="task_https_body">%1$s находится в открытом интернете, поэтому CashPilot отправляет ключ только по https://.</string>
+    <string name="task_https_body">CashPilot требует HTTPS в любой сети, включая вашу локальную. Для %1$s используйте порт парка с ключом сервера или прокси HTTPS.</string>
     <string name="task_notif_title">Доступ к уведомлениям выключен</string>
     <string name="task_notif_body">CashPilot не видит, какие приложения работают, пока доступ снова не включён.</string>
     <string name="task_usage_title">Доступ к истории использования выключен</string>

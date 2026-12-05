@@ -112,7 +112,7 @@
     <string name="task_late_title">Huli ang mga report</string>
     <string name="task_late_body">Walang report na naipadala %1$s. Pinipigil ng Android ang trabaho sa background, lalo na kapag naka-on ang battery optimization o walang network.</string>
     <string name="task_https_title">Hindi ipinapadala ang mga report</string>
-    <string name="task_https_body">Nasa pampublikong internet ang %1$s, kaya sa https:// lang ipinapadala ng CashPilot ang key.</string>
+    <string name="task_https_body">Kailangan ng CashPilot ang HTTPS sa lahat ng network, pati sa sarili mong network. Para sa %1$s, gamitin ang Fleet port kasama ng server key, o gumamit ng HTTPS proxy.</string>
     <string name="task_notif_title">Naka-off ang access sa notification</string>
     <string name="task_notif_body">Hindi masasabi ng CashPilot kung aling mga app ang tumatakbo hangga\'t hindi ito naka-on ulit.</string>
     <string name="task_usage_title">Naka-off ang access sa paggamit</string>

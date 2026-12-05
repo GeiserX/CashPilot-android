@@ -120,7 +120,7 @@
     <string name="task_late_title">Berichte sind verspätet</string>
     <string name="task_late_body">Kein Bericht wurde %1$s gesendet. Android hält Hintergrundarbeit zurück, besonders mit Akkuoptimierung oder ohne Netz.</string>
     <string name="task_https_title">Berichte werden nicht gesendet</string>
-    <string name="task_https_body">%1$s ist im öffentlichen Internet, daher sendet CashPilot den Schlüssel nur über https://.</string>
+    <string name="task_https_body">CashPilot benötigt HTTPS in jedem Netzwerk, auch im eigenen. Verwende für %1$s den Flottenport mit dem Server-Schlüssel oder einen HTTPS-Proxy.</string>
     <string name="task_notif_title">Benachrichtigungszugriff ist aus</string>
     <string name="task_notif_body">CashPilot erkennt erst wieder, welche Apps laufen, wenn er wieder an ist.</string>
     <string name="task_usage_title">Nutzungszugriff ist aus</string>

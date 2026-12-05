@@ -156,7 +156,7 @@
     <string name="task_late_title">التقارير متأخرة</string>
     <string name="task_late_body">لم يُرسَل أي تقرير %1$s. يؤخّر Android العمل في الخلفية، وخاصةً عند تفعيل تحسين البطارية أو انقطاع الشبكة.</string>
     <string name="task_https_title">لا يتم إرسال التقارير</string>
-    <string name="task_https_body">%1$s على الإنترنت العام، لذا يرسل CashPilot المفتاح عبر https:// فقط.</string>
+    <string name="task_https_body">يتطلب CashPilot اتصال HTTPS على كل الشبكات، بما فيها شبكتك المحلية. للاتصال بـ %1$s، استخدم منفذ الأسطول مع مفتاح الخادم أو وكيلاً يدعم HTTPS.</string>
     <string name="task_notif_title">الوصول إلى الإشعارات متوقف</string>
     <string name="task_notif_body">لا يستطيع CashPilot معرفة التطبيقات التي تعمل حتى يُعاد تفعيله.</string>
     <string name="task_usage_title">الوصول إلى بيانات الاستخدام متوقف</string>

@@ -101,7 +101,7 @@
     <string name="task_late_title">报告延迟</string>
     <string name="task_late_body">%1$s没有发出报告。Android 会推迟后台任务，开启电池优化或没有网络时更明显。</string>
     <string name="task_https_title">报告未发送</string>
-    <string name="task_https_body">%1$s 位于公共互联网上，因此 CashPilot 只通过 https:// 发送密钥。</string>
+    <string name="task_https_body">CashPilot 要求在所有网络上使用 HTTPS，包括你自己的网络。连接 %1$s 时，请使用机群端口及其服务器密钥，或使用 HTTPS 代理。</string>
     <string name="task_notif_title">通知使用权已关闭</string>
     <string name="task_notif_body">重新开启之前，CashPilot 无法判断哪些应用正在运行。</string>
     <string name="task_usage_title">使用情况访问权限已关闭</string>

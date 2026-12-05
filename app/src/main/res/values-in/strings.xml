@@ -101,7 +101,7 @@
     <string name="task_late_title">Laporan terlambat</string>
     <string name="task_late_body">Tidak ada laporan yang terkirim %1$s. Android menahan pekerjaan di latar belakang, terlebih jika pengoptimalan baterai aktif atau tidak ada jaringan.</string>
     <string name="task_https_title">Laporan tidak dikirim</string>
-    <string name="task_https_body">%1$s ada di internet publik, jadi CashPilot hanya mengirim kunci lewat https://.</string>
+    <string name="task_https_body">CashPilot memerlukan HTTPS di setiap jaringan, termasuk jaringan Anda sendiri. Untuk %1$s, gunakan port armada dengan kunci servernya atau proksi HTTPS.</string>
     <string name="task_notif_title">Akses notifikasi nonaktif</string>
     <string name="task_notif_body">CashPilot tidak bisa mengetahui aplikasi mana yang berjalan sampai akses ini aktif lagi.</string>
     <string name="task_usage_title">Akses penggunaan nonaktif</string>

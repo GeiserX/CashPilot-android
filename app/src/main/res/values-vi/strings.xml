@@ -101,7 +101,7 @@
     <string name="task_late_title">Báo cáo đang trễ</string>
     <string name="task_late_body">Không có báo cáo nào được gửi đi %1$s. Android trì hoãn tác vụ chạy nền, nhất là khi bật tối ưu hóa pin hoặc không có mạng.</string>
     <string name="task_https_title">Báo cáo không được gửi</string>
-    <string name="task_https_body">%1$s nằm trên internet công cộng, nên CashPilot chỉ gửi khóa qua https://.</string>
+    <string name="task_https_body">CashPilot yêu cầu HTTPS trên mọi mạng, kể cả mạng của bạn. Với %1$s, hãy dùng cổng đội máy cùng khóa máy chủ hoặc dùng proxy HTTPS.</string>
     <string name="task_notif_title">Quyền truy cập thông báo đang tắt</string>
     <string name="task_notif_body">CashPilot không biết ứng dụng nào đang chạy cho đến khi quyền này được bật lại.</string>
     <string name="task_usage_title">Quyền truy cập dữ liệu sử dụng đang tắt</string>

@@ -142,7 +142,7 @@
     <string name="task_late_title">Звіти запізнюються</string>
     <string name="task_late_body">Звіти не надсилалися %1$s. Android стримує фонову роботу, особливо з увімкненою оптимізацією батареї або без мережі.</string>
     <string name="task_https_title">Звіти не надсилаються</string>
-    <string name="task_https_body">%1$s у відкритому інтернеті, тому CashPilot надсилає ключ лише через https://.</string>
+    <string name="task_https_body">CashPilot вимагає HTTPS у всіх мережах, зокрема у вашій локальній. Для %1$s використовуйте порт парку з ключем сервера або HTTPS-проксі.</string>
     <string name="task_notif_title">Доступ до сповіщень вимкнено</string>
     <string name="task_notif_body">CashPilot не знає, які застосунки працюють, доки доступ знову не ввімкнено.</string>
     <string name="task_usage_title">Доступ до даних про використання вимкнено</string>

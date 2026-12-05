@@ -112,7 +112,7 @@
     <string name="task_late_title">रिपोर्ट देर से जा रही हैं</string>
     <string name="task_late_body">%1$s कोई रिपोर्ट नहीं भेजी गई। Android बैकग्राउंड काम को रोक कर रखता है, ख़ासकर तब जब बैटरी ऑप्टिमाइज़ेशन चालू हो या नेटवर्क न हो।</string>
     <string name="task_https_title">रिपोर्ट नहीं भेजी जा रही हैं</string>
-    <string name="task_https_body">%1$s सार्वजनिक इंटरनेट पर है, इसलिए CashPilot कुंजी केवल https:// से भेजता है।</string>
+    <string name="task_https_body">CashPilot को हर नेटवर्क पर HTTPS चाहिए, आपके अपने नेटवर्क पर भी। %1$s के लिए सर्वर कुंजी के साथ फ़्लीट पोर्ट या HTTPS प्रॉक्सी इस्तेमाल करें।</string>
     <string name="task_notif_title">सूचना का ऐक्सेस बंद है</string>
     <string name="task_notif_body">इसके फिर से चालू होने तक CashPilot नहीं बता सकता कि कौन-से ऐप चल रहे हैं।</string>
     <string name="task_usage_title">इस्तेमाल का ऐक्सेस बंद है</string>

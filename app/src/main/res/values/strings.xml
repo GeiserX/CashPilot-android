@@ -158,7 +158,7 @@
     <string name="task_late_title">Reports are late</string>
     <string name="task_late_body">No report has gone out %1$s. Android holds background work back, more so with battery optimisation on or no network.</string>
     <string name="task_https_title">Reports are not being sent</string>
-    <string name="task_https_body">%1$s is on the public internet, so CashPilot sends the key only over https://.</string>
+    <string name="task_https_body">CashPilot requires HTTPS on every network, including your own. For %1$s, use the fleet port with its server key or an HTTPS proxy.</string>
     <string name="task_notif_title">Notification access is off</string>
     <string name="task_notif_body">CashPilot can\'t tell which apps are running until it\'s back on.</string>
     <string name="task_usage_title">Usage access is off</string>
