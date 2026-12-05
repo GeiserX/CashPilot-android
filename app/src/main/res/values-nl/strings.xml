@@ -112,7 +112,7 @@
     <string name="task_late_title">Rapporten zijn te laat</string>
     <string name="task_late_body">Er is %1$s geen rapport verstuurd. Android houdt achtergrondwerk tegen, nog meer als batterijoptimalisatie aan staat of er geen netwerk is.</string>
     <string name="task_https_title">Er worden geen rapporten verstuurd</string>
-    <string name="task_https_body">%1$s staat op het openbare internet, dus CashPilot verstuurt de sleutel alleen via https://.</string>
+    <string name="task_https_body">CashPilot vereist HTTPS op elk netwerk, ook op je eigen netwerk. Gebruik voor %1$s de vlootpoort met de serversleutel of een HTTPS-proxy.</string>
     <string name="task_notif_title">Toegang tot meldingen staat uit</string>
     <string name="task_notif_body">CashPilot kan niet zien welke apps actief zijn tot die weer aan staat.</string>
     <string name="task_usage_title">Gebruikstoegang staat uit</string>

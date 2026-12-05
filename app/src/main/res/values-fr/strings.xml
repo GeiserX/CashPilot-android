@@ -123,7 +123,7 @@
     <string name="task_late_title">Les rapports sont en retard</string>
     <string name="task_late_body">Aucun rapport n\'est parti %1$s. Android retarde les tâches en arrière-plan, surtout quand l\'optimisation de la batterie est activée ou sans réseau.</string>
     <string name="task_https_title">Les rapports ne sont pas envoyés</string>
-    <string name="task_https_body">%1$s est sur l\'internet public, donc CashPilot n\'envoie la clé qu\'en https://.</string>
+    <string name="task_https_body">CashPilot exige HTTPS sur tous les réseaux, y compris le vôtre. Pour %1$s, utilisez le port du parc avec la clé du serveur ou un proxy HTTPS.</string>
     <string name="task_notif_title">L\'accès aux notifications est désactivé</string>
     <string name="task_notif_body">CashPilot ne peut pas savoir quelles applications sont en marche tant qu\'il n\'est pas réactivé.</string>
     <string name="task_usage_title">L\'accès aux données d\'utilisation est désactivé</string>

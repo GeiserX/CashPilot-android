@@ -101,7 +101,7 @@
     <string name="task_late_title">รายงานล่าช้า</string>
     <string name="task_late_body">ไม่มีรายงานส่งออกไป %1$s Android จะชะลองานเบื้องหลัง โดยเฉพาะเมื่อเปิดการเพิ่มประสิทธิภาพแบตเตอรี่หรือไม่มีเครือข่าย</string>
     <string name="task_https_title">ไม่ได้ส่งรายงาน</string>
-    <string name="task_https_body">%1$s อยู่บนอินเทอร์เน็ตสาธารณะ CashPilot จึงส่งคีย์ผ่าน https:// เท่านั้น</string>
+    <string name="task_https_body">CashPilot ต้องใช้ HTTPS ในทุกเครือข่าย รวมถึงเครือข่ายของคุณเอง สำหรับ %1$s ให้ใช้พอร์ตกลุ่มเครื่องพร้อมคีย์เซิร์ฟเวอร์ หรือใช้พร็อกซี HTTPS</string>
     <string name="task_notif_title">การเข้าถึงการแจ้งเตือนปิดอยู่</string>
     <string name="task_notif_body">CashPilot บอกไม่ได้ว่าแอปใดกำลังทำงานจนกว่าจะเปิดสิทธิ์นี้อีกครั้ง</string>
     <string name="task_usage_title">การเข้าถึงข้อมูลการใช้งานปิดอยู่</string>

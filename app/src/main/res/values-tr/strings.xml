@@ -120,7 +120,7 @@
     <string name="task_late_title">Raporlar gecikiyor</string>
     <string name="task_late_body">Telefondan %1$s hiç rapor gönderilmedi. Android arka plan işlerini geciktirir; pil optimizasyonu açıkken veya ağ yokken daha da fazla.</string>
     <string name="task_https_title">Raporlar gönderilmiyor</string>
-    <string name="task_https_body">%1$s herkese açık internette, bu yüzden CashPilot anahtarı yalnızca https:// üzerinden gönderir.</string>
+    <string name="task_https_body">CashPilot, kendi ağınız dahil her ağda HTTPS gerektirir. %1$s için sunucu anahtarıyla filo bağlantı noktasını veya bir HTTPS proxy sunucusunu kullanın.</string>
     <string name="task_notif_title">Bildirim erişimi kapalı</string>
     <string name="task_notif_body">Erişim yeniden açılana kadar CashPilot hangi uygulamaların çalıştığını bilemez.</string>
     <string name="task_usage_title">Kullanım erişimi kapalı</string>

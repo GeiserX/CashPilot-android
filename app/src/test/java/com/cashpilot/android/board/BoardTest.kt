@@ -90,14 +90,18 @@ class BoardTest {
     }
 
     @Test
-    fun `a private http address asks for https`() {
+    fun `a saved LAN HTTP address explains how to switch to HTTPS`() {
         val b = Situations.board(
             Situations.apps(emptyMap(), emptySet()),
-            settings = Settings(serverUrl = "http://192.168.1.20:8080", apiKey = "k", setupCompleted = true),
+            settings = Settings(serverUrl = "http://192.168.1.10:8080", apiKey = "k", setupCompleted = true),
         )
         assertEquals(ServerState.NEEDS_HTTPS, b.server)
         assertTrue(b.serverLine(English).text.contains("https://"))
-        assertEquals("192.168.1.20", b.host)
+        assertEquals(
+            "CashPilot requires HTTPS on every network, including your own. " +
+                "For 192.168.1.10, use the fleet port with its server key or an HTTPS proxy.",
+            b.tasks(English).single().body,
+        )
     }
 
     // ---- Verdict ------------------------------------------------------------

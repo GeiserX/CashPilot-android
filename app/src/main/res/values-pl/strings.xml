@@ -142,7 +142,7 @@
     <string name="task_late_title">Raporty się spóźniają</string>
     <string name="task_late_body">Żaden raport nie wyszedł %1$s. Android wstrzymuje pracę w tle, zwłaszcza przy włączonej optymalizacji baterii lub bez sieci.</string>
     <string name="task_https_title">Raporty nie są wysyłane</string>
-    <string name="task_https_body">%1$s jest w publicznym internecie, więc CashPilot wysyła klucz tylko przez https://.</string>
+    <string name="task_https_body">CashPilot wymaga HTTPS w każdej sieci, także w twojej sieci lokalnej. Dla %1$s użyj portu floty z kluczem serwera lub serwera proxy HTTPS.</string>
     <string name="task_notif_title">Dostęp do powiadomień jest wyłączony</string>
     <string name="task_notif_body">CashPilot nie wie, które aplikacje działają, dopóki go nie włączysz.</string>
     <string name="task_usage_title">Dostęp do danych o użyciu jest wyłączony</string>

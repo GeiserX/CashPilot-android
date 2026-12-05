@@ -101,7 +101,7 @@
     <string name="task_late_title">レポートが遅れています</string>
     <string name="task_late_body">%1$sレポートが送信されていません。Android はバックグラウンドの処理を遅らせます。バッテリーの最適化がオンのときやネットワークがないときは特に遅れます。</string>
     <string name="task_https_title">レポートが送信されていません</string>
-    <string name="task_https_body">%1$s は公開インターネット上にあるため、CashPilot はキーを https:// でのみ送信します。</string>
+    <string name="task_https_body">CashPilot では、ローカルネットワークを含むすべてのネットワークで HTTPS が必要です。%1$s に接続するには、フリートポートとサーバーキー、または HTTPS プロキシを使ってください。</string>
     <string name="task_notif_title">通知へのアクセスがオフです</string>
     <string name="task_notif_body">オンに戻るまで、CashPilot はどのアプリが実行中か判断できません。</string>
     <string name="task_usage_title">使用状況へのアクセスがオフです</string>
