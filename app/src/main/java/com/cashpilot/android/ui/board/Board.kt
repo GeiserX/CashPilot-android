@@ -449,7 +449,7 @@ fun Board.serverSetting(s: Strings): Line = when (server) {
 // Pairing: what a connection test says.
 // ---------------------------------------------------------------------------
 
-enum class PairResult { NONE, TESTING, OK, KEY_REFUSED, UNREACHABLE, URL_REFUSED, REJECTED, NOT_CASHPILOT, SAVE_FAILED, PIN_REFUSED }
+enum class PairResult { NONE, TESTING, OK, KEY_REFUSED, UNREACHABLE, URL_REFUSED, REJECTED, NOT_CASHPILOT, SAVE_FAILED, PIN_INVALID, PIN_REFUSED }
 
 fun pairResultOf(outcome: Heartbeat.Outcome): PairResult = when (outcome) {
     Heartbeat.Outcome.SENT -> PairResult.OK
@@ -460,6 +460,7 @@ fun pairResultOf(outcome: Heartbeat.Outcome): PairResult = when (outcome) {
     Heartbeat.Outcome.NOT_CASHPILOT -> PairResult.NOT_CASHPILOT
     Heartbeat.Outcome.NOT_CONFIGURED -> PairResult.NONE
     Heartbeat.Outcome.SAVE_FAILED -> PairResult.SAVE_FAILED
+    Heartbeat.Outcome.PIN_INVALID -> PairResult.PIN_INVALID
     Heartbeat.Outcome.PIN_REFUSED -> PairResult.PIN_REFUSED
 }
 
@@ -491,5 +492,6 @@ fun pairMessage(s: Strings, result: PairResult, host: String, deviceName: String
     PairResult.REJECTED -> PairMessage(Tone.BAD, s.get(R.string.pair_rejected_title), s.get(R.string.pair_rejected_body))
     PairResult.NOT_CASHPILOT -> PairMessage(Tone.BAD, s.get(R.string.pair_not_cashpilot_title, host), s.get(R.string.pair_not_cashpilot_body))
     PairResult.SAVE_FAILED -> PairMessage(Tone.BAD, s.get(R.string.pair_save_failed_title), s.get(R.string.pair_save_failed_body))
+    PairResult.PIN_INVALID -> PairMessage(Tone.BAD, s.get(R.string.ui_key), s.get(R.string.ui_key_invalid))
     PairResult.PIN_REFUSED -> PairMessage(Tone.BAD, s.get(R.string.pair_pin_refused_title, host), s.get(R.string.pair_pin_refused_body))
 }

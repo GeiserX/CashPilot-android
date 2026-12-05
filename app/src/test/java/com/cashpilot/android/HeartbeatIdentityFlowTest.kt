@@ -3,6 +3,10 @@ package com.cashpilot.android
 import android.provider.Settings.Secure
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.service.Heartbeat
+import com.cashpilot.android.ui.board.AndroidStrings
+import com.cashpilot.android.ui.board.Tone
+import com.cashpilot.android.ui.board.pairMessage
+import com.cashpilot.android.ui.board.pairResultOf
 import com.cashpilot.android.util.SettingsStore
 import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.flow.first
@@ -119,6 +123,27 @@ class HeartbeatIdentityFlowTest {
             // Heartbeat is a process-wide object that other test classes share
             // in this sandbox: leave it with no server and no failed report.
             start(Settings())
+        }
+    }
+
+    @Test
+    fun `a malformed server key shows the format hint before sending a report`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val server = Fake("fleet", """{"status":"ok","worker_id":1}""")
+        try {
+            Heartbeat.awaitStartupRead()
+            val url = server.url.replace("http://", "https://")
+            SettingsStore.update(app) { Settings(serverUrl = url, apiKey = "fleet", uiKey = "bad-key") }
+
+            val outcome = Heartbeat.sendOnce(app)
+            val notice = pairMessage(AndroidStrings(app.resources), pairResultOf(outcome), "127.0.0.1", "Phone")
+            assertEquals(app.getString(R.string.ui_key_invalid), notice?.body)
+            assertEquals(Tone.BAD, notice?.tone)
+            assertTrue(server.bodies.isEmpty())
+        } finally {
+            server.stop()
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
         }
     }
 
