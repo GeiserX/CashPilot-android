@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Android's static config supports individual hosts and domain suffixes.
-         It has no rule for IP ranges or user-configured addresses. The base
-         permits HTTP for LAN IPs such as 192.168.x.x. The app's HTTP client
-         applies ServerUrlPolicy before each send, including redirects.
-         ServerHttpClientTest guards against clients that bypass the policy. -->
-    <base-config cleartextTrafficPermitted="true">
+    <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
+    <!-- An explicit localhost rule disables Android 17's implicit cleartext loopback config. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain>localhost</domain>
+    </domain-config>
 </network-security-config>

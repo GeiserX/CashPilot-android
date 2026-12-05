@@ -239,15 +239,13 @@
     <string name="permissions_battery_why">CashPilot envoie un rapport toutes les 15 minutes. Avec l\'optimisation de la batterie activée, Android peut retarder ces rapports quand l\'écran est éteint.</string>
     <string name="permissions_battery_not_read">Facultatif. Ouvre la liste de batterie d\'Android : choisissez Toutes les applications, puis CashPilot, puis Ne pas optimiser.</string>
     <string name="server_address">Adresse du serveur</string>
-    <string name="server_address_refused">Cette adresse est sur l\'internet public, elle exige donc https://. CashPilot n\'y envoie jamais la clé en http:// non chiffré.</string>
-    <string name="server_address_cleartext">http:// non chiffré sur votre propre réseau : la clé et la liste des applications y circulent en clair.</string>
     <string name="api_key">Clé d\'API</string>
     <string name="api_key_where">Sur votre serveur : Parc → Afficher la clé d\'API. Enregistrée uniquement sur ce téléphone.</string>
     <string name="ui_key">Clé du serveur (facultative)</string>
     <string name="ui_key_where">Sur votre serveur : Parc, la ligne CASHPILOT_UI_KEY. Avec elle, ce téléphone envoie ses rapports uniquement à ce serveur, en TLS 1.3.</string>
     <string name="ui_key_invalid">Collez les 64 caractères qui suivent CASHPILOT_UI_KEY=.</string>
     <string name="ui_key_needs_https">Avec une clé du serveur, utilisez l\'adresse https:// de la ligne CASHPILOT_UI_FLEET_URL.</string>
-    <string name="server_address_hint">Utilisez https://. Le http:// non chiffré ne fonctionne que pour une adresse de votre propre réseau, comme 192.168.x.x ou un nom en .local ou Tailscale.</string>
+    <string name="server_address_hint">Utilisez https:// pour tous les serveurs, y compris sur votre réseau local.</string>
     <string name="server_title">Connectez votre serveur</string>
     <string name="server_lead">Facultatif. Sans serveur, vous voyez toujours quelles applications sont en marche et lesquelles se sont arrêtées. Un serveur ajoute les montants qu\'affichent les comptes de ses fournisseurs et ajoute ce téléphone à votre parc.</string>
     <string name="server_finish">Terminer</string>

@@ -296,15 +296,13 @@
     <string name="permissions_battery_not_read">Optional. Opens Android\'s battery list: choose All apps, then CashPilot, then Don\'t optimize.</string>
 
     <string name="server_address">Server address</string>
-    <string name="server_address_refused">This address is on the public internet, so it needs https://. CashPilot never sends the key over plain http:// there.</string>
-    <string name="server_address_cleartext">Plain http:// on your own network: the key and app list travel unencrypted on it.</string>
     <string name="api_key">API key</string>
     <string name="api_key_where">On your server: Fleet → Reveal API Key. Stored only on this phone.</string>
     <string name="ui_key">Server key (optional)</string>
     <string name="ui_key_where">On your server: Fleet, the CASHPILOT_UI_KEY line. With it, this phone sends reports only to that server, over TLS 1.3.</string>
     <string name="ui_key_invalid">Paste the 64 characters after CASHPILOT_UI_KEY=.</string>
     <string name="ui_key_needs_https">With a server key, use the https:// address from the CASHPILOT_UI_FLEET_URL line.</string>
-    <string name="server_address_hint">Use https://. Plain http:// works only for an address on your own network, such as 192.168.x.x or a .local or Tailscale name.</string>
+    <string name="server_address_hint">Use https:// for every server, including on your own network.</string>
 
     <string name="server_title">Connect your server</string>
     <string name="server_lead">Optional. Without one you still see which apps run and which stopped. A server adds the figures its provider accounts show, and lists this phone in your fleet.</string>

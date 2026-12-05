@@ -239,15 +239,13 @@
     <string name="permissions_battery_why">O CashPilot envia relatórios a cada 15 minutos. Com a otimização de bateria ativada, o Android pode segurar esses relatórios com a tela desligada.</string>
     <string name="permissions_battery_not_read">Opcional. Abre a lista de bateria do Android: escolha Todos os apps, depois CashPilot e depois Não otimizar.</string>
     <string name="server_address">Endereço do servidor</string>
-    <string name="server_address_refused">Este endereço está na internet pública, então precisa de https://. O CashPilot nunca envia a chave por http:// simples nesse caso.</string>
-    <string name="server_address_cleartext">http:// simples na sua própria rede: a chave e a lista de apps trafegam nela sem criptografia.</string>
     <string name="api_key">Chave de API</string>
     <string name="api_key_where">No seu servidor: Frota → Mostrar chave de API. Fica guardada só neste celular.</string>
     <string name="ui_key">Chave do servidor (opcional)</string>
     <string name="ui_key_where">No seu servidor: Frota, a linha CASHPILOT_UI_KEY. Com ela, este celular envia relatórios só para esse servidor, por TLS 1.3.</string>
     <string name="ui_key_invalid">Cole os 64 caracteres depois de CASHPILOT_UI_KEY=.</string>
     <string name="ui_key_needs_https">Com uma chave do servidor, use o endereço https:// da linha CASHPILOT_UI_FLEET_URL.</string>
-    <string name="server_address_hint">Use https://. http:// simples só funciona para um endereço da sua própria rede, como 192.168.x.x ou um nome .local ou do Tailscale.</string>
+    <string name="server_address_hint">Use https:// para todos os servidores, inclusive os da sua rede local.</string>
     <string name="server_title">Conecte seu servidor</string>
     <string name="server_lead">Opcional. Sem ele, você continua vendo quais apps estão em execução e quais pararam. Um servidor adiciona os valores que as contas dos provedores mostram e lista este celular na sua frota.</string>
     <string name="server_finish">Concluir</string>

@@ -59,9 +59,8 @@ The server is software you run yourself. The developer cannot see it or what it
 stores. To delete the data, delete this phone's worker in your CashPilot
 server.
 
-The app sends the server's key over plain `http://` only to an address that
-cannot be on the public internet, such as a LAN or Tailscale address. For any
-other server, use an `https://` URL. The app refuses `http://` there.
+The app sends the server's key and reports over HTTPS only, including on your
+local network.
 
 ## Links you tap
 

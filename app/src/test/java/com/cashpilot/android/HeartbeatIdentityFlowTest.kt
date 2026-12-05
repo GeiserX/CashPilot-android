@@ -24,6 +24,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.net.InetSocketAddress
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * The install id through the real send path: real settings storage, the real
@@ -44,7 +45,9 @@ class HeartbeatIdentityFlowTest {
         val accepted = mutableListOf<Boolean>()
         val bearers = mutableListOf<String?>()
         private val issued = Json.parseToJsonElement(reply).jsonObject["worker_key"]?.jsonPrimitive?.content
-        private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
+        private val identity = testFleetIdentity()
+        val pin = identity.pin
+        private val server = testFleetServer(identity).apply {
             createContext("/api/workers/heartbeat") { ex ->
                 bodies += Json.parseToJsonElement(ex.requestBody.readBytes().decodeToString()).jsonObject
                 val bearer = ex.requestHeaders.getFirst("Authorization")
@@ -58,7 +61,7 @@ class HeartbeatIdentityFlowTest {
             }
             start()
         }
-        val url = "http://127.0.0.1:${server.address.port}"
+        val url = "https://127.0.0.1:${server.address.port}"
         fun stop() = server.stop(0)
     }
 
@@ -85,7 +88,7 @@ class HeartbeatIdentityFlowTest {
             // first report. No report carries the Android ID, and the second
             // report, sent with the worker key the server issued, is accepted.
             val fresh = fake("fleet", """{"status":"ok","worker_id":1,"worker_key":"own1"}""")
-            start(Settings(serverUrl = fresh.url, apiKey = "fleet"))
+            start(Settings(serverUrl = fresh.url, apiKey = "fleet", uiKey = fresh.pin))
             assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
             val id = stored().installId
             assertEquals(id, fresh.bodies.single().str("client_id"))
@@ -100,7 +103,7 @@ class HeartbeatIdentityFlowTest {
             // per-worker keys: the first process start after the update finds
             // its server set, and that server keeps getting the name it knows.
             val a = fake("fleet", """{"status":"ok","worker_id":2}""")
-            start(Settings(serverUrl = a.url, apiKey = "fleet"))
+            start(Settings(serverUrl = a.url, apiKey = "fleet", uiKey = a.pin))
             Heartbeat.prepareIdentity(app)
             assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
             assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
@@ -112,7 +115,7 @@ class HeartbeatIdentityFlowTest {
 
             // 3. Another server never gets that name, only the install id.
             val b = fake("fleet", """{"status":"ok","worker_id":3,"worker_key":"own3"}""")
-            SettingsStore.update(app) { it.withServerUrl(b.url) }
+            SettingsStore.update(app) { it.withServerUrl(b.url).withUiKey(b.pin) }
             Heartbeat.matchServer(app, b.url)
             assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
             val toB = b.bodies.single()
@@ -127,12 +130,41 @@ class HeartbeatIdentityFlowTest {
     }
 
     @Test
+    fun `a previously saved LAN HTTP address stops reporting after the update`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val requests = AtomicInteger()
+        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/api/workers/heartbeat") { ex ->
+            requests.incrementAndGet()
+            ex.sendResponseHeaders(204, -1)
+            ex.close()
+        }
+        server.start()
+        try {
+            Heartbeat.awaitStartupRead()
+            val url = "http://127.0.0.1:${server.address.port}"
+            SettingsStore.update(app) { Settings(serverUrl = url, apiKey = "fleet", workerKey = "issued") }
+            Heartbeat.matchServer(app, url)
+
+            assertEquals(Heartbeat.Outcome.URL_REFUSED, Heartbeat.sendOnce(app))
+            assertEquals(0, requests.get())
+            val saved = SettingsStore.settings(app).first()
+            assertEquals(url, saved.serverUrl)
+            assertEquals("issued", saved.workerKey)
+        } finally {
+            server.stop(0)
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
+        }
+    }
+
+    @Test
     fun `a malformed server key shows the format hint before sending a report`() = runBlocking {
         val app = RuntimeEnvironment.getApplication()
         val server = Fake("fleet", """{"status":"ok","worker_id":1}""")
         try {
             Heartbeat.awaitStartupRead()
-            val url = server.url.replace("http://", "https://")
+            val url = server.url
             SettingsStore.update(app) { Settings(serverUrl = url, apiKey = "fleet", uiKey = "bad-key") }
 
             val outcome = Heartbeat.sendOnce(app)
@@ -153,7 +185,7 @@ class HeartbeatIdentityFlowTest {
         val server = Fake("fleet", """{"status":"ok","worker_id":4}""")
         val saved = Heartbeat.identityWriter
         try {
-            SettingsStore.update(app) { Settings(serverUrl = server.url, apiKey = "fleet") }
+            SettingsStore.update(app) { Settings(serverUrl = server.url, apiKey = "fleet", uiKey = server.pin) }
             Heartbeat.matchServer(app, server.url)
             assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
             assertFalse(Heartbeat.lastHeartbeatFailed.value)
@@ -180,7 +212,7 @@ class HeartbeatIdentityFlowTest {
         try {
             // A restored state with no report yet: nothing is tied to a server.
             Heartbeat.matchServer(app, "")
-            SettingsStore.update(app) { Settings(serverUrl = "http://127.0.0.1:9", apiKey = "fleet") }
+            SettingsStore.update(app) { Settings(serverUrl = "https://127.0.0.1:9", apiKey = "fleet") }
             Heartbeat.identityWriter = { throw java.io.IOException("disk full") }
             assertEquals(Heartbeat.Outcome.SAVE_FAILED, Heartbeat.sendOnce(app))
             assertTrue(Heartbeat.lastHeartbeatFailed.value)
@@ -200,7 +232,7 @@ class HeartbeatIdentityFlowTest {
         try {
             runBlocking { SettingsStore.update(app) { Settings() } }
             val vm = com.cashpilot.android.ui.MainViewModel(app)
-            vm.testConnection("http://127.0.0.1:9", "fleet")
+            vm.testConnection("https://127.0.0.1:9", "fleet")
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
             Thread.sleep(300)
             org.robolectric.shadows.ShadowLooper.idleMainLooper()
@@ -212,7 +244,7 @@ class HeartbeatIdentityFlowTest {
                 org.robolectric.shadows.ShadowLooper.idleMainLooper()
                 Thread.sleep(50)
             }
-            assertEquals("http://127.0.0.1:9", runBlocking { SettingsStore.settings(app).first().serverUrl })
+            assertEquals("https://127.0.0.1:9", runBlocking { SettingsStore.settings(app).first().serverUrl })
         } finally {
             hold.complete("")
             runBlocking { SettingsStore.update(app) { Settings() } }
@@ -231,9 +263,9 @@ class HeartbeatIdentityFlowTest {
             SettingsStore.update(app) { Settings() }
             // A fresh install pairs while the startup read is still out.
             Heartbeat.awaitStartupRead()
-            SettingsStore.update(app) { Settings(serverUrl = "http://127.0.0.1:9", apiKey = "fleet") }
+            SettingsStore.update(app) { Settings(serverUrl = "https://127.0.0.1:9", apiKey = "fleet") }
             // The read finishes late and sees the server just saved.
-            assertFalse(hold.complete("http://127.0.0.1:9"))
+            assertFalse(hold.complete("https://127.0.0.1:9"))
             Heartbeat.identityWriter(app)
             val s = SettingsStore.settings(app).first()
             assertEquals("", s.legacyName)

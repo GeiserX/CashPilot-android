@@ -241,15 +241,13 @@
     <string name="permissions_battery_not_read">İsteğe bağlı. Android pil listesini açar: önce Tüm uygulamalar, sonra CashPilot, sonra Optimize etme seçeneğini seçin.</string>
 
     <string name="server_address">Sunucu adresi</string>
-    <string name="server_address_refused">Bu adres herkese açık internette, bu yüzden https:// gerektirir. CashPilot anahtarı oraya asla düz http:// üzerinden göndermez.</string>
-    <string name="server_address_cleartext">Kendi ağınızda düz http://: anahtar ve uygulama listesi bu ağda şifrelenmeden gider.</string>
     <string name="api_key">API anahtarı</string>
     <string name="api_key_where">Sunucunuzda: Filo → API anahtarını göster. Yalnızca bu telefonda saklanır.</string>
     <string name="ui_key">Sunucu anahtarı (isteğe bağlı)</string>
     <string name="ui_key_where">Sunucunuzda: Filo, CASHPILOT_UI_KEY satırı. Bununla bu telefon raporları yalnızca o sunucuya, TLS 1.3 üzerinden gönderir.</string>
     <string name="ui_key_invalid">CASHPILOT_UI_KEY= sonrasındaki 64 karakteri yapıştırın.</string>
     <string name="ui_key_needs_https">Sunucu anahtarıyla CASHPILOT_UI_FLEET_URL satırındaki https:// adresini kullanın.</string>
-    <string name="server_address_hint">https:// kullanın. Düz http:// yalnızca kendi ağınızdaki bir adres için çalışır; örneğin 192.168.x.x ya da bir .local veya Tailscale adı.</string>
+    <string name="server_address_hint">Kendi ağınızdakiler dahil tüm sunucular için https:// kullanın.</string>
 
     <string name="server_title">Sunucunuzu bağlayın</string>
     <string name="server_lead">İsteğe bağlı. Sunucu olmadan da hangi uygulamaların çalıştığını ve hangilerinin durduğunu görürsünüz. Sunucu, sağlayıcı hesaplarınızın gösterdiği rakamları ekler ve bu telefonu filonuzda listeler.</string>

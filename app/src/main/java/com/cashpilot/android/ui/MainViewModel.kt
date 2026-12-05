@@ -22,6 +22,7 @@ import com.cashpilot.android.service.AppNotificationListener
 import com.cashpilot.android.service.Heartbeat
 import com.cashpilot.android.ui.board.PairResult
 import com.cashpilot.android.ui.board.pairResultOf
+import com.cashpilot.android.util.ServerUrlPolicy
 import com.cashpilot.android.util.SettingsStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -223,6 +224,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun testConnection(url: String, key: String, uiKey: String = "") {
         testJob?.cancel()
         testJob = viewModelScope.launch {
+            if (url.isNotBlank() && !ServerUrlPolicy.allowsToken(url)) {
+                _pairResult.value = PairResult.URL_REFUSED
+                return@launch
+            }
             _pairResult.value = PairResult.TESTING
             val app = getApplication<Application>()
             try {

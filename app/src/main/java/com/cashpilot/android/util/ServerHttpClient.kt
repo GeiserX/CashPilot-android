@@ -31,15 +31,6 @@ private val EnforceServerUrlPolicy = createClientPlugin("EnforceServerUrlPolicy"
     }
 }
 
-/** A pinned client sends only over https: plain http would skip the pin. */
-private val RequireHttps = createClientPlugin("RequireHttps") {
-    on(SendingRequest) { request, _ ->
-        if (request.url.protocol.name != "https") {
-            throw IOException("A pinned server is reached over https only")
-        }
-    }
-}
-
 /**
  * A client for the CashPilot server. With [pin], the 32 bytes of the server's
  * endpoint id (`CASHPILOT_UI_KEY`), it talks to the server's fleet port as
@@ -54,7 +45,6 @@ private val RequireHttps = createClientPlugin("RequireHttps") {
  */
 internal fun newServerHttpClient(pin: ByteArray? = null) = HttpClient(OkHttp) {
     install(EnforceServerUrlPolicy)
-    if (pin != null) install(RequireHttps)
     engine {
         config {
             // Let Ktor handle redirects so the policy checks each destination.

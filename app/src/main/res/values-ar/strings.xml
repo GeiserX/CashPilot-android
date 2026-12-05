@@ -293,15 +293,13 @@
     <string name="permissions_battery_why">يرسل CashPilot تقريرًا كل ١٥ دقيقة. عند تفعيل تحسين البطارية، قد يؤخّر Android هذه التقارير والشاشة مطفأة.</string>
     <string name="permissions_battery_not_read">اختياري. يفتح قائمة البطارية في Android: اختر كل التطبيقات، ثم CashPilot، ثم عدم التحسين.</string>
     <string name="server_address">عنوان الخادم</string>
-    <string name="server_address_refused">هذا العنوان على الإنترنت العام، لذا يلزمه https://. لا يرسل CashPilot المفتاح عبر http:// العادي إليه أبدًا.</string>
-    <string name="server_address_cleartext">http:// عادي على شبكتك الخاصة: ينتقل المفتاح وقائمة التطبيقات عليها دون تشفير.</string>
     <string name="api_key">مفتاح API</string>
     <string name="api_key_where">على خادمك: الأسطول ← إظهار مفتاح API. يُحفظ على هذا الهاتف فقط.</string>
     <string name="ui_key">مفتاح الخادم (اختياري)</string>
     <string name="ui_key_where">على خادمك: الأسطول، سطر CASHPILOT_UI_KEY. معه يرسل هذا الهاتف التقارير إلى ذلك الخادم فقط، عبر TLS 1.3.</string>
     <string name="ui_key_invalid">الصق الأحرف الـ 64 التي تلي CASHPILOT_UI_KEY=.</string>
     <string name="ui_key_needs_https">مع مفتاح الخادم، استخدم عنوان https:// من سطر CASHPILOT_UI_FLEET_URL.</string>
-    <string name="server_address_hint">استخدم https://. لا يعمل http:// العادي إلا مع عنوان على شبكتك الخاصة، مثل 192.168.x.x أو اسم .local أو Tailscale.</string>
+    <string name="server_address_hint">استخدم https:// لكل خادم، حتى على شبكتك الخاصة.</string>
     <string name="server_title">اربط خادمك</string>
     <string name="server_lead">اختياري. من دون خادم سترى أيضًا التطبيقات التي تعمل والتي توقفت. يضيف الخادم الأرقام التي تعرضها حسابات المزوّدين، ويُدرج هذا الهاتف في أسطولك.</string>
     <string name="server_finish">إنهاء</string>

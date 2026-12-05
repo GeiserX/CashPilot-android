@@ -25,13 +25,14 @@ import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.service.AppNotificationListener
 import com.cashpilot.android.service.Heartbeat
+import com.cashpilot.android.testFleetIdentity
+import com.cashpilot.android.testFleetServer
 import com.cashpilot.android.ui.MainViewModel
 import com.cashpilot.android.ui.board.BoardApp
 import com.cashpilot.android.ui.board.hasDraft
 import com.cashpilot.android.ui.board.needsReportDisclosure
 import com.cashpilot.android.ui.theme.CashPilotTheme
 import com.cashpilot.android.util.SettingsStore
-import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -46,7 +47,6 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
-import java.net.InetSocketAddress
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
@@ -74,7 +74,9 @@ class ServerSaveFlowTest {
      */
     private class Fake(base: String = "") {
         val bearers = CopyOnWriteArrayList<String?>()
-        private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
+        private val identity = testFleetIdentity()
+        val pin = identity.pin
+        private val server = testFleetServer(identity).apply {
             createContext("$base/api/workers/heartbeat") { ex ->
                 ex.requestBody.readBytes()
                 bearers += ex.requestHeaders.getFirst("Authorization")
@@ -85,7 +87,7 @@ class ServerSaveFlowTest {
             }
             start()
         }
-        val url = "http://127.0.0.1:${server.address.port}$base"
+        val url = "https://127.0.0.1:${server.address.port}$base"
         fun stop() = server.stop(0)
     }
 
@@ -109,7 +111,7 @@ class ServerSaveFlowTest {
             ) {
                 Thread.sleep(50)
             }
-            val s = saved(fake.url)
+            val s = saved(fake.url).let { if (it.serverUrl.isNotBlank()) it.copy(uiKey = fake.pin) else it }
             runBlocking { SettingsStore.update(app) { s } }
             Heartbeat.matchServer(app, "")
             Heartbeat.matchServer(app, s.serverUrl)
@@ -179,6 +181,7 @@ class ServerSaveFlowTest {
         rule.onNodeWithText("Continue without them").performClick()
         field("Server address").performTextInput("  $address  ")
         field("API key").performTextInput("fleet-key")
+        field(app.getString(R.string.ui_key)).performScrollTo().performTextInput(fake.pin)
         // Longer than the old 500 ms debounce that used to save and send as you typed.
         rule.mainClock.advanceTimeBy(2_000)
         settle()
@@ -211,6 +214,20 @@ class ServerSaveFlowTest {
         assertEquals(address, saved().serverUrl)
         assertEquals("fleet-key", saved().apiKey)
         assertFalse(saved().setupCompleted)
+    }
+
+    @Test
+    fun cleartextDraftIsRefusedWithoutSavingOrOfferingToSend() = withServer(
+        saved = { Settings(serverUrl = it, apiKey = "saved-key", setupCompleted = true, installId = installId) },
+    ) { fake ->
+        val before = saved()
+        openSettings()
+        field("Server address").performTextReplacement(fake.url.replace("https://", "http://"))
+        testConnection()
+        waitFor { shown("This address needs https://") }
+        assertFalse(shown("Before the first report"))
+        assertEquals(before, saved())
+        assertTrue(fake.bearers.isEmpty())
     }
 
     @Test
@@ -341,6 +358,7 @@ class ServerSaveFlowTest {
         assertFalse(needsReportDisclosure("https://A.EXAMPLE/Fleet/", reporting))
         assertFalse(needsReportDisclosure("https://a.example/Fleet", reporting.copy(apiKey = "", workerKey = "own")))
         assertFalse(needsReportDisclosure("", reporting))
+        assertFalse(needsReportDisclosure("http://192.168.1.10:8080", reporting))
     }
 
     @Test

@@ -49,4 +49,4 @@ The server's answer can carry this phone's own key (see [Configuration](configur
 
 The app talks to one server: your own CashPilot server, and only once you add one. It makes no other request; links you tap in the app (GitHub, signup pages, the Play Store) open in your browser.
 
-The app sends the bearer token over `http://` only to a host that cannot be on the public internet (loopback, a private, link-local or Tailscale address, or a name ending in `.local`, `.lan`, `.home.arpa`, `.internal` or `.ts.net`) and refuses `http://` to anything else; see [the server URL](configuration.md#the-server-url-use-https). Use an `https://` URL for any server that is not on your own network.
+The app sends reports and bearer tokens only over HTTPS, including on your own network. See [how to connect to a local server](configuration.md#the-server-url-use-https).

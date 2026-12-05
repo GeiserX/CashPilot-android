@@ -203,15 +203,13 @@
     <string name="permissions_battery_why">CashPilot は 15 分ごとにレポートを送信します。バッテリーの最適化がオンだと、画面がオフの間、Android がレポートを遅らせることがあります。</string>
     <string name="permissions_battery_not_read">任意です。Android のバッテリーの一覧を開きます。[すべてのアプリ] を選び、CashPilot を選んでから [最適化しない] を選んでください。</string>
     <string name="server_address">サーバーのアドレス</string>
-    <string name="server_address_refused">このアドレスは公開インターネット上にあるため、https:// が必要です。CashPilot はこの場合、暗号化されていない http:// でキーを送信することはありません。</string>
-    <string name="server_address_cleartext">自分のネットワーク内で暗号化されていない http:// を使っています。キーとアプリの一覧は、そのネットワーク上を暗号化されずに送られます。</string>
     <string name="api_key">API キー</string>
     <string name="api_key_where">サーバーで [フリート] → [API キーを表示] を開きます。このスマートフォンにのみ保存されます。</string>
     <string name="ui_key">サーバーキー（任意）</string>
     <string name="ui_key_where">サーバーの [フリート] にある CASHPILOT_UI_KEY の行です。入力すると、このスマートフォンはそのサーバーにだけ TLS 1.3 でレポートを送ります。</string>
     <string name="ui_key_invalid">CASHPILOT_UI_KEY= の後の 64 文字を貼り付けてください。</string>
     <string name="ui_key_needs_https">サーバーキーを使うときは、CASHPILOT_UI_FLEET_URL の行の https:// アドレスを入力してください。</string>
-    <string name="server_address_hint">https:// を使ってください。暗号化されていない http:// は、192.168.x.x や .local、Tailscale の名前など、自分のネットワーク内のアドレスでのみ使えます。</string>
+    <string name="server_address_hint">自分のネットワーク内のサーバーも含め、すべてのサーバーに https:// を使ってください。</string>
     <string name="server_title">サーバーに接続</string>
     <string name="server_lead">任意です。サーバーがなくても、どのアプリが実行中でどれが停止したかを確認できます。サーバーを使うと、プロバイダーのアカウントに表示される数値が追加され、このスマートフォンがフリートに表示されます。</string>
     <string name="server_finish">完了</string>

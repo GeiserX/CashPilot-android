@@ -110,14 +110,18 @@ object Screens {
             addAll(both("onboard_2_permissions_$s") { OnboardPermissions(b.notif, b.usage, b.battery, {}, {}, {}) {} })
         }
         addAll(both("onboard_1_welcome") { OnboardWelcome {} })
-        for (r in listOf(PairResult.NONE, PairResult.OK, PairResult.KEY_REFUSED, PairResult.UNREACHABLE)) {
-            val (url, key) = if (r == PairResult.NONE) "" to "" else "https://cashpilot.home.example" to "example-fleet-k-7b9a"
+        for (r in listOf(PairResult.NONE, PairResult.OK, PairResult.KEY_REFUSED, PairResult.UNREACHABLE, PairResult.URL_REFUSED)) {
+            val url = when (r) {
+                PairResult.NONE -> ""
+                PairResult.URL_REFUSED -> "http://192.168.1.10:8080"
+                else -> "https://cashpilot.home.example"
+            }
+            val key = if (url.isEmpty()) "" else "example-fleet-k-7b9a"
             addAll(both("onboard_3_server_${r.name.lowercase()}") { OnboardServer(url, key, {}, {}, r, DEVICE, {}, {}, {}) })
         }
         addAll(both("disclose_notifications") { DisclosureScreen(Access.NOTIFICATIONS, {}, {}) })
         addAll(both("disclose_usage") { DisclosureScreen(Access.USAGE, {}, {}) })
-        addAll(both("report_disclosure_https") { ReportDisclosureScreen("https://cashpilot.home.example", cleartext = false, {}, {}) })
-        addAll(both("report_disclosure_http") { ReportDisclosureScreen("http://192.168.1.10:8080", cleartext = true, {}, {}) })
+        addAll(both("report_disclosure_https") { ReportDisclosureScreen("https://cashpilot.home.example", {}, {}) })
         addAll(both("home_no_apps") { HomeScreen(Situations.empty, none) })
         addAll(both("home_demo") { DemoFrame({}) { HomeScreen(Demo.board(NOW), none) } })
         addAll(both("language_system") { LanguageScreen("", {}) {} })
@@ -129,13 +133,13 @@ object Screens {
             add(Shot("settings_healthy_${tag}_light", false, locale = tag) { SettingsScreen(Situations.healthy, form(Situations.healthy), VERSION, DEVICE, "", none, SettingsActions()) {} })
             add(Shot("onboard_2_permissions_${tag}_dark", true, locale = tag) { OnboardPermissions(false, false, false, {}, {}, {}) {} })
             add(Shot("disclose_notifications_${tag}_light", false, locale = tag) { DisclosureScreen(Access.NOTIFICATIONS, {}, {}) })
-            add(Shot("report_disclosure_${tag}_dark", true, locale = tag) { ReportDisclosureScreen("http://cashpilot.local:8080/fleet", cleartext = true, {}, {}) })
+            add(Shot("report_disclosure_${tag}_dark", true, locale = tag) { ReportDisclosureScreen("https://cashpilot.local:8443/fleet", {}, {}) })
         }
         // Font scale 1.3: the screens with the most text, so a layout that only
         // fits at the default size shows up here first.
         add(Shot("font130_home_problems_dark", true, 1.3f) { HomeScreen(Situations.problems, none) })
         add(Shot("font130_onboard_2_permissions_dark", true, 1.3f) { OnboardPermissions(false, false, false, {}, {}, {}) {} })
-        add(Shot("font130_report_disclosure_dark", true, 1.3f) { ReportDisclosureScreen("http://cashpilot.local:8080/fleet", cleartext = true, {}, {}) })
+        add(Shot("font130_report_disclosure_dark", true, 1.3f) { ReportDisclosureScreen("https://cashpilot.local:8443/fleet", {}, {}) })
         add(Shot("font130_settings_healthy_light", false, 1.3f) { SettingsScreen(Situations.healthy, form(Situations.healthy), VERSION, DEVICE, "", none, SettingsActions()) {} })
     }
 }
