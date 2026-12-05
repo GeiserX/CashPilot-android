@@ -239,15 +239,13 @@
     <string name="permissions_battery_why">CashPilot invia un report ogni 15 minuti. Con l\'ottimizzazione batteria attiva, Android può trattenere quei report a schermo spento.</string>
     <string name="permissions_battery_not_read">Facoltativo. Apre l\'elenco batteria di Android: scegli Tutte le app, poi CashPilot, poi Non ottimizzare.</string>
     <string name="server_address">Indirizzo del server</string>
-    <string name="server_address_refused">Questo indirizzo è su internet pubblico, quindi richiede https://. Lì CashPilot non invia mai la chiave tramite http:// in chiaro.</string>
-    <string name="server_address_cleartext">http:// in chiaro sulla tua rete: la chiave e l\'elenco delle app viaggiano non cifrati.</string>
     <string name="api_key">Chiave API</string>
     <string name="api_key_where">Sul tuo server: Flotta → Mostra chiave API. Salvata solo su questo telefono.</string>
     <string name="ui_key">Chiave del server (facoltativa)</string>
     <string name="ui_key_where">Sul tuo server: Flotta, la riga CASHPILOT_UI_KEY. Con questa, il telefono invia i report solo a quel server, tramite TLS 1.3.</string>
     <string name="ui_key_invalid">Incolla i 64 caratteri dopo CASHPILOT_UI_KEY=.</string>
     <string name="ui_key_needs_https">Con una chiave del server, usa l\'indirizzo https:// della riga CASHPILOT_UI_FLEET_URL.</string>
-    <string name="server_address_hint">Usa https://. Il semplice http:// funziona solo per un indirizzo della tua rete, come 192.168.x.x o un nome .local o Tailscale.</string>
+    <string name="server_address_hint">Usa https:// per tutti i server, anche sulla tua rete locale.</string>
     <string name="server_title">Collega il tuo server</string>
     <string name="server_lead">Facoltativo. Anche senza server vedi quali app sono in esecuzione e quali si sono fermate. Un server aggiunge gli importi mostrati dagli account dei fornitori ed elenca questo telefono nella tua flotta.</string>
     <string name="server_finish">Fine</string>

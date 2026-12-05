@@ -221,15 +221,13 @@
     <string name="permissions_battery_why">CashPilot stuurt elke 15 minuten een rapport. Met batterijoptimalisatie aan kan Android die rapporten tegenhouden zolang het scherm uit is.</string>
     <string name="permissions_battery_not_read">Optioneel. Opent de batterijlijst van Android: kies Alle apps, dan CashPilot, dan Niet optimaliseren.</string>
     <string name="server_address">Serveradres</string>
-    <string name="server_address_refused">Dit adres staat op het openbare internet, dus het heeft https:// nodig. CashPilot verstuurt de sleutel daar nooit via gewone http://.</string>
-    <string name="server_address_cleartext">Gewone http:// op je eigen netwerk: de sleutel en de lijst met apps gaan daar onversleuteld over.</string>
     <string name="api_key">API-sleutel</string>
     <string name="api_key_where">Op je server: Vloot → API-sleutel tonen. Alleen op deze telefoon opgeslagen.</string>
     <string name="ui_key">Serversleutel (optioneel)</string>
     <string name="ui_key_where">Op je server: Vloot, de regel CASHPILOT_UI_KEY. Hiermee stuurt deze telefoon rapporten alleen naar die server, via TLS 1.3.</string>
     <string name="ui_key_invalid">Plak de 64 tekens na CASHPILOT_UI_KEY=.</string>
     <string name="ui_key_needs_https">Gebruik met een serversleutel het https://-adres uit de regel CASHPILOT_UI_FLEET_URL.</string>
-    <string name="server_address_hint">Gebruik https://. Gewone http:// werkt alleen voor een adres op je eigen netwerk, zoals 192.168.x.x of een .local- of Tailscale-naam.</string>
+    <string name="server_address_hint">Gebruik https:// voor elke server, ook op je eigen netwerk.</string>
     <string name="server_title">Verbind je server</string>
     <string name="server_lead">Optioneel. Zonder server zie je nog steeds welke apps actief zijn en welke gestopt zijn. Een server voegt de bedragen toe die de accounts bij de aanbieders laten zien, en zet deze telefoon in je vloot.</string>
     <string name="server_finish">Voltooien</string>

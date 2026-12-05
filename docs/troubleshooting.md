@@ -46,15 +46,9 @@ Symptom, cause, fix. The texts in bold are what the app shows.
 
 ## Not sending to …: it needs https://
 
-**Cause:** the URL starts with `http://` and its host can be on the public internet: a public name or address, not loopback, a LAN, link-local or Tailscale address, or a `.lan`, `.local`, `.home.arpa`, `.internal` or `.ts.net` name. The app refuses to send the keys and makes no request.
+**Cause:** the server address does not use HTTPS. The app sends no requests to that address.
 
-**Fix:** use the server's `https://` address, or reach it on your own network: its LAN or Tailscale address, or a private name. [Which hosts work over http](configuration.md#the-server-url-use-https).
-
-## The address field warns about plain http://
-
-**Cause:** the address starts with `http://` on your own network, so the keys and the app data travel unencrypted on it.
-
-**Fix:** use the server's `https://` address if it has one. On loopback or a private name `http://` works, and the note stays.
+**Fix:** enter the server's `https://` address in Settings and test the connection. See [how to use HTTPS on your LAN or VPN](configuration.md#the-server-url-use-https) if the server only speaks HTTP.
 
 ## Earnings say Nothing read yet
 

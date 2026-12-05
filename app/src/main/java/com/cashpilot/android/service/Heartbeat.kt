@@ -65,21 +65,18 @@ object Heartbeat {
 
     /**
      * The pin a report to [settings] must use: null with no server key, the 32
-     * bytes of a valid one. [Pin.Invalid] for a key that does not parse, and
-     * [Pin.NeedsHttps] for a key with a plain http:// address, which would send
-     * without the check. Pure, so it is unit-tested.
+     * bytes of a valid one, or [Pin.Invalid] for a key that does not parse.
+     * The URL policy checks the address before the pin is read.
      */
     sealed interface Pin {
         data object None : Pin
         data object Invalid : Pin
-        data object NeedsHttps : Pin
         class Key(val bytes: ByteArray) : Pin
     }
 
     fun pinFor(settings: Settings): Pin {
         if (settings.uiKey.isBlank()) return Pin.None
         val bytes = FleetPin.parseEndpointId(settings.uiKey) ?: return Pin.Invalid
-        if (!settings.serverUrl.trim().startsWith("https://", ignoreCase = true)) return Pin.NeedsHttps
         return Pin.Key(bytes)
     }
 
@@ -345,10 +342,10 @@ object Heartbeat {
 
     private suspend fun send(context: Context, settings: Settings, retried: Boolean = false): Outcome {
         val url = settings.serverUrl.trimEnd('/') + "/api/workers/heartbeat"
-        // http to a public host would hand the fleet key to every network on the way.
+        // The URL may have been saved before HTTPS was required.
         if (!ServerUrlPolicy.allowsToken(url)) {
             ifStillServer(settings) { _lastHeartbeatFailed.value = true }
-            Log.w(TAG, "Heartbeat not sent: server URL is not https and not a private address")
+            Log.w(TAG, "Heartbeat not sent: server URL needs https://")
             return Outcome.URL_REFUSED
         }
         val pin = when (val p = pinFor(settings)) {
@@ -358,11 +355,6 @@ object Heartbeat {
                 ifStillServer(settings) { _lastHeartbeatFailed.value = true }
                 Log.w(TAG, "Heartbeat not sent: the server key is not 64 hex characters")
                 return Outcome.PIN_INVALID
-            }
-            Pin.NeedsHttps -> {
-                ifStillServer(settings) { _lastHeartbeatFailed.value = true }
-                Log.w(TAG, "Heartbeat not sent: a server key needs an https:// address")
-                return Outcome.URL_REFUSED
             }
         }
         val client = newServerHttpClient(pin)

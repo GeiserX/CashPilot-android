@@ -221,15 +221,13 @@
     <string name="permissions_battery_why">Nagre-report ang CashPilot kada 15 minuto. Kapag naka-on ang battery optimization, puwedeng pigilan ng Android ang mga report na iyon habang naka-off ang screen.</string>
     <string name="permissions_battery_not_read">Opsyonal. Bubuksan ang listahan ng baterya ng Android: piliin ang Lahat ng app, pagkatapos ang CashPilot, pagkatapos ang Huwag i-optimize.</string>
     <string name="server_address">Address ng server</string>
-    <string name="server_address_refused">Nasa pampublikong internet ang address na ito, kaya kailangan nito ng https://. Hindi kailanman ipinapadala ng CashPilot ang key doon sa plain http://.</string>
-    <string name="server_address_cleartext">Plain http:// sa sarili mong network: hindi naka-encrypt ang key at ang listahan ng app habang dumadaan dito.</string>
     <string name="api_key">API key</string>
     <string name="api_key_where">Sa server mo: Fleet → Ipakita ang API key. Sa phone na ito lang naka-store.</string>
     <string name="ui_key">Server key (opsyonal)</string>
     <string name="ui_key_where">Sa server mo: Fleet, ang linyang CASHPILOT_UI_KEY. Kapag may ganito, sa server na iyon lang nagpapadala ng report ang phone na ito, sa TLS 1.3.</string>
     <string name="ui_key_invalid">I-paste ang 64 na character pagkatapos ng CASHPILOT_UI_KEY=.</string>
     <string name="ui_key_needs_https">Kapag may server key, gamitin ang https:// na address mula sa linyang CASHPILOT_UI_FLEET_URL.</string>
-    <string name="server_address_hint">Gumamit ng https://. Gumagana lang ang plain http:// para sa address sa sarili mong network, gaya ng 192.168.x.x o isang .local o Tailscale na pangalan.</string>
+    <string name="server_address_hint">Gamitin ang https:// para sa bawat server, kasama ang nasa sarili mong network.</string>
     <string name="server_title">Ikonekta ang server mo</string>
     <string name="server_lead">Opsyonal. Kahit wala nito, makikita mo pa rin kung aling mga app ang tumatakbo at alin ang huminto. Nagdadagdag ang server ng mga numerong ipinapakita ng mga account sa provider nito, at inililista ang phone na ito sa fleet mo.</string>
     <string name="server_finish">Tapusin</string>

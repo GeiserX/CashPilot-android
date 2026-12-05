@@ -200,7 +200,6 @@ fun ServerFields(
 ) {
     val c = LocalPalette.current
     val refused = url.isNotBlank() && "://" in url && !ServerUrlPolicy.allowsToken(url)
-    val cleartext = !refused && url.trim().startsWith("http://", ignoreCase = true)
     OutlinedTextField(
         value = url,
         onValueChange = onUrl,
@@ -209,11 +208,9 @@ fun ServerFields(
         singleLine = true,
         isError = refused,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-        supportingText = when {
-            refused -> { { Text(stringResource(R.string.server_address_refused)) } }
-            cleartext -> { { Text(stringResource(R.string.server_address_cleartext)) } }
-            else -> null
-        },
+        supportingText = if (refused && showAddressHint) {
+            { Text(stringResource(R.string.pair_url_refused_title)) }
+        } else null,
         modifier = Modifier.fillMaxWidth(),
     )
     Gap(12)
@@ -376,7 +373,7 @@ fun DisclosureScreen(kind: Access, onContinue: () -> Unit, onNotNow: () -> Unit)
  * phone, shown before it does, with a choice not to send it.
  */
 @Composable
-fun ReportDisclosureScreen(address: String, cleartext: Boolean, onContinue: () -> Unit, onNotNow: () -> Unit) {
+fun ReportDisclosureScreen(address: String, onContinue: () -> Unit, onNotNow: () -> Unit) {
     val c = LocalPalette.current
     val locale = textLocale()
     OnboardFrame(
@@ -384,13 +381,6 @@ fun ReportDisclosureScreen(address: String, cleartext: Boolean, onContinue: () -
         stringResource(R.string.report_title),
         stringResource(R.string.report_lead, address),
         bottom = {
-            // The http warning sits with the buttons, not in the body: the body
-            // scrolls and can run past the fold on a short screen, in a long
-            // language or at a large font, while Connect stays on screen.
-            if (cleartext) {
-                Text(stringResource(R.string.server_address_cleartext), style = MaterialTheme.typography.bodySmall, color = c.warn)
-                Gap(10)
-            }
             Primary(stringResource(R.string.report_continue), onContinue, Modifier.fillMaxWidth())
             Gap(8)
             Secondary(stringResource(R.string.disclose_not_now), onNotNow, Modifier.fillMaxWidth())

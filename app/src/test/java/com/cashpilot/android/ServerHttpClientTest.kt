@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test
 import java.io.File
 import java.io.IOException
 import java.net.InetSocketAddress
+import java.util.concurrent.atomic.AtomicInteger
 
 class ServerHttpClientTest {
     @Test
@@ -36,31 +37,59 @@ class ServerHttpClientTest {
     }
 
     @Test
-    fun `client permits local HTTP and refuses public HTTP even after a redirect`() = runBlocking {
-        val publicUrl = "http://203.0.113.1:1"
+    fun `the client blocks cleartext before sending a request even to loopback`() = runBlocking {
+        val requests = AtomicInteger()
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        server.createContext("/ok") { exchange ->
+        server.createContext("/") { exchange ->
+            requests.incrementAndGet()
             exchange.sendResponseHeaders(204, -1)
             exchange.close()
         }
-        server.createContext("/redirect") { exchange ->
-            exchange.responseHeaders.set("Location", publicUrl)
-            exchange.sendResponseHeaders(302, -1)
+        server.start()
+        try {
+            for (pin in listOf(null, ByteArray(32))) {
+                val client = newServerHttpClient(pin)
+                try {
+                    val failure = runCatching { client.get("http://127.0.0.1:${server.address.port}") }.exceptionOrNull()
+                    assertInstanceOf(IOException::class.java, failure)
+                    assertEquals("Server URL policy blocked the HTTP request", failure?.message)
+                } finally {
+                    client.close()
+                }
+            }
+            assertEquals(0, requests.get())
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
+    fun `an HTTPS redirect never sends to a local HTTP destination`() = runBlocking {
+        val requests = AtomicInteger()
+        val destination = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        destination.createContext("/") { exchange ->
+            requests.incrementAndGet()
+            exchange.sendResponseHeaders(204, -1)
             exchange.close()
         }
-        server.start()
-        val localUrl = "http://127.0.0.1:${server.address.port}"
-        val client = newServerHttpClient()
+        val identity = testFleetIdentity()
+        val origin = testFleetServer(identity)
+        origin.createContext("/") { exchange ->
+            exchange.responseHeaders.set("Location", "http://127.0.0.1:${destination.address.port}")
+            exchange.sendResponseHeaders(307, -1)
+            exchange.close()
+        }
+        val client = newServerHttpClient(raw(identity.id))
+        destination.start()
+        origin.start()
         try {
-            assertEquals(HttpStatusCode.NoContent, client.get("$localUrl/ok").status)
-            for (url in listOf(publicUrl, "$localUrl/redirect")) {
-                val failure = runCatching { client.get(url) }.exceptionOrNull()
-                assertInstanceOf(IOException::class.java, failure)
-                assertEquals("Server URL policy blocked the HTTP request", failure?.message)
-            }
+            val response = client.get("https://127.0.0.1:${origin.address.port}")
+            assertEquals(HttpStatusCode.TemporaryRedirect, response.status)
+            assertEquals(0, requests.get())
         } finally {
             client.close()
-            server.stop(0)
+            origin.stop(0)
+            destination.stop(0)
         }
     }
 }

@@ -90,12 +90,13 @@ class BoardTest {
     }
 
     @Test
-    fun `a private http address is a normal pairing`() {
+    fun `a private http address asks for https`() {
         val b = Situations.board(
             Situations.apps(emptyMap(), emptySet()),
             settings = Settings(serverUrl = "http://192.168.1.20:8080", apiKey = "k", setupCompleted = true),
         )
-        assertEquals(ServerState.OK, b.server)
+        assertEquals(ServerState.NEEDS_HTTPS, b.server)
+        assertTrue(b.serverLine(English).text.contains("https://"))
         assertEquals("192.168.1.20", b.host)
     }
 

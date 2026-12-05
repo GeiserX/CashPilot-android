@@ -203,15 +203,13 @@
     <string name="permissions_battery_why">CashPilot ส่งรายงานทุก 15 นาที หากเปิดการเพิ่มประสิทธิภาพแบตเตอรี่ Android อาจชะลอรายงานเหล่านั้นขณะที่หน้าจอปิด</string>
     <string name="permissions_battery_not_read">ไม่บังคับ เปิดรายการแบตเตอรี่ของ Android แล้วเลือก แอปทั้งหมด จากนั้นเลือก CashPilot แล้วเลือก ไม่ต้องเพิ่มประสิทธิภาพ</string>
     <string name="server_address">ที่อยู่เซิร์ฟเวอร์</string>
-    <string name="server_address_refused">ที่อยู่นี้อยู่บนอินเทอร์เน็ตสาธารณะ จึงต้องใช้ https:// CashPilot ไม่ส่งคีย์ผ่าน http:// ธรรมดาไปที่นั่น</string>
-    <string name="server_address_cleartext">http:// ธรรมดาในเครือข่ายของคุณเอง: คีย์และรายการแอปจะส่งผ่านเครือข่ายนั้นโดยไม่เข้ารหัส</string>
     <string name="api_key">คีย์ API</string>
     <string name="api_key_where">บนเซิร์ฟเวอร์: กลุ่มเครื่อง → แสดงคีย์ API เก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น</string>
     <string name="ui_key">คีย์เซิร์ฟเวอร์ (ไม่บังคับ)</string>
     <string name="ui_key_where">บนเซิร์ฟเวอร์: กลุ่มเครื่อง บรรทัด CASHPILOT_UI_KEY เมื่อใส่คีย์นี้ โทรศัพท์จะส่งรายงานไปยังเซิร์ฟเวอร์นั้นเท่านั้น ผ่าน TLS 1.3</string>
     <string name="ui_key_invalid">วางอักขระ 64 ตัวที่ต่อจาก CASHPILOT_UI_KEY=</string>
     <string name="ui_key_needs_https">เมื่อใช้คีย์เซิร์ฟเวอร์ ให้ใช้ที่อยู่ https:// จากบรรทัด CASHPILOT_UI_FLEET_URL</string>
-    <string name="server_address_hint">ใช้ https:// โดย http:// ธรรมดาใช้ได้เฉพาะที่อยู่ในเครือข่ายของคุณเอง เช่น 192.168.x.x หรือชื่อ .local หรือ Tailscale</string>
+    <string name="server_address_hint">ใช้ https:// กับทุกเซิร์ฟเวอร์ รวมถึงเซิร์ฟเวอร์ในเครือข่ายของคุณเอง</string>
     <string name="server_title">เชื่อมต่อเซิร์ฟเวอร์</string>
     <string name="server_lead">ไม่บังคับ แม้ไม่มีเซิร์ฟเวอร์ก็ยังเห็นว่าแอปใดทำงานและแอปใดหยุดแล้ว เซิร์ฟเวอร์จะเพิ่มตัวเลขที่บัญชีของผู้ให้บริการแสดง และแสดงโทรศัพท์เครื่องนี้ในกลุ่มเครื่อง</string>
     <string name="server_finish">เสร็จสิ้น</string>

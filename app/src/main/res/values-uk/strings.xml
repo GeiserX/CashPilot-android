@@ -277,15 +277,13 @@
     <string name="permissions_battery_not_read">Необов\'язково. Відкриває список батареї Android: виберіть «Усі додатки», потім CashPilot, потім «Не оптимізувати».</string>
 
     <string name="server_address">Адреса сервера</string>
-    <string name="server_address_refused">Ця адреса у відкритому інтернеті, тому потрібен https://. CashPilot ніколи не надсилає туди ключ через звичайний http://.</string>
-    <string name="server_address_cleartext">Звичайний http:// у вашій мережі: ключ і список застосунків передаються нею без шифрування.</string>
     <string name="api_key">API-ключ</string>
     <string name="api_key_where">На вашому сервері: «Парк» → «Показати API-ключ». Зберігається лише на цьому телефоні.</string>
     <string name="ui_key">Ключ сервера (необов\'язково)</string>
     <string name="ui_key_where">На вашому сервері: «Парк», рядок CASHPILOT_UI_KEY. З ним телефон надсилає звіти лише цьому серверу, через TLS 1.3.</string>
     <string name="ui_key_invalid">Вставте 64 символи після CASHPILOT_UI_KEY=.</string>
     <string name="ui_key_needs_https">З ключем сервера вкажіть адресу https:// з рядка CASHPILOT_UI_FLEET_URL.</string>
-    <string name="server_address_hint">Використовуйте https://. Звичайний http:// працює лише для адреси у вашій мережі, як-от 192.168.x.x або ім\'я .local чи Tailscale.</string>
+    <string name="server_address_hint">Використовуйте https:// для всіх серверів, зокрема у власній мережі.</string>
 
     <string name="server_title">Підключіть сервер</string>
     <string name="server_lead">Необов\'язково. Без сервера ви однаково бачите, які застосунки працюють, а які зупинилися. Сервер додає суми з ваших акаунтів у провайдерів і показує цей телефон у вашому парку.</string>

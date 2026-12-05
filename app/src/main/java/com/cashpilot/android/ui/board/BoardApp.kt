@@ -155,7 +155,6 @@ fun BoardApp(vm: MainViewModel) {
         if (route == REPORT) {
             ReportDisclosureScreen(
                 url.trim(),
-                cleartext = url.trim().startsWith("http://", ignoreCase = true),
                 onContinue = { pop(); vm.testConnection(url, key, uiKey) },
                 onNotNow = ::pop,
             )
@@ -220,15 +219,15 @@ private const val DISCLOSE = "disclose/"
 private const val REPORT = "report"
 
 /**
- * Whether connecting to [typed] needs the report disclosure first: it does
- * unless [typed] is the same server as the saved one and the saved settings
+ * Whether an HTTPS connection to [typed] needs the report disclosure first.
+ * It does unless [typed] is the same server as the saved one and the saved settings
  * have a key, so that server already gets the scheduled reports. A new key for
  * such a server sends the same report to the same place, so it goes straight
  * to the test. A saved address with no key (version 1.1.0 saved the address as
  * it was typed) has never been sent a report, so it gets the disclosure.
  */
 fun needsReportDisclosure(typed: String, saved: Settings): Boolean =
-    typed.isNotBlank() && !(ServerUrlPolicy.sameServer(typed, saved.serverUrl) && saved.activeKey.isNotBlank())
+    ServerUrlPolicy.allowsToken(typed) && !(ServerUrlPolicy.sameServer(typed, saved.serverUrl) && saved.activeKey.isNotBlank())
 
 /**
  * Whether the server fields hold an edit that is not saved. A field not yet

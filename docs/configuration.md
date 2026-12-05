@@ -14,7 +14,7 @@ Everything the app stores, where you set it, and what it does. There are no conf
 | Heartbeat interval | No control in the app | `heartbeat_interval` | 30 seconds | Stored but no longer used. Heartbeats run every 15 minutes, the shortest period Android's WorkManager allows. |
 | Setup completed | Finishing the three setup steps | `setup_completed` | false | Whether setup is shown at launch. An install that already had a URL and a key before this setting existed counts as set up. |
 
-Typing saves nothing. **Test connection** saves the address and the key and sends one report. When reports do not go to that address yet (a new address, or one saved with no key), it first shows what a report holds: **Connect and send** saves and sends, **Not now** saves nothing. A new key for an address that already gets reports goes straight to the test. **Check connection** on the home screen sends one report with what is saved and does not change the saved address or key; if the fields hold an unsaved edit, it only opens Settings. Like every scheduled report, it may store the per-worker key the server issues, or replace the stored one with a new one, and it deletes the per-worker key if the server refuses it with 401. To stop reports, clear the address and press **Test connection**: it saves the empty address, sends nothing and drops the per-worker key. **Use without a server** at the end of setup clears both. The heartbeat reads the settings again every time it runs, so a change takes effect on the next one; no restart is needed.
+Typing saves nothing. **Test connection** saves the HTTPS address and the key and sends one report. A refused address leaves the saved connection alone. When reports do not go to that address yet (a new address, or one saved with no key), it first shows what a report holds: **Connect and send** saves and sends, **Not now** saves nothing. A new key for an address that already gets reports goes straight to the test. **Check connection** on the home screen sends one report with what is saved and does not change the saved address or key; if the fields hold an unsaved edit, it only opens Settings. Like every scheduled report, it may store the per-worker key the server issues, or replace the stored one with a new one, and it deletes the per-worker key if the server refuses it with 401. To stop reports, clear the address and press **Test connection**: it saves the empty address, sends nothing and drops the per-worker key. **Use without a server** at the end of setup clears both. The heartbeat reads the settings again every time it runs, so a change takes effect on the next one; no restart is needed.
 
 ## The server key: pinning the fleet port
 
@@ -33,16 +33,10 @@ With a server key, each report checks the server before it sends anything. The s
 
 ## The server URL: use https
 
-The app accepts an `http://` URL only for a server it can tell is private, because a CashPilot server on a home network often has no certificate. It decides from the host as written, without a DNS lookup:
+All server addresses need `https://`, including LAN addresses, local names and addresses reached over a VPN. Reports stop if an older version saved an `http://` address. Enter an HTTPS address in Settings and test the connection to start reporting again.
 
-- loopback: `localhost`, `127.0.0.1`, `::1`;
-- private and link-local addresses: `10.x.x.x`, `172.16.x.x` to `172.31.x.x`, `192.168.x.x`, `169.254.x.x`, and IPv6 `fc00::/7` and `fe80::/10`;
-- Tailscale addresses (`100.64.x.x` to `100.127.x.x`) and MagicDNS names ending in `.ts.net`, because the tunnel encrypts;
-- names that cannot be public: ending in `.local`, `.lan`, `.home.arpa` or `.internal`, or a bare name with no dot. A bare name (`http://cashpilot:8080`) is resolved through the network's search domain, so on a network whose search domain points at public hosts it could reach one; use the address or a suffixed name there.
-
-A public host over `http://` is refused (`http://cashpilot.example.com`, `http://8.8.8.8`). Android itself lets an app allow plain http per host name or domain suffix, never per address range, so the app keeps cleartext on at the platform level and does the refusing itself, before any request is made.
-
-On the hosts above, the fleet key, the per-worker key and the app data travel unencrypted, and the address field says so: **Plain http:// on your own network: the key and app list travel unencrypted on it.** Any other `http://` URL is refused: the field turns red with **This address is on the public internet, so it needs https://. CashPilot never sends the key over plain http:// there.**, the home screen reads **Not sending to … · it needs https://**, and no request leaves the phone. An `http://` URL saved by an older version is refused the same way.
+- **CashPilot 3.5.0 or later.** Use the [fleet port address and server key](#the-server-key-pinning-the-fleet-port). A private IP works, and the server can stay on your LAN or VPN.
+- **An HTTP-only server, including the CashPilot Desktop hub.** Run an HTTPS reverse proxy on the server host. Use a certificate Android trusts for the name the phone will use. Keep the proxy reachable only on your LAN or VPN and forward to the server's HTTP port over loopback. In the app, enter the proxy's `https://` address and the API key, and leave **Server key** blank. A name that resolves to a private IP on your network can use a certificate issued via DNS validation, without opening an inbound port to the internet.
 
 ## The fleet key and enrollment
 

@@ -203,15 +203,13 @@
     <string name="permissions_battery_why">CashPilot gửi báo cáo mỗi 15 phút. Khi bật tối ưu hóa pin, Android có thể trì hoãn các báo cáo đó khi màn hình tắt.</string>
     <string name="permissions_battery_not_read">Không bắt buộc. Mở danh sách pin của Android: chọn Tất cả ứng dụng, rồi CashPilot, rồi Không tối ưu hóa.</string>
     <string name="server_address">Địa chỉ máy chủ</string>
-    <string name="server_address_refused">Địa chỉ này nằm trên internet công cộng, nên cần https://. CashPilot không bao giờ gửi khóa qua http:// thông thường đến đó.</string>
-    <string name="server_address_cleartext">http:// thông thường trong mạng của riêng bạn: khóa và danh sách ứng dụng được truyền không mã hóa trong mạng đó.</string>
     <string name="api_key">Khóa API</string>
     <string name="api_key_where">Trên máy chủ của bạn: Đội máy → Hiện khóa API. Chỉ được lưu trên điện thoại này.</string>
     <string name="ui_key">Khóa máy chủ (không bắt buộc)</string>
     <string name="ui_key_where">Trên máy chủ của bạn: Đội máy, dòng CASHPILOT_UI_KEY. Khi có khóa này, điện thoại chỉ gửi báo cáo đến máy chủ đó, qua TLS 1.3.</string>
     <string name="ui_key_invalid">Dán 64 ký tự sau CASHPILOT_UI_KEY=.</string>
     <string name="ui_key_needs_https">Khi có khóa máy chủ, hãy dùng địa chỉ https:// từ dòng CASHPILOT_UI_FLEET_URL.</string>
-    <string name="server_address_hint">Hãy dùng https://. http:// thông thường chỉ hoạt động với địa chỉ trong mạng của riêng bạn, như 192.168.x.x hoặc tên .local hay Tailscale.</string>
+    <string name="server_address_hint">Dùng https:// cho mọi máy chủ, kể cả máy chủ trong mạng của bạn.</string>
     <string name="server_title">Kết nối máy chủ của bạn</string>
     <string name="server_lead">Không bắt buộc. Không có máy chủ, bạn vẫn thấy ứng dụng nào đang chạy và ứng dụng nào đã dừng. Máy chủ bổ sung số liệu mà tài khoản nhà cung cấp hiển thị, và liệt kê điện thoại này trong đội máy của bạn.</string>
     <string name="server_finish">Hoàn tất</string>
