@@ -61,7 +61,7 @@ object Heartbeat {
      * answered": the first means copy the key again, the second means check the
      * address or the network.
      */
-    enum class Outcome { SENT, NOT_CONFIGURED, URL_REFUSED, KEY_REFUSED, REJECTED, NOT_CASHPILOT, UNREACHABLE, SAVE_FAILED, PIN_REFUSED }
+    enum class Outcome { SENT, NOT_CONFIGURED, URL_REFUSED, KEY_REFUSED, REJECTED, NOT_CASHPILOT, UNREACHABLE, SAVE_FAILED, PIN_INVALID, PIN_REFUSED }
 
     /**
      * The pin a report to [settings] must use: null with no server key, the 32
@@ -357,7 +357,7 @@ object Heartbeat {
             Pin.Invalid -> {
                 ifStillServer(settings) { _lastHeartbeatFailed.value = true }
                 Log.w(TAG, "Heartbeat not sent: the server key is not 64 hex characters")
-                return Outcome.PIN_REFUSED
+                return Outcome.PIN_INVALID
             }
             Pin.NeedsHttps -> {
                 ifStillServer(settings) { _lastHeartbeatFailed.value = true }
