@@ -89,6 +89,10 @@ Tapping an app that is not installed opens its signup page. For most apps that i
 - A security problem: follow the [security policy](https://github.com/GeiserX/CashPilot-android/blob/main/SECURITY.md), never a public issue.
 - Building it or sending a fix: [Development](development.md). The server, the desktop app and the integrations: [Related projects](related.md).
 
+## Support CashPilot
+
+[Support CashPilot](support.md). See partner discounts and ways to contribute.
+
 ## License
 
 CashPilot Android is released under the [GPL-3.0-or-later](https://github.com/GeiserX/CashPilot-android/blob/main/LICENSE) license.
