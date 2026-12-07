@@ -89,9 +89,9 @@ Tapping an app that is not installed opens its signup page. For most apps that i
 - A security problem: follow the [security policy](https://github.com/GeiserX/CashPilot-android/blob/main/SECURITY.md), never a public issue.
 - Building it or sending a fix: [Development](development.md). The server, the desktop app and the integrations: [Related projects](related.md).
 
-## Support CashPilot
+## Useful tools & discounts
 
-[Support CashPilot](support.md). See partner discounts and ways to contribute.
+Looking for hardware to run earners, crypto tax and wallet tools, or uptime alerts for your boxes? See [Tools & Discounts](tools.md).
 
 ## License
 

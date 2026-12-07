@@ -56,18 +56,20 @@ Everything below is on the site, https://geiserx.github.io/CashPilot-android/.
 
 [CashPilot](https://github.com/GeiserX/CashPilot), [CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop), [cashpilot-ha](https://github.com/GeiserX/cashpilot-ha), [cashpilot-mcp](https://github.com/GeiserX/cashpilot-mcp).
 
-## Support CashPilot
+## Useful tools & discounts
 
-**Disclosure.** The provider offers below use affiliate links. The maintainer may earn a commission if you sign up or buy through them, at no extra cost to you.
+If you are building or growing a CashPilot setup, these tools and discounts pair well with it:
 
-- [20% off your first Hostinger VPS plan](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) with code `ZETQINFOOMAB`. Most bandwidth-sharing apps need a residential IP address. A VPS typically has a data center IP.
-- [$20 in starter credit on Railway](https://railway.com?referralCode=QfZlHJ).
-- [Single-board computers and sensors from Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn).
-- [Mining hardware from FreshMiners](https://freshminers.com/?ref=35).
+- **[Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn)** — single-board computers and sensors to run earners at home.
+- **[FreshMiners](https://freshminers.com/?ref=35)** — mining hardware for the mining earners.
+- **[CoinTracking](https://cointracking.info?ref=G962413)** — track what your earners pay out; **10% off** paid plans with code `G962413`.
+- **[CoinLedger](https://coinledger.io?fpr=yzipn7)** — crypto tax forms for your earner payouts; **10% off** with code `CRYPTOTAX10`.
+- **[Koinly](https://koinly.io/?via=FFF185D5)** — crypto tax reports from your wallets and exchanges.
+- **[BitBox](https://bitbox.swiss/?ref=zqjjajhn)** — a hardware wallet to hold the crypto your earners pay.
+- **[Better Stack](https://betterstack.com/?ref=b-kcns)** — uptime monitoring and alerts for the boxes that run your earners.
+- More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
 
-See the [CashPilot referral directory](https://cashpilot.club/referrals/) and the [GeiserX referral directory](https://geiserx.github.io/referrals/).
-
-A GitHub star helps others find the project. You can also support it through [GitHub Sponsors](https://github.com/sponsors/geiserx), [Patreon](https://www.patreon.com/geiser), or [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).
+<sub>Some links above may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep this project maintained. Direct support: [GitHub Sponsors](https://github.com/sponsors/geiserx) · [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).</sub>
 
 ## License
 
