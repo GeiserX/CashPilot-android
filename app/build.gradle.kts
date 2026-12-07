@@ -140,8 +140,8 @@ dependencies {
 
     debugImplementation(libs.androidx.ui.tooling)
 
-    testImplementation("org.junit.jupiter:junit-jupiter:5.14.4")
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.14.4")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.14.5")
+    testImplementation("org.junit.jupiter:junit-jupiter-params:5.14.5")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     // Screenshot tests. Robolectric and the Compose test rule are JUnit4-only,
@@ -149,7 +149,7 @@ dependencies {
     // what lets both live in one source set. Without it the JUnit4 tests are
     // silently NOT RUN, which looks exactly like passing.
     testImplementation(libs.junit4)
-    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.14.4")
+    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.14.5")
     testImplementation(libs.robolectric)
     testImplementation(libs.bouncycastle.pkix)
     testImplementation(libs.androidx.work.testing)
