@@ -284,6 +284,7 @@
     <string name="settings_about_server">CashPilot server</string>
     <string name="settings_about_server_body">Ang self-hosted na dashboard na pinagre-reportan ng app na ito</string>
     <string name="settings_about_sponsor">I-sponsor ang proyekto</string>
+    <string name="settings_about_coffee">Ilibre ng kape ang CashPilotClub</string>
     <string name="settings_demo">Demo mode</string>
     <string name="settings_demo_body">Ipinapakita ang mga screen gamit ang sample data</string>
 </resources>

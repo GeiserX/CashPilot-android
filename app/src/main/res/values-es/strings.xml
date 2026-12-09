@@ -305,6 +305,7 @@
     <string name="settings_about_server">Servidor de CashPilot</string>
     <string name="settings_about_server_body">El panel autoalojado al que informa esta app</string>
     <string name="settings_about_sponsor">Patrocina el proyecto</string>
+    <string name="settings_about_coffee">Invita a CashPilotClub a un café</string>
     <string name="settings_demo">Modo demo</string>
     <string name="settings_demo_body">Muestra las pantallas con datos de ejemplo</string>
 </resources>

@@ -307,6 +307,7 @@
     <string name="settings_about_server">CashPilot-Server</string>
     <string name="settings_about_server_body">Das selbst gehostete Dashboard, an das diese App berichtet</string>
     <string name="settings_about_sponsor">Projekt unterstützen</string>
+    <string name="settings_about_coffee">CashPilotClub einen Kaffee spendieren</string>
     <string name="settings_demo">Demo-Modus</string>
     <string name="settings_demo_body">Zeigt die Bildschirme mit Beispieldaten</string>
 </resources>

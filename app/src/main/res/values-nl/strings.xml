@@ -284,6 +284,7 @@
     <string name="settings_about_server">CashPilot-server</string>
     <string name="settings_about_server_body">Het zelfgehoste dashboard waaraan deze app rapporteert</string>
     <string name="settings_about_sponsor">Sponsor het project</string>
+    <string name="settings_about_coffee">Trakteer CashPilotClub op een kop koffie</string>
     <string name="settings_demo">Demomodus</string>
     <string name="settings_demo_body">Toont de schermen met voorbeelddata</string>
 </resources>

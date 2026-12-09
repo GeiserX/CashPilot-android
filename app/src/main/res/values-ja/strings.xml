@@ -263,6 +263,7 @@
     <string name="settings_about_server">CashPilot サーバー</string>
     <string name="settings_about_server_body">このアプリがレポートを送る、セルフホスト型のダッシュボード</string>
     <string name="settings_about_sponsor">プロジェクトを支援</string>
+    <string name="settings_about_coffee">CashPilotClub にコーヒーをおごる</string>
     <string name="settings_demo">デモモード</string>
     <string name="settings_demo_body">サンプルデータで画面を表示します</string>
 </resources>

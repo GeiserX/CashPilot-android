@@ -263,6 +263,7 @@
     <string name="settings_about_server">CashPilot 服务器</string>
     <string name="settings_about_server_body">此应用向其报告的自托管仪表板</string>
     <string name="settings_about_sponsor">赞助此项目</string>
+    <string name="settings_about_coffee">请 CashPilotClub 喝杯咖啡</string>
     <string name="settings_demo">演示模式</string>
     <string name="settings_demo_body">使用示例数据展示各个界面</string>
 </resources>
