@@ -87,7 +87,7 @@
         <item quantity="other">%1$d dari %2$d aplikasi berjalan</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="other">CashPilot tidak bisa melihat %1$d lainnya sampai aksesnya aktif lagi.</item>
+        <item quantity="other">CashPilotClub tidak bisa melihat %1$d lainnya sampai aksesnya aktif lagi.</item>
     </plurals>
     <string name="verdict_server_sub">Namun server Anda tidak menerima laporan dari ponsel ini.</string>
     <string name="verdict_late_sub">Namun tidak ada laporan yang terkirim %1$s.</string>
@@ -101,13 +101,13 @@
     <string name="task_late_title">Laporan terlambat</string>
     <string name="task_late_body">Tidak ada laporan yang terkirim %1$s. Android menahan pekerjaan di latar belakang, terlebih jika pengoptimalan baterai aktif atau tidak ada jaringan.</string>
     <string name="task_https_title">Laporan tidak dikirim</string>
-    <string name="task_https_body">CashPilot memerlukan HTTPS di setiap jaringan, termasuk jaringan Anda sendiri. Untuk %1$s, gunakan port armada dengan kunci servernya atau proksi HTTPS.</string>
+    <string name="task_https_body">CashPilotClub memerlukan HTTPS di setiap jaringan, termasuk jaringan Anda sendiri. Untuk %1$s, gunakan port armada dengan kunci servernya atau proksi HTTPS.</string>
     <string name="task_notif_title">Akses notifikasi nonaktif</string>
-    <string name="task_notif_body">CashPilot tidak bisa mengetahui aplikasi mana yang berjalan sampai akses ini aktif lagi.</string>
+    <string name="task_notif_body">CashPilotClub tidak bisa mengetahui aplikasi mana yang berjalan sampai akses ini aktif lagi.</string>
     <string name="task_usage_title">Akses penggunaan nonaktif</string>
     <string name="task_usage_body">Waktu terakhir terlihat dan penggunaan data tidak tersedia sampai akses ini aktif lagi.</string>
     <string name="task_battery_title">Laporan mungkin terlambat</string>
-    <string name="task_battery_body">Pengoptimalan baterai aktif untuk CashPilot, jadi Android bisa menahan laporan saat layar mati.</string>
+    <string name="task_battery_body">Pengoptimalan baterai aktif untuk CashPilotClub, jadi Android bisa menahan laporan saat layar mati.</string>
     <plurals name="earnings_label">
         <item quantity="other">Laporan server Anda, %1$d hari terakhir</item>
     </plurals>
@@ -134,9 +134,9 @@
     <string name="pair_unreachable_body">Periksa alamatnya, dan pastikan ponsel ini bisa menjangkaunya: di jaringan yang sama, atau lewat VPN Anda.</string>
     <string name="pair_url_refused_title">Alamat ini perlu https://</string>
     <string name="pair_rejected_title">Server menjawab dengan error</string>
-    <string name="pair_rejected_body">Server bisa dijangkau tetapi tidak menerima laporan. Pastikan server menjalankan rilis CashPilot yang baru.</string>
-    <string name="pair_not_cashpilot_title">%1$s menjawab, tetapi bukan sebagai CashPilot</string>
-    <string name="pair_not_cashpilot_body">Ada hal lain yang menjawab di alamat ini, misalnya halaman login atau aplikasi lain. Gunakan alamat yang Anda pakai untuk membuka dasbor CashPilot.</string>
+    <string name="pair_rejected_body">Server bisa dijangkau tetapi tidak menerima laporan. Pastikan server menjalankan rilis CashPilotClub yang baru.</string>
+    <string name="pair_not_cashpilot_title">%1$s menjawab, tetapi bukan sebagai CashPilotClub</string>
+    <string name="pair_not_cashpilot_body">Ada hal lain yang menjawab di alamat ini, misalnya halaman login atau aplikasi lain. Gunakan alamat yang Anda pakai untuk membuka dasbor CashPilotClub.</string>
     <string name="pair_save_failed_title">Tidak dapat menyimpan detail</string>
     <string name="pair_save_failed_body">Android tidak menyimpan alamat dan kunci, jadi tidak ada yang dikirim. Coba lagi.</string>
     <string name="pair_pin_refused_title">%1$s bukan server dengan kunci ini</string>
@@ -149,59 +149,60 @@
         <item quantity="other">%1$d aplikasi lain yang didukung</item>
     </plurals>
     <string name="detail_stopped">Berhenti. Terakhir dibuka %1$s.</string>
-    <string name="detail_unknown">CashPilot tidak bisa melihat apakah aplikasi ini berjalan.</string>
+    <string name="detail_unknown">CashPilotClub tidak bisa melihat apakah aplikasi ini berjalan.</string>
     <string name="detail_hint">Aplikasi seperti ini sering berhenti saat Android menghapusnya dari memori. Membuka aplikasi biasanya akan menjalankannya lagi.</string>
     <plurals name="detail_server_reports">
         <item quantity="other">Laporan server, %1$d hari terakhir</item>
     </plurals>
     <string name="detail_data_moved">Data yang berpindah, 24 jam terakhir</string>
     <string name="detail_last_opened">Terakhir dibuka</string>
-    <string name="detail_watched">Dipantau oleh CashPilot</string>
-    <string name="blind_title">CashPilot belum bisa melihat aplikasi Anda</string>
+    <string name="detail_watched">Dipantau oleh CashPilotClub</string>
+    <string name="blind_title">CashPilotClub belum bisa melihat aplikasi Anda</string>
     <plurals name="blind_body">
-        <item quantity="other">%1$d aplikasi yang Anda gunakan sudah terpasang, tetapi Android tidak akan menunjukkan kepada CashPilot apakah aplikasi itu berjalan sampai Anda mengizinkan dua hal. Masing-masing menjelaskan dulu apa yang dibacanya.</item>
+        <item quantity="other">%1$d aplikasi yang Anda gunakan sudah terpasang, tetapi Android tidak akan menunjukkan kepada CashPilotClub apakah aplikasi itu berjalan sampai Anda mengizinkan dua hal. Masing-masing menjelaskan dulu apa yang dibacanya.</item>
     </plurals>
     <string name="no_apps_title">Belum ada aplikasi yang didukung di ponsel ini</string>
-    <string name="no_apps_body">CashPilot memantau aplikasi penghasilan pasif yang sudah Anda gunakan, seperti EarnApp atau Grass, dan memberi tahu Anda saat salah satunya berhenti. Setelah terpasang, aplikasi akan muncul di sini dengan sendirinya.</string>
+    <string name="no_apps_body">CashPilotClub memantau aplikasi penghasilan pasif yang sudah Anda gunakan, seperti EarnApp atau Grass, dan memberi tahu Anda saat salah satunya berhenti. Setelah terpasang, aplikasi akan muncul di sini dengan sendirinya.</string>
     <string name="no_apps_standalone_title">Berfungsi tanpa server</string>
-    <string name="no_apps_standalone_body">Tanpa server, CashPilot menunjukkan aplikasi mana yang berjalan, mana yang berhenti, dan membukakannya untuk Anda. Server CashPilot menambahkan angka penghasilan dan mencantumkan ponsel ini bersama mesin Anda yang lain.</string>
+    <string name="no_apps_standalone_body">Tanpa server, CashPilotClub menunjukkan aplikasi mana yang berjalan, mana yang berhenti, dan membukakannya untuk Anda. Server CashPilotClub menambahkan angka penghasilan dan mencantumkan ponsel ini bersama mesin Anda yang lain.</string>
     <string name="demo_start">Tampilkan demo dengan data contoh</string>
     <plurals name="no_apps_see_supported">
         <item quantity="other">Lihat %1$d aplikasi yang didukung</item>
     </plurals>
     <string name="supported_title">Aplikasi yang didukung</string>
-    <string name="supported_intro_all">Aplikasi yang dapat dipantau CashPilot. Berapa yang dibayar tiap aplikasi bergantung pada penyedia, koneksi, dan wilayah Anda.</string>
-    <string name="supported_intro_missing">CashPilot dapat memantau aplikasi ini jika Anda memasangnya. Berapa yang dibayar tiap aplikasi bergantung pada penyedia, koneksi, dan wilayah Anda.</string>
-    <string name="supported_referral_note">Tautan bertanda Referal menyertakan kode referal CashPilot, yang mendukung pengembangan CashPilot. Tautan lainnya mengarah ke toko aplikasi.</string>
+    <string name="supported_intro_all">Aplikasi yang dapat dipantau CashPilotClub. Berapa yang dibayar tiap aplikasi bergantung pada penyedia, koneksi, dan wilayah Anda.</string>
+    <string name="supported_intro_missing">CashPilotClub dapat memantau aplikasi ini jika Anda memasangnya. Berapa yang dibayar tiap aplikasi bergantung pada penyedia, koneksi, dan wilayah Anda.</string>
+    <string name="supported_referral_note">Tautan bertanda Referal menyertakan kode referal CashPilotClub, yang mendukung pengembangan CashPilotClub. Tautan lainnya mengarah ke toko aplikasi.</string>
     <string name="supported_installed">Terpasang</string>
     <string name="supported_referral">Referal · halaman pendaftaran penyedia</string>
     <string name="supported_store">Halaman toko aplikasi</string>
+    <string name="supported_download">Halaman unduhan penyedia</string>
     <string name="demo_banner">Demo · data contoh, tidak ada yang nyata di sini</string>
     <string name="onboard_step">Langkah %1$d dari %2$d</string>
     <string name="welcome_title">Ketahui saat aplikasi penghasil berhenti</string>
-    <string name="welcome_lead">CashPilot memeriksa aplikasi penghasilan pasif di ponsel ini dan menunjukkan mana yang berhenti, serta cara menjalankannya lagi.</string>
+    <string name="welcome_lead">CashPilotClub memeriksa aplikasi penghasilan pasif di ponsel ini dan menunjukkan mana yang berhenti, serta cara menjalankannya lagi.</string>
     <string name="welcome_start">Mulai</string>
     <string name="welcome_fact_running_title">Aplikasi mana yang berjalan</string>
-    <string name="welcome_fact_running_body">%1$s, diperiksa setiap kali Anda membuka CashPilot.</string>
+    <string name="welcome_fact_running_body">%1$s, diperiksa setiap kali Anda membuka CashPilotClub.</string>
     <string name="welcome_fact_stops_title">Apa yang dilakukan saat salah satunya berhenti</string>
     <string name="welcome_fact_stops_body">Satu ketukan membuka aplikasinya agar Anda bisa menjalankannya lagi.</string>
     <string name="welcome_fact_server_title">Angka dari server Anda, jika ada</string>
-    <string name="welcome_fact_server_body">Server CashPilot melaporkan apa yang ditunjukkan akun tiap aplikasi. Opsional; laporan dikirim setiap 15 menit.</string>
+    <string name="welcome_fact_server_body">Server CashPilotClub melaporkan apa yang ditunjukkan akun tiap aplikasi. Opsional; laporan dikirim setiap 15 menit.</string>
     <string name="welcome_fact_private_title">Tidak ada yang keluar dari ponsel ini</string>
     <string name="welcome_fact_private_body">Kecuali ke server Anda sendiri, jika Anda menambahkannya. Tanpa iklan, tanpa pelacakan.</string>
-    <string name="permissions_title">Izinkan CashPilot melihat aplikasi Anda</string>
+    <string name="permissions_title">Izinkan CashPilotClub melihat aplikasi Anda</string>
     <string name="permissions_lead">Android menyembunyikan status aplikasi lain. Dua sakelar di setelan sistem mengatasinya; Anda akan langsung kembali ke sini.</string>
-    <string name="permissions_without">Tanpa keduanya, CashPilot tidak bisa membedakan aplikasi yang berjalan dan yang berhenti. Anda dapat mengizinkannya nanti dari Setelan.</string>
+    <string name="permissions_without">Tanpa keduanya, CashPilotClub tidak bisa membedakan aplikasi yang berjalan dan yang berhenti. Anda dapat mengizinkannya nanti dari Setelan.</string>
     <string name="permissions_continue">Lanjutkan</string>
     <string name="permissions_continue_without">Lanjutkan tanpa izin</string>
     <plurals name="permissions_notif_why">
-        <item quantity="other">Aplikasi ini menampilkan notifikasi selama berjalan. CashPilot memeriksa apakah notifikasi itu ada, hanya untuk %1$d aplikasi yang didukung.</item>
+        <item quantity="other">Aplikasi ini menampilkan notifikasi selama berjalan. CashPilotClub memeriksa apakah notifikasi itu ada, hanya untuk %1$d aplikasi yang didukung.</item>
     </plurals>
     <string name="permissions_notif_not_read">Tidak pernah membaca teks notifikasi. Anda akan melihat persis apa yang dibacanya sebelum Android meminta izin.</string>
     <string name="permissions_usage_why">Menunjukkan kapan tiap aplikasi yang didukung terakhir berjalan dan berapa banyak data yang dipindahkannya dalam 24 jam terakhir, yang menunjukkan aplikasi itu bekerja.</string>
     <string name="permissions_usage_not_read">Tidak pernah melihat aplikasi atau situs web lain. Anda akan melihat dulu persis apa yang dibacanya.</string>
-    <string name="permissions_battery_why">CashPilot melapor setiap 15 menit. Jika pengoptimalan baterai aktif, Android bisa menahan laporan itu saat layar mati.</string>
-    <string name="permissions_battery_not_read">Opsional. Membuka daftar baterai Android: pilih Semua aplikasi, lalu CashPilot, lalu Jangan optimalkan.</string>
+    <string name="permissions_battery_why">CashPilotClub melapor setiap 15 menit. Jika pengoptimalan baterai aktif, Android bisa menahan laporan itu saat layar mati.</string>
+    <string name="permissions_battery_not_read">Opsional. Membuka daftar baterai Android: pilih Semua aplikasi, lalu CashPilotClub, lalu Jangan optimalkan.</string>
     <string name="server_address">Alamat server</string>
     <string name="api_key">Kunci API</string>
     <string name="api_key_where">Di server Anda: Armada → Tampilkan kunci API. Hanya disimpan di ponsel ini.</string>
@@ -216,8 +217,8 @@
     <string name="server_skip">Gunakan tanpa server</string>
     <string name="disclose_title_notifications">Sebelum Anda mengaktifkan akses notifikasi</string>
     <string name="disclose_title_usage">Sebelum Anda mengaktifkan akses penggunaan</string>
-    <string name="disclose_lead">Selanjutnya Android akan membuka setelannya. Inilah yang dilakukan CashPilot dengan akses itu.</string>
-    <string name="disclose_reads">Yang dibaca CashPilot</string>
+    <string name="disclose_lead">Selanjutnya Android akan membuka setelannya. Inilah yang dilakukan CashPilotClub dengan akses itu.</string>
+    <string name="disclose_reads">Yang dibaca CashPilotClub</string>
     <string name="disclose_never">Yang tidak pernah dibacanya</string>
     <plurals name="disclose_notif_reads">
         <item quantity="other">Hanya apakah salah satu dari %1$d aplikasi di bawah sedang menampilkan notifikasi berkelanjutan saat ini. Dengan notifikasi itulah aplikasi tersebut menunjukkan bahwa ia berjalan.</item>
@@ -245,7 +246,7 @@
     <string name="settings_section_phone">Ponsel ini</string>
     <string name="settings_notif_off">Nonaktif · tidak bisa melihat aplikasi yang berjalan</string>
     <string name="settings_usage_off">Nonaktif · tanpa waktu terakhir terlihat</string>
-    <string name="settings_battery_off">Nonaktif untuk CashPilot</string>
+    <string name="settings_battery_off">Nonaktif untuk CashPilotClub</string>
     <string name="settings_battery_on">Aktif · laporan mungkin terlambat</string>
     <string name="language">Bahasa</string>
     <string name="language_system">Default sistem</string>
@@ -256,11 +257,11 @@
     </plurals>
     <string name="settings_installed_count">Terpasang: %1$d · Tidak terpasang: %2$d</string>
     <string name="settings_section_about">Tentang</string>
-    <string name="settings_about_app">CashPilot untuk Android %1$s</string>
+    <string name="settings_about_app">CashPilotClub untuk Android %1$s</string>
     <string name="settings_about_source">Kode sumber dan lisensi (GPL-3.0)</string>
     <string name="settings_about_privacy">Kebijakan privasi</string>
     <string name="settings_about_privacy_body">Apa yang dibaca aplikasi, dan apa yang dikirim ke mana</string>
-    <string name="settings_about_server">Server CashPilot</string>
+    <string name="settings_about_server">Server CashPilotClub</string>
     <string name="settings_about_server_body">Dasbor self-hosted yang menerima laporan dari aplikasi ini</string>
     <string name="settings_about_sponsor">Sponsori proyek ini</string>
     <string name="settings_about_coffee">Traktir CashPilotClub secangkir kopi</string>

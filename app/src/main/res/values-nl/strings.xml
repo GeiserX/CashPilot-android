@@ -97,8 +97,8 @@
         <item quantity="other">%1$d van %2$d apps actief</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="one">CashPilot kan de andere %1$d niet zien tot de toegang weer aan staat.</item>
-        <item quantity="other">CashPilot kan de andere %1$d niet zien tot de toegang weer aan staat.</item>
+        <item quantity="one">CashPilotClub kan de andere %1$d niet zien tot de toegang weer aan staat.</item>
+        <item quantity="other">CashPilotClub kan de andere %1$d niet zien tot de toegang weer aan staat.</item>
     </plurals>
     <string name="verdict_server_sub">Maar je server ontvangt de rapporten van deze telefoon niet.</string>
     <string name="verdict_late_sub">Maar er is %1$s geen rapport verstuurd.</string>
@@ -112,13 +112,13 @@
     <string name="task_late_title">Rapporten zijn te laat</string>
     <string name="task_late_body">Er is %1$s geen rapport verstuurd. Android houdt achtergrondwerk tegen, nog meer als batterijoptimalisatie aan staat of er geen netwerk is.</string>
     <string name="task_https_title">Er worden geen rapporten verstuurd</string>
-    <string name="task_https_body">CashPilot vereist HTTPS op elk netwerk, ook op je eigen netwerk. Gebruik voor %1$s de vlootpoort met de serversleutel of een HTTPS-proxy.</string>
+    <string name="task_https_body">CashPilotClub vereist HTTPS op elk netwerk, ook op je eigen netwerk. Gebruik voor %1$s de vlootpoort met de serversleutel of een HTTPS-proxy.</string>
     <string name="task_notif_title">Toegang tot meldingen staat uit</string>
-    <string name="task_notif_body">CashPilot kan niet zien welke apps actief zijn tot die weer aan staat.</string>
+    <string name="task_notif_body">CashPilotClub kan niet zien welke apps actief zijn tot die weer aan staat.</string>
     <string name="task_usage_title">Gebruikstoegang staat uit</string>
     <string name="task_usage_body">Geen laatst-gezien-tijden of dataverbruik tot die weer aan staat.</string>
     <string name="task_battery_title">Rapporten kunnen te laat komen</string>
-    <string name="task_battery_body">Batterijoptimalisatie staat aan voor CashPilot, dus Android kan rapporten tegenhouden zolang het scherm uit is.</string>
+    <string name="task_battery_body">Batterijoptimalisatie staat aan voor CashPilotClub, dus Android kan rapporten tegenhouden zolang het scherm uit is.</string>
     <plurals name="earnings_label">
         <item quantity="one">Rapporten van je server, afgelopen %1$d dag</item>
         <item quantity="other">Rapporten van je server, afgelopen %1$d dagen</item>
@@ -146,9 +146,9 @@
     <string name="pair_unreachable_body">Controleer het adres, en of deze telefoon het kan bereiken: op hetzelfde netwerk of via je VPN.</string>
     <string name="pair_url_refused_title">Dit adres heeft https:// nodig</string>
     <string name="pair_rejected_title">De server antwoordde met een fout</string>
-    <string name="pair_rejected_body">Hij is bereikbaar, maar heeft het rapport niet geaccepteerd. Controleer of hij een recente CashPilot-versie draait.</string>
-    <string name="pair_not_cashpilot_title">%1$s antwoordde, maar niet als CashPilot</string>
-    <string name="pair_not_cashpilot_body">Op dit adres antwoordt iets anders, zoals een inlogpagina of een andere app. Gebruik het adres waarop je het CashPilot-dashboard opent.</string>
+    <string name="pair_rejected_body">Hij is bereikbaar, maar heeft het rapport niet geaccepteerd. Controleer of hij een recente CashPilotClub-versie draait.</string>
+    <string name="pair_not_cashpilot_title">%1$s antwoordde, maar niet als CashPilotClub</string>
+    <string name="pair_not_cashpilot_body">Op dit adres antwoordt iets anders, zoals een inlogpagina of een andere app. Gebruik het adres waarop je het CashPilotClub-dashboard opent.</string>
     <string name="pair_save_failed_title">Kan de gegevens niet opslaan</string>
     <string name="pair_save_failed_body">Android heeft het adres en de sleutel niet opgeslagen, dus er is niets verstuurd. Probeer het opnieuw.</string>
     <string name="pair_pin_refused_title">%1$s is niet de server met deze sleutel</string>
@@ -163,7 +163,7 @@
         <item quantity="other">%1$d andere ondersteunde apps</item>
     </plurals>
     <string name="detail_stopped">Gestopt. Laatst geopend %1$s.</string>
-    <string name="detail_unknown">CashPilot kan niet zien of hij actief is.</string>
+    <string name="detail_unknown">CashPilotClub kan niet zien of hij actief is.</string>
     <string name="detail_hint">Deze apps stoppen vaak als Android ze uit het geheugen haalt. De app openen start hem meestal weer.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Serverrapporten, afgelopen %1$d dag</item>
@@ -171,55 +171,56 @@
     </plurals>
     <string name="detail_data_moved">Verplaatste data, afgelopen 24 u</string>
     <string name="detail_last_opened">Laatst geopend</string>
-    <string name="detail_watched">Gevolgd door CashPilot</string>
-    <string name="blind_title">CashPilot kan je apps nog niet zien</string>
+    <string name="detail_watched">Gevolgd door CashPilotClub</string>
+    <string name="blind_title">CashPilotClub kan je apps nog niet zien</string>
     <plurals name="blind_body">
-        <item quantity="one">%1$d app die je gebruikt is geïnstalleerd, maar Android laat CashPilot pas zien of hij actief is als je twee dingen toestaat. Elk ervan legt eerst uit wat het leest.</item>
-        <item quantity="other">%1$d apps die je gebruikt zijn geïnstalleerd, maar Android laat CashPilot pas zien of ze actief zijn als je twee dingen toestaat. Elk ervan legt eerst uit wat het leest.</item>
+        <item quantity="one">%1$d app die je gebruikt is geïnstalleerd, maar Android laat CashPilotClub pas zien of hij actief is als je twee dingen toestaat. Elk ervan legt eerst uit wat het leest.</item>
+        <item quantity="other">%1$d apps die je gebruikt zijn geïnstalleerd, maar Android laat CashPilotClub pas zien of ze actief zijn als je twee dingen toestaat. Elk ervan legt eerst uit wat het leest.</item>
     </plurals>
     <string name="no_apps_title">Nog geen ondersteunde app op deze telefoon</string>
-    <string name="no_apps_body">CashPilot volgt de passief-inkomen-apps die je al gebruikt, zoals EarnApp of Grass, en laat je weten wanneer er een stopt. Zodra er een is geïnstalleerd, verschijnt hij hier vanzelf.</string>
+    <string name="no_apps_body">CashPilotClub volgt de passief-inkomen-apps die je al gebruikt, zoals EarnApp of Grass, en laat je weten wanneer er een stopt. Zodra er een is geïnstalleerd, verschijnt hij hier vanzelf.</string>
     <string name="no_apps_standalone_title">Werkt zonder server</string>
-    <string name="no_apps_standalone_body">Op zichzelf laat CashPilot zien welke apps actief zijn en welke gestopt zijn, en opent ze voor je. Een CashPilot-server voegt bedragen van je inkomsten toe en zet deze telefoon bij je andere machines.</string>
+    <string name="no_apps_standalone_body">Op zichzelf laat CashPilotClub zien welke apps actief zijn en welke gestopt zijn, en opent ze voor je. Een CashPilotClub-server voegt bedragen van je inkomsten toe en zet deze telefoon bij je andere machines.</string>
     <string name="demo_start">Demo met voorbeelddata tonen</string>
     <plurals name="no_apps_see_supported">
         <item quantity="one">Bekijk de %1$d ondersteunde app</item>
         <item quantity="other">Bekijk de %1$d ondersteunde apps</item>
     </plurals>
     <string name="supported_title">Ondersteunde apps</string>
-    <string name="supported_intro_all">De apps die CashPilot kan volgen. Wat elk ervan uitbetaalt, hangt af van de aanbieder, je verbinding en je regio.</string>
-    <string name="supported_intro_missing">CashPilot kan deze apps volgen als je ze installeert. Wat elk ervan uitbetaalt, hangt af van de aanbieder, je verbinding en je regio.</string>
-    <string name="supported_referral_note">Links met het label Doorverwijzing bevatten de verwijzingscode van CashPilot, die de ontwikkeling van CashPilot steunt. De andere gaan naar de appwinkel.</string>
+    <string name="supported_intro_all">De apps die CashPilotClub kan volgen. Wat elk ervan uitbetaalt, hangt af van de aanbieder, je verbinding en je regio.</string>
+    <string name="supported_intro_missing">CashPilotClub kan deze apps volgen als je ze installeert. Wat elk ervan uitbetaalt, hangt af van de aanbieder, je verbinding en je regio.</string>
+    <string name="supported_referral_note">Links met het label Doorverwijzing bevatten de verwijzingscode van CashPilotClub, die de ontwikkeling van CashPilotClub steunt. De andere gaan naar de appwinkel.</string>
     <string name="supported_installed">Geïnstalleerd</string>
     <string name="supported_referral">Doorverwijzing · aanmeldpagina van de aanbieder</string>
     <string name="supported_store">Pagina in de appwinkel</string>
+    <string name="supported_download">Downloadpagina van de aanbieder</string>
     <string name="demo_banner">Demo · voorbeelddata, niets hier is echt</string>
     <string name="onboard_step">Stap %1$d van %2$d</string>
     <string name="welcome_title">Weet wanneer een verdien-app stopt</string>
-    <string name="welcome_lead">CashPilot controleert de passief-inkomen-apps op deze telefoon en laat zien welke gestopt zijn, en hoe je ze weer start.</string>
+    <string name="welcome_lead">CashPilotClub controleert de passief-inkomen-apps op deze telefoon en laat zien welke gestopt zijn, en hoe je ze weer start.</string>
     <string name="welcome_start">Aan de slag</string>
     <string name="welcome_fact_running_title">Welke apps actief zijn</string>
-    <string name="welcome_fact_running_body">%1$s, gecontroleerd elke keer dat je CashPilot opent.</string>
+    <string name="welcome_fact_running_body">%1$s, gecontroleerd elke keer dat je CashPilotClub opent.</string>
     <string name="welcome_fact_stops_title">Wat te doen als er een stopt</string>
     <string name="welcome_fact_stops_body">Eén tik opent de app, zodat je hem weer kunt starten.</string>
     <string name="welcome_fact_server_title">Bedragen van je server, als je er een hebt</string>
-    <string name="welcome_fact_server_body">Een CashPilot-server meldt wat het account van elke app laat zien. Optioneel; rapporten gaan elke 15 minuten.</string>
+    <string name="welcome_fact_server_body">Een CashPilotClub-server meldt wat het account van elke app laat zien. Optioneel; rapporten gaan elke 15 minuten.</string>
     <string name="welcome_fact_private_title">Niets verlaat deze telefoon</string>
     <string name="welcome_fact_private_body">Behalve naar je eigen server, als je er een toevoegt. Geen advertenties, geen tracking.</string>
-    <string name="permissions_title">Laat CashPilot je apps zien</string>
+    <string name="permissions_title">Laat CashPilotClub je apps zien</string>
     <string name="permissions_lead">Android verbergt de status van andere apps. Twee schakelaars in de systeeminstellingen lossen dat op; daarna kom je meteen hier terug.</string>
-    <string name="permissions_without">Zonder beide kan CashPilot actief en gestopt niet uit elkaar houden. Je kunt ze later toestaan via Instellingen.</string>
+    <string name="permissions_without">Zonder beide kan CashPilotClub actief en gestopt niet uit elkaar houden. Je kunt ze later toestaan via Instellingen.</string>
     <string name="permissions_continue">Doorgaan</string>
     <string name="permissions_continue_without">Doorgaan zonder</string>
     <plurals name="permissions_notif_why">
-        <item quantity="one">Deze apps tonen een melding zolang ze actief zijn. CashPilot controleert of die er is, alleen voor de %1$d ondersteunde app.</item>
-        <item quantity="other">Deze apps tonen een melding zolang ze actief zijn. CashPilot controleert of die er is, alleen voor de %1$d ondersteunde apps.</item>
+        <item quantity="one">Deze apps tonen een melding zolang ze actief zijn. CashPilotClub controleert of die er is, alleen voor de %1$d ondersteunde app.</item>
+        <item quantity="other">Deze apps tonen een melding zolang ze actief zijn. CashPilotClub controleert of die er is, alleen voor de %1$d ondersteunde apps.</item>
     </plurals>
     <string name="permissions_notif_not_read">Leest nooit de tekst van meldingen. Je ziet precies wat het leest voordat Android het vraagt.</string>
     <string name="permissions_usage_why">Laat zien wanneer elke ondersteunde app voor het laatst actief was en hoeveel data hij de afgelopen 24 uur verplaatste. Zo zie je dat hij werkt.</string>
     <string name="permissions_usage_not_read">Kijkt nooit naar andere apps of websites. Je ziet eerst precies wat het leest.</string>
-    <string name="permissions_battery_why">CashPilot stuurt elke 15 minuten een rapport. Met batterijoptimalisatie aan kan Android die rapporten tegenhouden zolang het scherm uit is.</string>
-    <string name="permissions_battery_not_read">Optioneel. Opent de batterijlijst van Android: kies Alle apps, dan CashPilot, dan Niet optimaliseren.</string>
+    <string name="permissions_battery_why">CashPilotClub stuurt elke 15 minuten een rapport. Met batterijoptimalisatie aan kan Android die rapporten tegenhouden zolang het scherm uit is.</string>
+    <string name="permissions_battery_not_read">Optioneel. Opent de batterijlijst van Android: kies Alle apps, dan CashPilotClub, dan Niet optimaliseren.</string>
     <string name="server_address">Serveradres</string>
     <string name="api_key">API-sleutel</string>
     <string name="api_key_where">Op je server: Vloot → API-sleutel tonen. Alleen op deze telefoon opgeslagen.</string>
@@ -234,8 +235,8 @@
     <string name="server_skip">Gebruiken zonder server</string>
     <string name="disclose_title_notifications">Voordat je toegang tot meldingen aanzet</string>
     <string name="disclose_title_usage">Voordat je gebruikstoegang aanzet</string>
-    <string name="disclose_lead">Android opent nu zijn instellingen. Dit doet CashPilot ermee.</string>
-    <string name="disclose_reads">CashPilot leest</string>
+    <string name="disclose_lead">Android opent nu zijn instellingen. Dit doet CashPilotClub ermee.</string>
+    <string name="disclose_reads">CashPilotClub leest</string>
     <string name="disclose_never">Het leest nooit</string>
     <plurals name="disclose_notif_reads">
         <item quantity="one">Alleen of de %1$d app hieronder nu een doorlopende melding toont. Met die melding laat die app zien dat hij actief is.</item>
@@ -265,7 +266,7 @@
     <string name="settings_section_phone">Deze telefoon</string>
     <string name="settings_notif_off">Uit · kan actieve apps niet zien</string>
     <string name="settings_usage_off">Uit · geen laatst-gezien-tijden</string>
-    <string name="settings_battery_off">Uit voor CashPilot</string>
+    <string name="settings_battery_off">Uit voor CashPilotClub</string>
     <string name="settings_battery_on">Aan · rapporten kunnen te laat komen</string>
     <string name="language">Taal</string>
     <string name="language_system">Systeemstandaard</string>
@@ -277,11 +278,11 @@
     </plurals>
     <string name="settings_installed_count">Geïnstalleerd: %1$d · Niet geïnstalleerd: %2$d</string>
     <string name="settings_section_about">Over</string>
-    <string name="settings_about_app">CashPilot voor Android %1$s</string>
+    <string name="settings_about_app">CashPilotClub voor Android %1$s</string>
     <string name="settings_about_source">Broncode en licentie (GPL-3.0)</string>
     <string name="settings_about_privacy">Privacybeleid</string>
     <string name="settings_about_privacy_body">Wat de app leest, en wat hij waarheen stuurt</string>
-    <string name="settings_about_server">CashPilot-server</string>
+    <string name="settings_about_server">CashPilotClub-server</string>
     <string name="settings_about_server_body">Het zelfgehoste dashboard waaraan deze app rapporteert</string>
     <string name="settings_about_sponsor">Sponsor het project</string>
     <string name="settings_about_coffee">Trakteer CashPilotClub op een kop koffie</string>

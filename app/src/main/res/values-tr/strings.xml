@@ -104,8 +104,8 @@
         <item quantity="other">%2$d uygulamadan %1$d tanesi çalışıyor</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="one">CashPilot, erişimi yeniden açılana kadar diğer %1$d uygulamayı göremez.</item>
-        <item quantity="other">CashPilot, erişimi yeniden açılana kadar diğer %1$d uygulamayı göremez.</item>
+        <item quantity="one">CashPilotClub, erişimi yeniden açılana kadar diğer %1$d uygulamayı göremez.</item>
+        <item quantity="other">CashPilotClub, erişimi yeniden açılana kadar diğer %1$d uygulamayı göremez.</item>
     </plurals>
     <string name="verdict_server_sub">Ancak sunucunuz bu telefonun raporlarını almıyor.</string>
     <string name="verdict_late_sub">Ancak %1$s hiç rapor gönderilmedi.</string>
@@ -120,13 +120,13 @@
     <string name="task_late_title">Raporlar gecikiyor</string>
     <string name="task_late_body">Telefondan %1$s hiç rapor gönderilmedi. Android arka plan işlerini geciktirir; pil optimizasyonu açıkken veya ağ yokken daha da fazla.</string>
     <string name="task_https_title">Raporlar gönderilmiyor</string>
-    <string name="task_https_body">CashPilot, kendi ağınız dahil her ağda HTTPS gerektirir. %1$s için sunucu anahtarıyla filo bağlantı noktasını veya bir HTTPS proxy sunucusunu kullanın.</string>
+    <string name="task_https_body">CashPilotClub, kendi ağınız dahil her ağda HTTPS gerektirir. %1$s için sunucu anahtarıyla filo bağlantı noktasını veya bir HTTPS proxy sunucusunu kullanın.</string>
     <string name="task_notif_title">Bildirim erişimi kapalı</string>
-    <string name="task_notif_body">Erişim yeniden açılana kadar CashPilot hangi uygulamaların çalıştığını bilemez.</string>
+    <string name="task_notif_body">Erişim yeniden açılana kadar CashPilotClub hangi uygulamaların çalıştığını bilemez.</string>
     <string name="task_usage_title">Kullanım erişimi kapalı</string>
     <string name="task_usage_body">Erişim yeniden açılana kadar son görülme zamanı ve veri kullanımı gösterilemez.</string>
     <string name="task_battery_title">Raporlar gecikebilir</string>
-    <string name="task_battery_body">CashPilot için pil optimizasyonu açık, bu yüzden Android ekran kapalıyken raporları geciktirebilir.</string>
+    <string name="task_battery_body">CashPilotClub için pil optimizasyonu açık, bu yüzden Android ekran kapalıyken raporları geciktirebilir.</string>
 
     <plurals name="earnings_label">
         <item quantity="one">Sunucunuzun raporu, son %1$d gün</item>
@@ -157,9 +157,9 @@
     <string name="pair_unreachable_body">Adresi ve bu telefonun ona erişebildiğini denetleyin: aynı ağda veya VPN üzerinden.</string>
     <string name="pair_url_refused_title">Bu adres https:// gerektirir</string>
     <string name="pair_rejected_title">Sunucu bir hatayla yanıt verdi</string>
-    <string name="pair_rejected_body">Sunucuya erişiliyor ama raporu kabul etmedi. Güncel bir CashPilot sürümü çalıştırdığını denetleyin.</string>
-    <string name="pair_not_cashpilot_title">%1$s yanıt verdi, ama CashPilot olarak değil</string>
-    <string name="pair_not_cashpilot_body">Bu adreste başka bir şey yanıt veriyor; örneğin bir giriş sayfası veya başka bir uygulama. CashPilot panosunu açtığınız adresi kullanın.</string>
+    <string name="pair_rejected_body">Sunucuya erişiliyor ama raporu kabul etmedi. Güncel bir CashPilotClub sürümü çalıştırdığını denetleyin.</string>
+    <string name="pair_not_cashpilot_title">%1$s yanıt verdi, ama CashPilotClub olarak değil</string>
+    <string name="pair_not_cashpilot_body">Bu adreste başka bir şey yanıt veriyor; örneğin bir giriş sayfası veya başka bir uygulama. CashPilotClub panosunu açtığınız adresi kullanın.</string>
     <string name="pair_save_failed_title">Bilgiler kaydedilemedi</string>
     <string name="pair_save_failed_body">Android adresi ve anahtarı kaydetmedi, bu yüzden hiçbir şey gönderilmedi. Yeniden deneyin.</string>
     <string name="pair_pin_refused_title">%1$s bu anahtarın sunucusu değil</string>
@@ -176,7 +176,7 @@
     </plurals>
 
     <string name="detail_stopped">Durdu. Son açılış %1$s.</string>
-    <string name="detail_unknown">CashPilot çalışıp çalışmadığını göremiyor.</string>
+    <string name="detail_unknown">CashPilotClub çalışıp çalışmadığını göremiyor.</string>
     <string name="detail_hint">Bu uygulamalar, Android onları bellekten temizlediğinde sık sık durur. Uygulamayı açmak genellikle onu yeniden başlatır.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Sunucu raporları, son %1$d gün</item>
@@ -184,18 +184,18 @@
     </plurals>
     <string name="detail_data_moved">Aktarılan veri, son 24 saat</string>
     <string name="detail_last_opened">Son açılış</string>
-    <string name="detail_watched">CashPilot tarafından izleniyor</string>
+    <string name="detail_watched">CashPilotClub tarafından izleniyor</string>
 
-    <string name="blind_title">CashPilot uygulamalarınızı henüz göremiyor</string>
+    <string name="blind_title">CashPilotClub uygulamalarınızı henüz göremiyor</string>
     <plurals name="blind_body">
-        <item quantity="one">Kullandığınız %1$d uygulama yüklü, ancak iki şeye izin verene kadar Android bunun çalışıp çalışmadığını CashPilot ile paylaşmaz. Her biri önce neyi okuduğunu açıklar.</item>
-        <item quantity="other">Kullandığınız %1$d uygulama yüklü, ancak iki şeye izin verene kadar Android bunların çalışıp çalışmadığını CashPilot ile paylaşmaz. Her biri önce neyi okuduğunu açıklar.</item>
+        <item quantity="one">Kullandığınız %1$d uygulama yüklü, ancak iki şeye izin verene kadar Android bunun çalışıp çalışmadığını CashPilotClub ile paylaşmaz. Her biri önce neyi okuduğunu açıklar.</item>
+        <item quantity="other">Kullandığınız %1$d uygulama yüklü, ancak iki şeye izin verene kadar Android bunların çalışıp çalışmadığını CashPilotClub ile paylaşmaz. Her biri önce neyi okuduğunu açıklar.</item>
     </plurals>
 
     <string name="no_apps_title">Bu telefonda henüz desteklenen uygulama yok</string>
-    <string name="no_apps_body">CashPilot, zaten kullandığınız EarnApp veya Grass gibi pasif gelir uygulamalarını izler ve biri çalışmayı bıraktığında size haber verir. Biri yüklendiğinde burada kendiliğinden görünür.</string>
+    <string name="no_apps_body">CashPilotClub, zaten kullandığınız EarnApp veya Grass gibi pasif gelir uygulamalarını izler ve biri çalışmayı bıraktığında size haber verir. Biri yüklendiğinde burada kendiliğinden görünür.</string>
     <string name="no_apps_standalone_title">Sunucu olmadan çalışır</string>
-    <string name="no_apps_standalone_body">CashPilot tek başına hangi uygulamaların çalıştığını, hangilerinin durduğunu gösterir ve onları sizin için açar. Bir CashPilot sunucusu kazanç rakamlarını ekler ve bu telefonu diğer makinelerinizle birlikte listeler.</string>
+    <string name="no_apps_standalone_body">CashPilotClub tek başına hangi uygulamaların çalıştığını, hangilerinin durduğunu gösterir ve onları sizin için açar. Bir CashPilotClub sunucusu kazanç rakamlarını ekler ve bu telefonu diğer makinelerinizle birlikte listeler.</string>
     <string name="demo_start">Örnek verilerle demo göster</string>
     <plurals name="no_apps_see_supported">
         <item quantity="one">Desteklenen %1$d uygulamayı görün</item>
@@ -203,42 +203,43 @@
     </plurals>
 
     <string name="supported_title">Desteklenen uygulamalar</string>
-    <string name="supported_intro_all">CashPilot ile izlenebilen uygulamalar. Her birinin ne ödediği sağlayıcıya, bağlantınıza ve bölgenize bağlıdır.</string>
-    <string name="supported_intro_missing">Bu uygulamaları yüklerseniz CashPilot onları izleyebilir. Her birinin ne ödediği sağlayıcıya, bağlantınıza ve bölgenize bağlıdır.</string>
-    <string name="supported_referral_note">Referans olarak işaretli bağlantılar, CashPilot geliştirmesini destekleyen CashPilot referans kodunu içerir. Diğerleri uygulama mağazasına gider.</string>
+    <string name="supported_intro_all">CashPilotClub ile izlenebilen uygulamalar. Her birinin ne ödediği sağlayıcıya, bağlantınıza ve bölgenize bağlıdır.</string>
+    <string name="supported_intro_missing">Bu uygulamaları yüklerseniz CashPilotClub onları izleyebilir. Her birinin ne ödediği sağlayıcıya, bağlantınıza ve bölgenize bağlıdır.</string>
+    <string name="supported_referral_note">Referans olarak işaretli bağlantılar, CashPilotClub geliştirmesini destekleyen CashPilotClub referans kodunu içerir. Diğerleri uygulama mağazasına gider.</string>
     <string name="supported_installed">Yüklü</string>
     <string name="supported_referral">Referans · sağlayıcının kayıt sayfası</string>
     <string name="supported_store">Uygulama mağazası sayfası</string>
+    <string name="supported_download">Sağlayıcının indirme sayfası</string>
 
     <string name="demo_banner">Demo · örnek veriler, buradaki hiçbir şey gerçek değil</string>
 
     <string name="onboard_step">Adım %1$d / %2$d</string>
     <string name="welcome_title">Bir kazanç uygulaması durduğunda haberiniz olsun</string>
-    <string name="welcome_lead">CashPilot bu telefondaki pasif gelir uygulamalarını denetler ve hangilerinin durduğunu, onları nasıl yeniden başlatacağınızı gösterir.</string>
+    <string name="welcome_lead">CashPilotClub bu telefondaki pasif gelir uygulamalarını denetler ve hangilerinin durduğunu, onları nasıl yeniden başlatacağınızı gösterir.</string>
     <string name="welcome_start">Başla</string>
     <string name="welcome_fact_running_title">Hangi uygulamalar çalışıyor</string>
-    <string name="welcome_fact_running_body">%1$s; CashPilot her açıldığında denetlenir.</string>
+    <string name="welcome_fact_running_body">%1$s; CashPilotClub her açıldığında denetlenir.</string>
     <string name="welcome_fact_stops_title">Biri durduğunda ne yapmalı</string>
     <string name="welcome_fact_stops_body">Tek dokunuş uygulamayı açar, böylece onu yeniden başlatabilirsiniz.</string>
     <string name="welcome_fact_server_title">Varsa sunucunuzdan gelen rakamlar</string>
-    <string name="welcome_fact_server_body">Bir CashPilot sunucusu, her uygulamanın hesabının ne gösterdiğini bildirir. İsteğe bağlı; raporlar 15 dakikada bir gider.</string>
+    <string name="welcome_fact_server_body">Bir CashPilotClub sunucusu, her uygulamanın hesabının ne gösterdiğini bildirir. İsteğe bağlı; raporlar 15 dakikada bir gider.</string>
     <string name="welcome_fact_private_title">Hiçbir şey bu telefondan çıkmaz</string>
     <string name="welcome_fact_private_body">Eklerseniz kendi sunucunuz dışında. Reklam yok, izleme yok.</string>
 
-    <string name="permissions_title">CashPilot uygulamalarınızı görebilsin</string>
+    <string name="permissions_title">CashPilotClub uygulamalarınızı görebilsin</string>
     <string name="permissions_lead">Android diğer uygulamaların durumunu gizler. Sistem ayarlarındaki iki anahtar bunu düzeltir; hemen buraya geri dönersiniz.</string>
-    <string name="permissions_without">İkisi olmadan CashPilot çalışan ve durmuş uygulamaları ayırt edemez. Bunlara daha sonra Ayarlar bölümünden izin verebilirsiniz.</string>
+    <string name="permissions_without">İkisi olmadan CashPilotClub çalışan ve durmuş uygulamaları ayırt edemez. Bunlara daha sonra Ayarlar bölümünden izin verebilirsiniz.</string>
     <string name="permissions_continue">Devam</string>
     <string name="permissions_continue_without">Bunlar olmadan devam</string>
     <plurals name="permissions_notif_why">
-        <item quantity="one">Bu uygulamalar çalışırken bir bildirim gösterir. CashPilot yalnızca desteklenen %1$d uygulama için bu bildirimin orada olup olmadığına bakar.</item>
-        <item quantity="other">Bu uygulamalar çalışırken bir bildirim gösterir. CashPilot yalnızca desteklenen %1$d uygulama için bu bildirimin orada olup olmadığına bakar.</item>
+        <item quantity="one">Bu uygulamalar çalışırken bir bildirim gösterir. CashPilotClub yalnızca desteklenen %1$d uygulama için bu bildirimin orada olup olmadığına bakar.</item>
+        <item quantity="other">Bu uygulamalar çalışırken bir bildirim gösterir. CashPilotClub yalnızca desteklenen %1$d uygulama için bu bildirimin orada olup olmadığına bakar.</item>
     </plurals>
     <string name="permissions_notif_not_read">Bildirim metinlerini asla okumaz. Android sormadan önce neyi okuduğunu tam olarak görürsünüz.</string>
     <string name="permissions_usage_why">Desteklenen her uygulamanın en son ne zaman çalıştığını ve son 24 saatte ne kadar veri aktardığını gösterir; bu, uygulamanın çalıştığını kanıtlar.</string>
     <string name="permissions_usage_not_read">Diğer uygulamalara veya web sitelerine asla bakmaz. Neyi okuduğunu önce tam olarak görürsünüz.</string>
-    <string name="permissions_battery_why">CashPilot 15 dakikada bir rapor gönderir. Pil optimizasyonu açıkken Android, ekran kapalıyken bu raporları geciktirebilir.</string>
-    <string name="permissions_battery_not_read">İsteğe bağlı. Android pil listesini açar: önce Tüm uygulamalar, sonra CashPilot, sonra Optimize etme seçeneğini seçin.</string>
+    <string name="permissions_battery_why">CashPilotClub 15 dakikada bir rapor gönderir. Pil optimizasyonu açıkken Android, ekran kapalıyken bu raporları geciktirebilir.</string>
+    <string name="permissions_battery_not_read">İsteğe bağlı. Android pil listesini açar: önce Tüm uygulamalar, sonra CashPilotClub, sonra Optimize etme seçeneğini seçin.</string>
 
     <string name="server_address">Sunucu adresi</string>
     <string name="api_key">API anahtarı</string>
@@ -256,8 +257,8 @@
 
     <string name="disclose_title_notifications">Bildirim erişimini açmadan önce</string>
     <string name="disclose_title_usage">Kullanım erişimini açmadan önce</string>
-    <string name="disclose_lead">Şimdi Android kendi ayarlarını açacak. CashPilot bu erişimle şunu yapar.</string>
-    <string name="disclose_reads">CashPilot şunları okur</string>
+    <string name="disclose_lead">Şimdi Android kendi ayarlarını açacak. CashPilotClub bu erişimle şunu yapar.</string>
+    <string name="disclose_reads">CashPilotClub şunları okur</string>
     <string name="disclose_never">Asla okumadıkları</string>
     <plurals name="disclose_notif_reads">
         <item quantity="one">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir.</item>
@@ -288,7 +289,7 @@
     <string name="settings_section_phone">Bu telefon</string>
     <string name="settings_notif_off">Kapalı · çalışan uygulamalar görülemiyor</string>
     <string name="settings_usage_off">Kapalı · son görülme zamanı yok</string>
-    <string name="settings_battery_off">CashPilot için kapalı</string>
+    <string name="settings_battery_off">CashPilotClub için kapalı</string>
     <string name="settings_battery_on">Açık · raporlar gecikebilir</string>
     <string name="language">Dil</string>
     <string name="language_system">Sistem varsayılanı</string>
@@ -300,11 +301,11 @@
     </plurals>
     <string name="settings_installed_count">Yüklü: %1$d · yüklü değil: %2$d</string>
     <string name="settings_section_about">Hakkında</string>
-    <string name="settings_about_app">Android için CashPilot %1$s</string>
+    <string name="settings_about_app">Android için CashPilotClub %1$s</string>
     <string name="settings_about_source">Kaynak kodu ve lisans (GPL-3.0)</string>
     <string name="settings_about_privacy">Gizlilik politikası</string>
     <string name="settings_about_privacy_body">Uygulama neyi okur, neyi nereye gönderir</string>
-    <string name="settings_about_server">CashPilot sunucusu</string>
+    <string name="settings_about_server">CashPilotClub sunucusu</string>
     <string name="settings_about_server_body">Bu uygulamanın rapor gönderdiği, kendi barındırdığınız pano</string>
     <string name="settings_about_sponsor">Projeye sponsor olun</string>
     <string name="settings_about_coffee">CashPilotClub\'a bir kahve ısmarlayın</string>

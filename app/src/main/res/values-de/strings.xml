@@ -104,8 +104,8 @@
         <item quantity="other">%1$d von %2$d Apps aktiv</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="one">CashPilot sieht %1$d weitere App erst wieder, wenn der Zugriff wieder an ist.</item>
-        <item quantity="other">CashPilot sieht %1$d weitere Apps erst wieder, wenn der Zugriff wieder an ist.</item>
+        <item quantity="one">CashPilotClub sieht %1$d weitere App erst wieder, wenn der Zugriff wieder an ist.</item>
+        <item quantity="other">CashPilotClub sieht %1$d weitere Apps erst wieder, wenn der Zugriff wieder an ist.</item>
     </plurals>
     <string name="verdict_server_sub">Aber dein Server bekommt die Berichte dieses Smartphones nicht.</string>
     <string name="verdict_late_sub">Aber %1$s wurde kein Bericht gesendet.</string>
@@ -120,13 +120,13 @@
     <string name="task_late_title">Berichte sind verspätet</string>
     <string name="task_late_body">Kein Bericht wurde %1$s gesendet. Android hält Hintergrundarbeit zurück, besonders mit Akkuoptimierung oder ohne Netz.</string>
     <string name="task_https_title">Berichte werden nicht gesendet</string>
-    <string name="task_https_body">CashPilot benötigt HTTPS in jedem Netzwerk, auch im eigenen. Verwende für %1$s den Flottenport mit dem Server-Schlüssel oder einen HTTPS-Proxy.</string>
+    <string name="task_https_body">CashPilotClub benötigt HTTPS in jedem Netzwerk, auch im eigenen. Verwende für %1$s den Flottenport mit dem Server-Schlüssel oder einen HTTPS-Proxy.</string>
     <string name="task_notif_title">Benachrichtigungszugriff ist aus</string>
-    <string name="task_notif_body">CashPilot erkennt erst wieder, welche Apps laufen, wenn er wieder an ist.</string>
+    <string name="task_notif_body">CashPilotClub erkennt erst wieder, welche Apps laufen, wenn er wieder an ist.</string>
     <string name="task_usage_title">Nutzungszugriff ist aus</string>
     <string name="task_usage_body">Keine Zeiten der letzten Nutzung und kein Datenverbrauch, bis er wieder an ist.</string>
     <string name="task_battery_title">Berichte kommen eventuell verspätet</string>
-    <string name="task_battery_body">Die Akkuoptimierung ist für CashPilot an, daher kann Android Berichte bei ausgeschaltetem Bildschirm zurückhalten.</string>
+    <string name="task_battery_body">Die Akkuoptimierung ist für CashPilotClub an, daher kann Android Berichte bei ausgeschaltetem Bildschirm zurückhalten.</string>
 
     <plurals name="earnings_label">
         <item quantity="one">Laut deinem Server, letzter %1$d Tag</item>
@@ -157,9 +157,9 @@
     <string name="pair_unreachable_body">Prüfe die Adresse und ob dieses Smartphone sie erreicht: im selben Netzwerk oder über dein VPN.</string>
     <string name="pair_url_refused_title">Diese Adresse braucht https://</string>
     <string name="pair_rejected_title">Der Server hat mit einem Fehler geantwortet</string>
-    <string name="pair_rejected_body">Er ist erreichbar, hat den Bericht aber nicht angenommen. Prüfe, ob er eine aktuelle CashPilot-Version nutzt.</string>
-    <string name="pair_not_cashpilot_title">%1$s hat geantwortet, aber nicht als CashPilot</string>
-    <string name="pair_not_cashpilot_body">Unter dieser Adresse antwortet etwas anderes, etwa eine Anmeldeseite oder eine andere App. Nutze die Adresse, unter der du das CashPilot-Dashboard öffnest.</string>
+    <string name="pair_rejected_body">Er ist erreichbar, hat den Bericht aber nicht angenommen. Prüfe, ob er eine aktuelle CashPilotClub-Version nutzt.</string>
+    <string name="pair_not_cashpilot_title">%1$s hat geantwortet, aber nicht als CashPilotClub</string>
+    <string name="pair_not_cashpilot_body">Unter dieser Adresse antwortet etwas anderes, etwa eine Anmeldeseite oder eine andere App. Nutze die Adresse, unter der du das CashPilotClub-Dashboard öffnest.</string>
     <string name="pair_save_failed_title">Daten konnten nicht gespeichert werden</string>
     <string name="pair_save_failed_body">Android hat Adresse und Schlüssel nicht gespeichert, daher wurde nichts gesendet. Versuche es erneut.</string>
     <string name="pair_pin_refused_title">%1$s ist nicht der Server mit diesem Schlüssel</string>
@@ -176,7 +176,7 @@
     </plurals>
 
     <string name="detail_stopped">Gestoppt. Zuletzt geöffnet %1$s.</string>
-    <string name="detail_unknown">CashPilot sieht nicht, ob sie läuft.</string>
+    <string name="detail_unknown">CashPilotClub sieht nicht, ob sie läuft.</string>
     <string name="detail_hint">Diese Apps stoppen oft, wenn Android sie aus dem Speicher entfernt. Öffnen startet die App meist wieder.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Server-Berichte, letzter %1$d Tag</item>
@@ -184,18 +184,18 @@
     </plurals>
     <string name="detail_data_moved">Übertragene Daten, letzte 24 Std.</string>
     <string name="detail_last_opened">Zuletzt geöffnet</string>
-    <string name="detail_watched">Von CashPilot überwacht</string>
+    <string name="detail_watched">Von CashPilotClub überwacht</string>
 
-    <string name="blind_title">CashPilot sieht deine Apps noch nicht</string>
+    <string name="blind_title">CashPilotClub sieht deine Apps noch nicht</string>
     <plurals name="blind_body">
-        <item quantity="one">%1$d App, die du nutzt, ist installiert, aber Android zeigt CashPilot erst, ob sie läuft, wenn du zwei Dinge erlaubst. Jedes erklärt vorher, was es liest.</item>
-        <item quantity="other">%1$d Apps, die du nutzt, sind installiert, aber Android zeigt CashPilot erst, ob sie laufen, wenn du zwei Dinge erlaubst. Jedes erklärt vorher, was es liest.</item>
+        <item quantity="one">%1$d App, die du nutzt, ist installiert, aber Android zeigt CashPilotClub erst, ob sie läuft, wenn du zwei Dinge erlaubst. Jedes erklärt vorher, was es liest.</item>
+        <item quantity="other">%1$d Apps, die du nutzt, sind installiert, aber Android zeigt CashPilotClub erst, ob sie laufen, wenn du zwei Dinge erlaubst. Jedes erklärt vorher, was es liest.</item>
     </plurals>
 
     <string name="no_apps_title">Noch keine unterstützte App auf diesem Smartphone</string>
-    <string name="no_apps_body">CashPilot überwacht Apps für passives Einkommen, die du schon nutzt, etwa EarnApp oder Grass, und sagt dir, wenn eine nicht mehr läuft. Sobald eine installiert ist, erscheint sie hier von selbst.</string>
+    <string name="no_apps_body">CashPilotClub überwacht Apps für passives Einkommen, die du schon nutzt, etwa EarnApp oder Grass, und sagt dir, wenn eine nicht mehr läuft. Sobald eine installiert ist, erscheint sie hier von selbst.</string>
     <string name="no_apps_standalone_title">Funktioniert ohne Server</string>
-    <string name="no_apps_standalone_body">Allein zeigt CashPilot, welche Apps laufen und welche gestoppt sind, und öffnet sie für dich. Ein CashPilot-Server ergänzt Zahlen zu den Einnahmen und führt dieses Smartphone mit deinen anderen Rechnern auf.</string>
+    <string name="no_apps_standalone_body">Allein zeigt CashPilotClub, welche Apps laufen und welche gestoppt sind, und öffnet sie für dich. Ein CashPilotClub-Server ergänzt Zahlen zu den Einnahmen und führt dieses Smartphone mit deinen anderen Rechnern auf.</string>
     <string name="demo_start">Demo mit Beispieldaten zeigen</string>
     <plurals name="no_apps_see_supported">
         <item quantity="one">Die %1$d unterstützte App ansehen</item>
@@ -203,42 +203,43 @@
     </plurals>
 
     <string name="supported_title">Unterstützte Apps</string>
-    <string name="supported_intro_all">Die Apps, die CashPilot überwachen kann. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
-    <string name="supported_intro_missing">CashPilot kann diese Apps überwachen, wenn du sie installierst. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
-    <string name="supported_referral_note">Links mit „Empfehlung“ enthalten den Empfehlungscode von CashPilot, der die Entwicklung von CashPilot unterstützt. Die anderen führen zum App-Store.</string>
+    <string name="supported_intro_all">Die Apps, die CashPilotClub überwachen kann. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
+    <string name="supported_intro_missing">CashPilotClub kann diese Apps überwachen, wenn du sie installierst. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
+    <string name="supported_referral_note">Links mit „Empfehlung“ enthalten den Empfehlungscode von CashPilotClub, der die Entwicklung von CashPilotClub unterstützt. Die anderen führen zum App-Store.</string>
     <string name="supported_installed">Installiert</string>
     <string name="supported_referral">Empfehlung · Registrierungsseite des Anbieters</string>
     <string name="supported_store">App-Store-Seite</string>
+    <string name="supported_download">Downloadseite des Anbieters</string>
 
     <string name="demo_banner">Demo · Beispieldaten, nichts hier ist echt</string>
 
     <string name="onboard_step">Schritt %1$d von %2$d</string>
     <string name="welcome_title">Erfahre, wenn eine Verdienst-App stoppt</string>
-    <string name="welcome_lead">CashPilot prüft die Apps für passives Einkommen auf diesem Smartphone und zeigt dir, welche gestoppt sind und wie du sie wieder startest.</string>
+    <string name="welcome_lead">CashPilotClub prüft die Apps für passives Einkommen auf diesem Smartphone und zeigt dir, welche gestoppt sind und wie du sie wieder startest.</string>
     <string name="welcome_start">Loslegen</string>
     <string name="welcome_fact_running_title">Welche Apps laufen</string>
-    <string name="welcome_fact_running_body">%1$s, geprüft bei jedem Öffnen von CashPilot.</string>
+    <string name="welcome_fact_running_body">%1$s, geprüft bei jedem Öffnen von CashPilotClub.</string>
     <string name="welcome_fact_stops_title">Was tun, wenn eine stoppt</string>
     <string name="welcome_fact_stops_body">Ein Tippen öffnet die App, damit du sie wieder startest.</string>
     <string name="welcome_fact_server_title">Zahlen von deinem Server, falls du einen hast</string>
-    <string name="welcome_fact_server_body">Ein CashPilot-Server meldet, was das Konto jeder App zeigt. Optional; Berichte gehen alle 15 Minuten raus.</string>
+    <string name="welcome_fact_server_body">Ein CashPilotClub-Server meldet, was das Konto jeder App zeigt. Optional; Berichte gehen alle 15 Minuten raus.</string>
     <string name="welcome_fact_private_title">Nichts verlässt dieses Smartphone</string>
     <string name="welcome_fact_private_body">Außer an deinen eigenen Server, falls du einen hinzufügst. Keine Werbung, kein Tracking.</string>
 
-    <string name="permissions_title">Lass CashPilot deine Apps sehen</string>
+    <string name="permissions_title">Lass CashPilotClub deine Apps sehen</string>
     <string name="permissions_lead">Android verbirgt den Status anderer Apps. Zwei Schalter in den Systemeinstellungen ändern das; danach bist du sofort wieder hier.</string>
-    <string name="permissions_without">Ohne beide kann CashPilot laufende und gestoppte Apps nicht unterscheiden. Du kannst sie später in den Einstellungen erlauben.</string>
+    <string name="permissions_without">Ohne beide kann CashPilotClub laufende und gestoppte Apps nicht unterscheiden. Du kannst sie später in den Einstellungen erlauben.</string>
     <string name="permissions_continue">Weiter</string>
     <string name="permissions_continue_without">Ohne weiter</string>
     <plurals name="permissions_notif_why">
-        <item quantity="one">Diese Apps zeigen eine Benachrichtigung, solange sie laufen. CashPilot prüft, ob sie da ist, nur für %1$d unterstützte App.</item>
-        <item quantity="other">Diese Apps zeigen eine Benachrichtigung, solange sie laufen. CashPilot prüft, ob sie da ist, nur für die %1$d unterstützten Apps.</item>
+        <item quantity="one">Diese Apps zeigen eine Benachrichtigung, solange sie laufen. CashPilotClub prüft, ob sie da ist, nur für %1$d unterstützte App.</item>
+        <item quantity="other">Diese Apps zeigen eine Benachrichtigung, solange sie laufen. CashPilotClub prüft, ob sie da ist, nur für die %1$d unterstützten Apps.</item>
     </plurals>
-    <string name="permissions_notif_not_read">Liest nie den Text von Benachrichtigungen. Du siehst genau, was CashPilot liest, bevor Android fragt.</string>
+    <string name="permissions_notif_not_read">Liest nie den Text von Benachrichtigungen. Du siehst genau, was CashPilotClub liest, bevor Android fragt.</string>
     <string name="permissions_usage_why">Zeigt, wann jede unterstützte App zuletzt lief und wie viele Daten sie in den letzten 24 Stunden übertragen hat. Das zeigt, dass sie arbeitet.</string>
-    <string name="permissions_usage_not_read">Sieht sich nie andere Apps oder Websites an. Du siehst vorher genau, was CashPilot liest.</string>
-    <string name="permissions_battery_why">CashPilot sendet alle 15 Minuten einen Bericht. Mit Akkuoptimierung kann Android diese Berichte bei ausgeschaltetem Bildschirm zurückhalten.</string>
-    <string name="permissions_battery_not_read">Optional. Öffnet die Akkuliste von Android: Wähle „Alle Apps“, dann CashPilot, dann „Nicht optimieren“.</string>
+    <string name="permissions_usage_not_read">Sieht sich nie andere Apps oder Websites an. Du siehst vorher genau, was CashPilotClub liest.</string>
+    <string name="permissions_battery_why">CashPilotClub sendet alle 15 Minuten einen Bericht. Mit Akkuoptimierung kann Android diese Berichte bei ausgeschaltetem Bildschirm zurückhalten.</string>
+    <string name="permissions_battery_not_read">Optional. Öffnet die Akkuliste von Android: Wähle „Alle Apps“, dann CashPilotClub, dann „Nicht optimieren“.</string>
 
     <string name="server_address">Serveradresse</string>
     <string name="api_key">API-Schlüssel</string>
@@ -256,8 +257,8 @@
 
     <string name="disclose_title_notifications">Bevor du den Benachrichtigungszugriff einschaltest</string>
     <string name="disclose_title_usage">Bevor du den Nutzungszugriff einschaltest</string>
-    <string name="disclose_lead">Als Nächstes öffnet Android seine Einstellungen. So nutzt CashPilot den Zugriff.</string>
-    <string name="disclose_reads">CashPilot liest</string>
+    <string name="disclose_lead">Als Nächstes öffnet Android seine Einstellungen. So nutzt CashPilotClub den Zugriff.</string>
+    <string name="disclose_reads">CashPilotClub liest</string>
     <string name="disclose_never">Es liest nie</string>
     <plurals name="disclose_notif_reads">
         <item quantity="one">Nur, ob die %1$d App unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigt die App, dass sie läuft.</item>
@@ -288,7 +289,7 @@
     <string name="settings_section_phone">Dieses Smartphone</string>
     <string name="settings_notif_off">Aus · sieht keine laufenden Apps</string>
     <string name="settings_usage_off">Aus · keine Zeiten der letzten Nutzung</string>
-    <string name="settings_battery_off">Aus für CashPilot</string>
+    <string name="settings_battery_off">Aus für CashPilotClub</string>
     <string name="settings_battery_on">An · Berichte kommen eventuell verspätet</string>
     <string name="language">Sprache</string>
     <string name="language_system">Systemstandard</string>
@@ -300,11 +301,11 @@
     </plurals>
     <string name="settings_installed_count">Installiert: %1$d · nicht installiert: %2$d</string>
     <string name="settings_section_about">Über</string>
-    <string name="settings_about_app">CashPilot für Android %1$s</string>
+    <string name="settings_about_app">CashPilotClub für Android %1$s</string>
     <string name="settings_about_source">Quellcode und Lizenz (GPL-3.0)</string>
     <string name="settings_about_privacy">Datenschutzerklärung</string>
     <string name="settings_about_privacy_body">Was die App liest und was sie wohin sendet</string>
-    <string name="settings_about_server">CashPilot-Server</string>
+    <string name="settings_about_server">CashPilotClub-Server</string>
     <string name="settings_about_server_body">Das selbst gehostete Dashboard, an das diese App berichtet</string>
     <string name="settings_about_sponsor">Projekt unterstützen</string>
     <string name="settings_about_coffee">CashPilotClub einen Kaffee spendieren</string>
