@@ -87,7 +87,7 @@
         <item quantity="other">%2$d 个应用中有 %1$d 个正在运行</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="other">在重新开启访问权限之前，CashPilot 无法查看其余 %1$d 个。</item>
+        <item quantity="other">在重新开启访问权限之前，CashPilotClub 无法查看其余 %1$d 个。</item>
     </plurals>
     <string name="verdict_server_sub">但你的服务器没有收到这部手机的报告。</string>
     <string name="verdict_late_sub">但%1$s没有发出任何报告。</string>
@@ -101,13 +101,13 @@
     <string name="task_late_title">报告延迟</string>
     <string name="task_late_body">%1$s没有发出报告。Android 会推迟后台任务，开启电池优化或没有网络时更明显。</string>
     <string name="task_https_title">报告未发送</string>
-    <string name="task_https_body">CashPilot 要求在所有网络上使用 HTTPS，包括你自己的网络。连接 %1$s 时，请使用机群端口及其服务器密钥，或使用 HTTPS 代理。</string>
+    <string name="task_https_body">CashPilotClub 要求在所有网络上使用 HTTPS，包括你自己的网络。连接 %1$s 时，请使用机群端口及其服务器密钥，或使用 HTTPS 代理。</string>
     <string name="task_notif_title">通知使用权已关闭</string>
-    <string name="task_notif_body">重新开启之前，CashPilot 无法判断哪些应用正在运行。</string>
+    <string name="task_notif_body">重新开启之前，CashPilotClub 无法判断哪些应用正在运行。</string>
     <string name="task_usage_title">使用情况访问权限已关闭</string>
     <string name="task_usage_body">重新开启之前，无法显示上次活动时间和数据用量。</string>
     <string name="task_battery_title">报告可能延迟送达</string>
-    <string name="task_battery_body">CashPilot 开启了电池优化，因此屏幕关闭时 Android 可能会推迟报告。</string>
+    <string name="task_battery_body">CashPilotClub 开启了电池优化，因此屏幕关闭时 Android 可能会推迟报告。</string>
     <plurals name="earnings_label">
         <item quantity="other">你的服务器报告，最近 %1$d 天</item>
     </plurals>
@@ -134,9 +134,9 @@
     <string name="pair_unreachable_body">请检查地址，并确认这部手机能访问它：在同一网络中，或通过你的 VPN。</string>
     <string name="pair_url_refused_title">此地址需要 https://</string>
     <string name="pair_rejected_title">服务器返回了错误</string>
-    <string name="pair_rejected_body">服务器可以访问，但没有接受报告。请确认它运行的是较新的 CashPilot 版本。</string>
-    <string name="pair_not_cashpilot_title">%1$s 有响应，但不是 CashPilot</string>
-    <string name="pair_not_cashpilot_body">此地址上响应的是其他内容，例如登录页面或其他应用。请使用你打开 CashPilot 仪表板的地址。</string>
+    <string name="pair_rejected_body">服务器可以访问，但没有接受报告。请确认它运行的是较新的 CashPilotClub 版本。</string>
+    <string name="pair_not_cashpilot_title">%1$s 有响应，但不是 CashPilotClub</string>
+    <string name="pair_not_cashpilot_body">此地址上响应的是其他内容，例如登录页面或其他应用。请使用你打开 CashPilotClub 仪表板的地址。</string>
     <string name="pair_save_failed_title">无法保存详细信息</string>
     <string name="pair_save_failed_body">Android 没有保存地址和密钥，因此没有发送任何内容。请重试。</string>
     <string name="pair_pin_refused_title">%1$s 不是持有此密钥的服务器</string>
@@ -149,59 +149,60 @@
         <item quantity="other">另外 %1$d 个支持的应用</item>
     </plurals>
     <string name="detail_stopped">已停止。上次打开于 %1$s。</string>
-    <string name="detail_unknown">CashPilot 无法查看它是否在运行。</string>
+    <string name="detail_unknown">CashPilotClub 无法查看它是否在运行。</string>
     <string name="detail_hint">Android 从内存中清除这些应用时，它们常常会停止。打开应用通常就能让它重新运行。</string>
     <plurals name="detail_server_reports">
         <item quantity="other">服务器报告，最近 %1$d 天</item>
     </plurals>
     <string name="detail_data_moved">数据传输量，最近 24 小时</string>
     <string name="detail_last_opened">上次打开</string>
-    <string name="detail_watched">由 CashPilot 监视</string>
-    <string name="blind_title">CashPilot 还看不到你的应用</string>
+    <string name="detail_watched">由 CashPilotClub 监视</string>
+    <string name="blind_title">CashPilotClub 还看不到你的应用</string>
     <plurals name="blind_body">
-        <item quantity="other">你使用的 %1$d 个应用已安装，但在你允许两项权限之前，Android 不会让 CashPilot 看到它们是否在运行。每一项都会先说明它读取什么。</item>
+        <item quantity="other">你使用的 %1$d 个应用已安装，但在你允许两项权限之前，Android 不会让 CashPilotClub 看到它们是否在运行。每一项都会先说明它读取什么。</item>
     </plurals>
     <string name="no_apps_title">这部手机上还没有支持的应用</string>
-    <string name="no_apps_body">CashPilot 会监视你已在使用的被动收入应用（例如 EarnApp 或 Grass），并在某个应用停止运行时告诉你。安装后，它会自动出现在这里。</string>
+    <string name="no_apps_body">CashPilotClub 会监视你已在使用的被动收入应用（例如 EarnApp 或 Grass），并在某个应用停止运行时告诉你。安装后，它会自动出现在这里。</string>
     <string name="no_apps_standalone_title">无需服务器也能使用</string>
-    <string name="no_apps_standalone_body">单独使用时，CashPilot 会显示哪些应用在运行、哪些已停止，并为你打开它们。CashPilot 服务器会增加收益数据，并把这部手机与你的其他机器一起列出。</string>
+    <string name="no_apps_standalone_body">单独使用时，CashPilotClub 会显示哪些应用在运行、哪些已停止，并为你打开它们。CashPilotClub 服务器会增加收益数据，并把这部手机与你的其他机器一起列出。</string>
     <string name="demo_start">使用示例数据查看演示</string>
     <plurals name="no_apps_see_supported">
         <item quantity="other">查看 %1$d 个支持的应用</item>
     </plurals>
     <string name="supported_title">支持的应用</string>
-    <string name="supported_intro_all">CashPilot 可以监视的应用。任何应用的收益都取决于提供商、你的网络连接和所在地区。</string>
-    <string name="supported_intro_missing">安装这些应用后，CashPilot 就可以监视它们。任何应用的收益都取决于提供商、你的网络连接和所在地区。</string>
-    <string name="supported_referral_note">标有“推荐”的链接包含 CashPilot 的推荐码，可支持 CashPilot 的开发。其他链接前往应用商店。</string>
+    <string name="supported_intro_all">CashPilotClub 可以监视的应用。任何应用的收益都取决于提供商、你的网络连接和所在地区。</string>
+    <string name="supported_intro_missing">安装这些应用后，CashPilotClub 就可以监视它们。任何应用的收益都取决于提供商、你的网络连接和所在地区。</string>
+    <string name="supported_referral_note">标有“推荐”的链接包含 CashPilotClub 的推荐码，可支持 CashPilotClub 的开发。其他链接前往应用商店。</string>
     <string name="supported_installed">已安装</string>
     <string name="supported_referral">推荐 · 提供商的注册页面</string>
     <string name="supported_store">应用商店页面</string>
+    <string name="supported_download">提供商的下载页面</string>
     <string name="demo_banner">演示 · 示例数据，此处内容均非真实</string>
     <string name="onboard_step">第 %1$d 步，共 %2$d 步</string>
     <string name="welcome_title">收益应用停止时及时知晓</string>
-    <string name="welcome_lead">CashPilot 会检查这部手机上的被动收入应用，告诉你哪些已停止，以及如何重新启动它们。</string>
+    <string name="welcome_lead">CashPilotClub 会检查这部手机上的被动收入应用，告诉你哪些已停止，以及如何重新启动它们。</string>
     <string name="welcome_start">开始使用</string>
     <string name="welcome_fact_running_title">哪些应用正在运行</string>
-    <string name="welcome_fact_running_body">%1$s，每次打开 CashPilot 时都会检查。</string>
+    <string name="welcome_fact_running_body">%1$s，每次打开 CashPilotClub 时都会检查。</string>
     <string name="welcome_fact_stops_title">应用停止时该怎么做</string>
     <string name="welcome_fact_stops_body">点按一下即可打开应用，让你重新启动它。</string>
     <string name="welcome_fact_server_title">来自你服务器的数据（如果有）</string>
-    <string name="welcome_fact_server_body">CashPilot 服务器会报告每个应用的账户显示的内容。此项可选；每 15 分钟报告一次。</string>
+    <string name="welcome_fact_server_body">CashPilotClub 服务器会报告每个应用的账户显示的内容。此项可选；每 15 分钟报告一次。</string>
     <string name="welcome_fact_private_title">任何数据都不会离开这部手机</string>
     <string name="welcome_fact_private_body">除非发送到你添加的自有服务器。没有广告，没有跟踪。</string>
-    <string name="permissions_title">让 CashPilot 看到你的应用</string>
+    <string name="permissions_title">让 CashPilotClub 看到你的应用</string>
     <string name="permissions_lead">Android 会隐藏其他应用的状态。在系统设置中开启两个开关即可解决，之后会直接回到这里。</string>
-    <string name="permissions_without">两项都未允许时，CashPilot 无法区分运行中和已停止。你可以稍后在“设置”中允许。</string>
+    <string name="permissions_without">两项都未允许时，CashPilotClub 无法区分运行中和已停止。你可以稍后在“设置”中允许。</string>
     <string name="permissions_continue">继续</string>
     <string name="permissions_continue_without">不授权，继续</string>
     <plurals name="permissions_notif_why">
-        <item quantity="other">这些应用运行时会保留一条通知。CashPilot 只针对 %1$d 个支持的应用检查这条通知是否存在。</item>
+        <item quantity="other">这些应用运行时会保留一条通知。CashPilotClub 只针对 %1$d 个支持的应用检查这条通知是否存在。</item>
     </plurals>
     <string name="permissions_notif_not_read">从不读取通知文字。在 Android 询问之前，你会先看到它具体读取什么。</string>
     <string name="permissions_usage_why">显示每个支持的应用上次运行的时间，以及它在过去 24 小时内传输了多少数据，以此表明它在工作。</string>
     <string name="permissions_usage_not_read">从不查看其他应用或网站。你会先看到它具体读取什么。</string>
-    <string name="permissions_battery_why">CashPilot 每 15 分钟报告一次。开启电池优化后，屏幕关闭时 Android 可能会推迟这些报告。</string>
-    <string name="permissions_battery_not_read">可选。打开 Android 的电池列表：选择“所有应用”，然后选择 CashPilot，再选择“不优化”。</string>
+    <string name="permissions_battery_why">CashPilotClub 每 15 分钟报告一次。开启电池优化后，屏幕关闭时 Android 可能会推迟这些报告。</string>
+    <string name="permissions_battery_not_read">可选。打开 Android 的电池列表：选择“所有应用”，然后选择 CashPilotClub，再选择“不优化”。</string>
     <string name="server_address">服务器地址</string>
     <string name="api_key">API 密钥</string>
     <string name="api_key_where">在你的服务器上：机群 → 显示 API 密钥。只保存在这部手机上。</string>
@@ -216,8 +217,8 @@
     <string name="server_skip">不使用服务器</string>
     <string name="disclose_title_notifications">开启通知使用权之前</string>
     <string name="disclose_title_usage">开启使用情况访问权限之前</string>
-    <string name="disclose_lead">接下来 Android 会打开它的设置。以下是 CashPilot 如何使用这项权限。</string>
-    <string name="disclose_reads">CashPilot 读取</string>
+    <string name="disclose_lead">接下来 Android 会打开它的设置。以下是 CashPilotClub 如何使用这项权限。</string>
+    <string name="disclose_reads">CashPilotClub 读取</string>
     <string name="disclose_never">它从不读取</string>
     <plurals name="disclose_notif_reads">
         <item quantity="other">只读取下方 %1$d 个应用中是否有应用此刻正在显示常驻通知。这些应用正是通过这条通知表明自己正在运行。</item>
@@ -245,7 +246,7 @@
     <string name="settings_section_phone">这部手机</string>
     <string name="settings_notif_off">关闭 · 无法查看运行中的应用</string>
     <string name="settings_usage_off">关闭 · 无上次活动时间</string>
-    <string name="settings_battery_off">已为 CashPilot 关闭</string>
+    <string name="settings_battery_off">已为 CashPilotClub 关闭</string>
     <string name="settings_battery_on">开启 · 报告可能延迟送达</string>
     <string name="language">语言</string>
     <string name="language_system">系统默认</string>
@@ -256,11 +257,11 @@
     </plurals>
     <string name="settings_installed_count">已安装：%1$d · 未安装：%2$d</string>
     <string name="settings_section_about">关于</string>
-    <string name="settings_about_app">CashPilot for Android %1$s</string>
+    <string name="settings_about_app">CashPilotClub for Android %1$s</string>
     <string name="settings_about_source">源代码和许可证 (GPL-3.0)</string>
     <string name="settings_about_privacy">隐私政策</string>
     <string name="settings_about_privacy_body">应用读取哪些内容，又把哪些内容发送到哪里</string>
-    <string name="settings_about_server">CashPilot 服务器</string>
+    <string name="settings_about_server">CashPilotClub 服务器</string>
     <string name="settings_about_server_body">此应用向其报告的自托管仪表板</string>
     <string name="settings_about_sponsor">赞助此项目</string>
     <string name="settings_about_coffee">请 CashPilotClub 喝杯咖啡</string>
