@@ -277,7 +277,7 @@
     <string name="report_lead">Al conectar se envía un informe a %1$s ahora y después cada 15 minutos. Solo lo recibe ese servidor.</string>
     <string name="report_sends">Lo que envía cada informe</string>
     <string name="report_sends_apps">De cada app vigilada que esté instalada y activada aquí: si funciona, si tiene su notificación activa, cuántos datos envió y recibió en 24 horas y cuándo se usó por última vez.</string>
-    <string name="report_sends_phone">El fabricante y el modelo del teléfono, su versión de Android y su tipo de CPU, la versión de esta app y un ID: uno aleatorio que creó esta app o, para el servidor que este teléfono usaba con la app 1.1.0 o anterior, el nombre que ese servidor ya conoce, que contiene los primeros 8 caracteres del ID de Android del teléfono.</string>
+    <string name="report_sends_phone">El fabricante y el modelo del teléfono, su versión de Android y su tipo de CPU, la versión de esta app y un ID aleatorio que creó esta app. El servidor que este teléfono usaba con la app 1.1.0 o anterior recibe además el nombre que ya conoce, que contiene los primeros 8 caracteres del ID de Android del teléfono, hasta que ese servidor pase el teléfono al ID aleatorio.</string>
     <string name="report_sends_key">La clave del servidor que introdujiste, o la clave propia del teléfono cuando el servidor le emite una, para que el servidor sepa que el informe es tuyo.</string>
     <string name="report_never">Lo que nunca envía</string>
     <string name="report_never_body">El texto de las notificaciones, tus contactos, tu ubicación o cualquier cosa sobre otras apps. Nada llega al desarrollador.</string>

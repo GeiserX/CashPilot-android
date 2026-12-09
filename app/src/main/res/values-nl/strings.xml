@@ -257,7 +257,7 @@
     <string name="report_lead">Verbinden stuurt nu een rapport naar %1$s en daarna elke 15 minuten. Alleen die server krijgt het.</string>
     <string name="report_sends">Elk rapport stuurt</string>
     <string name="report_sends_apps">Voor elke gevolgde app die hier geïnstalleerd is en aanstaat: of hij actief is, of zijn melding zichtbaar is, hoeveel data hij in 24 uur heeft verstuurd en ontvangen, en wanneer hij voor het laatst is gebruikt.</string>
-    <string name="report_sends_phone">De fabrikant en het model van de telefoon, de Android-versie en het CPU-type, de versie van deze app en een ID: een willekeurige die deze app heeft gemaakt, of, voor de server die deze telefoon met app 1.1.0 of ouder gebruikte, de naam die die server al kent, met daarin de eerste 8 tekens van de Android-ID van de telefoon.</string>
+    <string name="report_sends_phone">De fabrikant en het model van de telefoon, de Android-versie en het CPU-type, de versie van deze app en een willekeurige ID die deze app heeft gemaakt. De server die deze telefoon met app 1.1.0 of ouder gebruikte, krijgt ook de naam die hij al kent, met daarin de eerste 8 tekens van de Android-ID van de telefoon, tot die server de telefoon naar de willekeurige ID verhuist.</string>
     <string name="report_sends_key">De serversleutel die je hebt ingevoerd, of de eigen sleutel van de telefoon zodra de server er een uitgeeft, zodat de server weet dat het rapport van jou is.</string>
     <string name="report_never">Het stuurt nooit</string>
     <string name="report_never_body">De tekst van meldingen, je contacten, je locatie of wat dan ook over andere apps. Niets gaat naar de ontwikkelaar.</string>

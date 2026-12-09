@@ -341,7 +341,7 @@
     <string name="report_lead">Connecting sends a report to %1$s now and then every 15 minutes. Only that server gets it.</string>
     <string name="report_sends">Each report sends</string>
     <string name="report_sends_apps">For each watched app that is installed and turned on here: whether it runs, whether its notification is up, how much data it sent and received in 24 hours, and when it was last in use.</string>
-    <string name="report_sends_phone">The phone\'s maker and model, its Android version and CPU type, this app\'s version, and an ID: a random one this app made, or, for the server this phone used with app 1.1.0 or older, the name that server already knows, which holds the first 8 characters of the phone\'s Android ID.</string>
+    <string name="report_sends_phone">The phone\'s maker and model, its Android version and CPU type, this app\'s version, and a random ID this app made. The server this phone used with app 1.1.0 or older also gets the name it already knows, which holds the first 8 characters of the phone\'s Android ID, until that server moves the phone to the random ID.</string>
     <string name="report_sends_key">The server key you entered, or the phone\'s own key once the server issues one, so the server knows the report is yours.</string>
     <string name="report_never">It never sends</string>
     <string name="report_never_body">Notification text, your contacts, your location, or anything about other apps. Nothing goes to the developer.</string>

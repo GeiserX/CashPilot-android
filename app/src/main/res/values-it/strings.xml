@@ -277,7 +277,7 @@
     <string name="report_lead">Collegandoti, viene inviato un report a %1$s subito e poi ogni 15 minuti. Lo riceve solo quel server.</string>
     <string name="report_sends">Cosa invia ogni report</string>
     <string name="report_sends_apps">Per ogni app monitorata installata e attivata qui: se è in esecuzione, se la sua notifica è visibile, quanti dati ha inviato e ricevuto in 24 ore e quando è stata usata l\'ultima volta.</string>
-    <string name="report_sends_phone">Il produttore e il modello del telefono, la versione di Android e il tipo di CPU, la versione di questa app e un ID: uno casuale creato da questa app oppure, per il server che questo telefono usava con l\'app 1.1.0 o precedente, il nome che quel server conosce già, che contiene i primi 8 caratteri dell\'ID Android del telefono.</string>
+    <string name="report_sends_phone">Il produttore e il modello del telefono, la versione di Android e il tipo di CPU, la versione di questa app e un ID casuale creato da questa app. Il server che questo telefono usava con l\'app 1.1.0 o precedente riceve anche il nome che conosce già, che contiene i primi 8 caratteri dell\'ID Android del telefono, finché quel server non sposta il telefono sull\'ID casuale.</string>
     <string name="report_sends_key">La chiave del server che hai inserito, oppure la chiave propria del telefono quando il server ne rilascia una, così il server sa che il report è tuo.</string>
     <string name="report_never">Cosa non invia mai</string>
     <string name="report_never_body">Il testo delle notifiche, i tuoi contatti, la tua posizione o qualsiasi cosa sulle altre app. Nulla va allo sviluppatore.</string>

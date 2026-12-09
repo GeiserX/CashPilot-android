@@ -280,7 +280,7 @@
     <string name="report_lead">Bağlandığınızda %1$s adresine şimdi ve ardından 15 dakikada bir rapor gönderilir. Raporu yalnızca o sunucu alır.</string>
     <string name="report_sends">Her rapor şunları gönderir</string>
     <string name="report_sends_apps">Burada yüklü ve açık olan her izlenen uygulama için: çalışıp çalışmadığı, bildiriminin görünüp görünmediği, 24 saatte ne kadar veri gönderip aldığı ve en son ne zaman kullanıldığı.</string>
-    <string name="report_sends_phone">Telefonun üreticisi ve modeli, Android sürümü ve CPU türü, bu uygulamanın sürümü ve bir kimlik: bu uygulamanın oluşturduğu rastgele bir kimlik ya da bu telefonun uygulamanın 1.1.0 veya daha eski sürümüyle kullandığı sunucu için o sunucunun zaten bildiği, telefonun Android kimliğinin (Android ID) ilk 8 karakterini içeren ad.</string>
+    <string name="report_sends_phone">Telefonun üreticisi ve modeli, Android sürümü ve CPU türü, bu uygulamanın sürümü ve bu uygulamanın oluşturduğu rastgele bir kimlik. Bu telefonun uygulamanın 1.1.0 veya daha eski sürümüyle kullandığı sunucu, telefonu rastgele kimliğe taşıyana kadar zaten bildiği, telefonun Android kimliğinin (Android ID) ilk 8 karakterini içeren adı da alır.</string>
     <string name="report_sends_key">Girdiğiniz sunucu anahtarı ya da sunucu bir anahtar verdiğinde telefonun kendi anahtarı; böylece sunucu raporun size ait olduğunu bilir.</string>
     <string name="report_never">Asla göndermedikleri</string>
     <string name="report_never_body">Bildirim metinleri, kişileriniz, konumunuz veya diğer uygulamalar hakkında herhangi bir şey. Geliştiriciye hiçbir şey gitmez.</string>

@@ -257,7 +257,7 @@
     <string name="report_lead">Kapag kumonekta ka, magpapadala ng report sa %1$s ngayon at pagkatapos ay kada 15 minuto. Ang server na iyon lang ang tatanggap nito.</string>
     <string name="report_sends">Ipinapadala ng bawat report</string>
     <string name="report_sends_apps">Para sa bawat binabantayang app na naka-install at naka-on dito: kung tumatakbo ito, kung nakalabas ang notification nito, gaano karaming data ang ipinadala at natanggap nito sa 24 oras, at kung kailan ito huling ginamit.</string>
-    <string name="report_sends_phone">Ang gumawa at model ng phone, ang bersyon ng Android at uri ng CPU nito, ang bersyon ng app na ito, at isang ID: isang random na ID na ginawa ng app na ito, o, para sa server na ginamit ng phone na ito sa app 1.1.0 o mas luma, ang pangalang kilala na ng server na iyon, na naglalaman ng unang 8 character ng Android ID ng phone.</string>
+    <string name="report_sends_phone">Ang gumawa at model ng phone, ang bersyon ng Android at uri ng CPU nito, ang bersyon ng app na ito, at isang random na ID na ginawa ng app na ito. Ang server na ginamit ng phone na ito sa app 1.1.0 o mas luma ay tumatanggap din ng pangalang kilala na nito, na naglalaman ng unang 8 character ng Android ID ng phone, hanggang ilipat ng server na iyon ang phone sa random na ID.</string>
     <string name="report_sends_key">Ang server key na inilagay mo, o ang sariling key ng phone kapag nagbigay na ang server ng isa, para malaman ng server na sa iyo ang report.</string>
     <string name="report_never">Hindi nito kailanman ipinapadala</string>
     <string name="report_never_body">Ang text ng notification, ang mga contact mo, ang lokasyon mo, o anumang bagay tungkol sa ibang app. Walang napupunta sa developer.</string>

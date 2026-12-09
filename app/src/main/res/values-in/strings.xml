@@ -237,7 +237,7 @@
     <string name="report_lead">Menghubungkan akan mengirim laporan ke %1$s sekarang, lalu setiap 15 menit. Hanya server itu yang menerimanya.</string>
     <string name="report_sends">Yang dikirim tiap laporan</string>
     <string name="report_sends_apps">Untuk tiap aplikasi yang dipantau, terpasang, dan diaktifkan di sini: apakah berjalan, apakah notifikasinya tampil, berapa banyak data yang dikirim dan diterimanya dalam 24 jam, dan kapan terakhir digunakan.</string>
-    <string name="report_sends_phone">Produsen dan model ponsel, versi Android dan jenis CPU-nya, versi aplikasi ini, dan sebuah ID: ID acak yang dibuat aplikasi ini, atau, untuk server yang dipakai ponsel ini dengan aplikasi versi 1.1.0 atau lebih lama, nama yang sudah dikenal server itu, yang memuat 8 karakter pertama Android ID ponsel.</string>
+    <string name="report_sends_phone">Produsen dan model ponsel, versi Android dan jenis CPU-nya, versi aplikasi ini, dan ID acak yang dibuat aplikasi ini. Server yang dipakai ponsel ini dengan aplikasi versi 1.1.0 atau lebih lama juga menerima nama yang sudah dikenalnya, yang memuat 8 karakter pertama Android ID ponsel, sampai server itu memindahkan ponsel ke ID acak.</string>
     <string name="report_sends_key">Kunci server yang Anda masukkan, atau kunci milik ponsel ini setelah server menerbitkannya, agar server tahu laporan itu milik Anda.</string>
     <string name="report_never">Yang tidak pernah dikirimnya</string>
     <string name="report_never_body">Teks notifikasi, kontak Anda, lokasi Anda, atau apa pun tentang aplikasi lain. Tidak ada yang dikirim ke pengembang.</string>

@@ -237,7 +237,7 @@
     <string name="report_lead">连接后，会立即向 %1$s 发送一份报告，之后每 15 分钟发送一次。只有该服务器会收到。</string>
     <string name="report_sends">每份报告发送</string>
     <string name="report_sends_apps">对于此处已安装并已开启监视的每个应用：它是否在运行、它的通知是否显示着、它在 24 小时内发送和接收了多少数据，以及它上次使用的时间。</string>
-    <string name="report_sends_phone">手机的制造商和型号、Android 版本和 CPU 类型、本应用的版本，以及一个 ID：本应用生成的随机 ID；或者，对于这部手机在 1.1.0 及更早版本的应用中使用过的服务器，是该服务器已知的名称，其中包含手机 Android ID 的前 8 个字符。</string>
+    <string name="report_sends_phone">手机的制造商和型号、Android 版本和 CPU 类型、本应用的版本，以及本应用生成的一个随机 ID。这部手机在 1.1.0 及更早版本的应用中使用过的服务器，还会收到它已知的名称，其中包含手机 Android ID 的前 8 个字符，直到该服务器把这部手机改为使用随机 ID。</string>
     <string name="report_sends_key">你输入的服务器密钥，或者在服务器签发密钥后使用手机自己的密钥，让服务器知道这份报告是你的。</string>
     <string name="report_never">它从不发送</string>
     <string name="report_never_body">通知文字、你的联系人、你的位置，或有关其他应用的任何内容。不会向开发者发送任何内容。</string>
