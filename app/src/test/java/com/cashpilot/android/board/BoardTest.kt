@@ -98,7 +98,7 @@ class BoardTest {
         assertEquals(ServerState.NEEDS_HTTPS, b.server)
         assertTrue(b.serverLine(English).text.contains("https://"))
         assertEquals(
-            "CashPilot requires HTTPS on every network, including your own. " +
+            "CashPilotClub requires HTTPS on every network, including your own. " +
                 "For 192.168.1.10, use the fleet port with its server key or an HTTPS proxy.",
             b.tasks(English).single().body,
         )
