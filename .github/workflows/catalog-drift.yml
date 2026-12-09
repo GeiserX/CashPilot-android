@@ -98,7 +98,7 @@ jobs:
             if [ -s "$RUNNER_TEMP/drift.log" ]; then
               echo
               echo '```'
-              grep -E 'differ|the phone opens|Could not read|Could not list|Missing:|FAILED|BUILD' "$RUNNER_TEMP/drift.log" | tail -n 40
+              { grep -E 'differ|the phone opens|Could not read|Could not list|Missing:|FAILED|BUILD' "$RUNNER_TEMP/drift.log" || true; } | tail -n 40
               echo '```'
             fi
           } > "$RUNNER_TEMP/issue.md"

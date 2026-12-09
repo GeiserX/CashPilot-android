@@ -48,8 +48,10 @@ listing is created, its description must not name the five sideload-only apps.
 
 ## Store text and graphics
 
-`fastlane/metadata/android/` is the one source for F-Droid, IzzyOnDroid and the
-Play listing. `en-US/` holds the title, short and full descriptions, the 512x512
+`fastlane/metadata/android/` is the one source for F-Droid and IzzyOnDroid, and
+it describes the sideload build. The Play listing, once created, takes its
+graphics from here and a copy of the text that leaves out the five
+sideload-only apps. Check the screenshots for their names too. `en-US/` holds the title, short and full descriptions, the 512x512
 icon, the 1024x500 feature graphic and five phone screenshots. Twenty locales,
 `en-US` included, have their own text and changelogs. The screenshots show sample data only.
 
