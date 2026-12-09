@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Fleet reports require HTTPS on every network.** Phones with a saved `http://` address stop reporting until you give them an HTTPS address. On a LAN or VPN, use the [pinned fleet port or a local HTTPS proxy](docs/configuration.md#the-server-url-use-https).
 
 - **The store listing says which links carry CashPilot's referral code.** Links marked Referral on the Supported apps screen include it, and the listing now says so in all 20 languages.
-- **The phone names itself by a random install id, not its Android ID.** A reinstall or clearing the app's data makes a new one. A phone already set to a server keeps sending that server the name it shows, copied once at the first start after the update, so it stays the same worker there; any other server gets the install id. The app no longer reads the Android ID after that copy.
+- **The phone names itself by a random install id, not its Android ID.** A reinstall or clearing the app's data makes a new one. A phone already set to a server keeps sending that server the name it shows, copied once at the first start after the update, so it stays the same worker there; any other server gets the install id. With the old name the phone sends its install id, and a CashPilot server that supports it moves the worker to the install id, with its history. The phone then deletes the copied name and never sends it again. The app no longer reads the Android ID after that copy.
 
 ### Fixed
 

@@ -32,6 +32,11 @@ data class WorkerHeartbeat(
     @SerialName("system_info") val systemInfo: SystemInfo = SystemInfo(),
     /** This install's random id, which the server keys the phone on. Absent for a phone its server knows by [name]. */
     @SerialName("client_id") val clientId: String? = null,
+    /**
+     * Sent with the old [name] only: the install id the server should move this
+     * phone's worker to. A server without the move ignores it.
+     */
+    @SerialName("new_client_id") val newClientId: String? = null,
 )
 
 /** Maps an Android app to the server's container-like representation.
@@ -113,6 +118,12 @@ data class WorkerHeartbeatResponse(
      * produce the figures — and must never be rendered as zero.
      */
     val earnings: Earnings? = null,
+    /**
+     * The id the report was stored under. Sent only to a report that carried
+     * [WorkerHeartbeat.newClientId]: the install id when the server moved the
+     * worker, the old name when it did not. Null from a server without the move.
+     */
+    @SerialName("client_id") val clientId: String? = null,
 )
 
 /**

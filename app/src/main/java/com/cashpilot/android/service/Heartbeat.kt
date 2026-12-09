@@ -164,15 +164,17 @@ object Heartbeat {
 
     /**
      * What to store after the server accepted a report sent with [used]: the
-     * issued key, applied to the [current] settings, and only if the server URL,
-     * the server key and the key in use are still the ones the request carried. Otherwise the
-     * user changed them while the request was out, and [current] wins.
+     * issued key, and the old name dropped once the server moved the worker to
+     * the install id ([PhoneIdentity.afterReply]), applied to the [current]
+     * settings, and only if the server URL, the server key and the key in use
+     * are still the ones the request carried. Otherwise the user changed them
+     * while the request was out, and [current] wins.
      */
     fun settingsAfterAccepted(current: Settings, used: Settings, body: WorkerHeartbeatResponse): Settings =
         if (current.serverUrl != used.serverUrl || current.activeKey != used.activeKey || current.uiKey != used.uiKey) {
             current
         } else {
-            settingsAfterHeartbeat(current, body) ?: current
+            PhoneIdentity.afterReply(settingsAfterHeartbeat(current, body) ?: current, used, body.clientId)
         }
 
     /**
@@ -391,6 +393,7 @@ object Heartbeat {
                     version = BuildConfig.VERSION_NAME,
                 ),
                 clientId = PhoneIdentity.clientId(settings),
+                newClientId = PhoneIdentity.moveTo(settings),
             )
 
             val response: HttpResponse = client.post(url) {

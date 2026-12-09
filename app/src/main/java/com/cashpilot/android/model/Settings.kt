@@ -23,7 +23,8 @@ data class Settings(
     val installId: String = "",
     /**
      * The name [legacyServer] knew this phone by before the install id existed,
-     * copied once so that server keeps seeing the same worker. Empty otherwise.
+     * copied once so that server keeps seeing the same worker. Emptied when
+     * that server moves the worker to the install id. Empty otherwise.
      */
     val legacyName: String = "",
     /** The server that knows this phone by [legacyName]; no other server is sent it. */
