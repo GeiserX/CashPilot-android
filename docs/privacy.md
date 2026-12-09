@@ -1,18 +1,18 @@
 # Privacy policy
 
-CashPilot for Android is free software (GPL-3.0-or-later) by GeiserX. This page
+CashPilotClub for Android is free software (GPL-3.0-or-later) by GeiserX. This page
 says what the app reads on your phone, what it sends, and where it sends it.
 
 ## The short version
 
 - The app has no account, no analytics, no ads and no crash reporter.
 - The developer receives no data from the app.
-- The app sends data to one place only: the CashPilot server **you** add. With
+- The app sends data to one place only: the CashPilotClub server **you** add. With
   no server, the app sends nothing.
 
 ## What the app reads on the phone
 
-The app watches a fixed list of 10 earning apps. For each of them it reads:
+The app watches a fixed list of 16 earning apps (11 in the Google Play build). For each of them it reads:
 
 | What | How | Used for |
 |---|---|---|
@@ -31,7 +31,7 @@ app instead of guessing.
 
 ## What the app sends, and to whom
 
-Only when you add a CashPilot server, the app sends a status report to that
+Only when you add a CashPilotClub server, the app sends a status report to that
 server. Before the first report to a new address, the app shows what a report
 holds, and sends nothing unless you tap Connect and send. Then it sends one
 every 15 minutes, one when you open the app, and one when you test or check the
@@ -63,7 +63,7 @@ connection. The report holds:
   one, so the server knows the report is yours.
 
 The server is software you run yourself. The developer cannot see it or what it
-stores. To delete the data, delete this phone's worker in your CashPilot
+stores. To delete the data, delete this phone's worker in your CashPilotClub
 server.
 
 The app sends the server's key and reports over HTTPS only, including on your
@@ -72,7 +72,7 @@ local network.
 ## Links you tap
 
 The "Install" button of an app you do not have opens that app's sign-up page or
-store page in your browser. Every install link carries CashPilot's referral
+store page in your browser. Every install link carries CashPilotClub's referral
 code, and the app marks each one "Referral". After that, the provider's own privacy
 policy applies.
 

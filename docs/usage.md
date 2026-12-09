@@ -6,7 +6,7 @@ Day to day you open the app, read the first line, and leave it alone. It keeps c
 
 From top to bottom:
 
-- **The verdict.** One line that answers "is everything running?": **All 6 apps running**, **2 of 6 apps stopped**, or **4 of 6 apps running** when CashPilot can't see the rest. The ring beside it is green, amber or red to match.
+- **The verdict.** One line that answers "is everything running?": **All 6 apps running**, **2 of 6 apps stopped**, or **4 of 6 apps running** when CashPilotClub can't see the rest. The ring beside it is green, amber or red to match.
 - **The server line.** **No server · everything stays on this phone** without a server. With one: **Last report 6 min ago · sent every 15 min**, **Paired with … · waiting for the first report** before the first, **No report has reached … for 25 min** in amber when reports fail, or **Last report 2 h ago · reports are late** in amber when none has gone out for over an hour.
 - **What needs you.** When more than one thing is wrong, a numbered list in the order to fix them: stopped apps (by name), then the server, then a missing access, then battery optimisation. Each item has its button. A single stopped app needs no list: its row has an **Open** button.
 - **The apps.** One row per installed, watched app, problems first. Tap a row for its details.
@@ -27,14 +27,14 @@ Can't see it is not Stopped on purpose. A phone that cannot see used to report e
 
 ## An app's details
 
-Tap a row to see the app's state, an **Open** button, the server's figure for it, its data use over the last 24 hours, when it was last opened, and a **Watched by CashPilot** switch. If the app has no launcher entry, **Open** shows its page in Android's settings instead.
+Tap a row to see the app's state, an **Open** button, the server's figure for it, its data use over the last 24 hours, when it was last opened, and a **Watched by CashPilotClub** switch. If the app has no launcher entry, **Open** shows its page in Android's settings instead.
 
 ## When the app cannot see
 
-- **Neither access granted:** the home screen is replaced by **CashPilot can't see your apps yet**, with **Allow notification access** and **Allow usage access**. Nothing is shown as stopped, because nothing is known.
+- **Neither access granted:** the home screen is replaced by **CashPilotClub can't see your apps yet**, with **Allow notification access** and **Allow usage access**. Nothing is shown as stopped, because nothing is known.
 - **One access missing:** it appears in the list of what needs you, with **Turn on**.
 
-Each **Allow** or **Turn on** first shows what CashPilot reads and what it never reads, then opens Android's settings. **Not now** goes back without opening them.
+Each **Allow** or **Turn on** first shows what CashPilotClub reads and what it never reads, then opens Android's settings. **Not now** goes back without opening them.
 
 ## Earnings
 
@@ -47,11 +47,11 @@ With a server paired, each report's answer can carry what the server has recorde
 
 ## No supported app installed
 
-The home screen says **No supported app on this phone yet**, explains that CashPilot works without a server, and offers **Show a demo with sample data** and the list of supported apps. Installed apps appear by themselves.
+The home screen says **No supported app on this phone yet**, explains that CashPilotClub works without a server, and offers **Show a demo with sample data** and the list of supported apps. Installed apps appear by themselves.
 
 ## Supported apps
 
-The list of apps CashPilot can watch, with a note at the top: links marked **Referral** open the provider's sign-up page with CashPilot's referral code, which supports the project; the others open the app store. What any app pays depends on the provider, your connection and your region.
+The list of apps CashPilotClub can watch, with a note at the top: links marked **Referral** open the provider's sign-up page with CashPilotClub's referral code, which supports the project; the others open the app store. What any app pays depends on the provider, your connection and your region.
 
 ## Demo mode
 
@@ -64,6 +64,6 @@ The gear icon on the home screen opens Settings, grouped by what you are checkin
 - **Server:** its state, the API key masked to its last four characters, the address and key fields, and **Test connection**, which saves the address and key, sends one report now and says what the server answered. Typing alone saves nothing, and an address that gets no reports yet gets the report disclosure first ([Configuration](configuration.md)).
 - **This phone:** notification access, usage access and battery optimisation, each with its current state. Tap one to change it.
 - **Apps to watch:** a switch per installed app, and the full list of supported apps.
-- **About:** the version and source code, the CashPilot server project, the sponsor page, and demo mode.
+- **About:** the version and source code, the CashPilotClub server project, the sponsor page, and demo mode.
 
-The app follows the phone's dark or light setting, with the CashPilot web dashboard's Classic night and Light colours.
+The app follows the phone's dark or light setting, with the CashPilotClub web dashboard's Classic night and Light colours.

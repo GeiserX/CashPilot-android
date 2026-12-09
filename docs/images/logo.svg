@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="CashPilot Android">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="CashPilotClub Android">
   <!--
     The app's launcher mark (app/src/main/res/mipmap-*/ic_launcher_foreground.png
-    since #70): the CashPilot sun with the business jet. Copied from CashPilot's
+    since #70): the CashPilotClub sun with the business jet. Copied from CashPilotClub's
     docs/images/logo.svg, where it is drawn as a vector. No plate: the header
     bar is #000010, the banner's own background. docs/images/icon.svg is this
     mark on the launcher's plate, for the browser tab.

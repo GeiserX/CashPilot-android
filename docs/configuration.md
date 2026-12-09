@@ -6,7 +6,7 @@ Everything the app stores, where you set it, and what it does. There are no conf
 
 | Setting | Where you set it | Stored as | Default | What it does |
 |---|---|---|---|---|
-| Server address | Setup step 3, or Settings, Server | `server_url` | empty | Base URL of your CashPilot server. Heartbeats go to `<url>/api/workers/heartbeat`; a trailing `/` is ignored. Empty means standalone: no heartbeats, no earnings. |
+| Server address | Setup step 3, or Settings, Server | `server_url` | empty | Base URL of your CashPilotClub server. Heartbeats go to `<url>/api/workers/heartbeat`; a trailing `/` is ignored. Empty means standalone: no heartbeats, no earnings. |
 | API key | Setup step 3, or Settings, Server | `api_key` | empty | The server's `CASHPILOT_API_KEY`. Used only until the phone has its own key (next section). |
 | Server key | Setup step 3, or Settings, Server | `ui_key` | empty | Optional. The server's endpoint id, the `CASHPILOT_UI_KEY` line on its Fleet page. With it, reports go only to a server that proves it holds that key ([next section](#the-server-key-pinning-the-fleet-port)). |
 | Per-worker key | Nothing to set: the server issues it | `worker_key` | empty | This phone's own key, received on its first heartbeat and used for every heartbeat after that. Saving a different API key or another server with **Test connection** drops it, so the next heartbeat enrolls again with the key you entered. The same server written with a trailing `/` or the host in capitals keeps it. |
@@ -18,7 +18,7 @@ Typing saves nothing. **Test connection** saves the HTTPS address and the key an
 
 ## The server key: pinning the fleet port
 
-A CashPilot server from 3.5.0 on also listens on its fleet port, `8443` by default, for boxes and phones. The port speaks TLS 1.3 only and sends a self-signed certificate made from the server's own key. To use it, copy two lines from the server's Fleet page, under **Add a box**:
+A CashPilotClub server from 3.5.0 on also listens on its fleet port, `8443` by default, for boxes and phones. The port speaks TLS 1.3 only and sends a self-signed certificate made from the server's own key. To use it, copy two lines from the server's Fleet page, under **Add a box**:
 
 - `CASHPILOT_UI_FLEET_URL`, for example `https://192.168.1.10:8443`, goes in **Server address**;
 - `CASHPILOT_UI_KEY`, 64 hex characters, goes in **Server key**.
@@ -35,19 +35,19 @@ With a server key, each report checks the server before it sends anything. The s
 
 All server addresses need `https://`, including LAN addresses, local names and addresses reached over a VPN. Reports stop if an older version saved an `http://` address. Enter an HTTPS address in Settings and test the connection to start reporting again.
 
-- **CashPilot 3.5.0 or later.** Use the [fleet port address and server key](#the-server-key-pinning-the-fleet-port). A private IP works, and the server can stay on your LAN or VPN.
-- **An HTTP-only server, including the CashPilot Desktop hub.** Run an HTTPS reverse proxy on the server host. Use a certificate Android trusts for the name the phone will use. Keep the proxy reachable only on your LAN or VPN and forward to the server's HTTP port over loopback. In the app, enter the proxy's `https://` address and the API key, and leave **Server key** blank. A name that resolves to a private IP on your network can use a certificate issued via DNS validation, without opening an inbound port to the internet.
+- **CashPilotClub 3.5.0 or later.** Use the [fleet port address and server key](#the-server-key-pinning-the-fleet-port). A private IP works, and the server can stay on your LAN or VPN.
+- **An HTTP-only server, including the CashPilotClub Desktop hub.** Run an HTTPS reverse proxy on the server host. Use a certificate Android trusts for the name the phone will use. Keep the proxy reachable only on your LAN or VPN and forward to the server's HTTP port over loopback. In the app, enter the proxy's `https://` address and the API key, and leave **Server key** blank. A name that resolves to a private IP on your network can use a certificate issued via DNS validation, without opening an inbound port to the internet.
 
 ## The fleet key and enrollment
 
-CashPilot servers from 1.0.0 give every worker its own key; the shared `CASHPILOT_API_KEY` is only for a worker's first contact.
+CashPilotClub servers from 1.0.0 give every worker its own key; the shared `CASHPILOT_API_KEY` is only for a worker's first contact.
 
 1. The first heartbeat authenticates with the API key you entered (the fleet key).
 2. The server answers with a key for this phone. The app stores it as `worker_key` and uses it from the next heartbeat on. The server repeats the key in its answers until the phone has used it once.
 3. The per-worker key lasts only while the saved API key stays the same. Saving a different API key with **Test connection** drops it, and an empty key counts as different. With a new key, the next heartbeat enrolls again with that key. With an empty key, the phone has no key left and stops reporting. Clearing the field without **Test connection** saves nothing, so the phone keeps reporting with the saved keys.
 4. If the server answers **401** to the per-worker key (for example after the worker was removed on the server), the app deletes that key and enrolls again on the next heartbeat with the fleet key.
 
-The server side of this is on CashPilot's [fleet page](https://geiserx.github.io/CashPilot/fleet/#authentication).
+The server side of this is on CashPilotClub's [fleet page](https://geiserx.github.io/CashPilot/fleet/#authentication).
 
 ## Heartbeat timing
 
@@ -58,19 +58,29 @@ The server side of this is on CashPilot's [fleet page](https://geiserx.github.io
 
 ## Monitored apps
 
-The app knows these 10 apps. The slug is the name the CashPilot server uses for the service; the package name is what the phone looks for.
+The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases and F-Droid watches all 16. The Google Play build watches the first 11 and leaves out the last 5, which Google Play does not carry or Play Protect removes.
 
-| App | Slug | Package |
-|---|---|---|
-| EarnApp | `earnapp` | `com.brd.earnapp.play` |
-| IPRoyal Pawns | `iproyal` | `com.iproyal.android` |
-| MystNodes | `mysterium` | `network.mysterium.provider` |
-| Traffmonetizer | `traffmonetizer` | `com.traffmonetizer.client` |
-| Bytelixir | `bytelixir` | `com.bytelixir.blapp` |
-| ByteBenefit | `bytebenefit` | `io.bytebenefit.app` |
-| Grass | `grass` | `io.getgrass.www` |
-| Titan Network | `titan` | `com.titan_network_vip.titan_app` |
-| Nodle Cash | `nodle` | `io.nodle.cash` |
-| Wipter | `wipter` | `com.wipter.app` |
+| App | Slug | Package | Builds |
+|---|---|---|---|
+| EarnApp | `earnapp` | `com.brd.earnapp.play` | all |
+| MystNodes | `mysterium` | `network.mysterium.provider` | all |
+| Traffmonetizer | `traffmonetizer` | `com.traffmonetizer.client` | all |
+| Bytelixir | `bytelixir` | `com.bytelixir.blapp` | all |
+| ByteBenefit | `bytebenefit` | `io.bytebenefit.app` | all |
+| Grass | `grass` | `io.getgrass.www` | all |
+| Titan Network | `titan` | `com.titan_network_vip.titan_app` | all |
+| Nodle Cash | `nodle` | `io.nodle.cash` | all |
+| Wipter | `wipter` | `com.wipter.app` | all |
+| Nodepay | `nodepay` | `ai.nodepay.mobileapp` | all |
+| Teneo | `teneo` | `teneo.node` | all |
+| Honeygain | `honeygain` | `com.honeygain.make.money` | APK only |
+| Repocket | `repocket` | `com.app.repocket` | APK only |
+| PacketStream | `packetstream` | `io.packetstream.packeter` | APK only |
+| Noderr | `noderr` | `com.noderr.micronode` | APK only |
+| Uprock | `uprock` | `com.uprock.mining` | APK only |
+
+IPRoyal Pawns is no longer watched: it ended bandwidth sharing.
+
+An app added in an update starts switched on, also for people who saved settings before.
 
 Adding an app takes a new release: the list is in the code, and Android 11 and later only let the app see packages declared in its manifest.
