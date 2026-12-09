@@ -238,7 +238,7 @@
     <string name="report_lead">Khi kết nối, một báo cáo được gửi đến %1$s ngay bây giờ và sau đó cứ 15 phút một lần. Chỉ máy chủ đó nhận được.</string>
     <string name="report_sends">Mỗi báo cáo gửi</string>
     <string name="report_sends_apps">Với mỗi ứng dụng được theo dõi đã cài đặt và đang bật ở đây: nó có đang chạy không, thông báo của nó có đang hiện không, nó đã gửi và nhận bao nhiêu dữ liệu trong 24 giờ, và lần cuối nó được dùng.</string>
-    <string name="report_sends_phone">Hãng sản xuất và kiểu máy của điện thoại, phiên bản Android và loại CPU, phiên bản của ứng dụng này, và một ID: một ID ngẫu nhiên do ứng dụng này tạo, hoặc, với máy chủ mà điện thoại này đã dùng với ứng dụng phiên bản 1.1.0 trở về trước, tên mà máy chủ đó đã biết, chứa 8 ký tự đầu của Android ID của điện thoại.</string>
+    <string name="report_sends_phone">Hãng sản xuất và kiểu máy của điện thoại, phiên bản Android và loại CPU, phiên bản của ứng dụng này, và một ID ngẫu nhiên do ứng dụng này tạo. Máy chủ mà điện thoại này đã dùng với ứng dụng phiên bản 1.1.0 trở về trước cũng nhận tên mà máy chủ đó đã biết, chứa 8 ký tự đầu của Android ID của điện thoại, cho đến khi máy chủ đó chuyển điện thoại sang ID ngẫu nhiên.</string>
     <string name="report_sends_key">Khóa máy chủ bạn đã nhập, hoặc khóa riêng của điện thoại khi máy chủ cấp một khóa, để máy chủ biết báo cáo là của bạn.</string>
     <string name="report_never">Không bao giờ gửi</string>
     <string name="report_never_body">Nội dung thông báo, danh bạ, vị trí của bạn, hay bất kỳ điều gì về các ứng dụng khác. Không có gì được gửi đến nhà phát triển.</string>

@@ -238,7 +238,7 @@
     <string name="report_lead">연결하면 지금 %1$s에 보고를 보내고, 그 후 15분마다 보냅니다. 그 서버만 보고를 받습니다.</string>
     <string name="report_sends">보고마다 보내는 정보</string>
     <string name="report_sends_apps">여기에 설치되어 감시가 켜져 있는 각 앱에 대해: 실행 중인지, 알림이 표시되어 있는지, 24시간 동안 보내고 받은 데이터 양, 마지막으로 사용된 시간.</string>
-    <string name="report_sends_phone">휴대전화의 제조사와 모델, Android 버전과 CPU 유형, 이 앱의 버전, 그리고 ID. ID는 이 앱이 만든 임의의 ID이거나, 이 휴대전화가 앱 1.1.0 이하 버전에서 사용하던 서버의 경우 그 서버가 이미 알고 있는 이름이며, 이 이름에는 휴대전화 Android ID의 처음 8자가 들어 있습니다.</string>
+    <string name="report_sends_phone">휴대전화의 제조사와 모델, Android 버전과 CPU 유형, 이 앱의 버전, 그리고 이 앱이 만든 임의의 ID. 이 휴대전화가 앱 1.1.0 이하 버전에서 사용하던 서버는 그 서버가 휴대전화를 임의의 ID로 옮길 때까지 이미 알고 있는 이름도 받으며, 이 이름에는 휴대전화 Android ID의 처음 8자가 들어 있습니다.</string>
     <string name="report_sends_key">입력한 서버 키, 또는 서버가 키를 발급한 뒤에는 휴대전화 자체의 키. 서버가 이 보고가 사용자의 것임을 알 수 있도록 함께 보냅니다.</string>
     <string name="report_never">절대 보내지 않는 정보</string>
     <string name="report_never_body">알림 내용, 연락처, 위치, 그리고 다른 앱에 관한 모든 정보. 개발자에게는 아무것도 전송되지 않습니다.</string>
