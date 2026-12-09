@@ -20,7 +20,7 @@
 # This pre-check runs the Gradle tasks you pass it. Check GitHub Actions for CI status.
 #
 #   scripts/remote-gradle.sh test
-#   scripts/remote-gradle.sh assembleDebug
+#   scripts/remote-gradle.sh assembleSideloadDebug
 #   scripts/remote-gradle.sh 'test lint'
 #
 # CONFIGURATION (required, there are no defaults)
@@ -93,8 +93,8 @@ ssh "$HOST" "docker run --rm \
 
 # Bring back the SOURCE-TREE artefacts the build writes, which are the only
 # outputs that belong under version control: the Roborazzi goldens
-# (`recordRoborazziDebug` writes them) and the diff images a failed
-# `verifyRoborazziDebug` leaves behind. Without this the record task appears to
+# (`recordRoborazziSideloadDebug` writes them) and the diff images a failed
+# `verifyRoborazziSideloadDebug` leaves behind. Without this the record task appears to
 # do nothing -- the images exist, on a machine you are not looking at.
 # The store screenshots come back only with STORE_SCREENSHOTS=1, the one run
 # that writes them; any other run would only copy the same files back.

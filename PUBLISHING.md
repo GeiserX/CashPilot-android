@@ -1,17 +1,35 @@
-# Publishing CashPilot for Android
+# Publishing CashPilotClub for Android
 
 Where the app is published, what each channel still needs, and how a release
-reaches each one. The listed name is **CashPilot**, package
+reaches each one. The listed name is **CashPilotClub**, package
 `com.cashpilot.android`.
 
 ## Where it stands
 
 | Channel | State | What ships there |
 |---|---|---|
-| GitHub Releases | **Live.** Every `vX.Y.Z` tag. | `app-release.apk` and `app-release.aab`, signed with our release key |
+| GitHub Releases | **Live.** Every `vX.Y.Z` tag. | `app-release.apk` (the `sideload` flavour) and `app-release.aab` (the `play` flavour), signed with our release key |
 | F-Droid | **In review.** fdroiddata MR !56196, recipe at 1.1.0 (10100). | Our signed APK, after F-Droid's own build matches it byte for byte |
 | IzzyOnDroid | **Not requested.** | Would be our signed APK from GitHub Releases |
 | Google Play | **Blocked.** Play reports `com.cashpilot.android` as already in use. We keep the name and are recovering it (below). | The AAB, re-signed by Google (Play App Signing) |
+
+## Two builds
+
+`app/build.gradle.kts` has two product flavours with the same application ID,
+`com.cashpilot.android`:
+
+- **sideload** is the APK: GitHub Releases, F-Droid and IzzyOnDroid. It watches
+  every Android earner in the catalogue.
+- **play** is the AAB for Google Play. It leaves out Honeygain, Repocket,
+  PacketStream, Noderr and Uprock, which Google Play does not carry or Play
+  Protect removes.
+
+`release.yml` builds `assembleSideloadRelease` and `bundlePlayRelease` and
+publishes them as `app-release.apk` and `app-release.aab`, the names every
+earlier release used. The F-Droid recipe builds the `sideload` flavour.
+
+`fastlane/metadata/android/` describes the sideload build. When the Play
+listing is created, its description must not name the five sideload-only apps.
 
 ## What a release does
 
@@ -30,8 +48,10 @@ reaches each one. The listed name is **CashPilot**, package
 
 ## Store text and graphics
 
-`fastlane/metadata/android/` is the one source for F-Droid, IzzyOnDroid and the
-Play listing. `en-US/` holds the title, short and full descriptions, the 512x512
+`fastlane/metadata/android/` is the one source for F-Droid and IzzyOnDroid, and
+it describes the sideload build. The Play listing, once created, takes its
+graphics from here and a copy of the text that leaves out the five
+sideload-only apps. Check the screenshots for their names too. `en-US/` holds the title, short and full descriptions, the 512x512
 icon, the 1024x500 feature graphic and five phone screenshots. Twenty locales,
 `en-US` included, have their own text and changelogs. The screenshots show sample data only.
 
@@ -52,7 +72,7 @@ A green test rules out these known failures; it does not prove Play will take
 the files. To render them again after a screen changes:
 
 ```
-STORE_SCREENSHOTS=1 ./scripts/remote-gradle.sh testDebugUnitTest --tests com.cashpilot.android.board.StoreScreenshots
+STORE_SCREENSHOTS=1 ./scripts/remote-gradle.sh testSideloadDebugUnitTest --tests com.cashpilot.android.board.StoreScreenshots
 ```
 
 The test that writes them, `board/StoreScreenshots.kt`, lists which screen
@@ -74,6 +94,11 @@ The recipe is `fdroid/com.cashpilot.android.yml`. It is a copy of
 - **Anti-feature.** `NonFreeAdd`: the install button of an app you do not have
   opens its sign-up page. Every install link carries our referral code, and
   those apps are not free software.
+- **Flavour.** From the first release with flavours, the build entry needs
+  `gradle: [sideload]`, so F-Droid runs `assembleSideloadRelease`, the same
+  task that makes our release APK. The 1.1.0 entry keeps `gradle: [yes]`,
+  because 1.1.0 has no flavours. `AutoName` becomes `CashPilotClub` with that
+  release.
 - **Dependency info block.** Off in `app/build.gradle.kts`
   (`dependenciesInfo`), because F-Droid's scanner rejects it.
 
@@ -253,7 +278,7 @@ Keep any keystore out of this repository.
 ### Data safety answers
 
 Collection, in Play's sense, means data leaves the phone. Here it leaves only
-for the CashPilot server the user adds, never for us. The report goes every 15
+for the CashPilotClub server the user adds, never for us. The report goes every 15
 minutes, when the app opens and when the server details change.
 
 | Data type | Collected | Why |
@@ -286,7 +311,7 @@ this table together.
 
 | Form | Answer |
 |---|---|
-| App access | Nothing needs a login. A reviewer reaches the demo with sample data through Get started > Continue without them > Use without a server > Show a demo with sample data, or later through Settings > About > Demo mode. The demo cannot open or install apps and does not pair with a server. To review pairing and reports, the reviewer needs a CashPilot server; give Google a test server address and key in the review notes. |
+| App access | Nothing needs a login. A reviewer reaches the demo with sample data through Get started > Continue without them > Use without a server > Show a demo with sample data, or later through Settings > About > Demo mode. The demo cannot open or install apps and does not pair with a server. To review pairing and reports, the reviewer needs a CashPilotClub server; give Google a test server address and key in the review notes. |
 | Ads | The app has no ad SDK and shows no ad placements. An install link marked **Referral** opens the provider's sign-up page with our referral code. The full store description already says so in every language, and the disclosure applies only to links marked Referral. Answer the Ads question with that in mind. |
 | Advertising ID | No. The app does not declare `AD_ID` and has no ads or analytics SDK. |
 | Financial features | None. The app shows figures the user's own server reports. It grants no rewards, holds no wallet and makes no transactions. |

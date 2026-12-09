@@ -10,7 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **One link per provider, checked by a test.** A provider with a referral link is offered only that link: no second store or plain link to it anywhere in the app. A new test draws every screen that lists providers, taps everything on it, and fails if a screen offers a provider twice or opens one without its referral code.
-- **Buy Me a Coffee in About.** Settings > About links Buy Me a Coffee next to GitHub Sponsors, for people who like CashPilotClub and want to support it. Both links sit behind a new `SUPPORT_LINKS` build flag, on in every build today. A future Google Play build must set it to `false`, because Play refuses donation links outside its billing.
+- **Buy Me a Coffee in About.** Settings > About links Buy Me a Coffee next to GitHub Sponsors, for people who like CashPilotClub and want to support it. Both links sit behind a new `SUPPORT_LINKS` build flag. The Google Play build turns it off, because Play refuses donation links outside its billing.
+- **The APK watches Honeygain, Repocket, PacketStream, Noderr and Uprock.** The app now comes in two builds. The APK from GitHub Releases and F-Droid (the `sideload` build) watches every Android earner in the CashPilotClub catalogue. The Google Play bundle (the `play` build) leaves out these five, because Google Play does not carry them or Play Protect removes them. Both builds keep the app ID `com.cashpilot.android`, so the APK installs over 1.1.0 as an update.
+- **Nodepay and Teneo are watched in every build.**
+- **Apps added in an update start switched on.** The app remembers which apps it knew when you last saved settings, so a new one is on by default and an app you switched off stays off.
+
 - **The phone can pin your server.** Settings and setup have an optional **Server key** field: the server's `CASHPILOT_UI_KEY`. With it, and the `https://` address of the server's fleet port, each report goes over TLS 1.3 and only to a server whose certificate is signed by that key. No certificate authority is needed, and nothing is sent to a server holding another key. Android 8 and 9 get TLS 1.3 through the bundled Conscrypt. Needs CashPilot 3.5.0 or later on the server.
 
 - **Each app's figure is on its home row.** The 30-day figure your server reports now sits at the end of each app's row, so you no longer open every app to see it. A provider your server has sent no figure for shows "—", not $0, and a whole-account figure keeps its star.
@@ -21,10 +25,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **CashPilot is now CashPilotClub.** The app name, every screen in all 20 languages, the store listing, the docs and the banner use the new name. The app ID, the package names and the signing key stay the same, so nothing changes for an installed app.
 - **Fleet reports require HTTPS on every network.** Phones with a saved `http://` address stop reporting until you give them an HTTPS address. On a LAN or VPN, use the [pinned fleet port or a local HTTPS proxy](docs/configuration.md#the-server-url-use-https).
 
 - **The store listing says which links carry CashPilot's referral code.** Links marked Referral on the Supported apps screen include it, and the listing now says so in all 20 languages.
 - **The phone names itself by a random install id, not its Android ID.** A reinstall or clearing the app's data makes a new one. A phone already set to a server keeps sending that server the name it shows, copied once at the first start after the update, so it stays the same worker there; any other server gets the install id. With the old name the phone sends its install id, and a CashPilot server that supports it moves the worker to the install id, with its history. The phone then deletes the copied name and never sends it again. The app no longer reads the Android ID after that copy.
+
+### Removed
+
+- **IPRoyal Pawns is no longer watched.** Pawns ended bandwidth sharing in 2026, so the app no longer looks for it or links to it.
 
 ### Fixed
 

@@ -7,10 +7,11 @@
         android:protectionLevel="signature|privileged|development|appop|retailDemo" />
     <uses-permission android:name="android.permission.READ_NETWORK_USAGE_HISTORY" />
 
-    <!-- Package visibility: required on Android 11+ to query third-party apps -->
+    <!-- Package visibility: required on Android 11+ to query third-party apps.
+         These are the apps every build watches (KnownApps.everywhere); the
+         sideload-only ones are in src/sideload/AndroidManifest.xml. -->
     <queries>
         <package android:name="com.brd.earnapp.play" />
-        <package android:name="com.iproyal.android" />
         <package android:name="network.mysterium.provider" />
         <package android:name="com.traffmonetizer.client" />
         <package android:name="com.bytelixir.blapp" />
@@ -19,6 +20,8 @@
         <package android:name="com.titan_network_vip.titan_app" />
         <package android:name="io.nodle.cash" />
         <package android:name="com.wipter.app" />
+        <package android:name="ai.nodepay.mobileapp" />
+        <package android:name="teneo.node" />
     </queries>
 
     <application

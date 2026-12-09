@@ -22,8 +22,8 @@ import org.robolectric.annotation.GraphicsMode
  *  - every age on screen comes from [Situations.NOW], never the clock, and the
  *    version string is fixed, so nothing changes from one day or release to the next.
  *
- *   ./scripts/remote-gradle.sh recordRoborazziDebug   # after an intended change
- *   ./scripts/remote-gradle.sh verifyRoborazziDebug   # what CI runs
+ *   ./scripts/remote-gradle.sh recordRoborazziSideloadDebug   # after an intended change
+ *   ./scripts/remote-gradle.sh verifyRoborazziSideloadDebug   # what CI runs
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

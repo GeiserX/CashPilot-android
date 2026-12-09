@@ -66,4 +66,37 @@ class SettingsTest {
         val b = Settings(apiKey = "key2")
         assertNotEquals(a, b)
     }
+
+    @Test
+    fun `a fresh install watches every known app`() {
+        assertEquals(setOf("a", "b"), Settings.enabledFrom(null, null, listOf("a", "b")))
+    }
+
+    @Test
+    fun `an upgrade from 1_1_0 keeps the apps the user turned off and turns new apps on`() {
+        val v110 = KnownApps.watchedIn110
+        val stored = v110 - "earnapp"
+        val known = (v110 - "iproyal").toList() + "nodepay"
+        val enabled = Settings.enabledFrom(stored, null, known)
+        assertFalse("earnapp" in enabled)
+        assertTrue("nodepay" in enabled)
+        assertTrue("mysterium" in enabled)
+    }
+
+    @Test
+    fun `a later upgrade only turns on apps the saved list never saw`() {
+        val enabled = Settings.enabledFrom(
+            stored = setOf("a"),
+            seen = setOf("a", "b"),
+            known = listOf("a", "b", "c"),
+        )
+        assertEquals(setOf("a", "c"), enabled)
+    }
+
+    @Test
+    fun `a removed app left in the saved list does no harm`() {
+        val enabled = Settings.enabledFrom(setOf("iproyal", "a"), setOf("iproyal", "a"), listOf("a"))
+        assertTrue("a" in enabled)
+        assertTrue(KnownApps.all.none { it.slug == "iproyal" })
+    }
 }

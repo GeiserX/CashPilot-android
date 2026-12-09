@@ -22,7 +22,7 @@ object Demo {
         data class S(val state: AppState, val agoMin: Long, val mb: Long, val usd: Double?, val shared: Boolean = false)
         val sample = mapOf(
             "earnapp" to S(AppState.RUNNING, 4, 450, 1.20),
-            "iproyal" to S(AppState.RUNNING, 4, 690, 0.80),
+            "bytelixir" to S(AppState.RUNNING, 4, 690, 0.80),
             "mysterium" to S(AppState.RUNNING, 4, 1500, 2.00, shared = true),
             "grass" to S(AppState.STOPPED, 3 * 60, 4, null),
             "traffmonetizer" to S(AppState.RUNNING, 4, 250, 0.50),
@@ -39,6 +39,7 @@ object Demo {
                 usd = s?.usd,
                 shared = s?.shared == true,
                 referralUrl = app.referralUrl,
+                downloadUrl = app.downloadUrl,
             )
         }.sortedWith(compareBy({ AppPresentation.attentionRank(it.state) }, { it.name.lowercase() }))
         return Board(

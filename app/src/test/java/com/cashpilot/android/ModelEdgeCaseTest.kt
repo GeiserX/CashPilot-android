@@ -431,8 +431,10 @@ class ModelEdgeCaseTest {
     fun `specific known apps exist`() {
         val slugs = KnownApps.all.map { it.slug }
         assertTrue("earnapp" in slugs)
-        assertTrue("iproyal" in slugs)
+        assertTrue("wipter" in slugs)
         assertTrue("grass" in slugs)
+        // IPRoyal Pawns ended bandwidth sharing; no build watches it.
+        assertFalse("iproyal" in slugs)
         assertTrue("titan" in slugs)
     }
 

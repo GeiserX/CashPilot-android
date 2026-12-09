@@ -501,6 +501,7 @@ fun SupportedAppsScreen(b: Board, actions: BoardActions, all: Boolean = false, o
                                     when {
                                         have -> R.string.supported_installed
                                         a.referralUrl != null -> R.string.supported_referral
+                                        a.downloadUrl != null -> R.string.supported_download
                                         else -> R.string.supported_store
                                     },
                                 ),
