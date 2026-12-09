@@ -50,8 +50,11 @@ connection. The report holds:
   knows it by, which holds the first 8 characters of its Android ID, so the
   phone keeps its place there. The app copied that name once, at the first
   start after the update, and sends it only to the server it was set to then,
-  in place of the random id. It never reads the Android ID again, and clearing
-  the app's data drops the copy.
+  with the random id. A CashPilot server that can do so then moves the phone's
+  worker to the random id and keeps its history. The app then deletes the copy
+  and never sends the old name again. An older server, or CashPilot Desktop,
+  keeps getting the old name. The app never reads the Android ID again, and
+  clearing the app's data drops the copy.
 - The server key you entered, or the phone's own key once the server issues
   one, so the server knows the report is yours.
 

@@ -3,6 +3,7 @@ package com.cashpilot.android
 import com.cashpilot.android.model.HeartbeatJson
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.model.WorkerHeartbeat
+import com.cashpilot.android.model.WorkerHeartbeatResponse
 import com.cashpilot.android.service.Heartbeat
 import com.cashpilot.android.service.PhoneIdentity
 import kotlinx.serialization.json.jsonObject
@@ -108,6 +109,63 @@ class PhoneIdentityTest {
         val fresh = wire(paired.copy(installId = id))
         assertEquals("Acme Phone (01234567)", fresh["name"]?.jsonPrimitive?.content)
         assertEquals(id, fresh["client_id"]?.jsonPrimitive?.content)
+    }
+
+    @Test
+    fun `the report to the old name's server asks it to move the worker to the install id`() {
+        fun wire(s: Settings) = HeartbeatJson.parseToJsonElement(
+            HeartbeatJson.encodeToString(
+                WorkerHeartbeat.serializer(),
+                WorkerHeartbeat(
+                    name = PhoneIdentity.name("Acme Phone", s),
+                    clientId = PhoneIdentity.clientId(s),
+                    newClientId = PhoneIdentity.moveTo(s),
+                ),
+            ),
+        ).jsonObject
+
+        assertEquals(id, wire(legacy)["new_client_id"]?.jsonPrimitive?.content)
+        assertFalse("new_client_id" in wire(paired.copy(installId = id)), "a phone with no old name has nothing to move")
+        assertFalse("new_client_id" in wire(legacy.withServerUrl("https://other.example")), "only the old name's server")
+    }
+
+    private fun reply(json: String) = HeartbeatJson.decodeFromString(WorkerHeartbeatResponse.serializer(), json)
+
+    @Test
+    fun `once the server moved the worker the phone forgets the old name`() {
+        val after = Heartbeat.settingsAfterAccepted(legacy, legacy, reply("""{"status":"ok","worker_id":3,"client_id":"$id"}"""))
+        assertEquals("", after.legacyName)
+        assertEquals("", after.legacyServer)
+        assertEquals("Acme Phone (01234567)", PhoneIdentity.name("Acme Phone", after))
+        assertEquals(id, PhoneIdentity.clientId(after))
+        assertNull(PhoneIdentity.moveTo(after))
+        assertEquals(legacy.workerKey, after.workerKey, "the phone keeps its own key: the row kept it")
+    }
+
+    @Test
+    fun `a server that did not move the worker keeps the old name`() {
+        // It answered with the old name: an install id already taken there, or the shared key in use.
+        val refused = reply("""{"status":"ok","worker_id":3,"client_id":"$old"}""")
+        assertEquals(old, Heartbeat.settingsAfterAccepted(legacy, legacy, refused).legacyName)
+        // A server without the move, and the Desktop hub, never send client_id.
+        val older = reply("""{"status":"ok","worker_id":3}""")
+        assertEquals(old, Heartbeat.settingsAfterAccepted(legacy, legacy, older).legacyName)
+    }
+
+    @Test
+    fun `a move answered after the settings changed keeps what is stored now`() {
+        val moved = reply("""{"status":"ok","worker_id":3,"client_id":"$id"}""")
+        val otherServer = legacy.withServerUrl("https://other.example")
+        assertEquals(otherServer, Heartbeat.settingsAfterAccepted(otherServer, legacy, moved))
+        val newId = legacy.copy(installId = "f".repeat(32))
+        assertEquals(newId, PhoneIdentity.afterReply(newId, legacy, id))
+    }
+
+    @Test
+    fun `a report that did not ask never drops the old name`() {
+        val fresh = paired.copy(installId = id)
+        assertEquals(fresh, PhoneIdentity.afterReply(fresh, fresh, id))
+        assertEquals(legacy, PhoneIdentity.afterReply(legacy, legacy.copy(serverUrl = "https://other.example"), id))
     }
 
     @Test

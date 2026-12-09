@@ -228,15 +228,17 @@ Keep any keystore out of this repository.
   https://support.google.com/googleplay/android-developer/answer/9888379
 - **Two of the ten watched apps are not on Play** (Traffmonetizer and
   ByteBenefit). A reviewer may ask about links to apps outside Play.
-- **Plain HTTP and the phone ID.** The app allows `http://` to LAN and
-  Tailscale addresses. Play's User Data policy asks for modern encryption for
-  sensitive data, so settle HTTPS for pairing and reports before submitting.
+- **HTTPS and the phone ID.** Play's User Data policy asks for modern
+  encryption for sensitive data. Pairing and every report go over HTTPS only,
+  on every network, LAN and VPN included: the manifest and the network security
+  config forbid cleartext, and the app refuses an `http://` server address.
   The report names the phone by a random install id that a reinstall or a
-  data clear resets. A phone updated from 1.1.0 or older keeps sending the
-  server it was set to at the update its old name, with the first 8
-  characters of its Android ID, copied once and dropped with the app's data. A Play
-  install is never such a phone unless it updates an install signed with the
-  same key.
+  data clear resets. A phone updated from 1.1.0 or older sends its old name,
+  with the first 8 characters of its Android ID, copied once, only to the
+  server it was set to at the update, together with the install id. A
+  CashPilot server that supports it moves that worker to the install id, and
+  the app then deletes the copy. A Play install is never such a phone unless
+  it updates an install signed with the same key.
 - **In-app disclosure of the report.** Before the first report to an address
   that gets no reports yet (a new address, or one an older version saved with
   no key), the app shows the address and what each report sends and never
@@ -258,11 +260,12 @@ minutes, when the app opens and when the server details change.
 |---|---|---|
 | Installed apps | Yes, optional | Running state of each watched app that is installed and turned on, for the user's server |
 | App interactions | Yes, optional | Last-active time and 24-hour byte counts of those apps |
-| Device or other IDs | Yes, optional | Maker, model and a random install id, to name the phone on the server. A phone updated from 1.1.0 or older keeps sending the server it was set to at the update its earlier name, with the first 8 characters of the Android ID, copied once, in place of the install id |
+| Device or other IDs | Yes, optional | Maker, model and a random install id, to name the phone on the server. A phone updated from 1.1.0 or older also sends the server it was set to at the update its earlier name, with the first 8 characters of the Android ID, copied once, until that server moves the phone's worker to the install id |
 
 - Shared with third parties: no. Purpose: app functionality.
-- Encrypted in transit: not always. The app allows `http://` to LAN and
-  Tailscale addresses, so the answer is no.
+- Encrypted in transit: yes. Pairing and reports go over HTTPS only, on every
+  network. Version 1.1.0 still allowed `http://` on a LAN, so this answer
+  holds from the first release after it.
 - Notification content: not read. The listener reads only the package name and
   the "ongoing" flag.
 - Android passes the app every notification, and usage and network records for
