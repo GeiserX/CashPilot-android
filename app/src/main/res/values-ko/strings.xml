@@ -263,6 +263,7 @@
     <string name="settings_about_server">CashPilot 서버</string>
     <string name="settings_about_server_body">이 앱이 보고하는 자체 호스팅 대시보드</string>
     <string name="settings_about_sponsor">프로젝트 후원</string>
+    <string name="settings_about_coffee">CashPilotClub에 커피 한 잔 후원하기</string>
     <string name="settings_demo">데모 모드</string>
     <string name="settings_demo_body">샘플 데이터로 화면을 보여 줍니다</string>
 </resources>

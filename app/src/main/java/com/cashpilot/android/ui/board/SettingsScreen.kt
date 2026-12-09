@@ -47,6 +47,7 @@ const val SOURCE_URL = "https://github.com/GeiserX/CashPilot-android"
 const val PRIVACY_URL = "https://geiserx.github.io/CashPilot-android/privacy/"
 const val SERVER_PROJECT_URL = "https://github.com/GeiserX/CashPilot"
 const val SPONSOR_URL = "https://github.com/sponsors/GeiserX"
+const val COFFEE_URL = "https://www.buymeacoffee.com/geiser"
 
 @Composable
 private fun SettingRow(
@@ -79,6 +80,8 @@ fun SettingsScreen(
     language: String,
     actions: BoardActions,
     settings: SettingsActions,
+    /** GitHub Sponsors and Buy Me a Coffee in About. The app passes BuildConfig.SUPPORT_LINKS. */
+    supportLinks: Boolean = true,
     onBack: () -> Unit,
 ) {
     val c = LocalPalette.current
@@ -178,8 +181,12 @@ fun SettingsScreen(
                 Divider()
                 SettingRow(stringResource(R.string.settings_about_server), stringResource(R.string.settings_about_server_body), onClick = { settings.openUrl(SERVER_PROJECT_URL) })
                 Divider()
-                SettingRow(stringResource(R.string.settings_about_sponsor), stringResource(R.string.settings_about_sponsor_body), onClick = { settings.openUrl(SPONSOR_URL) })
-                Divider()
+                if (supportLinks) {
+                    SettingRow(stringResource(R.string.settings_about_sponsor), stringResource(R.string.settings_about_sponsor_body), onClick = { settings.openUrl(SPONSOR_URL) })
+                    Divider()
+                    SettingRow(stringResource(R.string.settings_about_coffee), stringResource(R.string.settings_about_coffee_body), onClick = { settings.openUrl(COFFEE_URL) })
+                    Divider()
+                }
                 SettingRow(stringResource(R.string.settings_demo), stringResource(R.string.settings_demo_body), onClick = actions.startDemo)
             }
             Gap(24)

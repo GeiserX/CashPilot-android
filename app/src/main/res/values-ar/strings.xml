@@ -368,6 +368,7 @@
     <string name="settings_about_server">خادم CashPilot</string>
     <string name="settings_about_server_body">لوحة التحكم ذاتية الاستضافة التي يرسل إليها هذا التطبيق تقاريره</string>
     <string name="settings_about_sponsor">ادعم المشروع</string>
+    <string name="settings_about_coffee">ادعُ CashPilotClub إلى فنجان قهوة</string>
     <string name="settings_demo">وضع العرض التجريبي</string>
     <string name="settings_demo_body">يعرض الشاشات ببيانات نموذجية</string>
 </resources>

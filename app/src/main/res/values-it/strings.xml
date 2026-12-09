@@ -305,6 +305,7 @@
     <string name="settings_about_server">Server CashPilot</string>
     <string name="settings_about_server_body">La dashboard self-hosted a cui questa app invia i report</string>
     <string name="settings_about_sponsor">Sostieni il progetto</string>
+    <string name="settings_about_coffee">Offri un caffè a CashPilotClub</string>
     <string name="settings_demo">Modalità demo</string>
     <string name="settings_demo_body">Mostra le schermate con dati di esempio</string>
 </resources>

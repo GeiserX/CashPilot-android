@@ -263,6 +263,7 @@
     <string name="settings_about_server">Server CashPilot</string>
     <string name="settings_about_server_body">Dasbor self-hosted yang menerima laporan dari aplikasi ini</string>
     <string name="settings_about_sponsor">Sponsori proyek ini</string>
+    <string name="settings_about_coffee">Traktir CashPilotClub secangkir kopi</string>
     <string name="settings_demo">Mode demo</string>
     <string name="settings_demo_body">Menampilkan layar dengan data contoh</string>
 </resources>

@@ -349,6 +349,7 @@
     <string name="settings_about_server">Сервер CashPilot</string>
     <string name="settings_about_server_body">Панель на вашому власному сервері, куди цей застосунок надсилає звіти</string>
     <string name="settings_about_sponsor">Підтримати проєкт</string>
+    <string name="settings_about_coffee">Пригостити CashPilotClub кавою</string>
     <string name="settings_demo">Демо-режим</string>
     <string name="settings_demo_body">Показує екрани з тестовими даними</string>
 </resources>

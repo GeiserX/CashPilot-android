@@ -182,7 +182,7 @@ fun BoardApp(vm: MainViewModel) {
             when {
                 route == SETTINGS -> SettingsScreen(
                     board, ServerForm(url, key, settings.apiKey, pair, uiKey), BuildConfig.VERSION_NAME, deviceName,
-                    language, actions, settingsActions, ::pop,
+                    language, actions, settingsActions, BuildConfig.SUPPORT_LINKS, ::pop,
                 )
                 // A pick that changes the language recreates the activity, and the
                 // saved stack brings the user back here in that language. A pick

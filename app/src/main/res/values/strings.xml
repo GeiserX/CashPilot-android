@@ -371,6 +371,8 @@
     <string name="settings_about_server_body">The self-hosted dashboard this app reports to</string>
     <string name="settings_about_sponsor">Sponsor the project</string>
     <string name="settings_about_sponsor_body" translatable="false">GitHub Sponsors</string>
+    <string name="settings_about_coffee">Buy CashPilotClub a coffee</string>
+    <string name="settings_about_coffee_body" translatable="false">Buy Me a Coffee</string>
     <string name="settings_demo">Demo mode</string>
     <string name="settings_demo_body">Shows the screens with sample data</string>
 </resources>

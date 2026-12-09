@@ -263,6 +263,7 @@
     <string name="settings_about_server">เซิร์ฟเวอร์ CashPilot</string>
     <string name="settings_about_server_body">แดชบอร์ดแบบโฮสต์เองที่แอปนี้ส่งรายงานไป</string>
     <string name="settings_about_sponsor">สนับสนุนโปรเจกต์</string>
+    <string name="settings_about_coffee">เลี้ยงกาแฟ CashPilotClub</string>
     <string name="settings_demo">โหมดเดโม</string>
     <string name="settings_demo_body">แสดงหน้าจอด้วยข้อมูลตัวอย่าง</string>
 </resources>

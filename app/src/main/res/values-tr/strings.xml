@@ -307,6 +307,7 @@
     <string name="settings_about_server">CashPilot sunucusu</string>
     <string name="settings_about_server_body">Bu uygulamanın rapor gönderdiği, kendi barındırdığınız pano</string>
     <string name="settings_about_sponsor">Projeye sponsor olun</string>
+    <string name="settings_about_coffee">CashPilotClub\'a bir kahve ısmarlayın</string>
     <string name="settings_demo">Demo modu</string>
     <string name="settings_demo_body">Ekranları örnek verilerle gösterir</string>
 </resources>

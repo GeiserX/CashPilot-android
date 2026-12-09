@@ -263,6 +263,7 @@
     <string name="settings_about_server">Máy chủ CashPilot</string>
     <string name="settings_about_server_body">Bảng điều khiển tự lưu trữ mà ứng dụng này gửi báo cáo đến</string>
     <string name="settings_about_sponsor">Tài trợ cho dự án</string>
+    <string name="settings_about_coffee">Mời CashPilotClub một ly cà phê</string>
     <string name="settings_demo">Chế độ demo</string>
     <string name="settings_demo_body">Hiển thị các màn hình với dữ liệu mẫu</string>
 </resources>

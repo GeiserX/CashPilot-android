@@ -23,6 +23,11 @@ android {
 
         versionCode = (findProperty("VERSION_CODE") as String).toInt()
         versionName = findProperty("VERSION_NAME") as String
+
+        // Settings > About links GitHub Sponsors and Buy Me a Coffee. Google Play's
+        // Payments policy refuses links to donations outside Play billing, so a build
+        // for Play sets this to false.
+        buildConfigField("boolean", "SUPPORT_LINKS", "true")
     }
 
     dependenciesInfo {
