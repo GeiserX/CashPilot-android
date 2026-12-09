@@ -1,11 +1,11 @@
 # Getting started
 
-CashPilot Android installs from an APK on the project's GitHub releases. It works on its own, and it can pair with a CashPilot server so the phone shows up in your fleet.
+CashPilotClub Android installs from an APK on the project's GitHub releases. It works on its own, and it can pair with a CashPilotClub server so the phone shows up in your fleet.
 
 ## Before you start
 
 - A phone or tablet on **Android 8.0 (API 26) or later**. No root.
-- Optional: a [CashPilot](https://geiserx.github.io/CashPilot/) server, version 1.0.0 or later, that the phone can reach, and its fleet key. Without a server the app still shows which apps are running on the phone; the server adds the fleet view and the earnings figures.
+- Optional: a [CashPilotClub](https://geiserx.github.io/CashPilot/) server, version 1.0.0 or later, that the phone can reach, and its fleet key. Without a server the app still shows which apps are running on the phone; the server adds the fleet view and the earnings figures.
 
 The app is not in Google Play or F-Droid. The APK on GitHub is the only build, signed with the project's release key.
 
@@ -21,7 +21,7 @@ To update, install the newer APK over the old one. Settings are kept.
 The first launch walks through three short steps.
 
 1. **Know when an earning app stops.** What the app does, in four lines. **Get started**.
-2. **Let CashPilot see your apps.** **Allow** on **Notification access** and **Usage access** first shows what CashPilot reads and what it never reads, then **Continue to Android settings** opens the right list; switch CashPilot on and come back. **Battery optimisation** is optional: **Open settings** opens Android's list of battery-optimised apps; choose All apps, then CashPilot, then Don't optimize. Without it, reports can arrive late while the screen is off. **Continue without them** is there too; the home screen then asks for the two accesses.
+2. **Let CashPilotClub see your apps.** **Allow** on **Notification access** and **Usage access** first shows what CashPilotClub reads and what it never reads, then **Continue to Android settings** opens the right list; switch CashPilotClub on and come back. **Battery optimisation** is optional: **Open settings** opens Android's list of battery-optimised apps; choose All apps, then CashPilotClub, then Don't optimize. Without it, reports can arrive late while the screen is off. **Continue without them** is there too; the home screen then asks for the two accesses.
 3. **Connect your server** (optional). Enter the **Server address**, for example `https://cashpilot.example.com`, and the **API key**: the server's `CASHPILOT_API_KEY`, which the owner can copy from the fleet page with **Reveal API Key** ([how the server's keys work](https://geiserx.github.io/CashPilot/fleet/#authentication)). With a server from 3.5.0 on, also fill the optional **Server key** with the `CASHPILOT_UI_KEY` line from its Fleet page, and use the `CASHPILOT_UI_FLEET_URL` address: the phone then reports only to that server ([the server key](configuration.md#the-server-key-pinning-the-fleet-port)). For an [HTTPS address](configuration.md#the-server-url-use-https), **Test connection** first shows where the reports go and what each one sends and never sends; **Connect and send** then saves the details, sends one report and shows **Connected**, **The server refused this API key**, **No answer from …** or **This address needs https://**. After **Connected**, **Finish**. **Use without a server** finishes without one; you can pair later from Settings.
 
 ## What a working start looks like
