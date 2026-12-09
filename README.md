@@ -19,6 +19,10 @@ CashPilot Android is the Android agent of [CashPilot](https://github.com/GeiserX
   <img src="app/src/test/screenshots/screens/home_problems_light.png" alt="Home screen, light: 2 of 6 apps stopped, four things to fix listed in order" width="270"/>
 </p>
 
+<p align="center">
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.cashpilot.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FGeiserX%2FCashPilot-android%22%2C%22author%22%3A%22GeiserX%22%2C%22name%22%3A%22CashPilotClub%20for%20Android%22%7D"><img src="docs/images/badge_obtainium.png" alt="Get CashPilotClub for Android on Obtainium" height="54"/></a>
+</p>
+
 ## Features
 
 - Watches 10 earning apps: EarnApp, IPRoyal Pawns, MystNodes, Traffmonetizer, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Wipter
@@ -33,7 +37,7 @@ CashPilot Android is the Android agent of [CashPilot](https://github.com/GeiserX
 
 ## Quick start
 
-1. Download `app-release.apk` from the [latest release](https://github.com/GeiserX/CashPilot-android/releases/latest) and install it.
+1. Download `app-release.apk` from the [latest release](https://github.com/GeiserX/CashPilot-android/releases/latest) and install it. To get updates without checking by hand, tap the **Get it on Obtainium** badge above on your phone instead. It adds CashPilotClub for Android to [Obtainium](https://github.com/ImranR98/Obtainium), which checks GitHub for each new release and offers it as an update.
 2. Grant Notification Access and Usage Access. Turning battery optimisation off for CashPilot is optional and makes late reports less likely; Android can still delay them.
 3. In Settings, enter your CashPilot server’s `https://` URL and the fleet key (`CASHPILOT_API_KEY` on the server). [Set up HTTPS on a local network](docs/configuration.md#the-server-url-use-https) if your server still uses plain HTTP.
 4. Tap **Test connection**. On the screen that lists what a report sends, tap **Connect and send**. Nothing is saved or sent before that.
