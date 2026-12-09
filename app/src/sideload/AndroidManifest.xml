@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Package visibility for the apps only the sideload build watches
+     (src/sideload/java/.../model/FlavourApps.kt). Merged into the main
+     manifest; the play build has none of these. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="com.honeygain.make.money" />
+        <package android:name="com.app.repocket" />
+        <package android:name="io.packetstream.packeter" />
+        <package android:name="com.noderr.micronode" />
+        <package android:name="com.uprock.mining" />
+    </queries>
+</manifest>

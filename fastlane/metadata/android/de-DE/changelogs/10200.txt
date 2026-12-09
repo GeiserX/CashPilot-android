@@ -1,0 +1,1 @@
+CashPilot heißt jetzt CashPilotClub. Die App von GitHub und F-Droid überwacht auch Honeygain, Repocket, PacketStream, Noderr und Uprock. Jede Version überwacht zusätzlich Nodepay und Teneo. IPRoyal Pawns entfällt, weil es keine Bandbreite mehr teilt. Wenn du schon Einstellungen gespeichert hast, sind die neuen Apps eingeschaltet.

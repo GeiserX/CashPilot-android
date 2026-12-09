@@ -25,6 +25,32 @@ android {
         versionName = findProperty("VERSION_NAME") as String
     }
 
+    // Two builds from one source tree, told apart only by which earning apps
+    // they watch (src/<flavour>/.../model/FlavourApps.kt and the package
+    // queries in src/<flavour>/AndroidManifest.xml).
+    //
+    // - sideload: the APK on GitHub Releases and F-Droid. It watches every
+    //   Android earner in the catalogue, including apps Google Play does not
+    //   carry or Play Protect removes (Honeygain, UpRock and others).
+    // - play: the AAB for Google Play. It leaves those apps out, because a
+    //   Play-listed app that sends people to install them puts its review at
+    //   risk.
+    //
+    // Both keep applicationId com.cashpilot.android, with no suffix. The
+    // sideload APK must, or the people who installed 1.x from GitHub could not
+    // update. The play build keeps it too, because Play holds that same name
+    // (PUBLISHING.md) and one ID means one app on every channel.
+    flavorDimensions += "channel"
+    productFlavors {
+        create("sideload") {
+            dimension = "channel"
+            isDefault = true
+        }
+        create("play") {
+            dimension = "channel"
+        }
+    }
+
     dependenciesInfo {
         // F-Droid: strip the Google-encrypted dependency metadata block.
         includeInApk = false
@@ -233,7 +259,10 @@ tasks.withType<Test> {
 }
 
 tasks.register<JacocoReport>("jacocoTestReport") {
-    dependsOn("testDebugUnitTest")
+    // Coverage of the sideload build, the one users run today. The play build's
+    // tests still run in CI (testPlayDebugUnitTest); only its coverage is not
+    // merged, because the two flavours share every class but FlavourApps.
+    dependsOn("testSideloadDebugUnitTest")
 
     reports {
         xml.required.set(true)
@@ -259,16 +288,18 @@ tasks.register<JacocoReport>("jacocoTestReport") {
         "**/util/SettingsStore*",
         "**/CashPilotApp*",
     )
-    val javaClasses = fileTree("${layout.buildDirectory.get()}/intermediates/javac/debug") {
+    val javaClasses = fileTree("${layout.buildDirectory.get()}/intermediates/javac/sideloadDebug") {
         exclude(excludes)
     }
-    val kotlinClasses = fileTree("${layout.buildDirectory.get()}/tmp/kotlin-classes/debug") {
+    // AGP 9's built-in Kotlin writes here, not to tmp/kotlin-classes/; the old
+    // path matched nothing, so the report counted no class at all.
+    val kotlinClasses = fileTree("${layout.buildDirectory.get()}/intermediates/built_in_kotlinc/sideloadDebug/compileSideloadDebugKotlin/classes") {
         exclude(excludes)
     }
 
     classDirectories.setFrom(files(javaClasses, kotlinClasses))
-    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin"))
+    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin", "src/sideload/java"))
     executionData.setFrom(fileTree(layout.buildDirectory) {
-        include("jacoco/testDebugUnitTest.exec")
+        include("jacoco/testSideloadDebugUnitTest.exec")
     })
 }

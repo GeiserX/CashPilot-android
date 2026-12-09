@@ -92,18 +92,30 @@ jobs:
         if: github.event_name != 'pull_request' || steps.filter.outputs.code == 'true'
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         if: github.event_name != 'pull_request' || steps.filter.outputs.code == 'true'
+      # Both flavours (app/build.gradle.kts): sideload is the GitHub and
+      # F-Droid APK, play the Google Play bundle. They differ only in the apps
+      # they watch, and KnownAppsTest checks each build's own list. Coverage
+      # comes from the sideload run.
       - name: Unit tests and coverage
         if: github.event_name != 'pull_request' || steps.filter.outputs.code == 'true'
-        run: ./gradlew jacocoTestReport
+        run: ./gradlew jacocoTestReport testPlayDebugUnitTest
 
       # The icon goldens (CashPilot-android-vxb). Roborazzi renders Compose on
       # the JVM through Robolectric, so this needs no emulator and no device.
       #
       # verify, never record: a CI job that RE-RECORDS makes every change agree
       # with itself, which is the one outcome a visual gate must never produce.
+      #
+      # The goldens show the sideload build, the one people install today.
       - name: Verify icon and screen goldens
         if: github.event_name != 'pull_request' || steps.filter.outputs.code == 'true'
-        run: ./gradlew verifyRoborazziDebug
+        run: ./gradlew verifyRoborazziSideloadDebug
+
+      # A PR builds both release flavours unsigned, so a change that breaks
+      # R8 or resource shrinking in either one fails here, not at the tag.
+      - name: Build both release flavours
+        if: github.event_name == 'pull_request' && steps.filter.outputs.code == 'true'
+        run: ./gradlew assembleSideloadRelease bundlePlayRelease
 
       # The diffs are the whole point when this fails -- a red check saying
       # "an image changed" with no image is not actionable.
@@ -134,12 +146,14 @@ jobs:
           trap 'rm -f "$CASHPILOT_KEYSTORE_PATH"' EXIT
           base64 --decode <<< "$KEYSTORE_BASE64" > "$CASHPILOT_KEYSTORE_PATH"
           unset KEYSTORE_BASE64
-          ./gradlew assembleRelease
+          ./gradlew assembleSideloadRelease bundlePlayRelease
+          # The artifact keeps the name people and docs use for the APK.
+          cp app/build/outputs/apk/sideload/release/app-sideload-release.apk "$RUNNER_TEMP/app-release.apk"
 
       - name: Upload signed release APK
         if: steps.release-apk.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-release
-          path: app/build/outputs/apk/release/app-release.apk
+          path: ${{ runner.temp }}/app-release.apk
           if-no-files-found: error

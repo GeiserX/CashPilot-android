@@ -1,5 +1,6 @@
 package com.cashpilot.android.board
 
+import com.cashpilot.android.BuildConfig
 import com.cashpilot.android.R
 import com.cashpilot.android.board.Situations.NOW
 import com.cashpilot.android.model.KnownApps
@@ -98,7 +99,7 @@ class BoardTest {
         assertEquals(ServerState.NEEDS_HTTPS, b.server)
         assertTrue(b.serverLine(English).text.contains("https://"))
         assertEquals(
-            "CashPilot requires HTTPS on every network, including your own. " +
+            "CashPilotClub requires HTTPS on every network, including your own. " +
                 "For 192.168.1.10, use the fleet port with its server key or an HTTPS proxy.",
             b.tasks(English).single().body,
         )
@@ -209,7 +210,7 @@ class BoardTest {
         val b = Situations.problems
         assertEquals(6, b.watched.size)
         assertEquals(AppState.STOPPED, b.watched.first().state)
-        assertEquals(4, b.notInstalled.size)
+        assertEquals(KnownApps.all.size - 6, b.notInstalled.size)
     }
 
     @Test
@@ -324,7 +325,7 @@ class BoardTest {
         // Notification access off: the phone cannot see earnapp run, yet the
         // board is not blind, so the rows are on screen.
         val b = Situations.board(
-            Situations.apps(mapOf("iproyal" to Situations.running("iproyal", 655, 41)), setOf("earnapp", "iproyal")),
+            Situations.apps(mapOf("wipter" to Situations.running("wipter", 655, 41)), setOf("earnapp", "wipter")),
             notif = false,
         )
         val earnapp = b.apps.first { it.slug == "earnapp" }
@@ -442,7 +443,9 @@ class BoardTest {
 
     @Test
     fun `the welcome screen counts the rest of the supported apps`() {
-        assertEquals("EarnApp, IPRoyal Pawns, Grass, MystNodes and ${KnownApps.all.size - 4} more", Words.supportedSample(English))
+        // Honeygain leads where the build watches it; the play build does not.
+        val named = if (BuildConfig.FLAVOR == "play") "EarnApp, Grass, MystNodes, Traffmonetizer" else "Honeygain, EarnApp, Grass, MystNodes"
+        assertEquals("$named and ${KnownApps.all.size - 4} more", Words.supportedSample(English))
     }
 
     private val incomePromise = Regex("""(?i)earn up to|guarantee|make money|passive income of|\bget paid\b|free money""")

@@ -5,8 +5,10 @@
             <certificates src="system" />
         </trust-anchors>
     </base-config>
-    <!-- An explicit localhost rule disables Android 17's implicit cleartext loopback config. -->
+    <!-- An explicit localhost rule disables Android 17's implicit cleartext loopback config.
+         includeSubdomains is spelled out because lintVital fails a release
+         build without it. -->
     <domain-config cleartextTrafficPermitted="false">
-        <domain>localhost</domain>
+        <domain includeSubdomains="false">localhost</domain>
     </domain-config>
 </network-security-config>

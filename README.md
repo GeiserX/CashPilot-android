@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="CashPilot Android" width="900"/>
+  <img src="docs/images/banner.svg" alt="CashPilotClub Android" width="900"/>
 </p>
 
-# CashPilot Android
+# CashPilotClub Android
 
 [![Release](https://img.shields.io/github/v/release/GeiserX/CashPilot-android?style=flat-square)](https://github.com/GeiserX/CashPilot-android/releases/latest)
 [![CI](https://github.com/GeiserX/CashPilot-android/actions/workflows/ci.yml/badge.svg)](https://github.com/GeiserX/CashPilot-android/actions/workflows/ci.yml)
@@ -12,7 +12,11 @@
 
 **Every earner, every box, one view.** Website: https://cashpilot.club, on X: https://x.com/CashPilotClub
 
-CashPilot Android is the Android agent of [CashPilot](https://github.com/GeiserX/CashPilot), the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It checks, without root, which earning apps are installed and running on your phone, and reports them to your CashPilot fleet, so the phone shows up next to your servers and desktops.
+> CashPilot is now **CashPilotClub**. Only the name changed: the app ID, this repository and your settings stay as they are, and updates install over your current app.
+
+Questions and ideas: [GitHub Discussions](https://github.com/GeiserX/CashPilot/discussions) or [Discord](https://discord.gg/UzsZYAh2yk).
+
+CashPilotClub Android is the Android agent of [CashPilotClub](https://github.com/GeiserX/CashPilot), the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It checks, without root, which earning apps are installed and running on your phone, and reports them to your CashPilotClub fleet, so the phone shows up next to your servers and desktops.
 
 <p align="center">
   <img src="app/src/test/screenshots/screens/home_healthy_dark.png" alt="Home screen, dark: All 6 apps running" width="270"/>
@@ -21,12 +25,12 @@ CashPilot Android is the Android agent of [CashPilot](https://github.com/GeiserX
 
 ## Features
 
-- Watches 10 earning apps: EarnApp, IPRoyal Pawns, MystNodes, Traffmonetizer, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Wipter
+- Watches 16 earning apps: Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Wipter, Nodepay, Teneo, Noderr and Uprock. The Google Play build leaves out the five that Play does not carry (Honeygain, Repocket, PacketStream, Noderr, Uprock); the APK here and on F-Droid has all 16
 - One line says whether every app is running; when one is not, the home screen says what and gives the button that fixes it, such as **Open**
 - Detects each app from its ongoing notification, and confirms activity from its network traffic and recent use
-- Joins your fleet: a report every 15 minutes through WorkManager, so the phone appears next to Docker workers and CashPilot Desktop
+- Joins your fleet: a report every 15 minutes through WorkManager, so the phone appears next to Docker workers and CashPilotClub Desktop
 - Test connection sends one report and tells you whether the server answered and accepted your key
-- Sends data only to your own CashPilot server or CashPilot Desktop, and to nothing else
+- Sends data only to your own CashPilotClub server or CashPilotClub Desktop, and to nothing else
 - Setup explains each permission before Android asks, and you can skip the permissions or the server
 - Accessibility tested: 48 dp touch targets, TalkBack labels and order, text at 1.3x, WCAG AA contrast
 - No root, no permanent notification and no battery exemption request; Android 8.0 or later
@@ -34,11 +38,11 @@ CashPilot Android is the Android agent of [CashPilot](https://github.com/GeiserX
 ## Quick start
 
 1. Download `app-release.apk` from the [latest release](https://github.com/GeiserX/CashPilot-android/releases/latest) and install it.
-2. Grant Notification Access and Usage Access. Turning battery optimisation off for CashPilot is optional and makes late reports less likely; Android can still delay them.
-3. In Settings, enter your CashPilot server’s `https://` URL and the fleet key (`CASHPILOT_API_KEY` on the server). [Set up HTTPS on a local network](docs/configuration.md#the-server-url-use-https) if your server still uses plain HTTP.
+2. Grant Notification Access and Usage Access. Turning battery optimisation off for CashPilotClub is optional and makes late reports less likely; Android can still delay them.
+3. In Settings, enter your CashPilotClub server’s `https://` URL and the fleet key (`CASHPILOT_API_KEY` on the server). [Set up HTTPS on a local network](docs/configuration.md#the-server-url-use-https) if your server still uses plain HTTP.
 4. Tap **Test connection**. On the screen that lists what a report sends, tap **Connect and send**. Nothing is saved or sent before that.
 
-Needs Android 8.0 (API 26) or later. To report to a server, it needs a reachable CashPilot server, 1.73.2 or newer (including 2.x), or CashPilot Desktop 0.39.6 or newer (including 1.x).
+Needs Android 8.0 (API 26) or later. To report to a server, it needs a reachable CashPilotClub server, 1.73.2 or newer (including 2.x), or CashPilotClub Desktop 0.39.6 or newer (including 1.x).
 
 ## Documentation
 
@@ -50,15 +54,15 @@ Everything below is on the site, https://geiserx.github.io/CashPilot-android/.
 - [How it works](https://geiserx.github.io/CashPilot-android/how-it-works/): the three detection APIs, the running rule, what a heartbeat carries, privacy
 - [Troubleshooting](https://geiserx.github.io/CashPilot-android/troubleshooting/): symptom, cause, fix, and what to put in a bug report
 - [Development](https://geiserx.github.io/CashPilot-android/development/): building, tests, releases, the stack
-- [Related projects](https://geiserx.github.io/CashPilot-android/related/): the CashPilot server, desktop app and integrations
+- [Related projects](https://geiserx.github.io/CashPilot-android/related/): the CashPilotClub server, desktop app and integrations
 
 ## Related projects
 
-[CashPilot](https://github.com/GeiserX/CashPilot), [CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop), [cashpilot-ha](https://github.com/GeiserX/cashpilot-ha), [cashpilot-mcp](https://github.com/GeiserX/cashpilot-mcp).
+[CashPilotClub](https://github.com/GeiserX/CashPilot), [CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop), [cashpilot-ha](https://github.com/GeiserX/cashpilot-ha), [cashpilot-mcp](https://github.com/GeiserX/cashpilot-mcp).
 
 ## Useful tools & discounts
 
-If you are building or growing a CashPilot setup, these tools and discounts pair well with it:
+If you are building or growing a CashPilotClub setup, these tools and discounts pair well with it:
 
 - **[Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn)** — single-board computers and sensors to run earners at home.
 - **[FreshMiners](https://freshminers.com/?ref=35)** — mining hardware for the mining earners.

@@ -87,7 +87,7 @@
         <item quantity="other">%1$d/%2$d ứng dụng đang chạy</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="other">CashPilot không thấy được %1$d ứng dụng còn lại cho đến khi quyền truy cập được bật lại.</item>
+        <item quantity="other">CashPilotClub không thấy được %1$d ứng dụng còn lại cho đến khi quyền truy cập được bật lại.</item>
     </plurals>
     <string name="verdict_server_sub">Nhưng máy chủ của bạn không nhận được báo cáo từ điện thoại này.</string>
     <string name="verdict_late_sub">Nhưng không có báo cáo nào được gửi đi %1$s.</string>
@@ -101,13 +101,13 @@
     <string name="task_late_title">Báo cáo đang trễ</string>
     <string name="task_late_body">Không có báo cáo nào được gửi đi %1$s. Android trì hoãn tác vụ chạy nền, nhất là khi bật tối ưu hóa pin hoặc không có mạng.</string>
     <string name="task_https_title">Báo cáo không được gửi</string>
-    <string name="task_https_body">CashPilot yêu cầu HTTPS trên mọi mạng, kể cả mạng của bạn. Với %1$s, hãy dùng cổng đội máy cùng khóa máy chủ hoặc dùng proxy HTTPS.</string>
+    <string name="task_https_body">CashPilotClub yêu cầu HTTPS trên mọi mạng, kể cả mạng của bạn. Với %1$s, hãy dùng cổng đội máy cùng khóa máy chủ hoặc dùng proxy HTTPS.</string>
     <string name="task_notif_title">Quyền truy cập thông báo đang tắt</string>
-    <string name="task_notif_body">CashPilot không biết ứng dụng nào đang chạy cho đến khi quyền này được bật lại.</string>
+    <string name="task_notif_body">CashPilotClub không biết ứng dụng nào đang chạy cho đến khi quyền này được bật lại.</string>
     <string name="task_usage_title">Quyền truy cập dữ liệu sử dụng đang tắt</string>
     <string name="task_usage_body">Không có thời điểm hoạt động gần nhất hay mức dùng dữ liệu cho đến khi quyền này được bật lại.</string>
     <string name="task_battery_title">Báo cáo có thể đến trễ</string>
-    <string name="task_battery_body">Tối ưu hóa pin đang bật cho CashPilot, nên Android có thể trì hoãn báo cáo khi màn hình tắt.</string>
+    <string name="task_battery_body">Tối ưu hóa pin đang bật cho CashPilotClub, nên Android có thể trì hoãn báo cáo khi màn hình tắt.</string>
     <plurals name="earnings_label">
         <item quantity="other">Máy chủ của bạn báo cáo, %1$d ngày qua</item>
     </plurals>
@@ -134,9 +134,9 @@
     <string name="pair_unreachable_body">Hãy kiểm tra địa chỉ, và xem điện thoại này có kết nối tới được không: cùng mạng, hoặc qua VPN của bạn.</string>
     <string name="pair_url_refused_title">Địa chỉ này cần https://</string>
     <string name="pair_rejected_title">Máy chủ phản hồi bằng một lỗi</string>
-    <string name="pair_rejected_body">Máy chủ kết nối được nhưng không chấp nhận báo cáo. Hãy kiểm tra máy chủ có đang chạy bản phát hành CashPilot mới không.</string>
-    <string name="pair_not_cashpilot_title">%1$s đã phản hồi, nhưng không phải CashPilot</string>
-    <string name="pair_not_cashpilot_body">Có thứ khác đang phản hồi ở địa chỉ này, như trang đăng nhập hoặc một ứng dụng khác. Hãy dùng địa chỉ bạn dùng để mở bảng điều khiển CashPilot.</string>
+    <string name="pair_rejected_body">Máy chủ kết nối được nhưng không chấp nhận báo cáo. Hãy kiểm tra máy chủ có đang chạy bản phát hành CashPilotClub mới không.</string>
+    <string name="pair_not_cashpilot_title">%1$s đã phản hồi, nhưng không phải CashPilotClub</string>
+    <string name="pair_not_cashpilot_body">Có thứ khác đang phản hồi ở địa chỉ này, như trang đăng nhập hoặc một ứng dụng khác. Hãy dùng địa chỉ bạn dùng để mở bảng điều khiển CashPilotClub.</string>
     <string name="pair_save_failed_title">Không lưu được thông tin</string>
     <string name="pair_save_failed_body">Android chưa lưu địa chỉ và khóa, nên chưa có gì được gửi. Hãy thử lại.</string>
     <string name="pair_pin_refused_title">%1$s không phải máy chủ của khóa này</string>
@@ -149,59 +149,60 @@
         <item quantity="other">%1$d ứng dụng được hỗ trợ khác</item>
     </plurals>
     <string name="detail_stopped">Đã dừng. Mở lần cuối %1$s.</string>
-    <string name="detail_unknown">CashPilot không thấy được ứng dụng này có đang chạy không.</string>
+    <string name="detail_unknown">CashPilotClub không thấy được ứng dụng này có đang chạy không.</string>
     <string name="detail_hint">Những ứng dụng này thường dừng khi Android xóa chúng khỏi bộ nhớ. Mở ứng dụng thường sẽ khởi động lại nó.</string>
     <plurals name="detail_server_reports">
         <item quantity="other">Máy chủ báo cáo, %1$d ngày qua</item>
     </plurals>
     <string name="detail_data_moved">Dữ liệu truyền tải, 24 giờ qua</string>
     <string name="detail_last_opened">Mở lần cuối</string>
-    <string name="detail_watched">CashPilot theo dõi</string>
-    <string name="blind_title">CashPilot chưa thấy được ứng dụng của bạn</string>
+    <string name="detail_watched">CashPilotClub theo dõi</string>
+    <string name="blind_title">CashPilotClub chưa thấy được ứng dụng của bạn</string>
     <plurals name="blind_body">
-        <item quantity="other">Đã cài %1$d ứng dụng bạn dùng, nhưng Android sẽ không cho CashPilot biết chúng có đang chạy không cho đến khi bạn cho phép hai thứ. Mỗi thứ sẽ giải thích trước những gì nó đọc.</item>
+        <item quantity="other">Đã cài %1$d ứng dụng bạn dùng, nhưng Android sẽ không cho CashPilotClub biết chúng có đang chạy không cho đến khi bạn cho phép hai thứ. Mỗi thứ sẽ giải thích trước những gì nó đọc.</item>
     </plurals>
     <string name="no_apps_title">Chưa có ứng dụng được hỗ trợ nào trên điện thoại này</string>
-    <string name="no_apps_body">CashPilot theo dõi các ứng dụng thu nhập thụ động bạn đang dùng, như EarnApp hoặc Grass, và báo cho bạn khi một ứng dụng ngừng chạy. Khi một ứng dụng được cài, nó sẽ tự xuất hiện ở đây.</string>
+    <string name="no_apps_body">CashPilotClub theo dõi các ứng dụng thu nhập thụ động bạn đang dùng, như EarnApp hoặc Grass, và báo cho bạn khi một ứng dụng ngừng chạy. Khi một ứng dụng được cài, nó sẽ tự xuất hiện ở đây.</string>
     <string name="no_apps_standalone_title">Hoạt động không cần máy chủ</string>
-    <string name="no_apps_standalone_body">Khi dùng riêng, CashPilot cho thấy ứng dụng nào đang chạy, ứng dụng nào đã dừng, và mở chúng giúp bạn. Máy chủ CashPilot bổ sung số liệu thu nhập và liệt kê điện thoại này cùng các máy khác của bạn.</string>
+    <string name="no_apps_standalone_body">Khi dùng riêng, CashPilotClub cho thấy ứng dụng nào đang chạy, ứng dụng nào đã dừng, và mở chúng giúp bạn. Máy chủ CashPilotClub bổ sung số liệu thu nhập và liệt kê điện thoại này cùng các máy khác của bạn.</string>
     <string name="demo_start">Xem bản demo với dữ liệu mẫu</string>
     <plurals name="no_apps_see_supported">
         <item quantity="other">Xem %1$d ứng dụng được hỗ trợ</item>
     </plurals>
     <string name="supported_title">Ứng dụng được hỗ trợ</string>
-    <string name="supported_intro_all">Các ứng dụng CashPilot có thể theo dõi. Mức chi trả của mỗi ứng dụng tùy thuộc vào nhà cung cấp, kết nối và khu vực của bạn.</string>
-    <string name="supported_intro_missing">CashPilot có thể theo dõi các ứng dụng này nếu bạn cài chúng. Mức chi trả của mỗi ứng dụng tùy thuộc vào nhà cung cấp, kết nối và khu vực của bạn.</string>
-    <string name="supported_referral_note">Các liên kết có nhãn Giới thiệu chứa mã giới thiệu của CashPilot, giúp hỗ trợ việc phát triển CashPilot. Các liên kết khác dẫn đến cửa hàng ứng dụng.</string>
+    <string name="supported_intro_all">Các ứng dụng CashPilotClub có thể theo dõi. Mức chi trả của mỗi ứng dụng tùy thuộc vào nhà cung cấp, kết nối và khu vực của bạn.</string>
+    <string name="supported_intro_missing">CashPilotClub có thể theo dõi các ứng dụng này nếu bạn cài chúng. Mức chi trả của mỗi ứng dụng tùy thuộc vào nhà cung cấp, kết nối và khu vực của bạn.</string>
+    <string name="supported_referral_note">Các liên kết có nhãn Giới thiệu chứa mã giới thiệu của CashPilotClub, giúp hỗ trợ việc phát triển CashPilotClub. Các liên kết khác dẫn đến cửa hàng ứng dụng.</string>
     <string name="supported_installed">Đã cài đặt</string>
     <string name="supported_referral">Giới thiệu · trang đăng ký của nhà cung cấp</string>
     <string name="supported_store">Trang cửa hàng ứng dụng</string>
+    <string name="supported_download">Trang tải xuống của nhà cung cấp</string>
     <string name="demo_banner">Demo · dữ liệu mẫu, không có gì ở đây là thật</string>
     <string name="onboard_step">Bước %1$d/%2$d</string>
     <string name="welcome_title">Biết khi nào ứng dụng kiếm tiền ngừng chạy</string>
-    <string name="welcome_lead">CashPilot kiểm tra các ứng dụng thu nhập thụ động trên điện thoại này, cho bạn biết ứng dụng nào đã dừng và cách khởi động lại.</string>
+    <string name="welcome_lead">CashPilotClub kiểm tra các ứng dụng thu nhập thụ động trên điện thoại này, cho bạn biết ứng dụng nào đã dừng và cách khởi động lại.</string>
     <string name="welcome_start">Bắt đầu</string>
     <string name="welcome_fact_running_title">Ứng dụng nào đang chạy</string>
-    <string name="welcome_fact_running_body">%1$s, được kiểm tra mỗi khi bạn mở CashPilot.</string>
+    <string name="welcome_fact_running_body">%1$s, được kiểm tra mỗi khi bạn mở CashPilotClub.</string>
     <string name="welcome_fact_stops_title">Phải làm gì khi một ứng dụng dừng</string>
     <string name="welcome_fact_stops_body">Một lần chạm sẽ mở ứng dụng để bạn khởi động lại.</string>
     <string name="welcome_fact_server_title">Số liệu từ máy chủ của bạn, nếu có</string>
-    <string name="welcome_fact_server_body">Máy chủ CashPilot báo cáo những gì tài khoản của mỗi ứng dụng hiển thị. Không bắt buộc; báo cáo được gửi mỗi 15 phút.</string>
+    <string name="welcome_fact_server_body">Máy chủ CashPilotClub báo cáo những gì tài khoản của mỗi ứng dụng hiển thị. Không bắt buộc; báo cáo được gửi mỗi 15 phút.</string>
     <string name="welcome_fact_private_title">Không có gì rời khỏi điện thoại này</string>
     <string name="welcome_fact_private_body">Ngoại trừ đến máy chủ của riêng bạn, nếu bạn thêm. Không quảng cáo, không theo dõi.</string>
-    <string name="permissions_title">Cho phép CashPilot thấy ứng dụng của bạn</string>
+    <string name="permissions_title">Cho phép CashPilotClub thấy ứng dụng của bạn</string>
     <string name="permissions_lead">Android ẩn trạng thái của các ứng dụng khác. Hai công tắc trong cài đặt hệ thống sẽ khắc phục điều đó; bạn sẽ quay lại ngay đây.</string>
-    <string name="permissions_without">Thiếu cả hai, CashPilot không phân biệt được ứng dụng đang chạy với ứng dụng đã dừng. Bạn có thể cho phép sau trong Cài đặt.</string>
+    <string name="permissions_without">Thiếu cả hai, CashPilotClub không phân biệt được ứng dụng đang chạy với ứng dụng đã dừng. Bạn có thể cho phép sau trong Cài đặt.</string>
     <string name="permissions_continue">Tiếp tục</string>
     <string name="permissions_continue_without">Tiếp tục mà không cấp</string>
     <plurals name="permissions_notif_why">
-        <item quantity="other">Các ứng dụng này luôn hiện một thông báo khi đang chạy. CashPilot kiểm tra thông báo đó có hiện hay không, chỉ với %1$d ứng dụng được hỗ trợ.</item>
+        <item quantity="other">Các ứng dụng này luôn hiện một thông báo khi đang chạy. CashPilotClub kiểm tra thông báo đó có hiện hay không, chỉ với %1$d ứng dụng được hỗ trợ.</item>
     </plurals>
     <string name="permissions_notif_not_read">Không bao giờ đọc nội dung thông báo. Bạn sẽ thấy chính xác những gì nó đọc trước khi Android hỏi.</string>
     <string name="permissions_usage_why">Cho biết lần cuối mỗi ứng dụng được hỗ trợ chạy và lượng dữ liệu nó truyền trong 24 giờ qua, cho thấy ứng dụng đang hoạt động.</string>
     <string name="permissions_usage_not_read">Không bao giờ xem các ứng dụng hay trang web khác. Bạn sẽ thấy trước chính xác những gì nó đọc.</string>
-    <string name="permissions_battery_why">CashPilot gửi báo cáo mỗi 15 phút. Khi bật tối ưu hóa pin, Android có thể trì hoãn các báo cáo đó khi màn hình tắt.</string>
-    <string name="permissions_battery_not_read">Không bắt buộc. Mở danh sách pin của Android: chọn Tất cả ứng dụng, rồi CashPilot, rồi Không tối ưu hóa.</string>
+    <string name="permissions_battery_why">CashPilotClub gửi báo cáo mỗi 15 phút. Khi bật tối ưu hóa pin, Android có thể trì hoãn các báo cáo đó khi màn hình tắt.</string>
+    <string name="permissions_battery_not_read">Không bắt buộc. Mở danh sách pin của Android: chọn Tất cả ứng dụng, rồi CashPilotClub, rồi Không tối ưu hóa.</string>
     <string name="server_address">Địa chỉ máy chủ</string>
     <string name="api_key">Khóa API</string>
     <string name="api_key_where">Trên máy chủ của bạn: Đội máy → Hiện khóa API. Chỉ được lưu trên điện thoại này.</string>
@@ -216,8 +217,8 @@
     <string name="server_skip">Dùng không cần máy chủ</string>
     <string name="disclose_title_notifications">Trước khi bạn bật quyền truy cập thông báo</string>
     <string name="disclose_title_usage">Trước khi bạn bật quyền truy cập dữ liệu sử dụng</string>
-    <string name="disclose_lead">Tiếp theo Android sẽ mở phần cài đặt của nó. Đây là những gì CashPilot làm với quyền này.</string>
-    <string name="disclose_reads">CashPilot đọc</string>
+    <string name="disclose_lead">Tiếp theo Android sẽ mở phần cài đặt của nó. Đây là những gì CashPilotClub làm với quyền này.</string>
+    <string name="disclose_reads">CashPilotClub đọc</string>
     <string name="disclose_never">Không bao giờ đọc</string>
     <plurals name="disclose_notif_reads">
         <item quantity="other">Chỉ việc một trong %1$d ứng dụng dưới đây có đang hiện thông báo liên tục ngay lúc này hay không. Thông báo đó là cách các ứng dụng này cho biết chúng đang chạy.</item>
@@ -245,7 +246,7 @@
     <string name="settings_section_phone">Điện thoại này</string>
     <string name="settings_notif_off">Tắt · không thấy ứng dụng đang chạy</string>
     <string name="settings_usage_off">Tắt · không có thời điểm hoạt động gần nhất</string>
-    <string name="settings_battery_off">Tắt cho CashPilot</string>
+    <string name="settings_battery_off">Tắt cho CashPilotClub</string>
     <string name="settings_battery_on">Bật · báo cáo có thể đến trễ</string>
     <string name="language">Ngôn ngữ</string>
     <string name="language_system">Mặc định của hệ thống</string>
@@ -256,11 +257,11 @@
     </plurals>
     <string name="settings_installed_count">Đã cài: %1$d · Chưa cài: %2$d</string>
     <string name="settings_section_about">Thông tin</string>
-    <string name="settings_about_app">CashPilot cho Android %1$s</string>
+    <string name="settings_about_app">CashPilotClub cho Android %1$s</string>
     <string name="settings_about_source">Mã nguồn và giấy phép (GPL-3.0)</string>
     <string name="settings_about_privacy">Chính sách quyền riêng tư</string>
     <string name="settings_about_privacy_body">Ứng dụng đọc gì, và gửi gì đến đâu</string>
-    <string name="settings_about_server">Máy chủ CashPilot</string>
+    <string name="settings_about_server">Máy chủ CashPilotClub</string>
     <string name="settings_about_server_body">Bảng điều khiển tự lưu trữ mà ứng dụng này gửi báo cáo đến</string>
     <string name="settings_about_sponsor">Tài trợ cho dự án</string>
     <string name="settings_demo">Chế độ demo</string>

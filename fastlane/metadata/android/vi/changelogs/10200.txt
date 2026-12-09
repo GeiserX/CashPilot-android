@@ -1,0 +1,1 @@
+CashPilot nay đổi tên thành CashPilotClub. Bản từ GitHub và F-Droid còn theo dõi Honeygain, Repocket, PacketStream, Noderr và Uprock. Mọi bản đều thêm Nodepay và Teneo. IPRoyal Pawns đã bị bỏ vì không còn chia sẻ băng thông. Nếu bạn đã lưu cài đặt trước đó, các ứng dụng mới vẫn được bật.

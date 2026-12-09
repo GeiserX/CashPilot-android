@@ -97,8 +97,8 @@
         <item quantity="other">%1$d sa %2$d app ang tumatakbo</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="one">Hindi makita ng CashPilot ang iba pang %1$d hangga\'t hindi naka-on ulit ang access nito.</item>
-        <item quantity="other">Hindi makita ng CashPilot ang iba pang %1$d hangga\'t hindi naka-on ulit ang access nito.</item>
+        <item quantity="one">Hindi makita ng CashPilotClub ang iba pang %1$d hangga\'t hindi naka-on ulit ang access nito.</item>
+        <item quantity="other">Hindi makita ng CashPilotClub ang iba pang %1$d hangga\'t hindi naka-on ulit ang access nito.</item>
     </plurals>
     <string name="verdict_server_sub">Pero hindi natatanggap ng server mo ang mga report ng phone na ito.</string>
     <string name="verdict_late_sub">Pero walang report na naipadala %1$s.</string>
@@ -112,13 +112,13 @@
     <string name="task_late_title">Huli ang mga report</string>
     <string name="task_late_body">Walang report na naipadala %1$s. Pinipigil ng Android ang trabaho sa background, lalo na kapag naka-on ang battery optimization o walang network.</string>
     <string name="task_https_title">Hindi ipinapadala ang mga report</string>
-    <string name="task_https_body">Kailangan ng CashPilot ang HTTPS sa lahat ng network, pati sa sarili mong network. Para sa %1$s, gamitin ang Fleet port kasama ng server key, o gumamit ng HTTPS proxy.</string>
+    <string name="task_https_body">Kailangan ng CashPilotClub ang HTTPS sa lahat ng network, pati sa sarili mong network. Para sa %1$s, gamitin ang Fleet port kasama ng server key, o gumamit ng HTTPS proxy.</string>
     <string name="task_notif_title">Naka-off ang access sa notification</string>
-    <string name="task_notif_body">Hindi masasabi ng CashPilot kung aling mga app ang tumatakbo hangga\'t hindi ito naka-on ulit.</string>
+    <string name="task_notif_body">Hindi masasabi ng CashPilotClub kung aling mga app ang tumatakbo hangga\'t hindi ito naka-on ulit.</string>
     <string name="task_usage_title">Naka-off ang access sa paggamit</string>
     <string name="task_usage_body">Walang oras ng huling paggamit o paggamit ng data hangga\'t hindi ito naka-on ulit.</string>
     <string name="task_battery_title">Baka mahuli ang mga report</string>
-    <string name="task_battery_body">Naka-on ang battery optimization para sa CashPilot, kaya puwedeng pigilan ng Android ang mga report habang naka-off ang screen.</string>
+    <string name="task_battery_body">Naka-on ang battery optimization para sa CashPilotClub, kaya puwedeng pigilan ng Android ang mga report habang naka-off ang screen.</string>
     <plurals name="earnings_label">
         <item quantity="one">Report ng server mo, huling %1$d araw</item>
         <item quantity="other">Report ng server mo, huling %1$d araw</item>
@@ -146,9 +146,9 @@
     <string name="pair_unreachable_body">Suriin ang address, at kung naaabot ito ng phone na ito: sa parehong network, o sa VPN mo.</string>
     <string name="pair_url_refused_title">Kailangan ng https:// ang address na ito</string>
     <string name="pair_rejected_title">Sumagot ang server ng error</string>
-    <string name="pair_rejected_body">Naaabot ito pero hindi nito tinanggap ang report. Tiyaking bagong release ng CashPilot ang tumatakbo rito.</string>
-    <string name="pair_not_cashpilot_title">Sumagot ang %1$s, pero hindi bilang CashPilot</string>
-    <string name="pair_not_cashpilot_body">Iba ang sumasagot sa address na ito, gaya ng login page o ibang app. Gamitin ang address na binubuksan mo para sa CashPilot dashboard.</string>
+    <string name="pair_rejected_body">Naaabot ito pero hindi nito tinanggap ang report. Tiyaking bagong release ng CashPilotClub ang tumatakbo rito.</string>
+    <string name="pair_not_cashpilot_title">Sumagot ang %1$s, pero hindi bilang CashPilotClub</string>
+    <string name="pair_not_cashpilot_body">Iba ang sumasagot sa address na ito, gaya ng login page o ibang app. Gamitin ang address na binubuksan mo para sa CashPilotClub dashboard.</string>
     <string name="pair_save_failed_title">Hindi na-save ang mga detalye</string>
     <string name="pair_save_failed_body">Hindi na-store ng Android ang address at key, kaya walang naipadala. Subukan ulit.</string>
     <string name="pair_pin_refused_title">Hindi ang %1$s ang server ng key na ito</string>
@@ -163,7 +163,7 @@
         <item quantity="other">%1$d pang suportadong app</item>
     </plurals>
     <string name="detail_stopped">Huminto. Huling binuksan %1$s.</string>
-    <string name="detail_unknown">Hindi makita ng CashPilot kung tumatakbo ito.</string>
+    <string name="detail_unknown">Hindi makita ng CashPilotClub kung tumatakbo ito.</string>
     <string name="detail_hint">Madalas huminto ang mga app na ito kapag inalis sila ng Android sa memory. Kadalasang umaandar ulit ang app kapag binuksan mo ito.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Report ng server, huling %1$d araw</item>
@@ -171,55 +171,56 @@
     </plurals>
     <string name="detail_data_moved">Data na nailipat, huling 24 oras</string>
     <string name="detail_last_opened">Huling binuksan</string>
-    <string name="detail_watched">Binabantayan ng CashPilot</string>
-    <string name="blind_title">Hindi pa makita ng CashPilot ang mga app mo</string>
+    <string name="detail_watched">Binabantayan ng CashPilotClub</string>
+    <string name="blind_title">Hindi pa makita ng CashPilotClub ang mga app mo</string>
     <plurals name="blind_body">
-        <item quantity="one">Naka-install ang %1$d app na ginagamit mo, pero hindi ipapakita ng Android sa CashPilot kung tumatakbo ito hangga\'t hindi mo pinapayagan ang dalawang bagay. Ipinapaliwanag muna ng bawat isa kung ano ang binabasa nito.</item>
-        <item quantity="other">Naka-install ang %1$d app na ginagamit mo, pero hindi ipapakita ng Android sa CashPilot kung tumatakbo ang mga ito hangga\'t hindi mo pinapayagan ang dalawang bagay. Ipinapaliwanag muna ng bawat isa kung ano ang binabasa nito.</item>
+        <item quantity="one">Naka-install ang %1$d app na ginagamit mo, pero hindi ipapakita ng Android sa CashPilotClub kung tumatakbo ito hangga\'t hindi mo pinapayagan ang dalawang bagay. Ipinapaliwanag muna ng bawat isa kung ano ang binabasa nito.</item>
+        <item quantity="other">Naka-install ang %1$d app na ginagamit mo, pero hindi ipapakita ng Android sa CashPilotClub kung tumatakbo ang mga ito hangga\'t hindi mo pinapayagan ang dalawang bagay. Ipinapaliwanag muna ng bawat isa kung ano ang binabasa nito.</item>
     </plurals>
     <string name="no_apps_title">Wala pang suportadong app sa phone na ito</string>
-    <string name="no_apps_body">Binabantayan ng CashPilot ang mga passive income app na ginagamit mo na, gaya ng EarnApp o Grass, at sinasabihan ka kapag huminto ang isa. Kapag may na-install na, kusa itong lalabas dito.</string>
+    <string name="no_apps_body">Binabantayan ng CashPilotClub ang mga passive income app na ginagamit mo na, gaya ng EarnApp o Grass, at sinasabihan ka kapag huminto ang isa. Kapag may na-install na, kusa itong lalabas dito.</string>
     <string name="no_apps_standalone_title">Gumagana kahit walang server</string>
-    <string name="no_apps_standalone_body">Kahit mag-isa, ipinapakita ng CashPilot kung aling mga app ang tumatakbo, alin ang huminto, at binubuksan ang mga ito para sa iyo. Nagdadagdag ang CashPilot server ng mga numero ng kita at inililista ang phone na ito kasama ng iba mo pang makina.</string>
+    <string name="no_apps_standalone_body">Kahit mag-isa, ipinapakita ng CashPilotClub kung aling mga app ang tumatakbo, alin ang huminto, at binubuksan ang mga ito para sa iyo. Nagdadagdag ang CashPilotClub server ng mga numero ng kita at inililista ang phone na ito kasama ng iba mo pang makina.</string>
     <string name="demo_start">Magpakita ng demo gamit ang sample data</string>
     <plurals name="no_apps_see_supported">
         <item quantity="one">Tingnan ang %1$d suportadong app</item>
         <item quantity="other">Tingnan ang %1$d suportadong app</item>
     </plurals>
     <string name="supported_title">Mga suportadong app</string>
-    <string name="supported_intro_all">Ang mga app na kayang bantayan ng CashPilot. Nakadepende sa provider, sa koneksyon mo at sa rehiyon mo kung magkano ang ibinabayad ng bawat isa.</string>
-    <string name="supported_intro_missing">Kayang bantayan ng CashPilot ang mga app na ito kapag in-install mo. Nakadepende sa provider, sa koneksyon mo at sa rehiyon mo kung magkano ang ibinabayad ng bawat isa.</string>
-    <string name="supported_referral_note">May kasamang referral code ng CashPilot ang mga link na may markang Referral, na sumusuporta sa pag-develop ng CashPilot. Sa app store pumupunta ang iba.</string>
+    <string name="supported_intro_all">Ang mga app na kayang bantayan ng CashPilotClub. Nakadepende sa provider, sa koneksyon mo at sa rehiyon mo kung magkano ang ibinabayad ng bawat isa.</string>
+    <string name="supported_intro_missing">Kayang bantayan ng CashPilotClub ang mga app na ito kapag in-install mo. Nakadepende sa provider, sa koneksyon mo at sa rehiyon mo kung magkano ang ibinabayad ng bawat isa.</string>
+    <string name="supported_referral_note">May kasamang referral code ng CashPilotClub ang mga link na may markang Referral, na sumusuporta sa pag-develop ng CashPilotClub. Sa app store pumupunta ang iba.</string>
     <string name="supported_installed">Naka-install</string>
     <string name="supported_referral">Referral · sign-up page ng provider</string>
     <string name="supported_store">Page sa app store</string>
+    <string name="supported_download">Download page ng provider</string>
     <string name="demo_banner">Demo · sample data, walang totoo rito</string>
     <string name="onboard_step">Hakbang %1$d sa %2$d</string>
     <string name="welcome_title">Malaman kapag huminto ang isang earning app</string>
-    <string name="welcome_lead">Sinusuri ng CashPilot ang mga passive income app sa phone na ito at ipinapakita kung alin ang huminto, at kung paano sila paandarin ulit.</string>
+    <string name="welcome_lead">Sinusuri ng CashPilotClub ang mga passive income app sa phone na ito at ipinapakita kung alin ang huminto, at kung paano sila paandarin ulit.</string>
     <string name="welcome_start">Magsimula</string>
     <string name="welcome_fact_running_title">Aling mga app ang tumatakbo</string>
-    <string name="welcome_fact_running_body">%1$s, sinusuri tuwing bubuksan mo ang CashPilot.</string>
+    <string name="welcome_fact_running_body">%1$s, sinusuri tuwing bubuksan mo ang CashPilotClub.</string>
     <string name="welcome_fact_stops_title">Ano ang gagawin kapag huminto ang isa</string>
     <string name="welcome_fact_stops_body">Isang tap lang para buksan ang app at mapaandar mo ito ulit.</string>
     <string name="welcome_fact_server_title">Mga numero mula sa server mo, kung mayroon ka</string>
-    <string name="welcome_fact_server_body">Iniuulat ng CashPilot server ang ipinapakita ng account ng bawat app. Opsyonal; ipinapadala ang mga report kada 15 minuto.</string>
+    <string name="welcome_fact_server_body">Iniuulat ng CashPilotClub server ang ipinapakita ng account ng bawat app. Opsyonal; ipinapadala ang mga report kada 15 minuto.</string>
     <string name="welcome_fact_private_title">Walang lumalabas sa phone na ito</string>
     <string name="welcome_fact_private_body">Maliban sa sarili mong server, kung magdadagdag ka. Walang ads, walang tracking.</string>
-    <string name="permissions_title">Hayaang makita ng CashPilot ang mga app mo</string>
+    <string name="permissions_title">Hayaang makita ng CashPilotClub ang mga app mo</string>
     <string name="permissions_lead">Itinatago ng Android ang status ng ibang app. Inaayos iyon ng dalawang switch sa mga setting ng system; babalik ka agad dito.</string>
-    <string name="permissions_without">Kung wala ang dalawa, hindi matutukoy ng CashPilot kung tumatakbo o huminto ang isang app. Puwede mo silang payagan mamaya sa Mga Setting.</string>
+    <string name="permissions_without">Kung wala ang dalawa, hindi matutukoy ng CashPilotClub kung tumatakbo o huminto ang isang app. Puwede mo silang payagan mamaya sa Mga Setting.</string>
     <string name="permissions_continue">Magpatuloy</string>
     <string name="permissions_continue_without">Magpatuloy nang wala</string>
     <plurals name="permissions_notif_why">
-        <item quantity="one">Nagpapakita ng notification ang mga app na ito habang tumatakbo. Sinusuri ng CashPilot kung naroon ito, para lang sa %1$d suportadong app.</item>
-        <item quantity="other">Nagpapakita ng notification ang mga app na ito habang tumatakbo. Sinusuri ng CashPilot kung naroon ito, para lang sa %1$d suportadong app.</item>
+        <item quantity="one">Nagpapakita ng notification ang mga app na ito habang tumatakbo. Sinusuri ng CashPilotClub kung naroon ito, para lang sa %1$d suportadong app.</item>
+        <item quantity="other">Nagpapakita ng notification ang mga app na ito habang tumatakbo. Sinusuri ng CashPilotClub kung naroon ito, para lang sa %1$d suportadong app.</item>
     </plurals>
     <string name="permissions_notif_not_read">Hindi kailanman binabasa ang text ng notification. Makikita mo kung ano mismo ang binabasa nito bago magtanong ang Android.</string>
     <string name="permissions_usage_why">Ipinapakita kung kailan huling tumakbo ang bawat suportadong app at gaano karaming data ang nailipat nito sa huling 24 oras, na nagpapakitang gumagana ito.</string>
     <string name="permissions_usage_not_read">Hindi kailanman tumitingin sa ibang app o website. Makikita mo muna kung ano mismo ang binabasa nito.</string>
-    <string name="permissions_battery_why">Nagre-report ang CashPilot kada 15 minuto. Kapag naka-on ang battery optimization, puwedeng pigilan ng Android ang mga report na iyon habang naka-off ang screen.</string>
-    <string name="permissions_battery_not_read">Opsyonal. Bubuksan ang listahan ng baterya ng Android: piliin ang Lahat ng app, pagkatapos ang CashPilot, pagkatapos ang Huwag i-optimize.</string>
+    <string name="permissions_battery_why">Nagre-report ang CashPilotClub kada 15 minuto. Kapag naka-on ang battery optimization, puwedeng pigilan ng Android ang mga report na iyon habang naka-off ang screen.</string>
+    <string name="permissions_battery_not_read">Opsyonal. Bubuksan ang listahan ng baterya ng Android: piliin ang Lahat ng app, pagkatapos ang CashPilotClub, pagkatapos ang Huwag i-optimize.</string>
     <string name="server_address">Address ng server</string>
     <string name="api_key">API key</string>
     <string name="api_key_where">Sa server mo: Fleet → Ipakita ang API key. Sa phone na ito lang naka-store.</string>
@@ -234,8 +235,8 @@
     <string name="server_skip">Gamitin nang walang server</string>
     <string name="disclose_title_notifications">Bago mo i-on ang access sa notification</string>
     <string name="disclose_title_usage">Bago mo i-on ang access sa paggamit</string>
-    <string name="disclose_lead">Bubuksan ng Android ang mga setting nito pagkatapos. Ito ang ginagawa ng CashPilot dito.</string>
-    <string name="disclose_reads">Binabasa ng CashPilot</string>
+    <string name="disclose_lead">Bubuksan ng Android ang mga setting nito pagkatapos. Ito ang ginagawa ng CashPilotClub dito.</string>
+    <string name="disclose_reads">Binabasa ng CashPilotClub</string>
     <string name="disclose_never">Hindi nito kailanman binabasa</string>
     <plurals name="disclose_notif_reads">
         <item quantity="one">Tanging kung nagpapakita ngayon ng tuloy-tuloy na notification ang alinman sa %1$d app sa ibaba. Ang notification na iyon ang paraan ng mga app na ito para ipakitang tumatakbo sila.</item>
@@ -265,7 +266,7 @@
     <string name="settings_section_phone">Ang phone na ito</string>
     <string name="settings_notif_off">Naka-off · hindi makita ang mga tumatakbong app</string>
     <string name="settings_usage_off">Naka-off · walang oras ng huling paggamit</string>
-    <string name="settings_battery_off">Naka-off para sa CashPilot</string>
+    <string name="settings_battery_off">Naka-off para sa CashPilotClub</string>
     <string name="settings_battery_on">Naka-on · baka mahuli ang mga report</string>
     <string name="language">Wika</string>
     <string name="language_system">Default ng system</string>
@@ -277,11 +278,11 @@
     </plurals>
     <string name="settings_installed_count">Naka-install: %1$d · Hindi naka-install: %2$d</string>
     <string name="settings_section_about">Tungkol dito</string>
-    <string name="settings_about_app">CashPilot para sa Android %1$s</string>
+    <string name="settings_about_app">CashPilotClub para sa Android %1$s</string>
     <string name="settings_about_source">Source code at lisensya (GPL-3.0)</string>
     <string name="settings_about_privacy">Patakaran sa privacy</string>
     <string name="settings_about_privacy_body">Ano ang binabasa ng app, at ano ang ipinapadala nito at saan</string>
-    <string name="settings_about_server">CashPilot server</string>
+    <string name="settings_about_server">CashPilotClub server</string>
     <string name="settings_about_server_body">Ang self-hosted na dashboard na pinagre-reportan ng app na ito</string>
     <string name="settings_about_sponsor">I-sponsor ang proyekto</string>
     <string name="settings_demo">Demo mode</string>

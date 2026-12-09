@@ -60,6 +60,8 @@ data class AppRow(
     /** The provider reports one balance for the whole account, not this phone. */
     val shared: Boolean,
     val referralUrl: String?,
+    /** The provider's own download page, for an app with no referral link that is not on Play. */
+    val downloadUrl: String? = null,
     /** False when detection has no reading for this app (switched off, or no access): its data use and last-opened time are unknown, not zero. */
     val measured: Boolean = true,
 )
@@ -123,6 +125,7 @@ data class Board(
                         usd = p?.usd,
                         shared = p?.sharedWithOtherWorkers == true,
                         referralUrl = info.app.referralUrl,
+                        downloadUrl = info.app.downloadUrl,
                         measured = info.status != null,
                     )
                 },
@@ -221,7 +224,10 @@ object Words {
 
     /** The well-known apps the welcome screen names, and how many more there are. */
     fun supportedSample(s: Strings): String {
-        val names = listOf("earnapp", "iproyal", "grass", "mysterium").mapNotNull { KnownApps.bySlug[it]?.displayName }
+        // The best-known four this build watches: Honeygain is only in the sideload build.
+        val names = listOf("honeygain", "earnapp", "grass", "mysterium", "traffmonetizer")
+            .mapNotNull { KnownApps.bySlug[it]?.displayName }
+            .take(4)
         val more = KnownApps.all.size - names.size
         return s.plural(R.plurals.supported_sample, more, names.joinToString(s.get(R.string.list_separator)), more)
     }

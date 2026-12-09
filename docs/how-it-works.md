@@ -1,6 +1,6 @@
 # How it works
 
-CashPilot Android detects which passive income apps are installed and running on the phone with three Android APIs. None of them needs root.
+CashPilotClub Android detects which passive income apps are installed and running on the phone with three Android APIs. None of them needs root.
 
 | API | Signal | Latency |
 |-----|--------|---------|
@@ -8,14 +8,14 @@ CashPilot Android detects which passive income apps are installed and running on
 | **NetworkStatsManager** | The app sent or received more than 1 KB in the last 2 hours | Up to 2 h |
 | **UsageStatsManager** | The app was in the foreground in the last 15 minutes | Up to 15 min |
 
-It sends periodic heartbeats to your CashPilot server, so the fleet view shows phones next to the Docker workers.
+It sends periodic heartbeats to your CashPilotClub server, so the fleet view shows phones next to the Docker workers.
 
 ```
-CashPilot Server (fleet dashboard)
+CashPilotClub Server (fleet dashboard)
         ^
         | POST /api/workers/heartbeat (Bearer auth; HTTPS if the server URL uses it)
         |
-CashPilot Android
+CashPilotClub Android
 ├── HeartbeatWorker (WorkManager, POST every 15 min)
 ├── AppNotificationListener (instant app detection)
 ├── AppDetector (UsageStats + NetworkStats)
@@ -40,13 +40,13 @@ Usage Access covers two of the three signals (foreground time and traffic), so w
 - A name: the phone's maker and model plus the first 8 characters of that id, for example `Google Pixel 8 (a1b2c3d4)`.
 - A phone updated from app 1.1.0 or older sends the server it was set to at the update its earlier name instead of `client_id`, so that server keeps seeing the same worker. The name holds the first 8 characters of the phone's Android ID: the app copied it once, at the first start after the update, and never reads the Android ID again. Clearing the app's data drops the copy. Any other server gets the install id.
 - For each installed, switched-on app: its slug, the running answer, whether its ongoing notification is showing, bytes uploaded and downloaded over the last 24 hours, and its last foreground time.
-- The same apps again as `containers`, the shape older CashPilot servers read, so they still list the phone.
+- The same apps again as `containers`, the shape older CashPilotClub servers read, so they still list the phone.
 - `system_info`: `Android`, the Android version and API level, the CPU architecture, `device_type: android` and this app's version, which lets the fleet page flag phones on an old build.
 
 The server's answer can carry this phone's own key (see [Configuration](configuration.md#the-fleet-key-and-enrollment)) and the earnings figures the home screen shows.
 
 ## Privacy
 
-The app talks to one server: your own CashPilot server, and only once you add one. It makes no other request; links you tap in the app (GitHub, signup pages, the Play Store) open in your browser.
+The app talks to one server: your own CashPilotClub server, and only once you add one. It makes no other request; links you tap in the app (GitHub, signup pages, the Play Store) open in your browser.
 
 The app sends reports and bearer tokens only over HTTPS, including on your own network. See [how to connect to a local server](configuration.md#the-server-url-use-https).

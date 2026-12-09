@@ -2,7 +2,9 @@ name: Catalog drift
 
 # KnownApps copies its referral links by hand from the CashPilot web catalog.
 # The test "every referral url matches the web catalog" (KnownAppsTest) reads
-# each app's catalog entry and fails when the phone's link differs.
+# each app's catalog entry and fails when the phone's link differs. "the app
+# watches every live Android earner in the catalog" fails when the catalogue
+# adds, drops or kills an Android earner and the app has not followed.
 #
 # It deliberately does NOT run on pull_request, the same as Desktop's
 # catalog-drift.yml. A referral change in the web repository is not a reason to
@@ -50,9 +52,16 @@ jobs:
         id: compare
         env:
           CATALOG_DRIFT: '1'
+          # Lifts the anonymous API limit for the one catalogue listing the
+          # coverage check reads. Read-only, this repository's own token.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
-          ./gradlew testDebugUnitTest --tests 'com.cashpilot.android.KnownAppsTest' 2>&1 | tee "$RUNNER_TEMP/drift.log"
+          # Both flavours: each must watch exactly its share of the live
+          # Android earners in the catalogue.
+          ./gradlew --continue \
+            testSideloadDebugUnitTest --tests 'com.cashpilot.android.KnownAppsTest' \
+            testPlayDebugUnitTest --tests 'com.cashpilot.android.KnownAppsTest' 2>&1 | tee "$RUNNER_TEMP/drift.log"
           code=${PIPESTATUS[0]}
           set -e
           echo "code=$code" >> "$GITHUB_OUTPUT"
@@ -83,13 +92,13 @@ jobs:
           {
             echo "The referral check failed (exit ${CODE:-none}). The test output names each app whose link differs, or says that the catalog could not be read, which is a fetch failure and not drift."
             echo
-            echo "Copy each changed link from the web catalog into MonitoredApp.kt and open a PR."
+            echo "Copy each changed link from the web catalog into MonitoredApp.kt (or FlavourApps.kt), add or drop the apps the coverage check names, and open a PR."
             echo
             echo "Run: $RUN_URL"
             if [ -s "$RUNNER_TEMP/drift.log" ]; then
               echo
               echo '```'
-              grep -E 'differ|the phone opens|Could not read|FAILED|BUILD' "$RUNNER_TEMP/drift.log" | tail -n 40
+              grep -E 'differ|the phone opens|Could not read|Could not list|Missing:|FAILED|BUILD' "$RUNNER_TEMP/drift.log" | tail -n 40
               echo '```'
             fi
           } > "$RUNNER_TEMP/issue.md"

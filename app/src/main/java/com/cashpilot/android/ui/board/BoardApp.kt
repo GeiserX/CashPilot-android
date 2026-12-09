@@ -266,9 +266,10 @@ private fun openApp(context: Context, a: AppRow) {
     }
 }
 
-/** The provider's sign-up page when there is a referral link, otherwise the store page. */
+/** The provider's sign-up page when there is a referral link, then its download page, otherwise the store page. */
 private fun install(context: Context, a: AppRow) {
     if (a.referralUrl != null && openUri(context, a.referralUrl)) return
+    if (a.downloadUrl != null && openUri(context, a.downloadUrl)) return
     if (openUri(context, "market://details?id=${a.packageName}")) return
     openUri(context, "https://play.google.com/store/apps/details?id=${a.packageName}")
 }

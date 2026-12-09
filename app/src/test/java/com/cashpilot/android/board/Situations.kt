@@ -42,7 +42,7 @@ object Situations {
             },
         )
 
-    private val installedSet = setOf("earnapp", "iproyal", "mysterium", "traffmonetizer", "grass", "bytelixir")
+    private val installedSet = setOf("earnapp", "wipter", "mysterium", "traffmonetizer", "grass", "bytelixir")
 
     val earnings = Earnings(
         windowDays = 30,
@@ -50,7 +50,7 @@ object Situations {
             PlatformEarnings("bytelixir", 0.94, false),
             PlatformEarnings("earnapp", 4.12, false),
             PlatformEarnings("grass", null, false),
-            PlatformEarnings("iproyal", 2.87, false),
+            PlatformEarnings("wipter", 2.87, false),
             PlatformEarnings("mysterium", 6.40, true),
             PlatformEarnings("traffmonetizer", 1.05, false),
         ),
@@ -75,7 +75,7 @@ object Situations {
     private val healthyApps = apps(
         mapOf(
             "earnapp" to running("earnapp", 412, 38),
-            "iproyal" to running("iproyal", 655, 41),
+            "wipter" to running("wipter", 655, 41),
             "mysterium" to running("mysterium", 1290, 210),
             "traffmonetizer" to running("traffmonetizer", 233, 19),
             "grass" to running("grass", 96, 12),
@@ -92,7 +92,7 @@ object Situations {
         apps(
             mapOf(
                 "earnapp" to running("earnapp", 412, 38),
-                "iproyal" to running("iproyal", 655, 41),
+                "wipter" to running("wipter", 655, 41),
                 "mysterium" to running("mysterium", 1290, 210),
                 "traffmonetizer" to stopped("traffmonetizer", 26 * HOUR),
                 "grass" to stopped("grass", 3 * HOUR),
@@ -111,10 +111,10 @@ object Situations {
         apps(
             mapOf(
                 "earnapp" to running("earnapp", 412, 38),
-                "iproyal" to running("iproyal", 655, 41),
+                "wipter" to running("wipter", 655, 41),
                 "grass" to stopped("grass", 3 * HOUR),
             ),
-            setOf("earnapp", "iproyal", "grass"),
+            setOf("earnapp", "wipter", "grass"),
         ),
         settings = Settings(setupCompleted = true),
         lastHeartbeat = 0,

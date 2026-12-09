@@ -62,4 +62,22 @@ data class Settings(
         val k = FleetPin.normalise(key)
         return if (k == uiKey) copy(uiKey = k) else copy(uiKey = k, workerKey = "")
     }
+
+    companion object {
+        /**
+         * The enabled apps as [stored], plus every app in [known] that the
+         * stored list never had a say on. [seen] is the set of apps known when
+         * the list was last saved; a list saved before that was recorded
+         * counts the apps 1.1.0 watched as seen. Without this, an app added in
+         * a later version stays switched off for everyone who saved settings
+         * before, although nobody switched it off. No stored list means
+         * everything is on.
+         */
+        fun enabledFrom(
+            stored: Set<String>?,
+            seen: Set<String>?,
+            known: List<String> = KnownApps.all.map { it.slug },
+        ): Set<String> =
+            if (stored == null) known.toSet() else stored + (known.toSet() - (seen ?: KnownApps.watchedIn110))
+    }
 }
