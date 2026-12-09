@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Buy Me a Coffee in About.** Settings > About links Buy Me a Coffee next to GitHub Sponsors, for people who like CashPilotClub and want to support it. A build for Google Play hides both links (`SUPPORT_LINKS` build flag), because Play refuses donation links outside its billing.
+- **Buy Me a Coffee in About.** Settings > About links Buy Me a Coffee next to GitHub Sponsors, for people who like CashPilotClub and want to support it. Both links sit behind a new `SUPPORT_LINKS` build flag, on in every build today. A future Google Play build must set it to `false`, because Play refuses donation links outside its billing.
 - **The phone can pin your server.** Settings and setup have an optional **Server key** field: the server's `CASHPILOT_UI_KEY`. With it, and the `https://` address of the server's fleet port, each report goes over TLS 1.3 and only to a server whose certificate is signed by that key. No certificate authority is needed, and nothing is sent to a server holding another key. Android 8 and 9 get TLS 1.3 through the bundled Conscrypt. Needs CashPilot 3.5.0 or later on the server.
 
 - **Each app's figure is on its home row.** The 30-day figure your server reports now sits at the end of each app's row, so you no longer open every app to see it. A provider your server has sent no figure for shows "—", not $0, and a whole-account figure keeps its star.
