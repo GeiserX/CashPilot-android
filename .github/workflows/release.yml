@@ -60,8 +60,12 @@ jobs:
       - name: Decode keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/release.keystore
 
+      # Two flavours (app/build.gradle.kts). The AAB is for Google Play, so it
+      # is the play build, which leaves out apps Play does not carry. The APK
+      # is the sideload build: GitHub Releases, F-Droid (the recipe builds the
+      # same flavour and must match it byte for byte) and IzzyOnDroid.
       - name: Build release AAB
-        run: ./gradlew bundleRelease -PVERSION_NAME=${{ steps.version.outputs.name }} -PVERSION_CODE=${{ steps.version.outputs.code }}
+        run: ./gradlew bundlePlayRelease -PVERSION_NAME=${{ steps.version.outputs.name }} -PVERSION_CODE=${{ steps.version.outputs.code }}
         env:
           CASHPILOT_KEYSTORE_PATH: release.keystore
           CASHPILOT_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -69,7 +73,7 @@ jobs:
           CASHPILOT_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
       - name: Build release APK
-        run: ./gradlew assembleRelease -PVERSION_NAME=${{ steps.version.outputs.name }} -PVERSION_CODE=${{ steps.version.outputs.code }}
+        run: ./gradlew assembleSideloadRelease -PVERSION_NAME=${{ steps.version.outputs.name }} -PVERSION_CODE=${{ steps.version.outputs.code }}
         env:
           CASHPILOT_KEYSTORE_PATH: release.keystore
           CASHPILOT_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -80,6 +84,15 @@ jobs:
         if: always()
         run: rm -f app/release.keystore
 
+      # Users, F-Droid's Binaries line and IzzyOnDroid fetch the assets by
+      # these names, so each flavour's file is published under the name the
+      # single build had before the flavours.
+      - name: Name the files as before
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/sideload/release/app-sideload-release.apk dist/app-release.apk
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab dist/app-release.aab
+
       # Build provenance for the two files the release ships, signed keyless
       # with a certificate that names this workflow. A user checks a download
       # with: gh attestation verify app-release.apk -R GeiserX/CashPilot-android
@@ -87,8 +100,8 @@ jobs:
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: |
-            app/build/outputs/apk/release/app-release.apk
-            app/build/outputs/bundle/release/app-release.aab
+            dist/app-release.apk
+            dist/app-release.aab
 
       # The check a user runs, run here first. The wrong repository must fail,
       # or the first check proves nothing.
@@ -96,7 +109,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          apk=app/build/outputs/apk/release/app-release.apk
+          apk=dist/app-release.apk
           gh attestation verify "$apk" -R "$GITHUB_REPOSITORY" > /dev/null
           echo "gh: $apk carries a provenance attestation from $GITHUB_REPOSITORY"
           if gh attestation verify "$apk" -R GeiserX/CashPilot > /dev/null 2>&1; then
@@ -111,5 +124,5 @@ jobs:
           name: ${{ steps.version.outputs.tag }}
           body_path: ${{ runner.temp }}/notes.md
           files: |
-            app/build/outputs/bundle/release/app-release.aab
-            app/build/outputs/apk/release/app-release.apk
+            dist/app-release.aab
+            dist/app-release.apk

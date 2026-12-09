@@ -30,7 +30,7 @@ const val STORE_PHONE = "w360dp-h640dp-xxhdpi"
  *
  * It runs only with STORE_SCREENSHOTS=1, so CI never compares these pixels:
  *
- *   STORE_SCREENSHOTS=1 ./scripts/remote-gradle.sh testDebugUnitTest --tests com.cashpilot.android.board.StoreScreenshots
+ *   STORE_SCREENSHOTS=1 ./scripts/remote-gradle.sh testSideloadDebugUnitTest --tests com.cashpilot.android.board.StoreScreenshots
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

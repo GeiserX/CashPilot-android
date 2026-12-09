@@ -1,7 +1,7 @@
 # CLAUDE.md — CashPilot Android
 
 ## Overview
-Android monitoring agent for CashPilot that tracks passive income apps (EarnApp, IPRoyal Pawns, MystNodes, Traffmonetizer, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Wipter) without root, reporting their status to the CashPilot fleet dashboard via periodic heartbeats.
+Android monitoring agent for CashPilot that tracks passive income apps (16 in the sideload build, 11 in the play build; see Known Apps) without root, reporting their status to the CashPilot fleet dashboard via periodic heartbeats.
 
 ## Tech Stack
 - Kotlin 2.1+
@@ -16,15 +16,15 @@ Android monitoring agent for CashPilot that tracks passive income apps (EarnApp,
 ## Development
 
 ```bash
-# Build debug APK
-./gradlew assembleDebug
+# Build the debug APK of each flavour
+./gradlew assembleSideloadDebug assemblePlayDebug
 
-# Run tests
+# Run tests (both flavours)
 ./gradlew test
 ```
 
 Run Gradle on the build host from a Mac. Use `scripts/remote-gradle.sh` with
-`test`, `assembleDebug`, or `lintDebug`. Set `CASHPILOT_BUILD_HOST` and
+`test`, `assembleSideloadDebug`, or `lintSideloadDebug`. Set `CASHPILOT_BUILD_HOST` and
 `CASHPILOT_BUILD_ROOT` in the environment or in the git-ignored
 `scripts/remote-gradle.env`. Check GitHub Actions for CI status. New lint errors
 fail the lint task. The baseline lives in `app/lint-baseline.xml`.
@@ -37,8 +37,8 @@ dark and light, plus three at font scale 1.3. Roborazzi renders Compose on the
 JVM through Robolectric, so there is no emulator and it runs anywhere Gradle does.
 
 ```bash
-./scripts/remote-gradle.sh verifyRoborazziDebug   # fail on any visual change (what CI runs)
-./scripts/remote-gradle.sh recordRoborazziDebug   # re-record, only when a change is INTENDED
+./scripts/remote-gradle.sh verifyRoborazziSideloadDebug   # fail on any visual change (what CI runs)
+./scripts/remote-gradle.sh recordRoborazziSideloadDebug   # re-record, only when a change is INTENDED
 ```
 
 `remote-gradle.sh` syncs the goldens and any failure diffs back from the build
@@ -109,16 +109,23 @@ POST to `{serverUrl}/api/workers/heartbeat` with bearer auth (fleet API key via 
 
 ## Known Apps
 
-10 passive income apps with verified Android package names defined in `KnownApps.kt`. All verified via `adb shell pm list packages`.
+Two product flavours (`app/build.gradle.kts`), both with applicationId `com.cashpilot.android`:
+
+- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (11 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (Honeygain, Repocket, PacketStream, Noderr, Uprock: off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
+- **play**: the AAB for Google Play. Watches `KnownApps.everywhere` only.
+
+The release APK is the sideload build, the AAB the play build; `release.yml` publishes them as `app-release.apk` and `app-release.aab`.
 
 When adding new apps:
-1. **Verify exact package name** via `adb shell pm list packages | grep -i <name>` — Play Store URLs are unreliable
-2. Add to the `all` list in `KnownApps`
-3. Add the package to `<queries>` in `AndroidManifest.xml` (Android 11+ package visibility)
-4. Update the README app count
-5. Add its web catalog folder to `catalogCategory` in `KnownAppsTest`: the test reads the app's catalog entry over the network and fails when its referral link differs. It runs only with `CATALOG_DRIFT=1`, which the Catalog drift workflow sets weekly and on each push to main, never on a PR. Run it locally with `CATALOG_DRIFT=1 ./gradlew testDebugUnitTest --tests '*KnownAppsTest*'`, or on the build host with `CATALOG_DRIFT=1 ./scripts/remote-gradle.sh "testDebugUnitTest --tests com.cashpilot.android.KnownAppsTest"`; check the report says 0 skipped
+1. **Verify exact package name** via `adb shell pm list packages | grep -i <name>`, or `aapt2 dump badging` on the provider's APK. Play Store URLs are unreliable
+2. On Play and not removed by Play Protect: add to `KnownApps.everywhere` and to `<queries>` in `src/main/AndroidManifest.xml`. Otherwise: add to `FlavourApps.extra` and `<queries>` in `src/sideload/`, and to `SIDELOAD_ONLY` in `KnownAppsTest`
+3. The slug must be the file name of the app's entry in the CashPilot catalogue (`services/<folder>/<slug>.yml`)
+4. Update the README, `docs/configuration.md` and the store listing counts
+5. `KnownAppsTest` checks, with `CATALOG_DRIFT=1` (the Catalog drift workflow, weekly and on each push to main, never on a PR), that each referral link matches the catalogue and that each flavour watches exactly the live (`active` or `beta`) catalogue entries whose `platforms` list `android`. Run it locally with `CATALOG_DRIFT=1 ./gradlew testSideloadDebugUnitTest --tests '*KnownAppsTest*'`; check the report says 0 skipped
 
-Apps removed (APK-only, not on Play Store): Honeygain, PacketStream, Peer2Profit, GagaNode, PassiveApp, Repocket.
+An app added in a release starts switched on for existing users too: `SettingsStore` keeps the set of apps it knew (`seen_slugs`), and `Settings.enabledFrom` switches on every app not in it.
+
+Dropped: IPRoyal Pawns (ended bandwidth sharing in 2026), Peer2Profit and GagaNode (dead), PassiveApp.
 
 ## APK Installation via adb
 

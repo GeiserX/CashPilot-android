@@ -52,8 +52,8 @@ import java.io.File
  *
  * HOW TO USE IT
  * -------------
- *   ./scripts/remote-gradle.sh recordRoborazziDebug   # write/refresh the goldens
- *   ./scripts/remote-gradle.sh verifyRoborazziDebug   # fail on any visual change
+ *   ./scripts/remote-gradle.sh recordRoborazziSideloadDebug   # write/refresh the goldens
+ *   ./scripts/remote-gradle.sh verifyRoborazziSideloadDebug   # fail on any visual change
  *
  * A diff during the icon migration means that icon is NOT the same glyph. A diff
  * at any other time means something rendered differently and you should find out

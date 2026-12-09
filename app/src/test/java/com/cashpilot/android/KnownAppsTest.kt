@@ -45,9 +45,36 @@ class KnownAppsTest {
     }
 
     @Test
-    fun `bySlug lookup returns correct app`() {
-        val app = KnownApps.bySlug["honeygain"]
-        assertNull(app, "honeygain is not in the current known apps list")
+    fun `each build watches exactly its own apps`() {
+        val slugs = KnownApps.all.map { it.slug }.toSet()
+        when (BuildConfig.FLAVOR) {
+            // Off Google Play (Honeygain, Repocket, PacketStream, Noderr) or
+            // removed by Play Protect (Uprock): a Play listing must not send
+            // people to them, so only the sideload build watches them.
+            "play" -> assertEquals(emptySet<String>(), slugs intersect SIDELOAD_ONLY)
+            "sideload" -> assertEquals(SIDELOAD_ONLY, slugs intersect SIDELOAD_ONLY)
+            else -> fail("unknown flavour ${BuildConfig.FLAVOR}")
+        }
+        // IPRoyal Pawns ended bandwidth sharing in 2026; no build watches it.
+        assertFalse("iproyal" in slugs)
+    }
+
+    @Test
+    fun `the sideload-only apps are not in the list every build gets`() {
+        assertEquals(emptySet<String>(), KnownApps.everywhere.map { it.slug }.toSet() intersect SIDELOAD_ONLY)
+    }
+
+    @Test
+    fun `an app without a referral link that is off Play has a download page`() {
+        // install() opens referralUrl, then downloadUrl, then the Play page.
+        // Noderr has no referral programme and no Play listing, so without its
+        // download page the Get button would open a Play page that does not exist.
+        if (BuildConfig.FLAVOR == "sideload") {
+            assertEquals("https://micronodes.noderr.xyz/", KnownApps.bySlug.getValue("noderr").downloadUrl)
+        }
+        KnownApps.all.forEach { app ->
+            assertTrue(app.referralUrl == null || app.downloadUrl == null, "${app.slug}: a referral link and a download page; the referral link always wins, so drop the download page")
+        }
     }
 
     @Test
@@ -60,11 +87,8 @@ class KnownAppsTest {
     }
 
     @Test
-    fun `iproyal has referral url`() {
-        val app = KnownApps.bySlug["iproyal"]
-        assertNotNull(app)
-        assertNotNull(app!!.referralUrl)
-        assertTrue(app.referralUrl!!.startsWith("https://"))
+    fun `teneo has referral url`() {
+        assertEquals("https://hub.teneo.pro/signup?ref=PSA3BHPJ", KnownApps.bySlug["teneo"]!!.referralUrl)
     }
 
     @Test
@@ -113,10 +137,11 @@ class KnownAppsTest {
             .connectTimeout(Duration.ofSeconds(20))
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build()
+        val paths = catalogPaths(http)
         val drift = KnownApps.all.mapNotNull { app ->
-            val category = catalogCategory[app.slug]
-                ?: return@mapNotNull "${app.slug}: add its catalog folder (services/<folder>/${app.slug}.yml) to catalogCategory"
-            val url = "$CATALOG/$category/${app.slug}.yml"
+            val path = paths[app.slug]
+                ?: return@mapNotNull "${app.slug}: no services/<folder>/${app.slug}.yml in the catalog. A slug must match the catalog's file name."
+            val url = "$CATALOG/$path"
             val response = fetch(http, url)
             assertEquals(200, response.statusCode(), "Could not read $url. A fetch failure or a moved file, not drift.")
             val block = response.body().lines()
@@ -132,6 +157,60 @@ class KnownAppsTest {
             if (app.referralUrl == expected) null else "${app.slug}: the phone opens ${app.referralUrl}, the catalog says $expected"
         }
         assertTrue(drift.isEmpty(), "Referral links differ from the web catalog. Update MonitoredApp.kt:\n" + drift.joinToString("\n"))
+    }
+
+    /**
+     * Every live catalogue entry that runs on Android must be watched by the
+     * sideload build, and by the play build unless it is in [SIDELOAD_ONLY].
+     * "Live" is `status: active` or `status: beta`; `platforms:` must list
+     * `android`. So a provider the catalogue adds for Android, or one it marks
+     * dead, fails the weekly drift run until this app follows. The reverse
+     * holds too: an app watched here that the catalogue no longer lists as a
+     * live Android earner fails.
+     *
+     * Same switch as the referral check: CATALOG_DRIFT=1 only.
+     */
+    @Test
+    @EnabledIfEnvironmentVariable(named = "CATALOG_DRIFT", matches = "1")
+    fun `the app watches every live Android earner in the catalog`() {
+        val http = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(20))
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .build()
+        val live = catalogPaths(http).filter { (_, path) ->
+            val response = fetch(http, "$CATALOG/$path")
+            assertEquals(200, response.statusCode(), "Could not read $CATALOG/$path. A fetch failure, not drift.")
+            val top = response.body().lines()
+            val status = top.firstNotNullOfOrNull { Regex("""^status:\s*"?(\w+)""").find(it)?.groupValues?.get(1) }
+            val platforms = top.firstNotNullOfOrNull { Regex("""^platforms:\s*\[([^\]]*)]""").find(it)?.groupValues?.get(1) }
+                ?.split(",")?.map { it.trim() }.orEmpty()
+            status in setOf("active", "beta") && "android" in platforms
+        }.keys
+        assertTrue(live.size >= 10, "Only ${live.size} live Android entries found; the catalog layout changed, fix this test.")
+        val expected = if (BuildConfig.FLAVOR == "play") live - SIDELOAD_ONLY else live
+        val watched = KnownApps.all.map { it.slug }.toSet()
+        assertEquals(
+            expected.sorted(),
+            watched.sorted(),
+            "The ${BuildConfig.FLAVOR} build should watch exactly the live Android earners in the catalog. " +
+                "Missing: ${expected - watched}. Not live on Android in the catalog: ${watched - expected}.",
+        )
+    }
+
+    /**
+     * slug -> path under services/ (for example "honeygain" -> "bandwidth/honeygain.yml"),
+     * from one read of the catalogue repository's file tree. GITHUB_TOKEN, when
+     * set, lifts the anonymous rate limit.
+     */
+    private fun catalogPaths(http: HttpClient): Map<String, String> {
+        val builder = HttpRequest.newBuilder(URI(TREE)).timeout(Duration.ofSeconds(30))
+            .header("Accept", "application/vnd.github+json")
+        System.getenv("GITHUB_TOKEN")?.takeIf { it.isNotBlank() }?.let { builder.header("Authorization", "Bearer $it") }
+        val response = http.send(builder.build(), HttpResponse.BodyHandlers.ofString())
+        assertEquals(200, response.statusCode(), "Could not list the catalog at $TREE. A fetch failure, not drift. A 403 is GitHub's anonymous rate limit: set GITHUB_TOKEN.")
+        return Regex(""""path"\s*:\s*"services/([a-z0-9_-]+/([a-z0-9_-]+)\.yml)"""")
+            .findAll(response.body())
+            .associate { it.groupValues[2] to it.groupValues[1] }
     }
 
     /**
@@ -173,20 +252,15 @@ class KnownAppsTest {
 
     private companion object {
         const val CATALOG = "https://raw.githubusercontent.com/GeiserX/CashPilot/main/services"
+        const val TREE = "https://api.github.com/repos/GeiserX/CashPilot/git/trees/main?recursive=1"
         const val FETCH_TRIES = 3
 
-        /** The folder of each app's file in the web catalog's services/. */
-        val catalogCategory = mapOf(
-            "earnapp" to "bandwidth",
-            "iproyal" to "bandwidth",
-            "mysterium" to "bandwidth",
-            "traffmonetizer" to "bandwidth",
-            "bytelixir" to "bandwidth",
-            "bytebenefit" to "bandwidth",
-            "grass" to "depin",
-            "titan" to "depin",
-            "nodle" to "depin",
-            "wipter" to "depin",
-        )
+        /**
+         * The catalogue's live Android earners the play build leaves out. Each
+         * one is off Google Play or removed by Play Protect, checked 2026-12-09:
+         * Honeygain, Repocket, PacketStream and Noderr return 404 on Play;
+         * Uprock's app is removed by Play Protect.
+         */
+        val SIDELOAD_ONLY = setOf("honeygain", "repocket", "packetstream", "noderr", "uprock")
     }
 }
