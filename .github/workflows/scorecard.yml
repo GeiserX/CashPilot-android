@@ -15,6 +15,9 @@ on:
   branch_protection_rule:
   schedule:
     - cron: "41 4 * * 1" # Mondays, 04:41 UTC
+  # Re-publish by hand, without a commit. Each publish also clears the
+  # api.scorecard.dev cache for this repo, so a run here fixes a stale 404.
+  workflow_dispatch:
 
 permissions:
   contents: read
