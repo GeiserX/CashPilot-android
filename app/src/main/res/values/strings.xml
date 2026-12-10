@@ -259,6 +259,7 @@
     <string name="supported_installed">Installed</string>
     <string name="supported_referral">Referral · provider\'s sign-up page</string>
     <string name="supported_store">App store page</string>
+    <string name="supported_download">Provider\'s download page</string>
 
     <!-- Demo mode -->
     <string name="demo_banner">Demo · sample data, nothing here is real</string>
