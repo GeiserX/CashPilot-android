@@ -37,7 +37,7 @@ CashPilot Android is the Android agent of [CashPilot](https://github.com/GeiserX
 
 ## Quick start
 
-1. Download `app-release.apk` from the [latest release](https://github.com/GeiserX/CashPilot-android/releases/latest) and install it. To get updates without checking by hand, tap the **Get it on Obtainium** badge above on your phone instead. It adds CashPilotClub for Android to [Obtainium](https://github.com/ImranR98/Obtainium), which checks GitHub for each new release and offers it as an update.
+1. Download `app-release.apk` from the [latest release](https://github.com/GeiserX/CashPilot-android/releases/latest) and install it. To get updates without checking by hand, tap the **Get it on Obtainium** badge above on your phone instead. It adds CashPilotClub for Android to [Obtainium](https://github.com/ImranR98/Obtainium), which checks GitHub for each new release and offers it as an update. The badge only adds the app to Obtainium: confirm the import, then tap **Install** in Obtainium before you go on to step 2.
 2. Grant Notification Access and Usage Access. Turning battery optimisation off for CashPilot is optional and makes late reports less likely; Android can still delay them.
 3. In Settings, enter your CashPilot server’s `https://` URL and the fleet key (`CASHPILOT_API_KEY` on the server). [Set up HTTPS on a local network](docs/configuration.md#the-server-url-use-https) if your server still uses plain HTTP.
 4. Tap **Test connection**. On the screen that lists what a report sends, tap **Connect and send**. Nothing is saved or sent before that.
