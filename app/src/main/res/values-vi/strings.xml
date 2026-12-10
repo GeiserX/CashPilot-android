@@ -172,7 +172,7 @@
     <string name="supported_title">Ứng dụng được hỗ trợ</string>
     <string name="supported_intro_all">Các ứng dụng CashPilotClub có thể theo dõi. Mức chi trả của mỗi ứng dụng tùy thuộc vào nhà cung cấp, kết nối và khu vực của bạn.</string>
     <string name="supported_intro_missing">CashPilotClub có thể theo dõi các ứng dụng này nếu bạn cài chúng. Mức chi trả của mỗi ứng dụng tùy thuộc vào nhà cung cấp, kết nối và khu vực của bạn.</string>
-    <string name="supported_referral_note">Các liên kết có nhãn Giới thiệu chứa mã giới thiệu của CashPilotClub, giúp hỗ trợ việc phát triển CashPilotClub. Các liên kết khác dẫn đến cửa hàng ứng dụng.</string>
+    <string name="supported_referral_note">Các liên kết có nhãn Giới thiệu chứa mã giới thiệu của CashPilotClub, giúp hỗ trợ việc phát triển CashPilotClub. Các liên kết khác dẫn đến trang tải xuống của nhà cung cấp hoặc cửa hàng ứng dụng.</string>
     <string name="supported_installed">Đã cài đặt</string>
     <string name="supported_referral">Giới thiệu · trang đăng ký của nhà cung cấp</string>
     <string name="supported_store">Trang cửa hàng ứng dụng</string>

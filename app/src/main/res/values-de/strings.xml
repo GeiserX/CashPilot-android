@@ -205,7 +205,7 @@
     <string name="supported_title">Unterstützte Apps</string>
     <string name="supported_intro_all">Die Apps, die CashPilotClub überwachen kann. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
     <string name="supported_intro_missing">CashPilotClub kann diese Apps überwachen, wenn du sie installierst. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
-    <string name="supported_referral_note">Links mit „Empfehlung“ enthalten den Empfehlungscode von CashPilotClub, der die Entwicklung von CashPilotClub unterstützt. Die anderen führen zum App-Store.</string>
+    <string name="supported_referral_note">Links mit „Empfehlung“ enthalten den Empfehlungscode von CashPilotClub, der die Entwicklung von CashPilotClub unterstützt. Die anderen führen zur Downloadseite des Anbieters oder zum App-Store.</string>
     <string name="supported_installed">Installiert</string>
     <string name="supported_referral">Empfehlung · Registrierungsseite des Anbieters</string>
     <string name="supported_store">App-Store-Seite</string>

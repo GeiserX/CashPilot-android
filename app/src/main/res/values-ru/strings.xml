@@ -239,7 +239,7 @@
     <string name="supported_title">Поддерживаемые приложения</string>
     <string name="supported_intro_all">Приложения, за которыми может следить CashPilotClub. Сколько платит каждое из них, зависит от провайдера, вашего подключения и региона.</string>
     <string name="supported_intro_missing">CashPilotClub может следить за этими приложениями, если вы их установите. Сколько платит каждое из них, зависит от провайдера, вашего подключения и региона.</string>
-    <string name="supported_referral_note">Ссылки с пометкой «Реферал» содержат реферальный код CashPilotClub, который поддерживает разработку CashPilotClub. Остальные ведут в магазин приложений.</string>
+    <string name="supported_referral_note">Ссылки с пометкой «Реферал» содержат реферальный код CashPilotClub, который поддерживает разработку CashPilotClub. Остальные ведут на страницу загрузки у провайдера или в магазин приложений.</string>
     <string name="supported_installed">Установлено</string>
     <string name="supported_referral">Реферал · страница регистрации провайдера</string>
     <string name="supported_store">Страница в магазине</string>

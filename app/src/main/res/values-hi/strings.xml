@@ -189,7 +189,7 @@
     <string name="supported_title">समर्थित ऐप</string>
     <string name="supported_intro_all">वे ऐप जिनकी CashPilotClub निगरानी कर सकता है। कोई भी ऐप कितना देता है, यह प्रदाता, आपके कनेक्शन और आपके इलाके पर निर्भर करता है।</string>
     <string name="supported_intro_missing">अगर आप ये ऐप इंस्टॉल करते हैं, तो CashPilotClub इनकी निगरानी कर सकता है। कोई भी ऐप कितना देता है, यह प्रदाता, आपके कनेक्शन और आपके इलाके पर निर्भर करता है।</string>
-    <string name="supported_referral_note">रेफ़रल लिखे लिंक में CashPilotClub का रेफ़रल कोड होता है, जिससे CashPilotClub के विकास में मदद मिलती है। बाकी लिंक ऐप स्टोर पर ले जाते हैं।</string>
+    <string name="supported_referral_note">रेफ़रल लिखे लिंक में CashPilotClub का रेफ़रल कोड होता है, जिससे CashPilotClub के विकास में मदद मिलती है। बाकी लिंक प्रदाता के डाउनलोड पेज या ऐप स्टोर पर ले जाते हैं।</string>
     <string name="supported_installed">इंस्टॉल है</string>
     <string name="supported_referral">रेफ़रल · प्रदाता का साइन-अप पेज</string>
     <string name="supported_store">ऐप स्टोर पेज</string>

@@ -206,7 +206,7 @@
     <string name="supported_title">Applications compatibles</string>
     <string name="supported_intro_all">Les applications que CashPilotClub peut surveiller. Ce que chacune rapporte dépend du fournisseur, de votre connexion et de votre région.</string>
     <string name="supported_intro_missing">CashPilotClub peut surveiller ces applications si vous les installez. Ce que chacune rapporte dépend du fournisseur, de votre connexion et de votre région.</string>
-    <string name="supported_referral_note">Les liens marqués Parrainage contiennent le code de parrainage de CashPilotClub, qui soutient le développement de CashPilotClub. Les autres mènent à la boutique d\'applications.</string>
+    <string name="supported_referral_note">Les liens marqués Parrainage contiennent le code de parrainage de CashPilotClub, qui soutient le développement de CashPilotClub. Les autres mènent à la page de téléchargement du fournisseur ou à la boutique d\'applications.</string>
     <string name="supported_installed">Installée</string>
     <string name="supported_referral">Parrainage · page d\'inscription du fournisseur</string>
     <string name="supported_store">Page de la boutique d\'applications</string>

@@ -172,7 +172,7 @@
     <string name="supported_title">対応アプリ</string>
     <string name="supported_intro_all">CashPilotClub が監視できるアプリです。どのアプリの支払額も、プロバイダー、接続環境、地域によって異なります。</string>
     <string name="supported_intro_missing">これらのアプリをインストールすると、CashPilotClub で監視できます。どのアプリの支払額も、プロバイダー、接続環境、地域によって異なります。</string>
-    <string name="supported_referral_note">「紹介」と表示されたリンクには CashPilotClub の紹介コードが含まれており、CashPilotClub の開発の支援になります。それ以外のリンクはアプリストアに移動します。</string>
+    <string name="supported_referral_note">「紹介」と表示されたリンクには CashPilotClub の紹介コードが含まれており、CashPilotClub の開発の支援になります。それ以外のリンクは、提供元のダウンロードページまたはアプリストアに移動します。</string>
     <string name="supported_installed">インストール済み</string>
     <string name="supported_referral">紹介 · プロバイダーの登録ページ</string>
     <string name="supported_store">アプリストアのページ</string>

@@ -208,6 +208,7 @@ class KnownAppsTest {
         System.getenv("GITHUB_TOKEN")?.takeIf { it.isNotBlank() }?.let { builder.header("Authorization", "Bearer $it") }
         val response = http.send(builder.build(), HttpResponse.BodyHandlers.ofString())
         assertEquals(200, response.statusCode(), "Could not list the catalog at $TREE. A fetch failure, not drift. A 403 is GitHub's anonymous rate limit: set GITHUB_TOKEN.")
+        assertFalse(Regex(""""truncated"\s*:\s*true""").containsMatchIn(response.body()), "GitHub cut the catalog tree listing short, so some services/ files are missing from it. A fetch limit, not drift.")
         return Regex(""""path"\s*:\s*"services/([a-z0-9_-]+/([a-z0-9_-]+)\.yml)"""")
             .findAll(response.body())
             .associate { it.groupValues[2] to it.groupValues[1] }

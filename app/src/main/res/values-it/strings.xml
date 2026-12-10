@@ -206,7 +206,7 @@
     <string name="supported_title">App supportate</string>
     <string name="supported_intro_all">Le app che CashPilotClub può monitorare. Quanto rende ciascuna dipende dal fornitore, dalla tua connessione e dalla tua zona.</string>
     <string name="supported_intro_missing">CashPilotClub può monitorare queste app se le installi. Quanto rende ciascuna dipende dal fornitore, dalla tua connessione e dalla tua zona.</string>
-    <string name="supported_referral_note">I link contrassegnati con Referral includono il codice referral di CashPilotClub, che sostiene lo sviluppo di CashPilotClub. Gli altri portano allo store.</string>
+    <string name="supported_referral_note">I link contrassegnati con Referral includono il codice referral di CashPilotClub, che sostiene lo sviluppo di CashPilotClub. Gli altri portano alla pagina di download del fornitore o allo store.</string>
     <string name="supported_installed">Installata</string>
     <string name="supported_referral">Referral · pagina di registrazione del fornitore</string>
     <string name="supported_store">Pagina dello store</string>

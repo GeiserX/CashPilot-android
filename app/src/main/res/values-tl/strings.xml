@@ -189,7 +189,7 @@
     <string name="supported_title">Mga suportadong app</string>
     <string name="supported_intro_all">Ang mga app na kayang bantayan ng CashPilotClub. Nakadepende sa provider, sa koneksyon mo at sa rehiyon mo kung magkano ang ibinabayad ng bawat isa.</string>
     <string name="supported_intro_missing">Kayang bantayan ng CashPilotClub ang mga app na ito kapag in-install mo. Nakadepende sa provider, sa koneksyon mo at sa rehiyon mo kung magkano ang ibinabayad ng bawat isa.</string>
-    <string name="supported_referral_note">May kasamang referral code ng CashPilotClub ang mga link na may markang Referral, na sumusuporta sa pag-develop ng CashPilotClub. Sa app store pumupunta ang iba.</string>
+    <string name="supported_referral_note">May kasamang referral code ng CashPilotClub ang mga link na may markang Referral, na sumusuporta sa pag-develop ng CashPilotClub. Sa download page ng provider o sa app store pumupunta ang iba.</string>
     <string name="supported_installed">Naka-install</string>
     <string name="supported_referral">Referral · sign-up page ng provider</string>
     <string name="supported_store">Page sa app store</string>

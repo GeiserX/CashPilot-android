@@ -172,7 +172,7 @@
     <string name="supported_title">支持的应用</string>
     <string name="supported_intro_all">CashPilotClub 可以监视的应用。任何应用的收益都取决于提供商、你的网络连接和所在地区。</string>
     <string name="supported_intro_missing">安装这些应用后，CashPilotClub 就可以监视它们。任何应用的收益都取决于提供商、你的网络连接和所在地区。</string>
-    <string name="supported_referral_note">标有“推荐”的链接包含 CashPilotClub 的推荐码，可支持 CashPilotClub 的开发。其他链接前往应用商店。</string>
+    <string name="supported_referral_note">标有“推荐”的链接包含 CashPilotClub 的推荐码，可支持 CashPilotClub 的开发。其他链接前往服务商的下载页面或应用商店。</string>
     <string name="supported_installed">已安装</string>
     <string name="supported_referral">推荐 · 提供商的注册页面</string>
     <string name="supported_store">应用商店页面</string>
