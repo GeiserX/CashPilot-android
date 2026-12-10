@@ -266,9 +266,18 @@ private fun openApp(context: Context, a: AppRow) {
     }
 }
 
-/** The provider's sign-up page when there is a referral link, otherwise the store page. */
+/**
+ * Where Get goes, in the order tried: the provider's sign-up page when there is
+ * a referral link, otherwise the store page. After a referral link the store
+ * addresses are only a fallback for a phone that cannot open it; no screen
+ * offers them as a second link.
+ */
+internal fun installUris(a: AppRow): List<String> = listOfNotNull(
+    a.referralUrl,
+    "market://details?id=${a.packageName}",
+    "https://play.google.com/store/apps/details?id=${a.packageName}",
+)
+
 private fun install(context: Context, a: AppRow) {
-    if (a.referralUrl != null && openUri(context, a.referralUrl)) return
-    if (openUri(context, "market://details?id=${a.packageName}")) return
-    openUri(context, "https://play.google.com/store/apps/details?id=${a.packageName}")
+    installUris(a).any { openUri(context, it) }
 }
