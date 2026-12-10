@@ -87,7 +87,7 @@
         <item quantity="other">%2$d 個中 %1$d 個のアプリが実行中です</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="other">アクセスがオンに戻るまで、CashPilotClub は残りの %1$d 個を確認できません。</item>
+        <item quantity="other">アクセスがオンに戻るまで、CashPilot は残りの %1$d 個を確認できません。</item>
     </plurals>
     <string name="verdict_server_sub">ただし、サーバーにこのスマートフォンのレポートが届いていません。</string>
     <string name="verdict_late_sub">ただし、%1$sレポートが送信されていません。</string>
@@ -101,13 +101,13 @@
     <string name="task_late_title">レポートが遅れています</string>
     <string name="task_late_body">%1$sレポートが送信されていません。Android はバックグラウンドの処理を遅らせます。バッテリーの最適化がオンのときやネットワークがないときは特に遅れます。</string>
     <string name="task_https_title">レポートが送信されていません</string>
-    <string name="task_https_body">CashPilotClub では、ローカルネットワークを含むすべてのネットワークで HTTPS が必要です。%1$s に接続するには、フリートポートとサーバーキー、または HTTPS プロキシを使ってください。</string>
+    <string name="task_https_body">CashPilot では、ローカルネットワークを含むすべてのネットワークで HTTPS が必要です。%1$s に接続するには、フリートポートとサーバーキー、または HTTPS プロキシを使ってください。</string>
     <string name="task_notif_title">通知へのアクセスがオフです</string>
-    <string name="task_notif_body">オンに戻るまで、CashPilotClub はどのアプリが実行中か判断できません。</string>
+    <string name="task_notif_body">オンに戻るまで、CashPilot はどのアプリが実行中か判断できません。</string>
     <string name="task_usage_title">使用状況へのアクセスがオフです</string>
     <string name="task_usage_body">オンに戻るまで、最終使用時刻とデータ使用量は表示されません。</string>
     <string name="task_battery_title">レポートが遅れる可能性があります</string>
-    <string name="task_battery_body">CashPilotClub のバッテリーの最適化がオンになっているため、画面がオフの間、Android がレポートを遅らせることがあります。</string>
+    <string name="task_battery_body">CashPilot のバッテリーの最適化がオンになっているため、画面がオフの間、Android がレポートを遅らせることがあります。</string>
     <plurals name="earnings_label">
         <item quantity="other">サーバーのレポート（過去 %1$d 日間）</item>
     </plurals>
@@ -134,9 +134,9 @@
     <string name="pair_unreachable_body">アドレスと、このスマートフォンからアクセスできるかを確認してください。同じネットワーク上にいるか、VPN を経由している必要があります。</string>
     <string name="pair_url_refused_title">このアドレスには https:// が必要です</string>
     <string name="pair_rejected_title">サーバーがエラーを返しました</string>
-    <string name="pair_rejected_body">サーバーには接続できますが、レポートを受け入れませんでした。最近の CashPilotClub リリースが動作しているか確認してください。</string>
-    <string name="pair_not_cashpilot_title">%1$s は応答しましたが、CashPilotClub ではありません</string>
-    <string name="pair_not_cashpilot_body">このアドレスでは、ログインページや別のアプリなど、別のものが応答しています。CashPilotClub ダッシュボードを開くときのアドレスを使ってください。</string>
+    <string name="pair_rejected_body">サーバーには接続できますが、レポートを受け入れませんでした。最近の CashPilot リリースが動作しているか確認してください。</string>
+    <string name="pair_not_cashpilot_title">%1$s は応答しましたが、CashPilot ではありません</string>
+    <string name="pair_not_cashpilot_body">このアドレスでは、ログインページや別のアプリなど、別のものが応答しています。CashPilot ダッシュボードを開くときのアドレスを使ってください。</string>
     <string name="pair_save_failed_title">詳細を保存できませんでした</string>
     <string name="pair_save_failed_body">Android がアドレスとキーを保存しなかったため、何も送信されていません。もう一度お試しください。</string>
     <string name="pair_pin_refused_title">%1$s はこのキーのサーバーではありません</string>
@@ -149,30 +149,30 @@
         <item quantity="other">その他の対応アプリ %1$d 個</item>
     </plurals>
     <string name="detail_stopped">停止しています。最終起動は %1$s です。</string>
-    <string name="detail_unknown">CashPilotClub は、このアプリが実行中かどうかを確認できません。</string>
+    <string name="detail_unknown">CashPilot は、このアプリが実行中かどうかを確認できません。</string>
     <string name="detail_hint">これらのアプリは、Android がメモリから消去すると停止することがよくあります。アプリを開くと、通常は再び起動します。</string>
     <plurals name="detail_server_reports">
         <item quantity="other">サーバーのレポート（過去 %1$d 日間）</item>
     </plurals>
     <string name="detail_data_moved">データ転送量（過去 24 時間）</string>
     <string name="detail_last_opened">最終起動</string>
-    <string name="detail_watched">CashPilotClub で監視</string>
-    <string name="blind_title">CashPilotClub はまだアプリを確認できません</string>
+    <string name="detail_watched">CashPilot で監視</string>
+    <string name="blind_title">CashPilot はまだアプリを確認できません</string>
     <plurals name="blind_body">
-        <item quantity="other">ご利用のアプリが %1$d 個インストールされていますが、2 つの項目を許可するまで、Android はそれらが実行中かどうかを CashPilotClub に見せません。どちらも、読み取る内容を先に説明します。</item>
+        <item quantity="other">ご利用のアプリが %1$d 個インストールされていますが、2 つの項目を許可するまで、Android はそれらが実行中かどうかを CashPilot に見せません。どちらも、読み取る内容を先に説明します。</item>
     </plurals>
     <string name="no_apps_title">このスマートフォンには対応アプリがまだありません</string>
-    <string name="no_apps_body">CashPilotClub は、EarnApp や Grass など、すでに使っている不労所得アプリを監視し、停止したときにお知らせします。インストールすると、ここに自動的に表示されます。</string>
+    <string name="no_apps_body">CashPilot は、EarnApp や Grass など、すでに使っている不労所得アプリを監視し、停止したときにお知らせします。インストールすると、ここに自動的に表示されます。</string>
     <string name="no_apps_standalone_title">サーバーなしでも使えます</string>
-    <string name="no_apps_standalone_body">CashPilotClub 単体でも、どのアプリが実行中か、どれが停止したかを表示し、アプリを開くことができます。CashPilotClub サーバーを使うと、収益の数値が追加され、このスマートフォンがほかのマシンと一緒に一覧表示されます。</string>
+    <string name="no_apps_standalone_body">CashPilot 単体でも、どのアプリが実行中か、どれが停止したかを表示し、アプリを開くことができます。CashPilot サーバーを使うと、収益の数値が追加され、このスマートフォンがほかのマシンと一緒に一覧表示されます。</string>
     <string name="demo_start">サンプルデータでデモを表示</string>
     <plurals name="no_apps_see_supported">
         <item quantity="other">対応アプリ %1$d 個を見る</item>
     </plurals>
     <string name="supported_title">対応アプリ</string>
-    <string name="supported_intro_all">CashPilotClub が監視できるアプリです。どのアプリの支払額も、プロバイダー、接続環境、地域によって異なります。</string>
-    <string name="supported_intro_missing">これらのアプリをインストールすると、CashPilotClub で監視できます。どのアプリの支払額も、プロバイダー、接続環境、地域によって異なります。</string>
-    <string name="supported_referral_note">「紹介」と表示されたリンクには CashPilotClub の紹介コードが含まれており、CashPilotClub の開発の支援になります。それ以外のリンクはアプリストアに移動します。</string>
+    <string name="supported_intro_all">CashPilot が監視できるアプリです。どのアプリの支払額も、プロバイダー、接続環境、地域によって異なります。</string>
+    <string name="supported_intro_missing">これらのアプリをインストールすると、CashPilot で監視できます。どのアプリの支払額も、プロバイダー、接続環境、地域によって異なります。</string>
+    <string name="supported_referral_note">「紹介」と表示されたリンクには CashPilot の紹介コードが含まれており、CashPilot の開発の支援になります。それ以外のリンクはアプリストアに移動します。</string>
     <string name="supported_installed">インストール済み</string>
     <string name="supported_referral">紹介 · プロバイダーの登録ページ</string>
     <string name="supported_store">アプリストアのページ</string>
@@ -180,29 +180,29 @@
     <string name="demo_banner">デモ · サンプルデータです。実際のデータではありません</string>
     <string name="onboard_step">ステップ %1$d/%2$d</string>
     <string name="welcome_title">収益アプリの停止にすぐ気づけます</string>
-    <string name="welcome_lead">CashPilotClub は、このスマートフォンの不労所得アプリをチェックし、停止したアプリと再起動の方法を表示します。</string>
+    <string name="welcome_lead">CashPilot は、このスマートフォンの不労所得アプリをチェックし、停止したアプリと再起動の方法を表示します。</string>
     <string name="welcome_start">始める</string>
     <string name="welcome_fact_running_title">実行中のアプリ</string>
-    <string name="welcome_fact_running_body">%1$s を、CashPilotClub を開くたびにチェックします。</string>
+    <string name="welcome_fact_running_body">%1$s を、CashPilot を開くたびにチェックします。</string>
     <string name="welcome_fact_stops_title">停止したときの対処</string>
     <string name="welcome_fact_stops_body">タップ 1 回でアプリが開き、再び起動できます。</string>
     <string name="welcome_fact_server_title">サーバーからの数値（お持ちの場合）</string>
-    <string name="welcome_fact_server_body">CashPilotClub サーバーは、各アプリのアカウントに表示される内容を報告します。任意です。レポートは 15 分ごとに送信されます。</string>
+    <string name="welcome_fact_server_body">CashPilot サーバーは、各アプリのアカウントに表示される内容を報告します。任意です。レポートは 15 分ごとに送信されます。</string>
     <string name="welcome_fact_private_title">データはこのスマートフォンの外に出ません</string>
     <string name="welcome_fact_private_body">ご自身のサーバーを追加した場合、そのサーバーにだけ送信されます。広告もトラッキングもありません。</string>
-    <string name="permissions_title">CashPilotClub にアプリを確認させる</string>
+    <string name="permissions_title">CashPilot にアプリを確認させる</string>
     <string name="permissions_lead">Android はほかのアプリの状態を隠しています。システム設定で 2 つのスイッチをオンにすると解決し、すぐにこの画面に戻ります。</string>
-    <string name="permissions_without">両方を許可しないと、CashPilotClub は実行中と停止を区別できません。後で [設定] から許可することもできます。</string>
+    <string name="permissions_without">両方を許可しないと、CashPilot は実行中と停止を区別できません。後で [設定] から許可することもできます。</string>
     <string name="permissions_continue">続行</string>
     <string name="permissions_continue_without">許可せずに続行</string>
     <plurals name="permissions_notif_why">
-        <item quantity="other">これらのアプリは、実行中は通知を表示し続けます。CashPilotClub は、対応アプリ %1$d 個についてのみ、その通知があるかどうかを確認します。</item>
+        <item quantity="other">これらのアプリは、実行中は通知を表示し続けます。CashPilot は、対応アプリ %1$d 個についてのみ、その通知があるかどうかを確認します。</item>
     </plurals>
     <string name="permissions_notif_not_read">通知の本文は一切読み取りません。Android が許可を求める前に、読み取る内容を正確に確認できます。</string>
     <string name="permissions_usage_why">各対応アプリが最後に実行された時刻と、過去 24 時間のデータ転送量を表示し、動作していることを示します。</string>
     <string name="permissions_usage_not_read">ほかのアプリやウェブサイトは一切見ません。読み取る内容を先に正確に確認できます。</string>
-    <string name="permissions_battery_why">CashPilotClub は 15 分ごとにレポートを送信します。バッテリーの最適化がオンだと、画面がオフの間、Android がレポートを遅らせることがあります。</string>
-    <string name="permissions_battery_not_read">任意です。Android のバッテリーの一覧を開きます。[すべてのアプリ] を選び、CashPilotClub を選んでから [最適化しない] を選んでください。</string>
+    <string name="permissions_battery_why">CashPilot は 15 分ごとにレポートを送信します。バッテリーの最適化がオンだと、画面がオフの間、Android がレポートを遅らせることがあります。</string>
+    <string name="permissions_battery_not_read">任意です。Android のバッテリーの一覧を開きます。[すべてのアプリ] を選び、CashPilot を選んでから [最適化しない] を選んでください。</string>
     <string name="server_address">サーバーのアドレス</string>
     <string name="api_key">API キー</string>
     <string name="api_key_where">サーバーで [フリート] → [API キーを表示] を開きます。このスマートフォンにのみ保存されます。</string>
@@ -217,8 +217,8 @@
     <string name="server_skip">サーバーなしで使う</string>
     <string name="disclose_title_notifications">通知へのアクセスをオンにする前に</string>
     <string name="disclose_title_usage">使用状況へのアクセスをオンにする前に</string>
-    <string name="disclose_lead">次に Android の設定が開きます。CashPilotClub がこのアクセスで何をするかを説明します。</string>
-    <string name="disclose_reads">CashPilotClub が読み取るもの</string>
+    <string name="disclose_lead">次に Android の設定が開きます。CashPilot がこのアクセスで何をするかを説明します。</string>
+    <string name="disclose_reads">CashPilot が読み取るもの</string>
     <string name="disclose_never">読み取らないもの</string>
     <plurals name="disclose_notif_reads">
         <item quantity="other">下の %1$d 個のアプリが、今、常駐通知を表示しているかどうかだけです。これらのアプリは、この通知で実行中であることを示します。</item>
@@ -246,7 +246,7 @@
     <string name="settings_section_phone">このスマートフォン</string>
     <string name="settings_notif_off">オフ · 実行中のアプリを確認できません</string>
     <string name="settings_usage_off">オフ · 最終使用時刻なし</string>
-    <string name="settings_battery_off">CashPilotClub ではオフ</string>
+    <string name="settings_battery_off">CashPilot ではオフ</string>
     <string name="settings_battery_on">オン · レポートが遅れる可能性があります</string>
     <string name="language">言語</string>
     <string name="language_system">システムのデフォルト</string>
@@ -257,11 +257,11 @@
     </plurals>
     <string name="settings_installed_count">インストール済み: %1$d · 未インストール: %2$d</string>
     <string name="settings_section_about">情報</string>
-    <string name="settings_about_app">CashPilotClub for Android %1$s</string>
+    <string name="settings_about_app">CashPilot for Android %1$s</string>
     <string name="settings_about_source">ソースコードとライセンス（GPL-3.0）</string>
     <string name="settings_about_privacy">プライバシーポリシー</string>
     <string name="settings_about_privacy_body">アプリが読み取るもの、送信するものと送信先</string>
-    <string name="settings_about_server">CashPilotClub サーバー</string>
+    <string name="settings_about_server">CashPilot サーバー</string>
     <string name="settings_about_server_body">このアプリがレポートを送る、セルフホスト型のダッシュボード</string>
     <string name="settings_about_sponsor">プロジェクトを支援</string>
     <string name="settings_about_coffee">CashPilotClub にコーヒーをおごる</string>

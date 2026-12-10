@@ -124,10 +124,10 @@
         <item quantity="other">Працює: %1$d з %2$d застосунку</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="one">CashPilotClub не бачить ще %1$d застосунок, доки доступ знову не ввімкнено.</item>
-        <item quantity="few">CashPilotClub не бачить ще %1$d застосунки, доки доступ знову не ввімкнено.</item>
-        <item quantity="many">CashPilotClub не бачить ще %1$d застосунків, доки доступ знову не ввімкнено.</item>
-        <item quantity="other">CashPilotClub не бачить ще %1$d застосунку, доки доступ знову не ввімкнено.</item>
+        <item quantity="one">CashPilot не бачить ще %1$d застосунок, доки доступ знову не ввімкнено.</item>
+        <item quantity="few">CashPilot не бачить ще %1$d застосунки, доки доступ знову не ввімкнено.</item>
+        <item quantity="many">CashPilot не бачить ще %1$d застосунків, доки доступ знову не ввімкнено.</item>
+        <item quantity="other">CashPilot не бачить ще %1$d застосунку, доки доступ знову не ввімкнено.</item>
     </plurals>
     <string name="verdict_server_sub">Але ваш сервер не отримує звітів із цього телефона.</string>
     <string name="verdict_late_sub">Але звіти не надсилалися %1$s.</string>
@@ -142,13 +142,13 @@
     <string name="task_late_title">Звіти запізнюються</string>
     <string name="task_late_body">Звіти не надсилалися %1$s. Android стримує фонову роботу, особливо з увімкненою оптимізацією батареї або без мережі.</string>
     <string name="task_https_title">Звіти не надсилаються</string>
-    <string name="task_https_body">CashPilotClub вимагає HTTPS у всіх мережах, зокрема у вашій локальній. Для %1$s використовуйте порт парку з ключем сервера або HTTPS-проксі.</string>
+    <string name="task_https_body">CashPilot вимагає HTTPS у всіх мережах, зокрема у вашій локальній. Для %1$s використовуйте порт парку з ключем сервера або HTTPS-проксі.</string>
     <string name="task_notif_title">Доступ до сповіщень вимкнено</string>
-    <string name="task_notif_body">CashPilotClub не знає, які застосунки працюють, доки доступ знову не ввімкнено.</string>
+    <string name="task_notif_body">CashPilot не знає, які застосунки працюють, доки доступ знову не ввімкнено.</string>
     <string name="task_usage_title">Доступ до даних про використання вимкнено</string>
     <string name="task_usage_body">Немає часу останньої активності й обсягу даних, доки доступ знову не ввімкнено.</string>
     <string name="task_battery_title">Звіти можуть запізнюватися</string>
-    <string name="task_battery_body">Для CashPilotClub увімкнено оптимізацію батареї, тому Android може затримувати звіти, коли екран вимкнено.</string>
+    <string name="task_battery_body">Для CashPilot увімкнено оптимізацію батареї, тому Android може затримувати звіти, коли екран вимкнено.</string>
 
     <plurals name="earnings_label">
         <item quantity="one">Дані вашого сервера за останній %1$d день</item>
@@ -181,9 +181,9 @@
     <string name="pair_unreachable_body">Перевірте адресу і те, що цей телефон може до неї дістатися: у тій самій мережі або через ваш VPN.</string>
     <string name="pair_url_refused_title">Цій адресі потрібен https://</string>
     <string name="pair_rejected_title">Сервер відповів помилкою</string>
-    <string name="pair_rejected_body">Він доступний, але не прийняв звіт. Перевірте, що на ньому встановлено свіжу версію CashPilotClub.</string>
-    <string name="pair_not_cashpilot_title">%1$s відповів, але не як CashPilotClub</string>
-    <string name="pair_not_cashpilot_body">За цією адресою відповідає щось інше, наприклад сторінка входу чи інший застосунок. Використайте адресу, за якою ви відкриваєте панель CashPilotClub.</string>
+    <string name="pair_rejected_body">Він доступний, але не прийняв звіт. Перевірте, що на ньому встановлено свіжу версію CashPilot.</string>
+    <string name="pair_not_cashpilot_title">%1$s відповів, але не як CashPilot</string>
+    <string name="pair_not_cashpilot_body">За цією адресою відповідає щось інше, наприклад сторінка входу чи інший застосунок. Використайте адресу, за якою ви відкриваєте панель CashPilot.</string>
     <string name="pair_save_failed_title">Не вдалося зберегти дані</string>
     <string name="pair_save_failed_body">Android не зберіг адресу й ключ, тому нічого не надіслано. Спробуйте ще раз.</string>
     <string name="pair_pin_refused_title">%1$s — не сервер із цим ключем</string>
@@ -204,7 +204,7 @@
     </plurals>
 
     <string name="detail_stopped">Зупинено. Востаннє відкривали %1$s.</string>
-    <string name="detail_unknown">CashPilotClub не бачить, чи він працює.</string>
+    <string name="detail_unknown">CashPilot не бачить, чи він працює.</string>
     <string name="detail_hint">Ці застосунки часто зупиняються, коли Android вивантажує їх із пам\'яті. Відкриття застосунку зазвичай запускає його знову.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Звіти сервера за останній %1$d день</item>
@@ -214,20 +214,20 @@
     </plurals>
     <string name="detail_data_moved">Передано даних за 24 год</string>
     <string name="detail_last_opened">Востаннє відкривали</string>
-    <string name="detail_watched">Відстежується CashPilotClub</string>
+    <string name="detail_watched">Відстежується CashPilot</string>
 
-    <string name="blind_title">CashPilotClub поки не бачить ваших застосунків</string>
+    <string name="blind_title">CashPilot поки не бачить ваших застосунків</string>
     <plurals name="blind_body">
-        <item quantity="one">У вас встановлено %1$d застосунок, але Android не покаже CashPilotClub, чи він працює, доки ви не надасте два дозволи. Для кожного спершу пояснено, що він читає.</item>
-        <item quantity="few">У вас встановлено %1$d застосунки, але Android не покаже CashPilotClub, чи вони працюють, доки ви не надасте два дозволи. Для кожного спершу пояснено, що він читає.</item>
-        <item quantity="many">У вас встановлено %1$d застосунків, але Android не покаже CashPilotClub, чи вони працюють, доки ви не надасте два дозволи. Для кожного спершу пояснено, що він читає.</item>
-        <item quantity="other">У вас встановлено %1$d застосунку, але Android не покаже CashPilotClub, чи вони працюють, доки ви не надасте два дозволи. Для кожного спершу пояснено, що він читає.</item>
+        <item quantity="one">У вас встановлено %1$d застосунок, але Android не покаже CashPilot, чи він працює, доки ви не надасте два дозволи. Для кожного спершу пояснено, що він читає.</item>
+        <item quantity="few">У вас встановлено %1$d застосунки, але Android не покаже CashPilot, чи вони працюють, доки ви не надасте два дозволи. Для кожного спершу пояснено, що він читає.</item>
+        <item quantity="many">У вас встановлено %1$d застосунків, але Android не покаже CashPilot, чи вони працюють, доки ви не надасте два дозволи. Для кожного спершу пояснено, що він читає.</item>
+        <item quantity="other">У вас встановлено %1$d застосунку, але Android не покаже CashPilot, чи вони працюють, доки ви не надасте два дозволи. Для кожного спершу пояснено, що він читає.</item>
     </plurals>
 
     <string name="no_apps_title">На цьому телефоні ще немає підтримуваних застосунків</string>
-    <string name="no_apps_body">CashPilotClub стежить за застосунками пасивного доходу, якими ви вже користуєтеся, як-от EarnApp чи Grass, і повідомляє, коли один із них перестає працювати. Щойно такий застосунок буде встановлено, він сам з\'явиться тут.</string>
+    <string name="no_apps_body">CashPilot стежить за застосунками пасивного доходу, якими ви вже користуєтеся, як-от EarnApp чи Grass, і повідомляє, коли один із них перестає працювати. Щойно такий застосунок буде встановлено, він сам з\'явиться тут.</string>
     <string name="no_apps_standalone_title">Працює без сервера</string>
-    <string name="no_apps_standalone_body">Сам по собі CashPilotClub показує, які застосунки працюють, а які зупинилися, і відкриває їх за вас. Сервер CashPilotClub додає суми заробітку й показує цей телефон разом з іншими вашими машинами.</string>
+    <string name="no_apps_standalone_body">Сам по собі CashPilot показує, які застосунки працюють, а які зупинилися, і відкриває їх за вас. Сервер CashPilot додає суми заробітку й показує цей телефон разом з іншими вашими машинами.</string>
     <string name="demo_start">Показати демо з тестовими даними</string>
     <plurals name="no_apps_see_supported">
         <item quantity="one">Переглянути %1$d підтримуваний застосунок</item>
@@ -237,9 +237,9 @@
     </plurals>
 
     <string name="supported_title">Підтримувані застосунки</string>
-    <string name="supported_intro_all">Застосунки, за якими може стежити CashPilotClub. Скільки платить кожен із них, залежить від провайдера, вашого з\'єднання та регіону.</string>
-    <string name="supported_intro_missing">CashPilotClub може стежити за цими застосунками, якщо ви їх встановите. Скільки платить кожен із них, залежить від провайдера, вашого з\'єднання та регіону.</string>
-    <string name="supported_referral_note">Посилання з позначкою «Реферал» містять реферальний код CashPilotClub, що підтримує розробку CashPilotClub. Інші ведуть у магазин застосунків.</string>
+    <string name="supported_intro_all">Застосунки, за якими може стежити CashPilot. Скільки платить кожен із них, залежить від провайдера, вашого з\'єднання та регіону.</string>
+    <string name="supported_intro_missing">CashPilot може стежити за цими застосунками, якщо ви їх встановите. Скільки платить кожен із них, залежить від провайдера, вашого з\'єднання та регіону.</string>
+    <string name="supported_referral_note">Посилання з позначкою «Реферал» містять реферальний код CashPilot, що підтримує розробку CashPilot. Інші ведуть у магазин застосунків.</string>
     <string name="supported_installed">Встановлено</string>
     <string name="supported_referral">Реферал · сторінка реєстрації провайдера</string>
     <string name="supported_store">Сторінка в магазині</string>
@@ -249,33 +249,33 @@
 
     <string name="onboard_step">Крок %1$d з %2$d</string>
     <string name="welcome_title">Дізнавайтеся, коли застосунок для заробітку зупиняється</string>
-    <string name="welcome_lead">CashPilotClub перевіряє застосунки пасивного доходу на цьому телефоні й показує, які з них зупинилися і як запустити їх знову.</string>
+    <string name="welcome_lead">CashPilot перевіряє застосунки пасивного доходу на цьому телефоні й показує, які з них зупинилися і як запустити їх знову.</string>
     <string name="welcome_start">Почати</string>
     <string name="welcome_fact_running_title">Які застосунки працюють</string>
-    <string name="welcome_fact_running_body">%1$s — перевірка щоразу, коли ви відкриваєте CashPilotClub.</string>
+    <string name="welcome_fact_running_body">%1$s — перевірка щоразу, коли ви відкриваєте CashPilot.</string>
     <string name="welcome_fact_stops_title">Що робити, коли один зупинився</string>
     <string name="welcome_fact_stops_body">Один дотик відкриває застосунок, щоб ви запустили його знову.</string>
     <string name="welcome_fact_server_title">Дані з вашого сервера, якщо він є</string>
-    <string name="welcome_fact_server_body">Сервер CashPilotClub повідомляє, що показує акаунт кожного застосунку. Необов\'язково; звіти надходять кожні 15 хвилин.</string>
+    <string name="welcome_fact_server_body">Сервер CashPilot повідомляє, що показує акаунт кожного застосунку. Необов\'язково; звіти надходять кожні 15 хвилин.</string>
     <string name="welcome_fact_private_title">Ніщо не залишає цей телефон</string>
     <string name="welcome_fact_private_body">Окрім вашого власного сервера, якщо ви його додасте. Без реклами, без стеження.</string>
 
-    <string name="permissions_title">Дозвольте CashPilotClub бачити ваші застосунки</string>
+    <string name="permissions_title">Дозвольте CashPilot бачити ваші застосунки</string>
     <string name="permissions_lead">Android приховує стан інших застосунків. Це виправляють два перемикачі в системних налаштуваннях; потім ви одразу повернетеся сюди.</string>
-    <string name="permissions_without">Без обох CashPilotClub не відрізнить працюючі застосунки від зупинених. Дозволити їх можна пізніше в налаштуваннях.</string>
+    <string name="permissions_without">Без обох CashPilot не відрізнить працюючі застосунки від зупинених. Дозволити їх можна пізніше в налаштуваннях.</string>
     <string name="permissions_continue">Продовжити</string>
     <string name="permissions_continue_without">Продовжити без них</string>
     <plurals name="permissions_notif_why">
-        <item quantity="one">Ці застосунки показують сповіщення, поки працюють. CashPilotClub перевіряє, чи воно є, лише для %1$d підтримуваного застосунку.</item>
-        <item quantity="few">Ці застосунки показують сповіщення, поки працюють. CashPilotClub перевіряє, чи воно є, лише для %1$d підтримуваних застосунків.</item>
-        <item quantity="many">Ці застосунки показують сповіщення, поки працюють. CashPilotClub перевіряє, чи воно є, лише для %1$d підтримуваних застосунків.</item>
-        <item quantity="other">Ці застосунки показують сповіщення, поки працюють. CashPilotClub перевіряє, чи воно є, лише для %1$d підтримуваного застосунку.</item>
+        <item quantity="one">Ці застосунки показують сповіщення, поки працюють. CashPilot перевіряє, чи воно є, лише для %1$d підтримуваного застосунку.</item>
+        <item quantity="few">Ці застосунки показують сповіщення, поки працюють. CashPilot перевіряє, чи воно є, лише для %1$d підтримуваних застосунків.</item>
+        <item quantity="many">Ці застосунки показують сповіщення, поки працюють. CashPilot перевіряє, чи воно є, лише для %1$d підтримуваних застосунків.</item>
+        <item quantity="other">Ці застосунки показують сповіщення, поки працюють. CashPilot перевіряє, чи воно є, лише для %1$d підтримуваного застосунку.</item>
     </plurals>
     <string name="permissions_notif_not_read">Ніколи не читає текст сповіщень. Ще до запиту Android ви побачите, що саме читається.</string>
     <string name="permissions_usage_why">Показує, коли кожен підтримуваний застосунок востаннє працював і скільки даних він передав за останні 24 години. Це підтверджує, що він працює.</string>
     <string name="permissions_usage_not_read">Ніколи не переглядає інші застосунки чи сайти. Спершу ви побачите, що саме читається.</string>
-    <string name="permissions_battery_why">CashPilotClub надсилає звіти кожні 15 хвилин. З увімкненою оптимізацією батареї Android може затримувати ці звіти, коли екран вимкнено.</string>
-    <string name="permissions_battery_not_read">Необов\'язково. Відкриває список батареї Android: виберіть «Усі додатки», потім CashPilotClub, потім «Не оптимізувати».</string>
+    <string name="permissions_battery_why">CashPilot надсилає звіти кожні 15 хвилин. З увімкненою оптимізацією батареї Android може затримувати ці звіти, коли екран вимкнено.</string>
+    <string name="permissions_battery_not_read">Необов\'язково. Відкриває список батареї Android: виберіть «Усі додатки», потім CashPilot, потім «Не оптимізувати».</string>
 
     <string name="server_address">Адреса сервера</string>
     <string name="api_key">API-ключ</string>
@@ -293,8 +293,8 @@
 
     <string name="disclose_title_notifications">Перед увімкненням доступу до сповіщень</string>
     <string name="disclose_title_usage">Перед увімкненням доступу до даних про використання</string>
-    <string name="disclose_lead">Зараз Android відкриє свої налаштування. Ось що CashPilotClub робить із цим доступом.</string>
-    <string name="disclose_reads">CashPilotClub читає</string>
+    <string name="disclose_lead">Зараз Android відкриє свої налаштування. Ось що CashPilot робить із цим доступом.</string>
+    <string name="disclose_reads">CashPilot читає</string>
     <string name="disclose_never">Ніколи не читає</string>
     <plurals name="disclose_notif_reads">
         <item quantity="one">Лише те, чи показує зараз котрийсь із %1$d застосунку нижче постійне сповіщення. Цим сповіщенням такі застосунки показують, що працюють.</item>
@@ -329,7 +329,7 @@
     <string name="settings_section_phone">Цей телефон</string>
     <string name="settings_notif_off">Вимк. · не бачить працюючих застосунків</string>
     <string name="settings_usage_off">Вимк. · немає часу останньої активності</string>
-    <string name="settings_battery_off">Вимк. для CashPilotClub</string>
+    <string name="settings_battery_off">Вимк. для CashPilot</string>
     <string name="settings_battery_on">Увімк. · звіти можуть запізнюватися</string>
     <string name="language">Мова</string>
     <string name="language_system">Як у системі</string>
@@ -343,11 +343,11 @@
     </plurals>
     <string name="settings_installed_count">Встановлено: %1$d · не встановлено: %2$d</string>
     <string name="settings_section_about">Про застосунок</string>
-    <string name="settings_about_app">CashPilotClub для Android %1$s</string>
+    <string name="settings_about_app">CashPilot для Android %1$s</string>
     <string name="settings_about_source">Вихідний код і ліцензія (GPL-3.0)</string>
     <string name="settings_about_privacy">Політика конфіденційності</string>
     <string name="settings_about_privacy_body">Що застосунок читає і що та куди надсилає</string>
-    <string name="settings_about_server">Сервер CashPilotClub</string>
+    <string name="settings_about_server">Сервер CashPilot</string>
     <string name="settings_about_server_body">Панель на вашому власному сервері, куди цей застосунок надсилає звіти</string>
     <string name="settings_about_sponsor">Підтримати проєкт</string>
     <string name="settings_about_coffee">Пригостити CashPilotClub кавою</string>
