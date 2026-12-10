@@ -54,7 +54,8 @@ connection. The report holds:
   worker to the random id and keeps its history, and its reply says so. Once
   the app has that reply and has saved the change, it deletes the copy and
   never sends the old name again. Until then, as when a reply is lost, the
-  next report carries the old name again. An older server, or CashPilot
+  next report to that server carries the old name again. Reports to any other
+  server use the random id. An older server, or CashPilot
   Desktop, keeps getting the old name. Once the app has saved its random id,
   it never reads the Android ID again; if that save fails, the next try
   reads it once more. Clearing the app's data drops the copy.
