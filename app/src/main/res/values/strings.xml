@@ -255,7 +255,7 @@
     <string name="supported_title">Supported apps</string>
     <string name="supported_intro_all">The apps CashPilotClub can watch. What any of them pays depends on the provider, your connection and your region.</string>
     <string name="supported_intro_missing">CashPilotClub can watch these apps if you install them. What any of them pays depends on the provider, your connection and your region.</string>
-    <string name="supported_referral_note">Links marked Referral include CashPilotClub\'s referral code, which supports CashPilotClub\'s development. The others go to the app store.</string>
+    <string name="supported_referral_note">Links marked Referral include CashPilotClub\'s referral code, which supports CashPilotClub\'s development. The others go to the provider\'s download page or the app store.</string>
     <string name="supported_installed">Installed</string>
     <string name="supported_referral">Referral · provider\'s sign-up page</string>
     <string name="supported_store">App store page</string>

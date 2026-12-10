@@ -257,7 +257,7 @@
     <string name="supported_title">التطبيقات المدعومة</string>
     <string name="supported_intro_all">التطبيقات التي يستطيع CashPilotClub مراقبتها. ما يدفعه كل منها يعتمد على المزوّد واتصالك ومنطقتك.</string>
     <string name="supported_intro_missing">يستطيع CashPilotClub مراقبة هذه التطبيقات إذا ثبّتها. ما يدفعه كل منها يعتمد على المزوّد واتصالك ومنطقتك.</string>
-    <string name="supported_referral_note">الروابط التي تحمل علامة إحالة تتضمن رمز الإحالة الخاص بـ CashPilotClub، وهو ما يدعم تطوير CashPilotClub. أما الروابط الأخرى فتنقلك إلى متجر التطبيقات.</string>
+    <string name="supported_referral_note">الروابط التي تحمل علامة إحالة تتضمن رمز الإحالة الخاص بـ CashPilotClub، وهو ما يدعم تطوير CashPilotClub. أما الروابط الأخرى فتنقلك إلى صفحة التنزيل لدى مقدّم الخدمة أو إلى متجر التطبيقات.</string>
     <string name="supported_installed">مثبّت</string>
     <string name="supported_referral">إحالة، صفحة التسجيل لدى المزوّد</string>
     <string name="supported_store">صفحة متجر التطبيقات</string>

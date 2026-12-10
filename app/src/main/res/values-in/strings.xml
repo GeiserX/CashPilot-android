@@ -172,7 +172,7 @@
     <string name="supported_title">Aplikasi yang didukung</string>
     <string name="supported_intro_all">Aplikasi yang dapat dipantau CashPilotClub. Berapa yang dibayar tiap aplikasi bergantung pada penyedia, koneksi, dan wilayah Anda.</string>
     <string name="supported_intro_missing">CashPilotClub dapat memantau aplikasi ini jika Anda memasangnya. Berapa yang dibayar tiap aplikasi bergantung pada penyedia, koneksi, dan wilayah Anda.</string>
-    <string name="supported_referral_note">Tautan bertanda Referal menyertakan kode referal CashPilotClub, yang mendukung pengembangan CashPilotClub. Tautan lainnya mengarah ke toko aplikasi.</string>
+    <string name="supported_referral_note">Tautan bertanda Referal menyertakan kode referal CashPilotClub, yang mendukung pengembangan CashPilotClub. Tautan lainnya mengarah ke halaman unduhan penyedia atau toko aplikasi.</string>
     <string name="supported_installed">Terpasang</string>
     <string name="supported_referral">Referal · halaman pendaftaran penyedia</string>
     <string name="supported_store">Halaman toko aplikasi</string>

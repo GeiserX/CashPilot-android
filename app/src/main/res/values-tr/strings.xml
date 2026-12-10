@@ -205,7 +205,7 @@
     <string name="supported_title">Desteklenen uygulamalar</string>
     <string name="supported_intro_all">CashPilotClub ile izlenebilen uygulamalar. Her birinin ne ödediği sağlayıcıya, bağlantınıza ve bölgenize bağlıdır.</string>
     <string name="supported_intro_missing">Bu uygulamaları yüklerseniz CashPilotClub onları izleyebilir. Her birinin ne ödediği sağlayıcıya, bağlantınıza ve bölgenize bağlıdır.</string>
-    <string name="supported_referral_note">Referans olarak işaretli bağlantılar, CashPilotClub geliştirmesini destekleyen CashPilotClub referans kodunu içerir. Diğerleri uygulama mağazasına gider.</string>
+    <string name="supported_referral_note">Referans olarak işaretli bağlantılar, CashPilotClub geliştirmesini destekleyen CashPilotClub referans kodunu içerir. Diğerleri sağlayıcının indirme sayfasına veya uygulama mağazasına gider.</string>
     <string name="supported_installed">Yüklü</string>
     <string name="supported_referral">Referans · sağlayıcının kayıt sayfası</string>
     <string name="supported_store">Uygulama mağazası sayfası</string>

@@ -172,7 +172,7 @@
     <string name="supported_title">지원되는 앱</string>
     <string name="supported_intro_all">CashPilotClub이 감시할 수 있는 앱입니다. 각 앱의 지급액은 제공업체, 연결 상태, 지역에 따라 다릅니다.</string>
     <string name="supported_intro_missing">이 앱을 설치하면 CashPilotClub이 감시할 수 있습니다. 각 앱의 지급액은 제공업체, 연결 상태, 지역에 따라 다릅니다.</string>
-    <string name="supported_referral_note">추천으로 표시된 링크에는 CashPilotClub의 추천 코드가 포함되어 있으며, CashPilotClub 개발을 지원합니다. 다른 링크는 앱 스토어로 연결됩니다.</string>
+    <string name="supported_referral_note">추천으로 표시된 링크에는 CashPilotClub의 추천 코드가 포함되어 있으며, CashPilotClub 개발을 지원합니다. 다른 링크는 제공업체의 다운로드 페이지나 앱 스토어로 연결됩니다.</string>
     <string name="supported_installed">설치됨</string>
     <string name="supported_referral">추천 · 제공업체 가입 페이지</string>
     <string name="supported_store">앱 스토어 페이지</string>

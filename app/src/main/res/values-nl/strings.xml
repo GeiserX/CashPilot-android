@@ -189,7 +189,7 @@
     <string name="supported_title">Ondersteunde apps</string>
     <string name="supported_intro_all">De apps die CashPilotClub kan volgen. Wat elk ervan uitbetaalt, hangt af van de aanbieder, je verbinding en je regio.</string>
     <string name="supported_intro_missing">CashPilotClub kan deze apps volgen als je ze installeert. Wat elk ervan uitbetaalt, hangt af van de aanbieder, je verbinding en je regio.</string>
-    <string name="supported_referral_note">Links met het label Doorverwijzing bevatten de verwijzingscode van CashPilotClub, die de ontwikkeling van CashPilotClub steunt. De andere gaan naar de appwinkel.</string>
+    <string name="supported_referral_note">Links met het label Doorverwijzing bevatten de verwijzingscode van CashPilotClub, die de ontwikkeling van CashPilotClub steunt. De andere gaan naar de downloadpagina van de aanbieder of naar de appwinkel.</string>
     <string name="supported_installed">Geïnstalleerd</string>
     <string name="supported_referral">Doorverwijzing · aanmeldpagina van de aanbieder</string>
     <string name="supported_store">Pagina in de appwinkel</string>

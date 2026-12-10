@@ -239,7 +239,7 @@
     <string name="supported_title">Obsługiwane aplikacje</string>
     <string name="supported_intro_all">Aplikacje, które CashPilotClub może obserwować. Ile płaci każda z nich, zależy od dostawcy, twojego połączenia i regionu.</string>
     <string name="supported_intro_missing">CashPilotClub może obserwować te aplikacje, jeśli je zainstalujesz. Ile płaci każda z nich, zależy od dostawcy, twojego połączenia i regionu.</string>
-    <string name="supported_referral_note">Linki oznaczone jako Polecenie zawierają kod polecający CashPilotClub, który wspiera rozwój CashPilotClub. Pozostałe prowadzą do sklepu z aplikacjami.</string>
+    <string name="supported_referral_note">Linki oznaczone jako Polecenie zawierają kod polecający CashPilotClub, który wspiera rozwój CashPilotClub. Pozostałe prowadzą do strony pobierania dostawcy lub do sklepu z aplikacjami.</string>
     <string name="supported_installed">Zainstalowana</string>
     <string name="supported_referral">Polecenie · strona rejestracji dostawcy</string>
     <string name="supported_store">Strona w sklepie</string>

@@ -172,7 +172,7 @@
     <string name="supported_title">แอปที่รองรับ</string>
     <string name="supported_intro_all">แอปที่ CashPilotClub ติดตามได้ จำนวนเงินที่แต่ละแอปจ่ายขึ้นอยู่กับผู้ให้บริการ การเชื่อมต่อ และภูมิภาคของคุณ</string>
     <string name="supported_intro_missing">CashPilotClub ติดตามแอปเหล่านี้ได้หากติดตั้งไว้ จำนวนเงินที่แต่ละแอปจ่ายขึ้นอยู่กับผู้ให้บริการ การเชื่อมต่อ และภูมิภาคของคุณ</string>
-    <string name="supported_referral_note">ลิงก์ที่มีป้าย การแนะนำ จะมีรหัสแนะนำของ CashPilotClub ซึ่งช่วยสนับสนุนการพัฒนา CashPilotClub ลิงก์อื่นจะไปที่ร้านค้าแอป</string>
+    <string name="supported_referral_note">ลิงก์ที่มีป้าย การแนะนำ จะมีรหัสแนะนำของ CashPilotClub ซึ่งช่วยสนับสนุนการพัฒนา CashPilotClub ลิงก์อื่นจะไปที่หน้าดาวน์โหลดของผู้ให้บริการหรือร้านค้าแอป</string>
     <string name="supported_installed">ติดตั้งแล้ว</string>
     <string name="supported_referral">การแนะนำ · หน้าสมัครของผู้ให้บริการ</string>
     <string name="supported_store">หน้าในร้านค้าแอป</string>
