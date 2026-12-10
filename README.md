@@ -83,4 +83,4 @@ If you are building or growing a CashPilotClub setup, these tools and discounts 
 
 [GPL-3.0-or-later](LICENSE)
 
-The "CashPilot" name and logo are not covered by the code license; see the [trademark policy](TRADEMARK.md).
+The code license does not cover the "CashPilotClub" name, the earlier name "CashPilot" or the logo. See the [name and logo policy](TRADEMARK.md).
