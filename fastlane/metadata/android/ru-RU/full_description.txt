@@ -1,6 +1,6 @@
 Каждое приложение для заработка, каждая машина — в одном окне. CashPilotClub показывает, какие из ваших приложений для обмена трафиком и DePIN установлены, запущены и активны на этом телефоне. Root не нужен.
 
-Он отслеживает Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Noderr, Uprock и Wipter. Для каждого показывает, установлено ли приложение, запущено ли оно и когда было активно в последний раз.
+Он отслеживает Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Trees App, Noderr, AntGain, Uprock и Wipter. Для каждого показывает, установлено ли приложение, запущено ли оно и когда было активно в последний раз. Каталог CashPilotClub пока не проверил Trees App и AntGain.
 
 Когда вы его открываете, одна строка сообщает, все ли приложения работают. Если что-то требует вашего внимания, он говорит, что именно, по порядку, с кнопкой, которая это исправляет, например «Открыть» для остановленного приложения.
 

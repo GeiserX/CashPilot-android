@@ -1,1 +1,1 @@
-CashPilot เปลี่ยนชื่อเป็น CashPilotClub แล้ว แอปจาก GitHub และ F-Droid ติดตาม Honeygain, Repocket, PacketStream, Noderr และ Uprock ด้วย ทุกบิลด์เพิ่ม Nodepay และ Teneo นำ IPRoyal Pawns ออกแล้ว เพราะเลิกแชร์แบนด์วิดท์ หากเคยบันทึกการตั้งค่าไว้ แอปใหม่จะเปิดอยู่
+CashPilot เปลี่ยนชื่อเป็น CashPilotClub แล้ว แอปจาก GitHub และ F-Droid ติดตาม Honeygain, Repocket, PacketStream, Noderr, AntGain และ Uprock ด้วย ทุกบิลด์เพิ่ม Nodepay, Trees App และ Teneo นำ IPRoyal Pawns ออกแล้ว เพราะเลิกแชร์แบนด์วิดท์ หากเคยบันทึกการตั้งค่าไว้ แอปใหม่จะเปิดอยู่

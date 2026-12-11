@@ -1,6 +1,6 @@
 每个收益应用、每台机器，一目了然。CashPilotClub 显示你的带宽共享和 DePIN 应用中，哪些已在这部手机上安装、正在运行且处于活跃状态。无需 root。
 
-它监控 Honeygain、EarnApp、MystNodes、Traffmonetizer、Repocket、PacketStream、Bytelixir、ByteBenefit、Grass、Titan Network、Nodle Cash、Nodepay、Teneo、Noderr、Uprock 和 Wipter。对每个应用，它都会显示该应用是否已安装、是否正在运行，以及上次活跃的时间。
+它监控 Honeygain、EarnApp、MystNodes、Traffmonetizer、Repocket、PacketStream、Bytelixir、ByteBenefit、Grass、Titan Network、Nodle Cash、Nodepay、Teneo、Trees App、Noderr、AntGain、Uprock 和 Wipter。对每个应用，它都会显示该应用是否已安装、是否正在运行，以及上次活跃的时间。CashPilotClub 目录尚未核实 Trees App 和 AntGain。
 
 打开后，一行文字会告诉你是否所有应用都在运行。如果有需要你处理的事项，它会按顺序说明是什么，并附上解决问题的按钮，例如为已停止的应用提供“打开”。
 

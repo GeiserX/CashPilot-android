@@ -1,6 +1,6 @@
 Setiap aplikasi penghasil, setiap mesin, satu tampilan. CashPilotClub menampilkan aplikasi berbagi bandwidth dan DePIN Anda yang terpasang, berjalan, dan aktif di ponsel ini. Tidak perlu root.
 
-Aplikasi ini memantau Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Noderr, Uprock, dan Wipter. Untuk masing-masing, aplikasi ini menampilkan apakah aplikasinya terpasang, apakah sedang berjalan, dan kapan terakhir aktif.
+Aplikasi ini memantau Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Trees App, Noderr, AntGain, Uprock, dan Wipter. Untuk masing-masing, aplikasi ini menampilkan apakah aplikasinya terpasang, apakah sedang berjalan, dan kapan terakhir aktif. Katalog CashPilotClub belum memverifikasi Trees App dan AntGain.
 
 Saat Anda membukanya, satu baris memberi tahu apakah semua aplikasi berjalan. Jika ada yang memerlukan tindakan Anda, aplikasi ini memberi tahu apa itu, secara berurutan, beserta tombol untuk memperbaikinya, seperti Buka untuk aplikasi yang berhenti.
 

@@ -1,6 +1,6 @@
 Her kazanç uygulaması, her makine, tek bir görünüm. CashPilotClub, bant genişliği paylaşım ve DePIN uygulamalarınızdan hangilerinin bu telefonda yüklü, çalışır durumda ve etkin olduğunu gösterir. Root gerektirmez.
 
-Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Noderr, Uprock ve Wipter'ı izler. Her biri için uygulamanın yüklü olup olmadığını, çalışıp çalışmadığını ve en son ne zaman etkin olduğunu gösterir.
+Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Trees App, Noderr, AntGain, Uprock ve Wipter'ı izler. Her biri için uygulamanın yüklü olup olmadığını, çalışıp çalışmadığını ve en son ne zaman etkin olduğunu gösterir. CashPilotClub kataloğu Trees App ve AntGain'i henüz doğrulamadı.
 
 Açtığınızda tek bir satır tüm uygulamaların çalışıp çalışmadığını söyler. Sizin müdahaleniz gereken bir şey varsa, ne olduğunu sırayla ve onu düzelten düğmeyle birlikte söyler; örneğin durmuş bir uygulama için Aç.
 

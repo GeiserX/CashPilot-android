@@ -1,6 +1,6 @@
 Mọi ứng dụng kiếm tiền, mọi máy, trong một màn hình. CashPilotClub cho biết ứng dụng chia sẻ băng thông và DePIN nào của bạn đã được cài đặt, đang chạy và đang hoạt động trên điện thoại này. Không cần root.
 
-Ứng dụng theo dõi Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Noderr, Uprock và Wipter. Với mỗi ứng dụng, CashPilotClub cho biết ứng dụng đã được cài đặt chưa, có đang chạy không và hoạt động lần cuối khi nào.
+Ứng dụng theo dõi Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Trees App, Noderr, AntGain, Uprock và Wipter. Với mỗi ứng dụng, CashPilotClub cho biết ứng dụng đã được cài đặt chưa, có đang chạy không và hoạt động lần cuối khi nào. Danh mục CashPilotClub chưa xác minh Trees App và AntGain.
 
 Khi bạn mở ứng dụng, một dòng cho biết mọi ứng dụng có đang chạy không. Nếu có việc cần bạn xử lý, ứng dụng nói rõ việc gì, theo thứ tự, kèm nút để khắc phục, chẳng hạn Mở cho một ứng dụng đã dừng.
 

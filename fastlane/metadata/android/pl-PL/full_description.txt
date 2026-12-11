@@ -1,6 +1,6 @@
 Każda aplikacja zarobkowa, każda maszyna, jeden widok. CashPilotClub pokazuje, które z twoich aplikacji do udostępniania przepustowości i DePIN są zainstalowane, działają i są aktywne na tym telefonie. Nie wymaga roota.
 
-Obserwuje Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Noderr, Uprock i Wipter. Dla każdej z nich pokazuje, czy aplikacja jest zainstalowana, czy działa i kiedy była ostatnio aktywna.
+Obserwuje Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Trees App, Noderr, AntGain, Uprock i Wipter. Dla każdej z nich pokazuje, czy aplikacja jest zainstalowana, czy działa i kiedy była ostatnio aktywna. Katalog CashPilotClub nie zweryfikował jeszcze Trees App i AntGain.
 
 Po otwarciu jedna linia mówi, czy wszystkie aplikacje działają. Jeśli coś wymaga twojej uwagi, mówi co, po kolei, z przyciskiem, który to naprawia, na przykład Otwórz dla zatrzymanej aplikacji.
 

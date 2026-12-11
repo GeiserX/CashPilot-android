@@ -1,6 +1,6 @@
 ทุกแอปหารายได้ ทุกเครื่อง ในมุมมองเดียว CashPilotClub แสดงว่าแอปแชร์แบนด์วิดท์และแอป DePIN ใดบ้างที่ติดตั้ง กำลังทำงาน และใช้งานอยู่บนโทรศัพท์เครื่องนี้ ไม่ต้องรูท
 
-ติดตาม Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Noderr, Uprock และ Wipter สำหรับแต่ละแอปจะแสดงว่าติดตั้งแล้วหรือไม่ กำลังทำงานหรือไม่ และใช้งานล่าสุดเมื่อใด
+ติดตาม Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Trees App, Noderr, AntGain, Uprock และ Wipter สำหรับแต่ละแอปจะแสดงว่าติดตั้งแล้วหรือไม่ กำลังทำงานหรือไม่ และใช้งานล่าสุดเมื่อใด แคตตาล็อกของ CashPilotClub ยังไม่ได้ตรวจสอบ Trees App และ AntGain
 
 เมื่อเปิดแอป หนึ่งบรรทัดจะบอกว่าทุกแอปกำลังทำงานหรือไม่ หากมีสิ่งที่ต้องดำเนินการ แอปจะบอกว่าคืออะไรตามลำดับ พร้อมปุ่มที่ใช้แก้ไข เช่น "เปิด" สำหรับแอปที่หยุดทำงาน
 

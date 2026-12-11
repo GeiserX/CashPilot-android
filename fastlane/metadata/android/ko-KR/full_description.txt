@@ -1,6 +1,6 @@
 모든 수익 앱, 모든 머신을 한 화면에서. CashPilotClub은 대역폭 공유 앱과 DePIN 앱 중 어떤 앱이 이 휴대전화에 설치되어 있고, 실행 중이며, 활성 상태인지 보여 줍니다. 루팅이 필요 없습니다.
 
-Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Noderr, Uprock, Wipter를 감시합니다. 각 앱이 설치되어 있는지, 실행 중인지, 마지막으로 활성 상태였던 때가 언제인지 보여 줍니다.
+Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Trees App, Noderr, AntGain, Uprock, Wipter를 감시합니다. 각 앱이 설치되어 있는지, 실행 중인지, 마지막으로 활성 상태였던 때가 언제인지 보여 줍니다. CashPilotClub 카탈로그는 아직 Trees App과 AntGain을 검증하지 않았습니다.
 
 앱을 열면 한 줄로 모든 앱이 실행 중인지 알려 줍니다. 조치가 필요한 항목이 있으면 무엇인지 순서대로 알려 주고, 해결하는 버튼도 함께 보여 줍니다. 예를 들어 중지된 앱에는 '열기'가 표시됩니다.
 
