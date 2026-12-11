@@ -1,0 +1,1 @@
+CashPilot тепер називається CashPilotClub. Версія з GitHub і F-Droid також стежить за Honeygain, Repocket, PacketStream, Noderr, AntGain і Uprock. До всіх збірок додано Nodepay, Trees App і Teneo. IPRoyal Pawns прибрано: він більше не ділиться трафіком. Якщо ви вже зберігали налаштування, нові застосунки ввімкнені.

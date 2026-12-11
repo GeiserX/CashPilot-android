@@ -1,1 +1,1 @@
-CashPilot は CashPilotClub に名前が変わりました。GitHub と F-Droid 版は Honeygain、Repocket、PacketStream、Noderr、Uprock も監視します。すべての版に Nodepay と Teneo が加わりました。IPRoyal Pawns は帯域幅の共有を終了したため削除しました。以前に設定を保存していた場合も、新しいアプリはオンの状態で始まります。
+CashPilot は CashPilotClub に名前が変わりました。GitHub と F-Droid 版は Honeygain、Repocket、PacketStream、Noderr、AntGain、Uprock も監視します。すべての版に Nodepay、Trees App と Teneo が加わりました。IPRoyal Pawns は帯域幅の共有を終了したため削除しました。以前に設定を保存していた場合も、新しいアプリはオンの状態で始まります。

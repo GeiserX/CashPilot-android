@@ -1,6 +1,6 @@
 すべての収益アプリ、すべてのマシンをひとつの画面で。CashPilotClub は、帯域共有アプリや DePIN アプリのうち、どれがこのスマートフォンにインストールされ、実行中で、アクティブかを表示します。root は不要です。
 
-Honeygain、EarnApp、MystNodes、Traffmonetizer、Repocket、PacketStream、Bytelixir、ByteBenefit、Grass、Titan Network、Nodle Cash、Nodepay、Teneo、Noderr、Uprock、Wipter を監視します。それぞれについて、インストールされているか、実行中か、最後にアクティブだったのはいつかを表示します。
+Honeygain、EarnApp、MystNodes、Traffmonetizer、Repocket、PacketStream、Bytelixir、ByteBenefit、Grass、Titan Network、Nodle Cash、Nodepay、Teneo、Trees App、Noderr、AntGain、Uprock、Wipter を監視します。それぞれについて、インストールされているか、実行中か、最後にアクティブだったのはいつかを表示します。CashPilotClub のカタログは、Trees App と AntGain をまだ検証していません。
 
 開くと、すべてのアプリが実行中かどうかを 1 行で示します。対応が必要なことがあれば、その内容を順番に、解決するボタンと一緒に示します。たとえば、停止したアプリには「開く」が表示されます。
 
