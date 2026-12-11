@@ -12,18 +12,18 @@ says what the app reads on your phone, what it sends, and where it sends it.
 
 ## What the app reads on the phone
 
-The app watches a fixed list of 16 earning apps (11 in the Google Play build). For each of them it reads:
+The app watches a fixed list of 18 earning apps (12 in the Google Play build). For each of them it reads:
 
 | What | How | Used for |
 |---|---|---|
-| Is it installed? | `<queries>` for those 10 package names (not `QUERY_ALL_PACKAGES`) | The app list |
+| Is it installed? | `<queries>` for those 18 package names (12 in the Google Play build) (not `QUERY_ALL_PACKAGES`) | The app list |
 | Is its ongoing notification up? | Notification access, if you grant it | Whether the app is alive. The app reads only the package name and the "ongoing" flag of a notification, never its title or text. |
 | When was it last in use? | Usage access, if you grant it | Whether the app is alive |
 | How many bytes did it move in the last 24 hours? | Network usage history, covered by usage access | Telling a quiet app from a working one |
 
 Android does not filter these records by app. Usage access returns usage and
 network records for every app on the phone, and notification access passes the
-app every notification. The app keeps only the records of the 10 watched apps.
+app every notification. The app keeps only the records of the watched apps.
 It drops the rest in memory, and never stores or sends them.
 
 Both access grants are optional. Without them the app says "Can't see it" for an
