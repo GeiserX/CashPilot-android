@@ -21,7 +21,7 @@ hide:
 !!! note "CashPilot is now CashPilotClub"
     Only the name changed. The app ID, the repository and your settings stay as they are, and updates install over your current app. Questions and ideas: [GitHub Discussions](https://github.com/GeiserX/CashPilot/discussions) or [Discord](https://discord.gg/UzsZYAh2yk).
 
-**Every earner, every box, one view.** **CashPilotClub Android** is the Android agent of CashPilotClub, the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It tells you which of your earning apps are actually running on your phone, without root. It watches 16 apps (Honeygain, EarnApp, MystNodes, Grass and more) through three Android APIs. A bandwidth app that has stopped earns nothing and usually shows nothing on the phone; here it goes to the top of the list in red. Paired with a [CashPilotClub](https://geiserx.github.io/CashPilot/) server, the phone joins your fleet next to the Docker workers and shows what its platforms earned. Start with [Getting started](getting-started.md), then [Usage](usage.md).
+**Every earner, every box, one view.** **CashPilotClub Android** is the Android agent of CashPilotClub, the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It tells you which of your earning apps are actually running on your phone, without root. It watches 18 apps, 12 in the Google Play build (Honeygain, EarnApp, MystNodes, Grass and more) through three Android APIs. A bandwidth app that has stopped earns nothing and usually shows nothing on the phone; here it goes to the top of the list in red. Paired with a [CashPilotClub](https://geiserx.github.io/CashPilot/) server, the phone joins your fleet next to the Docker workers and shows what its platforms earned. Start with [Getting started](getting-started.md), then [Usage](usage.md).
 
 <div class="grid cards" markdown>
 
@@ -67,14 +67,14 @@ hide:
 - No always-running service and no permanent notification: Android's WorkManager runs the heartbeat, and keeps the schedule across restarts. No root, no ADB, no accessibility service.
 - Two special accesses, Notification Access and Usage Access. Turning battery optimization off for CashPilotClub is optional and keeps reports on time with the screen off.
 - One `POST /api/workers/heartbeat` to your server per interval, authenticated with this phone's own key after the first one. The settings are on [Configuration](configuration.md).
-- Installed from the APK on [GitHub releases](https://github.com/GeiserX/CashPilot-android/releases/latest); it is not in Google Play or F-Droid.
+- Installed from the APK on [GitHub releases](https://github.com/GeiserX/CashPilot-android/releases/latest); it is not on Google Play or F-Droid yet. The Google Play build below exists in the code but is not published.
 
 ## What it does not do
 
 - It does not start, stop or control the apps. It watches them; restarting a stopped one is up to you.
 - It does not read notification content, only whether a monitored app has an ongoing notification.
 - It does not collect earnings itself. The figures come from the CashPilotClub server, and without one the earnings card stays empty.
-- It watches the 16 apps it knows (11 in the Google Play build). A new app needs a new release.
+- It watches the 18 apps it knows (12 in the Google Play build). A new app needs a new release.
 
 ## Privacy
 
