@@ -55,6 +55,17 @@ else
   failures=$((failures + 1))
 fi
 
+# The drift job raises the could-not-read issue by itself when the checkout
+# failed and this classifier is missing. That title must stay the same.
+workflow="$(dirname "$0")/../.github/workflows/catalog-drift.yml"
+fetch_title=$("$classify" --all | awk -F'\t' '$1 == "fetch" {print $2}')
+if grep -qF "'$fetch_title'" "$workflow"; then
+  echo "ok the workflow's fallback uses the fetch title"
+else
+  echo "FAIL the workflow's fallback title differs from: $fetch_title" >&2
+  failures=$((failures + 1))
+fi
+
 # The markers above are KnownAppsTest's own failure messages. If one is
 # reworded there, the classifier would quietly file it under "fetch".
 known_apps_test="$(dirname "$0")/../app/src/test/java/com/cashpilot/android/KnownAppsTest.kt"
