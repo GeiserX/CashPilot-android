@@ -100,7 +100,13 @@ jobs:
           fi
 
           touch "$RUNNER_TEMP/drift.log"
-          ./scripts/catalog-drift-classes.sh "$RUNNER_TEMP/drift.log" | while IFS=$'\t' read -r kind title; do
+          # Without a checkout there is no classifier; still raise the
+          # could-not-read issue. Its title must match FETCH_TITLE there.
+          if [ -x ./scripts/catalog-drift-classes.sh ]; then
+            ./scripts/catalog-drift-classes.sh "$RUNNER_TEMP/drift.log"
+          else
+            printf 'fetch\t%s\n' 'Catalog drift: the check could not read the CashPilot web catalog'
+          fi | while IFS=$'\t' read -r kind title; do
             {
               case "$kind" in
                 link) echo "A referral link in the app differs from the CashPilot web catalog. Copy each changed link from the web catalog into MonitoredApp.kt (or FlavourApps.kt) and open a PR." ;;
