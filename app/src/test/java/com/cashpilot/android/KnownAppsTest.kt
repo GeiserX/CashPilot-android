@@ -48,7 +48,7 @@ class KnownAppsTest {
     fun `each build watches exactly its own apps`() {
         val slugs = KnownApps.all.map { it.slug }.toSet()
         when (BuildConfig.FLAVOR) {
-            // Off Google Play (Honeygain, Repocket, PacketStream, Noderr) or
+            // Off Google Play (Honeygain, Repocket, PacketStream, Noderr, AntGain) or
             // removed by Play Protect (Uprock): a Play listing must not send
             // people to them, so only the sideload build watches them.
             "play" -> assertEquals(emptySet<String>(), slugs intersect SIDELOAD_ONLY)
@@ -260,8 +260,9 @@ class KnownAppsTest {
          * The catalogue's live Android earners the play build leaves out. Each
          * one is off Google Play or removed by Play Protect, checked 2026-12-09:
          * Honeygain, Repocket, PacketStream and Noderr return 404 on Play;
-         * Uprock's app is removed by Play Protect.
+         * Uprock's app is removed by Play Protect. AntGain ships only an APK
+         * from its own site and returns 404 on Play, checked 2026-12-10.
          */
-        val SIDELOAD_ONLY = setOf("honeygain", "repocket", "packetstream", "noderr", "uprock")
+        val SIDELOAD_ONLY = setOf("honeygain", "repocket", "packetstream", "noderr", "uprock", "antgain")
     }
 }

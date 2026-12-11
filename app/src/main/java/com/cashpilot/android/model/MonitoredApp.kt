@@ -54,6 +54,8 @@ object KnownApps {
             referralUrl = "https://nodepay.ai/ref/0wzzyznen64j9zx"),
         MonitoredApp("teneo", "teneo.node", "Teneo",
             referralUrl = "https://hub.teneo.pro/signup?ref=PSA3BHPJ"),
+        MonitoredApp("trees-app", "com.trees.treesapp", "Trees App",
+            referralUrl = "https://api.trees.app/invite/?invite_code=Q73XKFB3"),
     )
 
     val all = everywhere + FlavourApps.extra
