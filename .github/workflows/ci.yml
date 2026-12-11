@@ -71,6 +71,9 @@ jobs:
       - name: Check release version validation
         run: ./scripts/test-check-release-version.sh
 
+      - name: Catalog drift failures get the issue for their kind
+        run: ./scripts/test-catalog-drift-classes.sh
+
       # Every English string exists in all 19 translations with the same
       # placeholders and plural "other" form. scripts/i18n_check.py is the
       # shared CashPilot check, copied unchanged from the CashPilot repo.

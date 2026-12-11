@@ -9,5 +9,6 @@
         <package android:name="io.packetstream.packeter" />
         <package android:name="com.noderr.micronode" />
         <package android:name="com.uprock.mining" />
+        <package android:name="com.antgain.mobile" />
     </queries>
 </manifest>
