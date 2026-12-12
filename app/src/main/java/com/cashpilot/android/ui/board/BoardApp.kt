@@ -202,7 +202,10 @@ fun BoardApp(vm: MainViewModel) {
                 }
                 // Pull down to check every app again; it also checks on every return to the app.
                 demo -> HomeScreen(board, actions)
-                else -> PullToRefreshBox(isRefreshing = refreshing, onRefresh = vm::refreshStatuses) { HomeScreen(board, actions) }
+                else -> {
+                    if (!refreshing) HomeReview(board, vm)
+                    PullToRefreshBox(isRefreshing = refreshing, onRefresh = vm::refreshStatuses) { HomeScreen(board, actions) }
+                }
             }
         }
         if (demo) DemoFrame(onExit = { demo = false; stack.clear(); stack.add(HOME) }) { screen() } else screen()

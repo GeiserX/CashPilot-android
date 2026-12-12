@@ -16,6 +16,8 @@ Everything the app stores, where you set it, and what it does. There are no conf
 
 Typing saves nothing. **Test connection** saves the HTTPS address and the key and sends one report. A refused address leaves the saved connection alone. When reports do not go to that address yet (a new address, or one saved with no key), it first shows what a report holds: **Connect and send** saves and sends, **Not now** saves nothing. A new key for an address that already gets reports goes straight to the test. **Check connection** on the home screen sends one report with what is saved and does not change the saved address or key; if the fields hold an unsaved edit, it only opens Settings. Like every scheduled report, it may store the per-worker key the server issues, or replace the stored one with a new one, and it deletes the per-worker key if the server refuses it with 401. To stop reports, clear the address and press **Test connection**: it saves the empty address, sends nothing and drops the per-worker key. **Use without a server** at the end of setup clears both. The heartbeat reads the settings again every time it runs, so a change takes effect on the next one; no restart is needed.
 
+The Play build keeps a separate local DataStore called `review_days`. It holds the number of healthy days and the last day counted for [Google Play reviews](privacy.md#google-play-reviews).
+
 ## The server key: pinning the fleet port
 
 A CashPilotClub server from 3.5.0 on also listens on its fleet port, `8443` by default, for boxes and phones. The port speaks TLS 1.3 only and sends a self-signed certificate made from the server's own key. To use it, copy two lines from the server's Fleet page, under **Add a box**:

@@ -6,9 +6,9 @@ says what the app reads on your phone, what it sends, and where it sends it.
 ## The short version
 
 - The app has no account, no analytics, no ads and no crash reporter.
-- The developer receives no data from the app.
-- The app sends data to one place only: the CashPilotClub server **you** add. With
-  no server, the app sends nothing.
+- The app sends monitoring data only to the CashPilotClub server **you** add.
+  Without a server, that data stays on the phone.
+- In the Google Play build, you can leave an optional review through Play.
 
 ## What the app reads on the phone
 
@@ -68,6 +68,20 @@ server.
 
 The app sends the server's key and reports over HTTPS only, including on your
 local network.
+
+## Google Play reviews
+
+The Google Play build counts days when you see all watched apps running on
+the home screen. If you use a server, it must also have a recent successful
+report. The app keeps the count and last day on the phone. Demo screens do
+not count.
+
+On the seventh such day the app asks Google Play once to offer a review.
+You can dismiss it. The app sends Play no monitoring data and receives no
+review result. If you submit a rating or text, Google Play handles it under
+[its review rules](https://developer.android.com/guide/playcore/in-app-review).
+You can delete it through Google Play. The GitHub and F-Droid builds have
+no review feature.
 
 ## Links you tap
 

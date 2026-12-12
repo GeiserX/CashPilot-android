@@ -277,9 +277,8 @@ Keep any keystore out of this repository.
 
 ### Data safety answers
 
-Collection, in Play's sense, means data leaves the phone. Here it leaves only
-for the CashPilotClub server the user adds, never for us. The report goes every 15
-minutes, when the app opens and when the server details change.
+The app sends monitoring data only to the CashPilotClub server the user adds.
+The report goes every 15 minutes, when the app opens and when the server details change.
 
 | Data type | Collected | Why |
 |---|---|---|
@@ -300,8 +299,13 @@ minutes, when the app opens and when the server details change.
   Uninstalling it deletes everything it stores. To remove a phone from the
   server, disconnect or uninstall the app first, then remove the worker on the
   server; a phone still reporting adds itself again. What the server keeps, and
-  for how long, is up to whoever runs it. We receive nothing, so we have no
-  data to delete.
+  for how long, is up to whoever runs it. We receive no monitoring data.
+
+Only the Play build includes [In-App Review](https://developer.android.com/guide/playcore/in-app-review).
+The healthy day count and last day stay on the device. Google Play handles
+any rating and text the user submits. Reviews are public on the store or
+private to the developer in a closed test. Check Play’s data safety guidance
+for the library before submission.
 
 The privacy policy is https://geiserx.github.io/CashPilot-android/privacy/
 (source `docs/privacy.md`), also linked from Settings in the app. Change it and
