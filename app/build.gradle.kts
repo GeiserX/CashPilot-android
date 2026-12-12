@@ -148,7 +148,7 @@ android {
 
 dependencies {
     // Keep Play Services out of the GitHub and F-Droid APK.
-    "playImplementation"(libs.play.review.ktx)
+    "playImplementation"(libs.play.review)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

@@ -11,11 +11,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.cashpilot.android.ui.MainViewModel
-import com.google.android.play.core.ktx.requestReview
+import com.google.android.play.core.review.ReviewInfo
 import com.google.android.play.core.review.ReviewManagerFactory
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.suspendCancellableCoroutine
 import java.time.LocalDate
+import kotlin.coroutines.resume
 
 private val Context.reviewDays by preferencesDataStore(name = "review_days")
 
@@ -33,8 +34,11 @@ internal fun HomeReview(board: Board, vm: MainViewModel) {
         try {
             if (!recordHealthyDay(activity.reviewDays, day)) return@LaunchedEffect
             val manager = ReviewManagerFactory.create(activity)
-            val info = manager.requestReview()
-            ensureActive()
+            val info = suspendCancellableCoroutine<ReviewInfo?> { pending ->
+                manager.requestReviewFlow().addOnCompleteListener { task ->
+                    pending.resume(if (task.isSuccessful) task.result else null)
+                }
+            } ?: return@LaunchedEffect
             if (lifecycle.currentState == Lifecycle.State.RESUMED && !activity.isFinishing && !activity.isDestroyed) {
                 manager.launchReviewFlow(activity, info)
             }
