@@ -24,41 +24,29 @@ class AppNotificationListener : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val pkg = sbn.packageName
-        if (pkg in KnownApps.byPackage && sbn.isOngoing) {
-            activeNotifications_[pkg] = System.currentTimeMillis()
+        if (pkg !in KnownApps.byPackage) return
+        if (!isConnected()) {
+            // Retry a failed initial scan on the next relevant callback.
+            refreshNotifications()
+        } else if (sbn.isOngoing) {
+            recordOngoing(pkg)
+        } else if (isAppNotificationActive(pkg)) {
+            // An update may have removed the ongoing flag.
+            refreshNotifications()
         }
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
-        val pkg = sbn.packageName
-        if (pkg !in KnownApps.byPackage) return
-
-        // Check if any ongoing notification remains for this package
-        val stillHasOngoing = activeNotifications?.any {
-            it.packageName == pkg && it.isOngoing
-        } ?: false
-
-        if (!stillHasOngoing) {
-            activeNotifications_.remove(pkg)
-        }
+        if (sbn.packageName in KnownApps.byPackage) refreshNotifications()
     }
 
-    override fun onListenerConnected() {
-        connected.set(true)
-        // Full resync: clear stale state, then scan current ongoing notifications
-        activeNotifications_.clear()
-        activeNotifications?.forEach { sbn ->
-            val pkg = sbn.packageName
-            if (pkg in KnownApps.byPackage && sbn.isOngoing) {
-                activeNotifications_[pkg] = System.currentTimeMillis()
-            }
-        }
+    override fun onListenerConnected() = refreshNotifications()
+
+    private fun refreshNotifications() {
+        resync { activeNotifications?.filter { it.isOngoing }?.map { it.packageName } }
     }
 
-    override fun onListenerDisconnected() {
-        connected.set(false)
-        activeNotifications_.clear()
-    }
+    override fun onListenerDisconnected() = invalidate()
 
     companion object {
         /** Package name → timestamp when ongoing notification was last seen. */
@@ -66,12 +54,60 @@ class AppNotificationListener : NotificationListenerService() {
 
         private val connected = AtomicBoolean(false)
 
+        @Synchronized
+        internal fun invalidate() {
+            connected.set(false)
+            activeNotifications_.clear()
+        }
+
+        @Synchronized
+        private fun recordOngoing(pkg: String) {
+            activeNotifications_[pkg] = System.currentTimeMillis()
+        }
+
+        @Synchronized
         fun isAppNotificationActive(packageName: String): Boolean {
             if (!connected.get()) return false
             return activeNotifications_.containsKey(packageName)
         }
 
         fun isConnected(): Boolean = connected.get()
+
+        /**
+         * Full resync on connect or notification changes. [scan] lists the packages that have an
+         * ongoing notification right now, or null when the system gives no
+         * answer.
+         *
+         * The listener only claims to be connected once the scan has filled
+         * the map. Before that an empty map means "not looked yet", and a
+         * connected listener's silence is read as STOPPED (see [Detection]).
+         * A scan that fails or gives no answer leaves it disconnected, so
+         * detection reports what it cannot see as unknown.
+         */
+        internal fun resync(scan: () -> Collection<String>?) {
+            invalidate()
+            val ongoing = try {
+                scan()
+            } catch (_: RuntimeException) {
+                // getActiveNotifications throws SecurityException when the
+                // listener is not bound yet. Never crash the service over it.
+                null
+            } ?: return
+            // Listener callbacks are serialized on the main thread. Publish
+            // the result atomically to detector threads, outside the system call.
+            synchronized(this) {
+                val now = System.currentTimeMillis()
+                ongoing.forEach { pkg ->
+                    if (pkg in KnownApps.byPackage) activeNotifications_[pkg] = now
+                }
+                connected.set(true)
+            }
+        }
+
+        /** Null until the current connection has a complete notification scan. */
+        @Synchronized
+        internal fun snapshot(): Set<String>? =
+            if (connected.get()) activeNotifications_.keys.toSet() else null
     }
 }
 
