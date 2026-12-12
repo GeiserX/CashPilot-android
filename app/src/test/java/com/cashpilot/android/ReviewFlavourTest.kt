@@ -10,7 +10,7 @@ class ReviewFlavourTest {
             "com.google.android.play.core.review.ReviewManagerFactory",
             "com.google.android.gms.tasks.Task",
         )) {
-            val present = javaClass.classLoader.getResource(type.replace('.', '/') + ".class") != null
+            val present = checkNotNull(javaClass.classLoader).getResource(type.replace('.', '/') + ".class") != null
             assertEquals(BuildConfig.FLAVOR == "play", present, "${BuildConfig.FLAVOR}: $type")
         }
     }
