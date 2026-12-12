@@ -73,12 +73,26 @@ class AppNotificationListenerSyncTest {
     }
 
     @Test
+    fun `empty scan after removal leaves unrelated notifications active`() {
+        AppNotificationListener.resync { listOf(earnapp, mysterium) }
+        AppNotificationListener.resync(earnapp) { emptyList() }
+        assertEquals(setOf(mysterium), AppNotificationListener.snapshot())
+    }
+
+    @Test
+    fun `another ongoing notification keeps the changed package active`() {
+        AppNotificationListener.resync { listOf(earnapp, mysterium) }
+        AppNotificationListener.resync(earnapp) { listOf(earnapp) }
+        assertEquals(setOf(earnapp, mysterium), AppNotificationListener.snapshot())
+    }
+
+    @Test
     fun `failed rescan after removal invalidates stale data until recovery`() {
         AppNotificationListener.resync { listOf(earnapp, mysterium) }
-        AppNotificationListener.resync { throw SecurityException() }
+        AppNotificationListener.resync(earnapp) { throw SecurityException() }
         assertNull(AppNotificationListener.snapshot())
         assertTrue(AppNotificationListener.activeNotifications_.isEmpty())
-        AppNotificationListener.resync { listOf(mysterium) }
+        AppNotificationListener.resync(earnapp) { listOf(mysterium) }
         assertEquals(setOf(mysterium), AppNotificationListener.snapshot())
     }
 

@@ -32,18 +32,18 @@ class AppNotificationListener : NotificationListenerService() {
             recordOngoing(pkg)
         } else if (isAppNotificationActive(pkg)) {
             // An update may have removed the ongoing flag.
-            refreshNotifications()
+            refreshNotifications(pkg)
         }
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
-        if (sbn.packageName in KnownApps.byPackage) refreshNotifications()
+        if (sbn.packageName in KnownApps.byPackage) refreshNotifications(sbn.packageName)
     }
 
     override fun onListenerConnected() = refreshNotifications()
 
-    private fun refreshNotifications() {
-        resync { activeNotifications?.filter { it.isOngoing }?.map { it.packageName } }
+    private fun refreshNotifications(changedPackage: String? = null) {
+        resync(changedPackage) { activeNotifications?.filter { it.isOngoing }?.map { it.packageName } }
     }
 
     override fun onListenerDisconnected() = invalidate()
@@ -74,9 +74,9 @@ class AppNotificationListener : NotificationListenerService() {
         fun isConnected(): Boolean = connected.get()
 
         /**
-         * Full resync on connect or notification changes. [scan] lists the packages that have an
-         * ongoing notification right now, or null when the system gives no
-         * answer.
+         * Rebuild the snapshot on connect or recovery. While connected, a
+         * notification change only updates [changedPackage]. Android can
+         * return an empty scan even when other apps are still running.
          *
          * The listener only claims to be connected once the scan has filled
          * the map. Before that an empty map means "not looked yet", and a
@@ -84,18 +84,23 @@ class AppNotificationListener : NotificationListenerService() {
          * A scan that fails or gives no answer leaves it disconnected, so
          * detection reports what it cannot see as unknown.
          */
-        internal fun resync(scan: () -> Collection<String>?) {
-            invalidate()
+        internal fun resync(changedPackage: String? = null, scan: () -> Collection<String>?) {
+            val target = changedPackage?.takeIf { isConnected() }
+            if (target == null) invalidate()
             val ongoing = try {
                 scan()
             } catch (_: RuntimeException) {
                 // getActiveNotifications throws SecurityException when the
                 // listener is not bound yet. Never crash the service over it.
                 null
-            } ?: return
+            } ?: return invalidate()
             // Listener callbacks are serialized on the main thread. Publish
             // the result atomically to detector threads, outside the system call.
             synchronized(this) {
+                if (target != null) {
+                    if (target in ongoing) recordOngoing(target) else activeNotifications_.remove(target)
+                    return
+                }
                 val now = System.currentTimeMillis()
                 ongoing.forEach { pkg ->
                     if (pkg in KnownApps.byPackage) activeNotifications_[pkg] = now
