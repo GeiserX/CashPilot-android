@@ -44,7 +44,7 @@ junit4 = "4.13.2"
 playReview = "2.0.2"
 
 [libraries]
-play-review-ktx = { module = "com.google.android.play:review-ktx", version.ref = "playReview" }
+play-review = { module = "com.google.android.play:review", version.ref = "playReview" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
