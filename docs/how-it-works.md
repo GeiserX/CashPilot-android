@@ -48,6 +48,6 @@ The server's answer can carry this phone's own key (see [Configuration](configur
 
 ## Privacy
 
-The app talks to one server: your own CashPilotClub server, and only once you add one. It makes no other request; links you tap in the app (GitHub, signup pages, the Play Store) open in your browser.
+The app sends reports only to your own CashPilotClub server, once you add one. Links you tap in the app (GitHub, signup pages, the Play Store) open in your browser. The Play build can also ask Google Play to offer an [optional review](privacy.md#google-play-reviews).
 
 The app sends reports and bearer tokens only over HTTPS, including on your own network. See [how to connect to a local server](configuration.md#the-server-url-use-https).

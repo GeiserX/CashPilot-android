@@ -36,6 +36,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
 import kotlin.coroutines.coroutineContext
 
 /**
@@ -91,6 +92,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _summary = MutableStateFlow(FleetSummary())
     val summary: StateFlow<FleetSummary> = _summary.asStateFlow()
+
+    // A board left open across midnight still represents yesterday's scan.
+    private val _lastScanDay = MutableStateFlow<Long?>(null)
+    val lastScanDay = _lastScanDay.asStateFlow()
 
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
@@ -190,6 +195,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _apps.value = result
         _summary.value = AppPresentation.summarise(result)
         checkPermissions()
+        _lastScanDay.value = LocalDate.now().toEpochDay()
         _isRefreshing.value = false
     }
 
