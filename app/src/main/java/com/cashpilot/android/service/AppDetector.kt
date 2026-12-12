@@ -1,14 +1,10 @@
 package com.cashpilot.android.service
 
-import android.app.usage.NetworkStatsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
-import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import com.cashpilot.android.model.AppStatus
 import com.cashpilot.android.model.KnownApps
-import com.cashpilot.android.model.MonitoredApp
-import com.cashpilot.android.util.Permissions
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -19,122 +15,141 @@ import java.time.format.DateTimeFormatter
  * 1. NotificationListenerService — instant callback, proves foreground service is alive
  * 2. UsageStatsManager — last foreground time (~2h buckets)
  * 3. NetworkStatsManager — per-app bytes tx/rx (~2h buckets)
+ *
+ * Usage stats and network summaries are device-wide: one query returns every
+ * app on the phone. [detectAll] therefore runs each query once per refresh and
+ * keeps only the rows of the enabled, installed apps, instead of re-reading the
+ * whole device for every app.
  */
-class AppDetector(private val context: Context) {
+class AppDetector internal constructor(
+    private val sources: DetectionSources,
+    private val clock: () -> Long = System::currentTimeMillis,
+) {
 
-    private val packageManager: PackageManager = context.packageManager
-    private val usageStatsManager =
-        context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
-    private val networkStatsManager =
-        context.getSystemService(Context.NETWORK_STATS_SERVICE) as? NetworkStatsManager
+    constructor(context: Context) : this(AndroidDetectionSources(context))
 
     /** Check all enabled apps and return their current status. */
-    fun detectAll(enabledSlugs: Set<String>): List<AppStatus> =
-        KnownApps.all
+    fun detectAll(enabledSlugs: Set<String>): List<AppStatus> {
+        val watched = KnownApps.all
             .filter { it.slug in enabledSlugs }
-            .filter { isInstalled(it.packageName) }
-            .map { detect(it) }
+            .mapNotNull { app -> sources.uidOf(app.packageName)?.let { uid -> app to uid } }
+        if (watched.isEmpty()) return emptyList()
 
-    /** Check whether a package is installed on this device. */
-    fun isInstalled(packageName: String): Boolean =
-        try {
-            packageManager.getPackageInfo(packageName, 0)
-            true
-        } catch (_: PackageManager.NameNotFoundException) {
-            false
-        }
-
-    private fun detect(app: MonitoredApp): AppStatus {
-        val notificationActive = AppNotificationListener.isAppNotificationActive(app.packageName)
-        val lastActive = getLastActiveTime(app.packageName)
-        val (tx24h, rx24h) = getNetworkStats(app.packageName, hours = 24)
-        // Use a 2h window for the "running" heuristic to avoid stale 24h false positives
-        val (tx2h, rx2h) = getNetworkStats(app.packageName, hours = 2)
-
-        // App is "running" if:
-        // 1. It has an active foreground notification, OR
-        // 2. It was in foreground within the last 15 minutes, OR
-        // 3. It has network activity in the last 2h (bandwidth apps run as background services)
-        val recentlyActive = lastActive?.let {
-            (System.currentTimeMillis() - it) < 15 * 60 * 1000
-        } ?: false
-        val hasRecentNetworkActivity = (tx2h + rx2h) > 1024 // >1KB in last 2h
+        val now = clock()
+        val packages = watched.mapTo(HashSet()) { it.first.packageName }
+        val uids = watched.mapTo(HashSet()) { it.second }
 
         // Ask what we can actually SEE before reading absence as absence. The
         // system services are handed out even when the permission is denied --
         // enforcement happens at query time -- so a non-null manager proves
         // nothing and the empty results it returns look exactly like "stopped".
-        return AppStatus(
-            slug = app.slug,
-            running = Detection.resolveRunning(
-                canSeeNotifications = Permissions.hasNotificationAccess(context),
-                canSeeUsage = Permissions.hasUsageAccess(context),
+        // The same holds for notification access: granted in settings does not
+        // mean the listener is bound and synced. A null snapshot is "cannot see".
+        val ongoing = sources.ongoingNotifications()
+        val canSeeNotifications = sources.notificationAccess() && ongoing != null
+        val usageGranted = sources.usageAccess()
+
+        val lastUsed = lastActiveTimes(packages, now)
+        val traffic24h = trafficByUid(uids, start = now - 24 * HOUR, end = now)
+        // Use a 2h window for the "running" heuristic to avoid stale 24h false positives
+        val traffic2h = trafficByUid(uids, start = now - 2 * HOUR, end = now)
+
+        return watched.map { (app, uid) ->
+            val notificationActive = ongoing?.contains(app.packageName) ?: false
+            val lastActive = lastUsed?.get(app.packageName)
+            val (tx24h, rx24h) = traffic24h.totals[uid] ?: NO_TRAFFIC
+            val (tx2h, rx2h) = traffic2h.totals[uid] ?: NO_TRAFFIC
+
+            // App is "running" if:
+            // 1. It has an active foreground notification, OR
+            // 2. It was in foreground within the last 15 minutes, OR
+            // 3. It has network activity in the last 2h (bandwidth apps run as background services)
+            val recentlyActive = lastActive?.let { (now - it) < 15 * 60 * 1000 } ?: false
+            val hasRecentNetworkActivity = (tx2h + rx2h) > 1024 // >1KB in last 2h
+
+            AppStatus(
+                slug = app.slug,
+                running = Detection.resolveRunning(
+                    canSeeNotifications = canSeeNotifications,
+                    // Only the 2h scan contributes to running. Partial totals
+                    // can prove activity, but cannot rule it out.
+                    canSeeUsage = usageGranted && lastUsed != null && traffic2h.complete,
+                    notificationActive = notificationActive,
+                    recentlyActive = recentlyActive,
+                    hasRecentNetworkActivity = hasRecentNetworkActivity,
+                ),
                 notificationActive = notificationActive,
-                recentlyActive = recentlyActive,
-                hasRecentNetworkActivity = hasRecentNetworkActivity,
-            ),
-            notificationActive = notificationActive,
-            netTx24h = tx24h,
-            netRx24h = rx24h,
-            lastActive = lastActive?.let {
-                Instant.ofEpochMilli(it)
-                    .atOffset(ZoneOffset.UTC)
-                    .format(DateTimeFormatter.ISO_INSTANT)
-            },
-        )
-    }
-
-    private fun getLastActiveTime(packageName: String): Long? {
-        val usm = usageStatsManager ?: return null
-        val now = System.currentTimeMillis()
-        val stats = usm.queryUsageStats(
-            UsageStatsManager.INTERVAL_DAILY,
-            now - 24 * 60 * 60 * 1000,
-            now,
-        )
-        return stats
-            ?.filter { it.packageName == packageName }
-            ?.maxByOrNull { it.lastTimeUsed }
-            ?.lastTimeUsed
-            ?.takeIf { it > 0 }
-    }
-
-    @Suppress("DEPRECATION")
-    private fun getNetworkStats(packageName: String, hours: Int = 24): Pair<Long, Long> {
-        val nsm = networkStatsManager ?: return 0L to 0L
-        val uid = try {
-            packageManager.getApplicationInfo(packageName, 0).uid
-        } catch (_: PackageManager.NameNotFoundException) {
-            return 0L to 0L
+                netTx24h = tx24h,
+                netRx24h = rx24h,
+                lastActive = lastActive?.let {
+                    Instant.ofEpochMilli(it)
+                        .atOffset(ZoneOffset.UTC)
+                        .format(DateTimeFormatter.ISO_INSTANT)
+                },
+            )
         }
+    }
 
-        val now = System.currentTimeMillis()
-        val start = now - hours.toLong() * 60 * 60 * 1000
-        var tx = 0L
-        var rx = 0L
+    /** Check whether a package is installed on this device. */
+    fun isInstalled(packageName: String): Boolean = sources.uidOf(packageName) != null
 
-        // Query both WiFi and mobile
+    /** Last foreground time in the past 24h per watched package; one device-wide query. */
+    private fun lastActiveTimes(packages: Set<String>, now: Long): Map<String, Long>? {
+        val stats = try {
+            sources.queryUsage(UsageStatsManager.INTERVAL_DAILY, now - 24 * HOUR, now)
+        } catch (_: RuntimeException) {
+            // Access may change between the permission check and the query.
+            null
+        } ?: return null
+        val latest = HashMap<String, Long>()
+        for (record in stats) {
+            if (record.packageName !in packages || record.lastTimeUsed <= 0) continue
+            latest.merge(record.packageName, record.lastTimeUsed, ::maxOf)
+        }
+        return latest
+    }
+
+    private data class Traffic(
+        val totals: Map<Int, Pair<Long, Long>>,
+        val complete: Boolean,
+    )
+
+    /**
+     * Bytes (tx, rx) per watched uid over Wi-Fi and mobile; one device-wide
+     * summary per network type. Each summary is closed even if reading it fails.
+     */
+    @Suppress("DEPRECATION")
+    private fun trafficByUid(uids: Set<Int>, start: Long, end: Long): Traffic {
+        var complete = true
+        val totals = HashMap<Int, Pair<Long, Long>>()
         for (networkType in intArrayOf(
             ConnectivityManager.TYPE_WIFI,
             ConnectivityManager.TYPE_MOBILE,
         )) {
             try {
-                // querySummary gives per-app breakdowns
-                val summary = nsm.querySummary(networkType, null, start, now)
-                val b = android.app.usage.NetworkStats.Bucket()
-                while (summary.hasNextBucket()) {
-                    summary.getNextBucket(b)
-                    if (b.uid == uid) {
-                        tx += b.txBytes
-                        rx += b.rxBytes
+                val summary = sources.openTraffic(networkType, start, end)
+                if (summary == null) {
+                    complete = false
+                    continue
+                }
+                summary.use {
+                    while (true) {
+                        val b = summary.next() ?: break
+                        if (b.uid !in uids) continue
+                        val (tx, rx) = totals[b.uid] ?: NO_TRAFFIC
+                        totals[b.uid] = (tx + b.txBytes) to (rx + b.rxBytes)
                     }
                 }
-                summary.close()
             } catch (_: Exception) {
-                // Permission not granted or network type not available
+                // Keep the rows already read and still try the other transport.
+                complete = false
             }
         }
+        return Traffic(totals, complete)
+    }
 
-        return tx to rx
+    private companion object {
+        const val HOUR = 60 * 60 * 1000L
+        val NO_TRAFFIC = 0L to 0L
     }
 }
