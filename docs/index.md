@@ -78,7 +78,7 @@ hide:
 
 ## Privacy
 
-- App states go only to the CashPilotClub server you enter, and the app makes no other request.
+- App states go only to the CashPilotClub server you enter. The Play build also supports [optional reviews](privacy.md#google-play-reviews) through Google Play.
 - The heartbeat carries the phone's maker and model, a random install id (a phone updated from 1.1.0 or older keeps its earlier name, with a short Android ID, for its server), the Android version and the monitored apps' states and traffic; nothing about other apps. [How it works](how-it-works.md#what-a-heartbeat-carries) lists every field.
 - Reports go over HTTPS on every network. For a server at home, use the [pinned fleet port or a local HTTPS proxy](configuration.md#the-server-url-use-https).
 

@@ -34,7 +34,7 @@ CashPilotClub Android is the Android agent of [CashPilotClub](https://github.com
 - Detects each app from its ongoing notification, and confirms activity from its network traffic and recent use
 - Joins your fleet: a report every 15 minutes through WorkManager, so the phone appears next to Docker workers and CashPilotClub Desktop
 - Test connection sends one report and tells you whether the server answered and accepted your key
-- Sends data only to your own CashPilotClub server or CashPilotClub Desktop, and to nothing else
+- Sends monitoring data only to your own CashPilotClub server or CashPilotClub Desktop
 - Setup explains each permission before Android asks, and you can skip the permissions or the server
 - Accessibility tested: 48 dp touch targets, TalkBack labels and order, text at 1.3x, WCAG AA contrast
 - No root, no permanent notification and no battery exemption request; Android 8.0 or later

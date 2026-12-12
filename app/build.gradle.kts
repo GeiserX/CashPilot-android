@@ -147,6 +147,9 @@ android {
 }
 
 dependencies {
+    // Keep Play Services out of the GitHub and F-Droid APK.
+    "playImplementation"(libs.play.review)
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
@@ -267,7 +270,7 @@ tasks.withType<Test> {
 tasks.register<JacocoReport>("jacocoTestReport") {
     // Coverage of the sideload build, the one users run today. The play build's
     // tests still run in CI (testPlayDebugUnitTest); only its coverage is not
-    // merged, because the two flavours share every class but FlavourApps.
+    // merged. Play also has its own review integration.
     dependsOn("testSideloadDebugUnitTest")
 
     reports {
