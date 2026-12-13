@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
 ### Added
 
 - **One link per provider, checked by a test.** A provider with a referral link is offered only that link: no second store or plain link to it anywhere in the app. A new test draws every screen that lists providers, taps everything on it, and fails if a screen offers a provider twice or opens one without its referral code.
@@ -23,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The app says what a report sends before the first one goes.** Before the first report to a server that gets no reports yet (a new address, or one saved with no key), the app shows the address, what each report holds and what it never holds. Nothing is saved or sent until you tap Connect and send. A server that version 1.1.0 already saved with a key keeps getting reports after the update, with no new disclosure.
 
 - **Settings links the privacy policy.** Settings > About opens the page that says what the app reads on your phone and what it sends where.
+- **A review prompt in the Google Play build.** It can offer a review once after seven healthy days. The GitHub and F-Droid builds stay free of Play Services.
 
 ### Changed
 
