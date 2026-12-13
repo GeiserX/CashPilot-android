@@ -1,8 +1,9 @@
 # Publishing CashPilotClub for Android
 
 Where the app is published, what each channel still needs, and how a release
-reaches each one. The listed name is **CashPilotClub**, package
-`com.cashpilot.android`.
+reaches each one. The listed name is **CashPilotClub**. The package is
+`com.cashpilot.android` on GitHub, F-Droid and IzzyOnDroid, and
+`club.cashpilot.android` on Google Play.
 
 ## Where it stands
 
@@ -11,16 +12,17 @@ reaches each one. The listed name is **CashPilotClub**, package
 | GitHub Releases | **Live.** Every `vX.Y.Z` tag. | `app-release.apk` (the `sideload` flavour) and `app-release.aab` (the `play` flavour), signed with our release key |
 | F-Droid | **In review.** fdroiddata MR !56196, recipe at 1.1.0 (10100). | Our signed APK, after F-Droid's own build matches it byte for byte |
 | IzzyOnDroid | **Not requested.** | Would be our signed APK from GitHub Releases |
-| Google Play | **Blocked.** Play reports `com.cashpilot.android` as already in use. We keep the name and are recovering it (below). | The AAB, re-signed by Google (Play App Signing) |
+| Google Play | **Closed testing.** Package `club.cashpilot.android`, track "Prueba cerrada - Alpha". | The AAB, re-signed by Google (Play App Signing) |
 
 ## Two builds
 
-`app/build.gradle.kts` has two product flavours with the same application ID,
-`com.cashpilot.android`:
+`app/build.gradle.kts` has two product flavours:
 
-- **sideload** is the APK: GitHub Releases, F-Droid and IzzyOnDroid. It watches
-  every Android earner in the catalogue.
-- **play** is the AAB for Google Play. It leaves out Honeygain, Repocket,
+- **sideload** is the APK: GitHub Releases, F-Droid and IzzyOnDroid. Its
+  application ID is `com.cashpilot.android`. It watches every Android earner in
+  the catalogue.
+- **play** is the AAB for Google Play. Its application ID is
+  `club.cashpilot.android`. It leaves out Honeygain, Repocket,
   PacketStream, Noderr, Uprock and AntGain, which Google Play does not carry or
   Play Protect removes.
 
@@ -128,76 +130,36 @@ instructions. It also asks how AI tools were used in development.
 
 ## Google Play
 
-**The package name is taken on Play.** On 2026-11-29 Play Console refused
-`com.cashpilot.android` with "this package name is already in use". No app with
-it is public on Play, and our account holds no such app.
+**The Play build has its own package name, `club.cashpilot.android`.** On
+2026-11-29 Play Console refused `com.cashpilot.android` with "this package name
+is already in use". No app with it is public on Play, and our account holds no
+such app. Play never frees a package name, so the `play` flavour sets its own
+`applicationId`. We own cashpilot.club. `ApplicationIdTest` checks both IDs.
 
-We keep `com.cashpilot.android` on every channel and recover it on Play. A
-second application ID would split the users: a Play install could never update
-an F-Droid or GitHub install, or the other way round.
+A Play install and a GitHub, F-Droid or IzzyOnDroid install are two different
+apps on the phone. Neither updates the other, and both can sit side by side.
+A user who moves between them installs the other app, enters the server again,
+and the server sees a new phone.
 
-### Recovering the package name
-
-Play never frees a package name, and Google does not say who holds one. Since
-March 2026 the Create app form also checks the name against Android developer
-verification. The exact message tells the two cases apart:
-
-- "**is already in use on Android.** To register this package name, you need to
-  prove ownership of an existing signing key" means the name is known from
-  installs outside Play. We fix it ourselves by proving our release key.
-- "**This package name is already in use.** Use a different package name" means
-  another developer account holds it. Only Google or that account can move it.
-
-Work through these in order, and stop at the first that settles it:
-
-1. **Read the exact message.** Start Create app again with
-   `com.cashpilot.android` and save a screenshot of the error.
-2. **Check our own consoles.** In every Play Console and Android Developer
-   Console account we control, look under All apps (deleted apps too) and under
-   Android developer verification > Package names. If one of our accounts holds
-   the app, an app transfer moves it
-   (https://support.google.com/googleplay/android-developer/answer/6230247). A
-   deleted app must be restored first, within its seven-day window. Deleting an
-   app frees the name for anyone only when it never had an install, so deletion
-   is no way to move it
-   (https://support.google.com/googleplay/android-developer/answer/16483176).
-3. **Prove the release key**, when the message asks for it. In Android developer
-   verification, add the release certificate (SHA-256 above) and copy the
-   snippet Google shows into `assets/adi-registration.properties` of a small
-   throwaway project with the same package name. Sign that APK with the release
-   key and upload it where Google asks. The snippet belongs to our account, so
-   it stays out of this repository and out of every release. Google decides
-   between keys by known installs: a key with over half of them has priority;
-   without one, every key with at least 50 qualifies; when no key has 50, the
-   first to register wins. A key that does not qualify can still ask, with the
-   proof and a reason
-   (https://support.google.com/googleplay/android-developer/answer/16761053).
-4. **Open a package registration case**, when another account holds the name:
-   https://support.google.com/android-developer-console/contact/package_registration_issue
-   Attach the screenshot and ask which recovery route applies. Cite what proves
-   we are the app's author: this repository, every signed GitHub release since
-   2026-04-04 with the certificate above, and the F-Droid merge request with its
-   reproducible build. Offer to upload a proof APK signed with that key. Google
-   may answer that it cannot move the name; we then decide again.
-
-A cross-check, not a verdict: the Android Developer ID Status API says whether a
-certificate is registered for the name in developer verification. It cannot see
-a Play app record in another account.
+The installs outside Play still need `com.cashpilot.android` registered in
+[Android developer verification](#android-developer-verification). Count that
+as settled only when Package names shows it registered to our account with the
+release certificate, or the Android Developer ID Status API answers
+`REGISTERED`:
 
 ```
 curl -H "X-Goog-Api-Key: $KEY" "https://androiddeveloperidstatus.googleapis.com/v1/packages/com.cashpilot.android/packageRegistrationStatus:check?certificateFingerprint=6ecaaf97d35ea59e18a70cb88d8928bd9d3e6dd27f78ee0d859439b06bf058da"
 ```
 
-`REGISTERED` means our certificate is registered for it,
-`REGISTERED_WITH_ANOTHER_CERTIFICATE_FINGERPRINT` that another one is, and
-`NOT_REGISTERED` settles nothing about Play
-(https://developer.android.com/developer-verification/guides/check-registration-status).
+If the name is "already in use on Android", prove the release key:
 
-The installs outside Play need the same registration. Count
-[Android developer verification](#android-developer-verification) as settled
-only when Package names shows `com.cashpilot.android` registered to our account
-with the release certificate, or the status API answers `REGISTERED`. A
-rejected request or a "cannot move" answer registers nothing.
+1. Add the release certificate in Android developer verification.
+2. Put the snippet Google shows into `assets/adi-registration.properties` of a
+   small throwaway project with the same package name.
+3. Sign that APK with the release key and upload it.
+
+The snippet belongs to our account, so it stays out of this repository
+(https://support.google.com/googleplay/android-developer/answer/16761053).
 
 The app goes in the existing personal developer account. That account is newer
 than November 2023, so each new app must pass a closed test first. At least 12
@@ -213,36 +175,12 @@ Two keys, easy to confuse:
 - The **upload key** signs the AAB we upload.
 - The **app signing key** is what Google signs the installed app with.
 
-Play App Signing is mandatory for new apps. The choice is which app signing
-key Google holds:
+Play App Signing is mandatory for new apps. The Play app is a different package
+from the sideload app, so the two never need the same signature. Google
+generates and holds the app signing key. Our release key is only the upload
+key: `release.yml` signs the AAB with it, and Play re-signs the APKs it
+delivers.
 
-- **A key Google generates.** Simplest. Play installs then carry a different
-  signature from the F-Droid, IzzyOnDroid and GitHub APKs, so a user who moves
-  between Play and the others must uninstall first.
-- **Our existing release key**, uploaded to Google encrypted with its PEPK tool.
-  Every channel keeps one signature. Google then holds a copy of the key that
-  also signs the F-Droid build.
-
-A new app gets a key Google generates unless we choose otherwise. Play builds
-the installed APKs from our AAB and signs them with the app signing key, so that
-key decides whether a Play install can update an F-Droid or GitHub install, and
-the other way round. It can still change until the first open-testing or
-production release. A later key upgrade can affect updates as well as new
-installs, depending on the Android version
-(https://support.google.com/googleplay/android-developer/answer/9842756).
-
-To keep one signature on every channel:
-
-1. Before the first upload, give Google our release key with PEPK as the app
-   signing key.
-2. Sign the uploads with a separate upload key. `release.yml` signs the AAB with
-   the release key today, so the first Play upload needs its own signing step.
-3. Before a rollout, compare the certificate of an APK Play delivers with the
-   GitHub one.
-
-A Play install that replaces an install signed with another key starts with
-empty settings, so it makes a new install id and shows up on the server as a
-new phone. An update signed with the same key keeps its settings and its id.
 Keep any keystore out of this repository.
 
 ### Policy points
@@ -262,8 +200,8 @@ Keep any keystore out of this repository.
   with the first 8 characters of its Android ID, copied once, only to the
   server it was set to at the update, together with the install id. A
   CashPilot server that supports it moves that worker to the install id, and
-  the app then deletes the copy. A Play install is never such a phone unless
-  it updates an install signed with the same key.
+  the app then deletes the copy. A Play install is never such a phone,
+  because it is a separate app from the 1.1.0 APK.
 - **In-app disclosure of the report.** Before the first report to an address
   that gets no reports yet (a new address, or one an older version saved with
   no key), the app shows the address and what each report sends and never

@@ -41,10 +41,11 @@ android {
     //   Play-listed app that sends people to install them puts its review at
     //   risk.
     //
-    // Both keep applicationId com.cashpilot.android, with no suffix. The
-    // sideload APK must, or the people who installed 1.x from GitHub could not
-    // update. The play build keeps it too, because Play holds that same name
-    // (PUBLISHING.md) and one ID means one app on every channel.
+    // The sideload build keeps applicationId com.cashpilot.android, or the
+    // people who installed 1.x from GitHub, F-Droid or IzzyOnDroid could not
+    // update. The play build is club.cashpilot.android, because Google Play
+    // reports com.cashpilot.android as already in use and never frees a
+    // package name (PUBLISHING.md). ApplicationIdTest checks both.
     flavorDimensions += "channel"
     productFlavors {
         create("sideload") {
@@ -53,6 +54,7 @@ android {
         }
         create("play") {
             dimension = "channel"
+            applicationId = "club.cashpilot.android"
             buildConfigField("boolean", "SUPPORT_LINKS", "false")
         }
     }

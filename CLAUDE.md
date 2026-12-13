@@ -59,7 +59,7 @@ unreachable at font scale 1.3; TalkBack order on the home screen). Contrast is
 
 ### Repository & Infrastructure
 
-- **Package:** `com.cashpilot.android`
+- **Package:** `com.cashpilot.android` (sideload build); `club.cashpilot.android` (play build, because Play reports `com.cashpilot.android` as taken)
 - **Version source of truth:** `gradle.properties` (`VERSION_NAME`, `VERSION_CODE` = major*10000 + minor*100 + patch). Bump it in a PR before tagging: `release.yml` runs `scripts/check-release-version.sh` and refuses a tag that disagrees, because F-Droid builds from this file without our `-P` flags.
 - **Release workflow:** Push a `v*` tag -> GitHub Actions builds signed APK+AAB, creates GitHub Release with the tag's CHANGELOG.md entry as its notes (`scripts/release-notes.sh`; a tag without an entry fails before the build)
 - **CI workflow (`ci.yml`)** runs unit tests and verifies screenshot goldens. CI runs on upstream `main` also build and upload the signed APK as `app-release`. PR runs skip signing.
@@ -109,7 +109,7 @@ POST to `{serverUrl}/api/workers/heartbeat` with bearer auth (fleet API key via 
 
 ## Known Apps
 
-Two product flavours (`app/build.gradle.kts`), both with applicationId `com.cashpilot.android`:
+Two product flavours (`app/build.gradle.kts`): sideload keeps applicationId `com.cashpilot.android`, play uses `club.cashpilot.android`:
 
 - **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (12 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (Honeygain, Repocket, PacketStream, Noderr, Uprock, AntGain: off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
 - **play**: the AAB for Google Play. Watches `KnownApps.everywhere` only.
