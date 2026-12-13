@@ -221,10 +221,13 @@ object Heartbeat {
      */
     @Synchronized
     fun matchServer(context: Context, serverUrl: String, uiKey: String = reportedUiKey) {
-        if (serverUrl == reportedServer && uiKey == reportedUiKey) return
-        val same = ServerUrlPolicy.sameServer(serverUrl, reportedServer) && uiKey == reportedUiKey
+        // Settings stores the UI key in this form, so the same key typed in
+        // another case is not a new key and keeps the last report.
+        val key = FleetPin.normalise(uiKey)
+        if (serverUrl == reportedServer && key == reportedUiKey) return
+        val same = ServerUrlPolicy.sameServer(serverUrl, reportedServer) && key == reportedUiKey
         reportedServer = serverUrl
-        reportedUiKey = uiKey
+        reportedUiKey = key
         if (same) {
             persist(context)
             return

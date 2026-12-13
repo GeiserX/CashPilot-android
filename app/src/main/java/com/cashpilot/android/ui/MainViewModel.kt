@@ -22,6 +22,7 @@ import com.cashpilot.android.service.AppNotificationListener
 import com.cashpilot.android.service.Heartbeat
 import com.cashpilot.android.ui.board.PairResult
 import com.cashpilot.android.ui.board.pairResultOf
+import com.cashpilot.android.util.FleetPin
 import com.cashpilot.android.util.ServerUrlPolicy
 import com.cashpilot.android.util.SettingsStore
 import kotlinx.coroutines.CancellationException
@@ -276,7 +277,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // The startup read must see the settings from before this save.
         Heartbeat.awaitStartupRead()
         SettingsStore.update(app) { it.withServerUrl(url.trim()).withApiKey(key.trim()).withUiKey(uiKey) }
-        Heartbeat.matchServer(app, url.trim(), uiKey.trim())
+        Heartbeat.matchServer(app, url.trim(), FleetPin.normalise(uiKey))
     }
 
     /**
