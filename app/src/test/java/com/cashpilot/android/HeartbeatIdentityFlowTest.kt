@@ -206,6 +206,30 @@ class HeartbeatIdentityFlowTest {
     }
 
     @Test
+    fun `the saved UI key typed in upper case keeps the last report`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val server = Fake("fleet", """{"status":"ok","worker_id":5}""")
+        try {
+            SettingsStore.update(app) { Settings(serverUrl = server.url, apiKey = "fleet", uiKey = server.pin) }
+            Heartbeat.matchServer(app, server.url, server.pin)
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            val sentAt = Heartbeat.lastHeartbeat.value
+            assertTrue(sentAt > 0)
+
+            Heartbeat.matchServer(app, server.url, server.pin.uppercase())
+            assertEquals(sentAt, Heartbeat.lastHeartbeat.value)
+
+            // A different key is a new identity and drops it.
+            Heartbeat.matchServer(app, server.url, "0".repeat(server.pin.length))
+            assertEquals(0L, Heartbeat.lastHeartbeat.value)
+        } finally {
+            server.stop()
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
+        }
+    }
+
+    @Test
     fun `a failed identity write before any report still marks the report as failed`() = runBlocking {
         val app = RuntimeEnvironment.getApplication()
         val saved = Heartbeat.identityWriter
