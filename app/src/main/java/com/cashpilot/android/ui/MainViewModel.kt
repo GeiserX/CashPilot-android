@@ -276,7 +276,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // The startup read must see the settings from before this save.
         Heartbeat.awaitStartupRead()
         SettingsStore.update(app) { it.withServerUrl(url.trim()).withApiKey(key.trim()).withUiKey(uiKey) }
-        Heartbeat.matchServer(app, url.trim())
+        Heartbeat.matchServer(app, url.trim(), uiKey.trim())
     }
 
     /**
@@ -291,7 +291,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 SettingsStore.update(getApplication()) { it.copy(setupCompleted = true) }
             } else {
                 SettingsStore.update(getApplication()) { it.copy(serverUrl = "", apiKey = "", workerKey = "", uiKey = "", setupCompleted = true) }
-                Heartbeat.matchServer(getApplication(), "")
+                Heartbeat.matchServer(getApplication(), "", "")
             }
             _pairResult.value = PairResult.NONE
         }

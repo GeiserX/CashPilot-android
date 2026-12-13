@@ -103,6 +103,7 @@ object Heartbeat {
     private const val K_EARNINGS = "earnings_json"
     private const val K_EARNINGS_AS_OF = "earnings_as_of"
     private const val K_SERVER = "server_url"
+    private const val K_UI_KEY = "ui_key"
 
     /**
      * The periodic job and the "now" job can run at the same time. One at a
@@ -113,6 +114,7 @@ object Heartbeat {
 
     /** The server URL the state below belongs to. Results for any other server are not shown. */
     @Volatile private var reportedServer = ""
+    @Volatile private var reportedUiKey = ""
 
     /** Timestamp of last successful heartbeat (0 = never). */
     private val _lastHeartbeat = MutableStateFlow(0L)
@@ -203,6 +205,7 @@ object Heartbeat {
         }
         _earningsAsOf.value = p.getLong(K_EARNINGS_AS_OF, 0L)
         reportedServer = p.getString(K_SERVER, "") ?: ""
+        reportedUiKey = p.getString(K_UI_KEY, "") ?: ""
     }
 
     /**
@@ -217,10 +220,11 @@ object Heartbeat {
      * report was sent to.
      */
     @Synchronized
-    fun matchServer(context: Context, serverUrl: String) {
-        if (serverUrl == reportedServer) return
-        val same = ServerUrlPolicy.sameServer(serverUrl, reportedServer)
+    fun matchServer(context: Context, serverUrl: String, uiKey: String = reportedUiKey) {
+        if (serverUrl == reportedServer && uiKey == reportedUiKey) return
+        val same = ServerUrlPolicy.sameServer(serverUrl, reportedServer) && uiKey == reportedUiKey
         reportedServer = serverUrl
+        reportedUiKey = uiKey
         if (same) {
             persist(context)
             return
@@ -239,6 +243,7 @@ object Heartbeat {
             .putString(K_EARNINGS, _earnings.value?.let { HeartbeatJson.encodeToString(Earnings.serializer(), it) })
             .putLong(K_EARNINGS_AS_OF, _earningsAsOf.value)
             .putString(K_SERVER, reportedServer)
+            .putString(K_UI_KEY, reportedUiKey)
             .apply()
     }
 
@@ -270,7 +275,7 @@ object Heartbeat {
             return@withLock Outcome.SAVE_FAILED
         }
         val settings = SettingsStore.settings(context).first()
-        matchServer(context, settings.serverUrl)
+        matchServer(context, settings.serverUrl, settings.uiKey)
         if (settings.serverUrl.isBlank() || settings.activeKey.isBlank()) return@withLock Outcome.NOT_CONFIGURED
         try {
             send(context, settings)
@@ -279,9 +284,11 @@ object Heartbeat {
         }
     }
 
-    /** Record the outcome only if the server did not change while the request was out. */
+    /** Record the outcome only if the server and UI key did not change while the request was out. */
     private inline fun ifStillServer(settings: Settings, block: () -> Unit) {
-        synchronized(this) { if (reportedServer == settings.serverUrl) block() }
+        synchronized(this) {
+            if (reportedServer == settings.serverUrl && reportedUiKey == settings.uiKey) block()
+        }
     }
 
     /**
