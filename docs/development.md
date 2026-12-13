@@ -25,7 +25,7 @@ The version lives in `gradle.properties` (`VERSION_NAME`, `VERSION_CODE`). Pushi
 
 ## Flavours
 
-`sideload` is the APK on GitHub Releases and F-Droid. `play` is the Google Play bundle. Both use the application ID `com.cashpilot.android`, so an APK update installs over 1.x. They differ in two ways. The play build leaves out the earning apps Google Play does not carry or Play Protect removes (`app/src/sideload/java/.../model/FlavourApps.kt`). It also sets `SUPPORT_LINKS` to false, which hides the donation links in Settings > About. The release workflow derives the version code from the tag (`1.2.3` becomes `10203`).
+`sideload` is the APK on GitHub Releases and F-Droid. `play` is the Google Play bundle. The sideload build keeps the application ID `com.cashpilot.android`, so an APK update installs over 1.x. The play build uses `club.cashpilot.android`, because Google Play reports `com.cashpilot.android` as already in use. The play build also leaves out the earning apps Google Play does not carry or Play Protect removes (`app/src/sideload/java/.../model/FlavourApps.kt`). It also sets `SUPPORT_LINKS` to false, which hides the donation links in Settings > About. The release workflow derives the version code from the tag (`1.2.3` becomes `10203`).
 
 ## Documentation
 
