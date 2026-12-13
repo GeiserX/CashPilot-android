@@ -25,7 +25,7 @@ If you distribute a changed build, please do not present it as the official app.
 
 - **Use the name.** Call your build "CashPilotClub" or "CashPilot", or a name close enough to confuse people, such as "CashPilotClub Pro" or "Official CashPilot".
 - **Use the logo.** Use the project's logo, or a changed version that looks like it, as the branding of your build.
-- **Keep the app identity.** Ship your build under the package name `com.cashpilot.android`. A different package name keeps it from being mistaken for an official release or installing over one on a user's phone.
+- **Keep the app identity.** Ship your build under the package name `com.cashpilot.android` or `club.cashpilot.android`. A different package name keeps it from being mistaken for an official release or installing over one on a user's phone.
 
 These requests cover APKs shared directly, builds published on F-Droid or other app stores, and any other public distribution.
 

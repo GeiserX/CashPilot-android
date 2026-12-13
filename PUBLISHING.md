@@ -30,8 +30,8 @@ reaches each one. The listed name is **CashPilotClub**. The package is
 publishes them as `app-release.apk` and `app-release.aab`, the names every
 earlier release used. The F-Droid recipe builds the `sideload` flavour.
 
-`fastlane/metadata/android/` describes the sideload build. When the Play
-listing is created, its description must not name the six sideload-only apps.
+`fastlane/metadata/android/` describes the sideload build. The Play listing
+must not name the six sideload-only apps.
 
 ## What a release does
 
@@ -46,12 +46,12 @@ listing is created, its description must not name the six sideload-only apps.
 3. F-Droid, once listed, picks the tag up by itself: the recipe has
    `UpdateCheckMode: Tags` and `AutoUpdateMode: Version`, and reads the version
    from `gradle.properties` at the tag. Until then, bump the MR by hand (below).
-4. Google Play, once created, gets the AAB by hand in Play Console.
+4. Google Play gets the AAB by hand in Play Console.
 
 ## Store text and graphics
 
 `fastlane/metadata/android/` is the one source for F-Droid and IzzyOnDroid, and
-it describes the sideload build. The Play listing, once created, takes its
+it describes the sideload build. The Play listing takes its
 graphics from here and a copy of the text that leaves out the six
 sideload-only apps. Check the screenshots for their names too. `en-US/` holds the title, short and full descriptions, the 512x512
 icon, the 1024x500 feature graphic and five phone screenshots. Twenty locales,
