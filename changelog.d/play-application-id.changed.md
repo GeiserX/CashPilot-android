@@ -1,1 +1,0 @@
-The Google Play build has the app ID `club.cashpilot.android`, because Google Play reports `com.cashpilot.android` as already in use. The APK from GitHub Releases, F-Droid and IzzyOnDroid keeps `com.cashpilot.android`, so it still updates 1.1.0. A Play install is a separate app from the APK: neither updates the other.

@@ -26,7 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **CashPilot is now CashPilotClub.** The app name, every screen in all 20 languages, the store listing, the docs and the banner use the new name. The app ID, the package names and the signing key stay the same, so nothing changes for an installed app.
+- **CashPilot is now CashPilotClub.** The app name, every screen in all 20 languages, the store listing, the docs and the banner use the new name. The package names and the signing key stay the same. The APK keeps its app ID, so nothing changes for an installed APK.
+- **The Google Play build has its own app ID, `club.cashpilot.android`.** Google Play reports `com.cashpilot.android` as already in use. The APK from GitHub Releases, F-Droid and IzzyOnDroid keeps `com.cashpilot.android`, so it still updates 1.1.0. A Play install and an APK install are separate apps: neither updates the other.
 - **Fleet reports require HTTPS on every network.** Phones with a saved `http://` address stop reporting until you give them an HTTPS address. On a LAN or VPN, use the [pinned fleet port or a local HTTPS proxy](docs/configuration.md#the-server-url-use-https).
 
 - **The store listing says which links carry CashPilot's referral code.** Links marked Referral on the Supported apps screen include it, and the listing now says so in all 20 languages.
