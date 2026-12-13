@@ -1,6 +1,6 @@
 كل تطبيق ربح، وكل جهاز، في عرض واحد. يعرض CashPilotClub أيًّا من تطبيقات مشاركة عرض النطاق وتطبيقات DePIN لديك مثبّت وقيد التشغيل ونشط على هذا الهاتف. ولا يحتاج إلى صلاحيات الروت.
 
-يراقب Honeygain وEarnApp وMystNodes وTraffmonetizer وRepocket وPacketStream وBytelixir وByteBenefit وGrass وTitan Network وNodle Cash وNodepay وTeneo وNoderr وUprock وWipter. ولكل تطبيق يعرض ما إذا كان مثبّتًا، وما إذا كان قيد التشغيل، ومتى كان نشطًا آخر مرة.
+يراقب Honeygain وEarnApp وMystNodes وTraffmonetizer وRepocket وPacketStream وBytelixir وByteBenefit وGrass وTitan Network وNodle Cash وNodepay وTeneo وTrees App وNoderr وAntGain وUprock وWipter. ولكل تطبيق يعرض ما إذا كان مثبّتًا، وما إذا كان قيد التشغيل، ومتى كان نشطًا آخر مرة. لم يتحقق كتالوج CashPilotClub من Trees App وAntGain بعد.
 
 عند فتحه، يخبرك سطر واحد بما إذا كانت كل التطبيقات تعمل. وإذا كان هناك ما يحتاج إليك، يخبرك به بالترتيب، مع الزر الذي يصلحه، مثل «فتح» لتطبيق متوقف.
 

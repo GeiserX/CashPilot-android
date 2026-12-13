@@ -111,7 +111,7 @@ POST to `{serverUrl}/api/workers/heartbeat` with bearer auth (fleet API key via 
 
 Two product flavours (`app/build.gradle.kts`), both with applicationId `com.cashpilot.android`:
 
-- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (11 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (Honeygain, Repocket, PacketStream, Noderr, Uprock: off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
+- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (12 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (Honeygain, Repocket, PacketStream, Noderr, Uprock, AntGain: off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
 - **play**: the AAB for Google Play. Watches `KnownApps.everywhere` only.
 
 The release APK is the sideload build, the AAB the play build; `release.yml` publishes them as `app-release.apk` and `app-release.aab`.

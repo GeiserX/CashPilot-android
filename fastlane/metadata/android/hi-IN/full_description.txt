@@ -1,6 +1,6 @@
 हर कमाई ऐप, हर मशीन, एक ही व्यू में। CashPilotClub दिखाता है कि आपके बैंडविड्थ शेयर करने वाले और DePIN ऐप में से कौन-से इस फ़ोन पर इंस्टॉल हैं, चल रहे हैं और ऐक्टिव हैं। इसे रूट की ज़रूरत नहीं है।
 
-यह Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Noderr, Uprock और Wipter पर नज़र रखता है। हर ऐप के लिए यह दिखाता है कि ऐप इंस्टॉल है या नहीं, चल रहा है या नहीं, और आख़िरी बार कब ऐक्टिव था।
+यह Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Trees App, Noderr, AntGain, Uprock और Wipter पर नज़र रखता है। हर ऐप के लिए यह दिखाता है कि ऐप इंस्टॉल है या नहीं, चल रहा है या नहीं, और आख़िरी बार कब ऐक्टिव था। CashPilotClub कैटलॉग ने अभी तक Trees App और AntGain की पुष्टि नहीं की है।
 
 इसे खोलने पर एक लाइन बताती है कि सभी ऐप चल रहे हैं या नहीं। अगर किसी चीज़ पर आपका ध्यान चाहिए, तो यह बताता है कि क्या, क्रम से, उसे ठीक करने वाले बटन के साथ, जैसे रुके हुए ऐप के लिए "खोलें"।
 

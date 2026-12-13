@@ -1,6 +1,6 @@
 Every earner, every box, one view. CashPilotClub shows which of your bandwidth-sharing and DePIN apps are installed, running and active on this phone. It needs no root.
 
-It watches Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Noderr, Uprock and Wipter. For each one it shows whether the app is installed, whether it is running, and when it was last active.
+It watches Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Nodepay, Teneo, Trees App, Noderr, AntGain, Uprock and Wipter. For each one it shows whether the app is installed, whether it is running, and when it was last active. The CashPilotClub catalogue has not verified Trees App and AntGain yet.
 
 When you open it, one line says whether every app is running. If something needs you, it says what, in order, with the button that fixes it, such as Open for a stopped app.
 
