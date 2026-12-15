@@ -280,7 +280,7 @@
     <string name="welcome_fact_private_body">Except to your own server, if you add one. No ads, no tracking.</string>
 
     <string name="permissions_title">Let CashPilotClub see your apps</string>
-    <string name="permissions_lead">Android hides other apps\' state. Two switches in system settings fix that; you come straight back here.</string>
+    <string name="permissions_lead">Android hides other apps\' state. Two switches in system settings fix that. Then press Back to return here.</string>
     <string name="permissions_without">Without both, CashPilotClub can\'t tell running from stopped. You can allow them later from Settings.</string>
     <string name="permissions_continue">Continue</string>
     <string name="permissions_continue_without">Continue without them</string>

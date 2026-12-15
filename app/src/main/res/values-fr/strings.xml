@@ -225,7 +225,7 @@
     <string name="welcome_fact_private_title">Rien ne quitte ce téléphone</string>
     <string name="welcome_fact_private_body">Sauf vers votre propre serveur, si vous en ajoutez un. Pas de publicité, pas de pistage.</string>
     <string name="permissions_title">Laissez CashPilotClub voir vos applications</string>
-    <string name="permissions_lead">Android masque l\'état des autres applications. Deux boutons dans les paramètres du système règlent cela ; vous revenez ensuite directement ici.</string>
+    <string name="permissions_lead">Android masque l\'état des autres applications. Deux boutons dans les paramètres du système règlent cela. Appuyez ensuite sur Retour pour revenir ici.</string>
     <string name="permissions_without">Sans les deux, CashPilotClub ne peut pas distinguer une application en marche d\'une application arrêtée. Vous pourrez les autoriser plus tard dans Paramètres.</string>
     <string name="permissions_continue">Continuer</string>
     <string name="permissions_continue_without">Continuer sans</string>

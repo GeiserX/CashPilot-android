@@ -225,7 +225,7 @@
     <string name="welcome_fact_private_title">Nada sale de este teléfono</string>
     <string name="welcome_fact_private_body">Salvo hacia tu propio servidor, si añades uno. Sin anuncios ni rastreo.</string>
     <string name="permissions_title">Deja que CashPilotClub vea tus apps</string>
-    <string name="permissions_lead">Android oculta el estado de las demás apps. Dos interruptores en los ajustes del sistema lo solucionan, y vuelves aquí directamente.</string>
+    <string name="permissions_lead">Android oculta el estado de las demás apps. Dos interruptores en los ajustes del sistema lo solucionan. Después, pulsa Atrás para volver aquí.</string>
     <string name="permissions_without">Sin los dos, CashPilotClub no puede distinguir una app en marcha de una detenida. Puedes permitirlos más tarde desde Ajustes.</string>
     <string name="permissions_continue">Continuar</string>
     <string name="permissions_continue_without">Continuar sin ellos</string>

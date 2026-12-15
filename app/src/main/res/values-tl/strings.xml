@@ -208,7 +208,7 @@
     <string name="welcome_fact_private_title">Walang lumalabas sa phone na ito</string>
     <string name="welcome_fact_private_body">Maliban sa sarili mong server, kung magdadagdag ka. Walang ads, walang tracking.</string>
     <string name="permissions_title">Hayaang makita ng CashPilotClub ang mga app mo</string>
-    <string name="permissions_lead">Itinatago ng Android ang status ng ibang app. Inaayos iyon ng dalawang switch sa mga setting ng system; babalik ka agad dito.</string>
+    <string name="permissions_lead">Itinatago ng Android ang status ng ibang app. Inaayos iyon ng dalawang switch sa mga setting ng system. Pagkatapos, pindutin ang Bumalik para bumalik dito.</string>
     <string name="permissions_without">Kung wala ang dalawa, hindi matutukoy ng CashPilotClub kung tumatakbo o huminto ang isang app. Puwede mo silang payagan mamaya sa Mga Setting.</string>
     <string name="permissions_continue">Magpatuloy</string>
     <string name="permissions_continue_without">Magpatuloy nang wala</string>

@@ -191,7 +191,7 @@
     <string name="welcome_fact_private_title">データはこのスマートフォンの外に出ません</string>
     <string name="welcome_fact_private_body">ご自身のサーバーを追加した場合、そのサーバーにだけ送信されます。広告もトラッキングもありません。</string>
     <string name="permissions_title">CashPilotClub にアプリを確認させる</string>
-    <string name="permissions_lead">Android はほかのアプリの状態を隠しています。システム設定で 2 つのスイッチをオンにすると解決し、すぐにこの画面に戻ります。</string>
+    <string name="permissions_lead">Android はほかのアプリの状態を隠しています。システム設定で 2 つのスイッチをオンにすると解決します。その後、戻るボタンを押してこの画面に戻ってください。</string>
     <string name="permissions_without">両方を許可しないと、CashPilotClub は実行中と停止を区別できません。後で [設定] から許可することもできます。</string>
     <string name="permissions_continue">続行</string>
     <string name="permissions_continue_without">許可せずに続行</string>

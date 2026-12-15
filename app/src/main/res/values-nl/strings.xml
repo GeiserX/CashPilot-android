@@ -208,7 +208,7 @@
     <string name="welcome_fact_private_title">Niets verlaat deze telefoon</string>
     <string name="welcome_fact_private_body">Behalve naar je eigen server, als je er een toevoegt. Geen advertenties, geen tracking.</string>
     <string name="permissions_title">Laat CashPilotClub je apps zien</string>
-    <string name="permissions_lead">Android verbergt de status van andere apps. Twee schakelaars in de systeeminstellingen lossen dat op; daarna kom je meteen hier terug.</string>
+    <string name="permissions_lead">Android verbergt de status van andere apps. Twee schakelaars in de systeeminstellingen lossen dat op. Druk daarna op Terug om hier terug te komen.</string>
     <string name="permissions_without">Zonder beide kan CashPilotClub actief en gestopt niet uit elkaar houden. Je kunt ze later toestaan via Instellingen.</string>
     <string name="permissions_continue">Doorgaan</string>
     <string name="permissions_continue_without">Doorgaan zonder</string>

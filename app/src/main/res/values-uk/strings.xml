@@ -261,7 +261,7 @@
     <string name="welcome_fact_private_body">Окрім вашого власного сервера, якщо ви його додасте. Без реклами, без стеження.</string>
 
     <string name="permissions_title">Дозвольте CashPilotClub бачити ваші застосунки</string>
-    <string name="permissions_lead">Android приховує стан інших застосунків. Це виправляють два перемикачі в системних налаштуваннях; потім ви одразу повернетеся сюди.</string>
+    <string name="permissions_lead">Android приховує стан інших застосунків. Це виправляють два перемикачі в системних налаштуваннях. Потім натисніть «Назад», щоб повернутися сюди.</string>
     <string name="permissions_without">Без обох CashPilotClub не відрізнить працюючі застосунки від зупинених. Дозволити їх можна пізніше в налаштуваннях.</string>
     <string name="permissions_continue">Продовжити</string>
     <string name="permissions_continue_without">Продовжити без них</string>

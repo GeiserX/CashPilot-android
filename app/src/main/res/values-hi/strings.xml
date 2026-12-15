@@ -208,7 +208,7 @@
     <string name="welcome_fact_private_title">इस फ़ोन से कुछ भी बाहर नहीं जाता</string>
     <string name="welcome_fact_private_body">सिवाय आपके अपने सर्वर के, अगर आप उसे जोड़ते हैं। न विज्ञापन, न ट्रैकिंग।</string>
     <string name="permissions_title">CashPilotClub को अपने ऐप देखने दें</string>
-    <string name="permissions_lead">Android दूसरे ऐप की स्थिति छिपाता है। सिस्टम सेटिंग में दो स्विच इसे ठीक कर देते हैं; आप सीधे यहीं वापस आ जाएँगे।</string>
+    <string name="permissions_lead">Android दूसरे ऐप की स्थिति छिपाता है। सिस्टम सेटिंग में दो स्विच इसे ठीक कर देते हैं। फिर यहाँ लौटने के लिए वापस दबाएँ।</string>
     <string name="permissions_without">दोनों के बिना CashPilotClub यह नहीं बता सकता कि कौन-सा ऐप चल रहा है और कौन-सा रुका है। आप बाद में सेटिंग से अनुमति दे सकते हैं।</string>
     <string name="permissions_continue">जारी रखें</string>
     <string name="permissions_continue_without">इनके बिना जारी रखें</string>

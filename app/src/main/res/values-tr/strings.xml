@@ -227,7 +227,7 @@
     <string name="welcome_fact_private_body">Eklerseniz kendi sunucunuz dışında. Reklam yok, izleme yok.</string>
 
     <string name="permissions_title">CashPilotClub uygulamalarınızı görebilsin</string>
-    <string name="permissions_lead">Android diğer uygulamaların durumunu gizler. Sistem ayarlarındaki iki anahtar bunu düzeltir; hemen buraya geri dönersiniz.</string>
+    <string name="permissions_lead">Android diğer uygulamaların durumunu gizler. Sistem ayarlarındaki iki anahtar bunu düzeltir. Ardından buraya dönmek için Geri\'ye basın.</string>
     <string name="permissions_without">İkisi olmadan CashPilotClub çalışan ve durmuş uygulamaları ayırt edemez. Bunlara daha sonra Ayarlar bölümünden izin verebilirsiniz.</string>
     <string name="permissions_continue">Devam</string>
     <string name="permissions_continue_without">Bunlar olmadan devam</string>

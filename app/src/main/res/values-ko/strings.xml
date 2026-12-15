@@ -191,7 +191,7 @@
     <string name="welcome_fact_private_title">이 휴대전화 밖으로 나가는 데이터 없음</string>
     <string name="welcome_fact_private_body">직접 추가한 서버로만 전송됩니다. 광고도 추적도 없습니다.</string>
     <string name="permissions_title">CashPilotClub이 앱을 확인하도록 허용</string>
-    <string name="permissions_lead">Android는 다른 앱의 상태를 숨깁니다. 시스템 설정에서 스위치 두 개를 켜면 해결되며, 바로 이 화면으로 돌아옵니다.</string>
+    <string name="permissions_lead">Android는 다른 앱의 상태를 숨깁니다. 시스템 설정에서 스위치 두 개를 켜면 해결됩니다. 그런 다음 뒤로 버튼을 눌러 이 화면으로 돌아오세요.</string>
     <string name="permissions_without">둘 다 허용하지 않으면 CashPilotClub은 실행 중인 앱과 중지된 앱을 구분할 수 없습니다. 나중에 설정에서 허용할 수도 있습니다.</string>
     <string name="permissions_continue">계속</string>
     <string name="permissions_continue_without">허용 없이 계속</string>

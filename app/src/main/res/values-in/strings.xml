@@ -191,7 +191,7 @@
     <string name="welcome_fact_private_title">Tidak ada yang keluar dari ponsel ini</string>
     <string name="welcome_fact_private_body">Kecuali ke server Anda sendiri, jika Anda menambahkannya. Tanpa iklan, tanpa pelacakan.</string>
     <string name="permissions_title">Izinkan CashPilotClub melihat aplikasi Anda</string>
-    <string name="permissions_lead">Android menyembunyikan status aplikasi lain. Dua sakelar di setelan sistem mengatasinya; Anda akan langsung kembali ke sini.</string>
+    <string name="permissions_lead">Android menyembunyikan status aplikasi lain. Dua sakelar di setelan sistem mengatasinya. Lalu tekan Kembali untuk kembali ke sini.</string>
     <string name="permissions_without">Tanpa keduanya, CashPilotClub tidak bisa membedakan aplikasi yang berjalan dan yang berhenti. Anda dapat mengizinkannya nanti dari Setelan.</string>
     <string name="permissions_continue">Lanjutkan</string>
     <string name="permissions_continue_without">Lanjutkan tanpa izin</string>

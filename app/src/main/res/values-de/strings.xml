@@ -227,7 +227,7 @@
     <string name="welcome_fact_private_body">Außer an deinen eigenen Server, falls du einen hinzufügst. Keine Werbung, kein Tracking.</string>
 
     <string name="permissions_title">Lass CashPilotClub deine Apps sehen</string>
-    <string name="permissions_lead">Android verbirgt den Status anderer Apps. Zwei Schalter in den Systemeinstellungen ändern das; danach bist du sofort wieder hier.</string>
+    <string name="permissions_lead">Android verbirgt den Status anderer Apps. Zwei Schalter in den Systemeinstellungen ändern das. Danach tippst du auf Zurück, um hierher zurückzukommen.</string>
     <string name="permissions_without">Ohne beide kann CashPilotClub laufende und gestoppte Apps nicht unterscheiden. Du kannst sie später in den Einstellungen erlauben.</string>
     <string name="permissions_continue">Weiter</string>
     <string name="permissions_continue_without">Ohne weiter</string>

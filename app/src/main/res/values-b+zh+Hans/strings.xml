@@ -191,7 +191,7 @@
     <string name="welcome_fact_private_title">任何数据都不会离开这部手机</string>
     <string name="welcome_fact_private_body">除非发送到你添加的自有服务器。没有广告，没有跟踪。</string>
     <string name="permissions_title">让 CashPilotClub 看到你的应用</string>
-    <string name="permissions_lead">Android 会隐藏其他应用的状态。在系统设置中开启两个开关即可解决，之后会直接回到这里。</string>
+    <string name="permissions_lead">Android 会隐藏其他应用的状态。在系统设置中开启两个开关即可解决。之后按返回键回到这里。</string>
     <string name="permissions_without">两项都未允许时，CashPilotClub 无法区分运行中和已停止。你可以稍后在“设置”中允许。</string>
     <string name="permissions_continue">继续</string>
     <string name="permissions_continue_without">不授权，继续</string>

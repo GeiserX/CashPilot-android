@@ -1,5 +1,7 @@
 package com.cashpilot.android.ui.board
 
+import android.annotation.SuppressLint
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -28,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.cashpilot.android.BuildConfig
 import com.cashpilot.android.model.Settings
+import com.cashpilot.android.service.AppNotificationListener
 import com.cashpilot.android.ui.MainViewModel
 import com.cashpilot.android.util.FleetPin
 import com.cashpilot.android.util.ServerUrlPolicy
@@ -143,10 +146,7 @@ fun BoardApp(vm: MainViewModel) {
                 kind,
                 onContinue = {
                     pop()
-                    openSystem(
-                        context,
-                        if (kind == Access.NOTIFICATIONS) AndroidSettings.ACTION_NOTIFICATION_LISTENER_SETTINGS else AndroidSettings.ACTION_USAGE_ACCESS_SETTINGS,
-                    )
+                    accessIntents(kind, context.packageName).any { open(context, it) }
                 },
                 onNotNow = { pop() },
             )
@@ -250,7 +250,39 @@ fun hasDraft(
         (uiKeySynced && FleetPin.normalise(uiKey) != saved.uiKey)
 
 private fun openSystem(context: Context, action: String) {
-    runCatching { context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    open(context, Intent(action))
+}
+
+private fun open(context: Context, intent: Intent): Boolean =
+    runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+
+/**
+ * Where Continue to Android settings goes for [kind], in the order tried: this
+ * app's own switch where Android has a page for it (notification access from
+ * Android 11, usage access from Android 10), then the list of every app. A
+ * phone whose Settings has no such page has no activity for that intent, so
+ * starting it fails and the list opens instead. Either way Android stays in
+ * Settings after the switch; the step's text tells the user to press Back.
+ * The API 30 constants are used only when [sdk], the running release by
+ * default, is 30 or newer; lint cannot see that through the parameter.
+ */
+@SuppressLint("InlinedApi")
+internal fun accessIntents(kind: Access, packageName: String, sdk: Int = Build.VERSION.SDK_INT): List<Intent> = when (kind) {
+    Access.NOTIFICATIONS -> listOfNotNull(
+        if (sdk >= Build.VERSION_CODES.R) {
+            Intent(AndroidSettings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
+                AndroidSettings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                ComponentName(packageName, AppNotificationListener::class.java.name).flattenToString(),
+            )
+        } else {
+            null
+        },
+        Intent(AndroidSettings.ACTION_NOTIFICATION_LISTENER_SETTINGS),
+    )
+    Access.USAGE -> listOfNotNull(
+        if (sdk >= Build.VERSION_CODES.Q) Intent(AndroidSettings.ACTION_USAGE_ACCESS_SETTINGS, Uri.fromParts("package", packageName, null)) else null,
+        Intent(AndroidSettings.ACTION_USAGE_ACCESS_SETTINGS),
+    )
 }
 
 private fun openUri(context: Context, uri: String): Boolean = runCatching {

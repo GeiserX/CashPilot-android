@@ -225,7 +225,7 @@
     <string name="welcome_fact_private_title">Nulla lascia questo telefono</string>
     <string name="welcome_fact_private_body">Tranne verso il tuo server, se ne aggiungi uno. Niente pubblicità, nessun tracciamento.</string>
     <string name="permissions_title">Fai vedere le tue app a CashPilotClub</string>
-    <string name="permissions_lead">Android nasconde lo stato delle altre app. Due interruttori nelle impostazioni di sistema risolvono il problema; poi torni subito qui.</string>
+    <string name="permissions_lead">Android nasconde lo stato delle altre app. Due interruttori nelle impostazioni di sistema risolvono il problema. Poi premi Indietro per tornare qui.</string>
     <string name="permissions_without">Senza entrambi, CashPilotClub non distingue un\'app in esecuzione da una ferma. Puoi consentirli più tardi da Impostazioni.</string>
     <string name="permissions_continue">Continua</string>
     <string name="permissions_continue_without">Continua senza</string>

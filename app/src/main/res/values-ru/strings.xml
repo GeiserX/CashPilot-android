@@ -261,7 +261,7 @@
     <string name="welcome_fact_private_body">Кроме отправки на ваш собственный сервер, если вы его добавите. Без рекламы и слежки.</string>
 
     <string name="permissions_title">Разрешите CashPilotClub видеть ваши приложения</string>
-    <string name="permissions_lead">Android скрывает состояние других приложений. Это исправляют два переключателя в системных настройках; потом вы сразу вернётесь сюда.</string>
+    <string name="permissions_lead">Android скрывает состояние других приложений. Это исправляют два переключателя в системных настройках. Потом нажмите «Назад», чтобы вернуться сюда.</string>
     <string name="permissions_without">Без обоих CashPilotClub не отличит работающие приложения от остановленных. Разрешить их можно позже в настройках.</string>
     <string name="permissions_continue">Продолжить</string>
     <string name="permissions_continue_without">Продолжить без них</string>

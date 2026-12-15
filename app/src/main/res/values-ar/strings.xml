@@ -276,7 +276,7 @@
     <string name="welcome_fact_private_title">لا شيء يغادر هذا الهاتف</string>
     <string name="welcome_fact_private_body">إلا إلى خادمك الخاص، إن أضفته. لا إعلانات ولا تتبّع.</string>
     <string name="permissions_title">اسمح لـ CashPilotClub برؤية تطبيقاتك</string>
-    <string name="permissions_lead">يُخفي Android حالة التطبيقات الأخرى. يحل مفتاحان في إعدادات النظام هذه المشكلة، ثم تعود إلى هنا مباشرةً.</string>
+    <string name="permissions_lead">يُخفي Android حالة التطبيقات الأخرى. يحل مفتاحان في إعدادات النظام هذه المشكلة. ثم اضغط على رجوع للعودة إلى هنا.</string>
     <string name="permissions_without">من دون الاثنين، لا يستطيع CashPilotClub التمييز بين التطبيق العامل والمتوقف. يمكنك السماح بهما لاحقًا من الإعدادات.</string>
     <string name="permissions_continue">متابعة</string>
     <string name="permissions_continue_without">متابعة دونهما</string>

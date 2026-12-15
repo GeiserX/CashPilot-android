@@ -191,7 +191,7 @@
     <string name="welcome_fact_private_title">Không có gì rời khỏi điện thoại này</string>
     <string name="welcome_fact_private_body">Ngoại trừ đến máy chủ của riêng bạn, nếu bạn thêm. Không quảng cáo, không theo dõi.</string>
     <string name="permissions_title">Cho phép CashPilotClub thấy ứng dụng của bạn</string>
-    <string name="permissions_lead">Android ẩn trạng thái của các ứng dụng khác. Hai công tắc trong cài đặt hệ thống sẽ khắc phục điều đó; bạn sẽ quay lại ngay đây.</string>
+    <string name="permissions_lead">Android ẩn trạng thái của các ứng dụng khác. Hai công tắc trong cài đặt hệ thống sẽ khắc phục điều đó. Sau đó, nhấn Quay lại để trở về đây.</string>
     <string name="permissions_without">Thiếu cả hai, CashPilotClub không phân biệt được ứng dụng đang chạy với ứng dụng đã dừng. Bạn có thể cho phép sau trong Cài đặt.</string>
     <string name="permissions_continue">Tiếp tục</string>
     <string name="permissions_continue_without">Tiếp tục mà không cấp</string>

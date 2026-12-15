@@ -261,7 +261,7 @@
     <string name="welcome_fact_private_body">Poza twoim własnym serwerem, jeśli go dodasz. Bez reklam, bez śledzenia.</string>
 
     <string name="permissions_title">Pozwól CashPilotClub widzieć twoje aplikacje</string>
-    <string name="permissions_lead">Android ukrywa stan innych aplikacji. Dwa przełączniki w ustawieniach systemu to zmieniają; od razu wrócisz tutaj.</string>
+    <string name="permissions_lead">Android ukrywa stan innych aplikacji. Dwa przełączniki w ustawieniach systemu to zmieniają. Potem naciśnij Wstecz, aby tu wrócić.</string>
     <string name="permissions_without">Bez obu CashPilotClub nie odróżni działających aplikacji od zatrzymanych. Możesz zezwolić później w Ustawieniach.</string>
     <string name="permissions_continue">Dalej</string>
     <string name="permissions_continue_without">Dalej bez nich</string>

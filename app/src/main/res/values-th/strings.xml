@@ -191,7 +191,7 @@
     <string name="welcome_fact_private_title">ไม่มีข้อมูลใดออกจากโทรศัพท์เครื่องนี้</string>
     <string name="welcome_fact_private_body">ยกเว้นไปยังเซิร์ฟเวอร์ของคุณเอง ถ้าเพิ่มไว้ ไม่มีโฆษณา ไม่มีการติดตาม</string>
     <string name="permissions_title">ให้ CashPilotClub มองเห็นแอปของคุณ</string>
-    <string name="permissions_lead">Android ซ่อนสถานะของแอปอื่น สวิตช์สองตัวในการตั้งค่าระบบจะแก้ปัญหานี้ แล้วจะกลับมาที่นี่ทันที</string>
+    <string name="permissions_lead">Android ซ่อนสถานะของแอปอื่น สวิตช์สองตัวในการตั้งค่าระบบจะแก้ปัญหานี้ จากนั้นกดกลับเพื่อกลับมาที่นี่</string>
     <string name="permissions_without">หากไม่มีทั้งสองอย่าง CashPilotClub จะแยกไม่ออกว่าแอปทำงานอยู่หรือหยุดแล้ว อนุญาตภายหลังได้ในการตั้งค่า</string>
     <string name="permissions_continue">ดำเนินการต่อ</string>
     <string name="permissions_continue_without">ข้ามไปก่อน</string>
