@@ -35,6 +35,9 @@ import com.cashpilot.android.ui.theme.CashPilotTheme
 import com.cashpilot.android.util.SettingsStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -72,15 +75,19 @@ class ServerSaveFlowTest {
      * A local CashPilot that accepts every report and records its Authorization
      * header. It answers under [base], so a server behind a path can be tested.
      */
-    private class Fake(base: String = "") {
+    private class Fake(base: String = "", reply: String = """{"status":"ok","worker_id":1}""") {
         val bearers = CopyOnWriteArrayList<String?>()
+
+        /** The worker name each report carried, which the server stores and Fleet shows. */
+        val names = CopyOnWriteArrayList<String?>()
         private val identity = testFleetIdentity()
         val pin = identity.pin
         private val server = testFleetServer(identity).apply {
             createContext("$base/api/workers/heartbeat") { ex ->
-                ex.requestBody.readBytes()
+                val body = Json.parseToJsonElement(ex.requestBody.readBytes().decodeToString()).jsonObject
+                names += body["name"]?.jsonPrimitive?.content
                 bearers += ex.requestHeaders.getFirst("Authorization")
-                val bytes = """{"status":"ok","worker_id":1}""".toByteArray()
+                val bytes = reply.toByteArray()
                 ex.responseHeaders.set("Content-Type", "application/json")
                 ex.sendResponseHeaders(200, bytes.size.toLong())
                 ex.responseBody.use { it.write(bytes) }
@@ -99,8 +106,15 @@ class ServerSaveFlowTest {
      * settings are process-wide in this sandbox, so both are reset before and
      * after.
      */
-    private fun withServer(failing: Boolean = false, home: Boolean = true, base: String = "", saved: (String) -> Settings, body: (Fake) -> Unit) {
-        val fake = Fake(base)
+    private fun withServer(
+        failing: Boolean = false,
+        home: Boolean = true,
+        base: String = "",
+        reply: String = """{"status":"ok","worker_id":1}""",
+        saved: (String) -> Settings,
+        body: (Fake) -> Unit,
+    ) {
+        val fake = Fake(base, reply)
         try {
             // No scheduled report may land on the fake while the test counts.
             val work = WorkManager.getInstance(app)
@@ -342,6 +356,42 @@ class ServerSaveFlowTest {
         settle()
         assertEquals(1, fake.bearers.size)
         assertEquals(before, saved())
+    }
+
+    /** Test connection on a saved server, then the Connected notice must quote the name the report carried. */
+    private fun connectedQuotesTheSentName(fake: Fake) {
+        openSettings()
+        testConnection()
+        waitFor { fake.names.size == 1 }
+        waitFor { shown("Connected") }
+        settle()
+        val sent = fake.names.single()!!
+        rule.onNodeWithText(app.getString(R.string.pair_ok_body, sent)).assertExists()
+    }
+
+    @Test
+    fun connectedNamesThePhoneAsTheReportDid() = withServer(
+        saved = { Settings(serverUrl = it, apiKey = "fleet", setupCompleted = true, installId = installId) },
+    ) { fake ->
+        connectedQuotesTheSentName(fake)
+        assertTrue(fake.names.single()!!.endsWith("(${installId.take(8)})"))
+    }
+
+    @Test
+    fun connectedAfterAMoveNamesThePhoneAsTheReportDid() {
+        // A phone updated from 1.1.0 reports under its old name, and this server
+        // moves the worker to the install id. The phone then forgets the old
+        // name before Connected shows, but Fleet lists the name that report
+        // carried until the next one, so that is the name to quote.
+        val oldName = "samsung SM-A515F (0f1e2d3c)"
+        withServer(
+            reply = """{"status":"ok","worker_id":1,"client_id":"$installId"}""",
+            saved = { Settings(serverUrl = it, apiKey = "fleet", setupCompleted = true, installId = installId, legacyName = oldName, legacyServer = it) },
+        ) { fake ->
+            connectedQuotesTheSentName(fake)
+            assertEquals(oldName, fake.names.single())
+            assertEquals("", saved().legacyName)
+        }
     }
 
     @Test

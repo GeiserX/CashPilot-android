@@ -64,6 +64,17 @@ object Heartbeat {
     enum class Outcome { SENT, NOT_CONFIGURED, URL_REFUSED, KEY_REFUSED, REJECTED, NOT_CASHPILOT, UNREACHABLE, SAVE_FAILED, PIN_INVALID, PIN_REFUSED }
 
     /**
+     * One send's [outcome] and, when the server accepted it, the worker [name]
+     * the report carried. The server stores that name and Fleet shows it until
+     * the next report, even when this reply moved the worker to the install id
+     * and the phone already dropped its old name.
+     */
+    data class Report(val outcome: Outcome, val name: String? = null)
+
+    /** The name of the report the server accepted in the current [report] run; written only under [sendLock]. */
+    private var acceptedName: String? = null
+
+    /**
      * The pin a report to [settings] must use: null with no server key, the 32
      * bytes of a valid one, or [Pin.Invalid] for a key that does not parse.
      * The URL policy checks the address before the pin is read.
@@ -255,7 +266,10 @@ object Heartbeat {
      * Settings are read inside the lock, so each run uses what is stored when it
      * starts, not what was stored when it was queued.
      */
-    suspend fun sendOnce(context: Context): Outcome = sendLock.withLock {
+    suspend fun sendOnce(context: Context): Outcome = report(context).outcome
+
+    /** [sendOnce], with the name the server accepted the report under. */
+    suspend fun report(context: Context): Report = sendLock.withLock {
         // The install id is stored before any report goes, so every report names
         // the phone the same way. A failed write sends nothing; the next run retries.
         // The board shows the failure too, or scheduled reports would stop
@@ -275,13 +289,15 @@ object Heartbeat {
                 _lastHeartbeatFailed.value = true
                 persist(context)
             }
-            return@withLock Outcome.SAVE_FAILED
+            return@withLock Report(Outcome.SAVE_FAILED)
         }
         val settings = SettingsStore.settings(context).first()
         matchServer(context, settings.serverUrl, settings.uiKey)
-        if (settings.serverUrl.isBlank() || settings.activeKey.isBlank()) return@withLock Outcome.NOT_CONFIGURED
+        if (settings.serverUrl.isBlank() || settings.activeKey.isBlank()) return@withLock Report(Outcome.NOT_CONFIGURED)
+        acceptedName = null
         try {
-            send(context, settings)
+            val outcome = send(context, settings)
+            Report(outcome, acceptedName.takeIf { outcome == Outcome.SENT })
         } finally {
             persist(context)
         }
@@ -418,6 +434,7 @@ object Heartbeat {
                 Log.w(TAG, "Heartbeat answered ${response.status.value}, but not by a CashPilot server")
                 Outcome.NOT_CASHPILOT
             } else if (response.status.isSuccess()) {
+                acceptedName = heartbeat.name
                 ifStillServer(settings) {
                     _lastHeartbeat.value = System.currentTimeMillis()
                     _lastHeartbeatFailed.value = false

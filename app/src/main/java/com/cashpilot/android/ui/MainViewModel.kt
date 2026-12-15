@@ -211,6 +211,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** What the last connection test said; NONE until one runs or after the fields change. */
     val pairResult: StateFlow<PairResult> = _pairResult.asStateFlow()
 
+    private val _pairName = MutableStateFlow<String?>(null)
+
+    /**
+     * The worker name the report behind an OK [pairResult] carried, which is the
+     * name Fleet shows. Null for any other result. Set before the result, so
+     * Connected never shows with the name of an earlier test.
+     */
+    val pairName: StateFlow<String?> = _pairName.asStateFlow()
+
+    private fun showPair(report: Heartbeat.Report) {
+        _pairName.value = report.name
+        _pairResult.value = pairResultOf(report.outcome)
+    }
+
     private var testJob: Job? = null
 
     /** The fields changed: any result, even one still on its way, is about other details. */
@@ -246,11 +260,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _pairResult.value = PairResult.SAVE_FAILED
                 return@launch
             }
-            val outcome = withContext(Dispatchers.IO) { Heartbeat.sendOnce(app) }
+            val report = withContext(Dispatchers.IO) { Heartbeat.report(app) }
             // An edit while the report was out cancelled this job: its answer is
             // about details that are no longer in the fields, so it is not shown.
             coroutineContext.ensureActive()
-            _pairResult.value = pairResultOf(outcome)
+            showPair(report)
         }
     }
 
@@ -264,11 +278,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         testJob?.cancel()
         testJob = viewModelScope.launch {
             _pairResult.value = PairResult.TESTING
-            val outcome = withContext(Dispatchers.IO) { Heartbeat.sendOnce(getApplication()) }
+            val report = withContext(Dispatchers.IO) { Heartbeat.report(getApplication()) }
             // An edit while the report was out cancelled this job: its answer is
             // about details that are no longer in the fields, so it is not shown.
             coroutineContext.ensureActive()
-            _pairResult.value = pairResultOf(outcome)
+            showPair(report)
         }
     }
 
