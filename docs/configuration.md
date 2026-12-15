@@ -30,7 +30,10 @@ With a server key, each report checks the server before it sends anything. The s
 - The field accepts exactly the 64 characters, in either case. Anything else turns it red, and no report is sent.
 - A server key needs an `https://` address. With an `http://` address the field turns red, and no report is sent.
 - Changing the server key drops the per-worker key, so the next report enrolls again with the API key.
-- The phone must reach the fleet port: on the same network, or over your VPN. The server publishes it on the same interface as its dashboard (`CASHPILOT_BIND_ADDR`).
+- The phone must reach the fleet port: on the same network, or over your VPN. With the server's defaults it cannot. The server owner sets these on the server, as CashPilotClub's [A phone on the fleet port](https://geiserx.github.io/CashPilot/fleet/#a-phone-on-the-fleet-port) shows:
+    - `CASHPILOT_BIND_ADDR` defaults to `127.0.0.1`, which no phone can reach. Set it in the server's `.env` to the server's LAN or Tailscale address, then run `docker compose up -d`.
+    - In the `CASHPILOT_UI_FLEET_URL` line, replace `<this host>` with that same address.
+    - A server updated in place keeps its old compose file, which may not publish port `8443` yet. That page shows the two lines to add.
 - Without a server key, an `https://` address is checked the usual way, against the certificate authorities Android trusts. That is the setting for a server behind a reverse proxy with a public certificate. A proxy that ends TLS cannot sit in front of the fleet port: it replaces the server's certificate, so the pin refuses it.
 
 ## The server URL: use https
