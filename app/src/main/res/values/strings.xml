@@ -193,7 +193,7 @@
     <!-- What a connection test says. %1$s is the server's host name. -->
     <string name="pair_testing_body">Sending one report to %1$s.</string>
     <string name="pair_ok_title">Connected</string>
-    <!-- %1$s is this phone's name, such as "Google Pixel 8" -->
+    <!-- %1$s is the name this phone reports under, such as "Google Pixel 8 (a1b2c3d4)" -->
     <string name="pair_ok_body">Your server answered and accepted the key. This phone appears in Fleet as %1$s.</string>
     <string name="pair_key_refused_title">The server refused this API key</string>
     <string name="pair_key_refused_body">The address is right: the server answered. Copy the key again from Fleet → Reveal API Key.</string>

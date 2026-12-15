@@ -392,7 +392,7 @@ object Heartbeat {
             }
 
             val heartbeat = WorkerHeartbeat(
-                name = PhoneIdentity.name("${Build.MANUFACTURER} ${Build.MODEL}", settings),
+                name = PhoneIdentity.workerName(settings),
                 containers = containers,
                 apps = apps,
                 systemInfo = SystemInfo(

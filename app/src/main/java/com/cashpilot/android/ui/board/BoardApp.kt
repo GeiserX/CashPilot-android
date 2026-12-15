@@ -31,13 +31,12 @@ import androidx.compose.ui.platform.LocalContext
 import com.cashpilot.android.BuildConfig
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.service.AppNotificationListener
+import com.cashpilot.android.service.PhoneIdentity
 import com.cashpilot.android.ui.MainViewModel
 import com.cashpilot.android.util.FleetPin
 import com.cashpilot.android.util.ServerUrlPolicy
 import kotlinx.coroutines.delay
 
-/** The device name the server lists this phone under, minus the short id it appends. */
-val deviceName: String get() = "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}"
 
 /**
  * The app: onboarding until setup is done, then the board and the screens it
@@ -168,7 +167,7 @@ fun BoardApp(vm: MainViewModel) {
                     actions.allowNotifications, actions.allowUsage, actions.openBattery,
                 ) { step = 2 }
                 else -> OnboardServer(
-                    url, key, settingsActions.onUrl, settingsActions.onKey, pair, deviceName,
+                    url, key, settingsActions.onUrl, settingsActions.onKey, pair, PhoneIdentity.workerName(settings),
                     onTest = settingsActions.testConnection,
                     onFinish = { vm.finishSetup(keepServer = true) },
                     onSkip = { url = ""; key = ""; uiKey = ""; vm.finishSetup(keepServer = false) },
@@ -181,7 +180,7 @@ fun BoardApp(vm: MainViewModel) {
         val screen: @Composable () -> Unit = {
             when {
                 route == SETTINGS -> SettingsScreen(
-                    board, ServerForm(url, key, settings.apiKey, pair, uiKey), BuildConfig.VERSION_NAME, deviceName,
+                    board, ServerForm(url, key, settings.apiKey, pair, uiKey), BuildConfig.VERSION_NAME, PhoneIdentity.workerName(settings),
                     language, actions, settingsActions, BuildConfig.SUPPORT_LINKS, ::pop,
                 )
                 // A pick that changes the language recreates the activity, and the
