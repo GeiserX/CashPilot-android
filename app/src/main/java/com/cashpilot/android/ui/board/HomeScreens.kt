@@ -440,16 +440,20 @@ fun NoAppsHome(b: Board, actions: BoardActions) {
             color = c.text2,
         )
         Gap(24)
-        Panel(Modifier.semantics(mergeDescendants = true) {}) {
-            Text(stringResource(R.string.no_apps_standalone_title), fontWeight = FontWeight.SemiBold)
-            Gap(6)
-            Text(
-                stringResource(R.string.no_apps_standalone_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = c.text2,
-            )
+        // Only while there is no server: once one is set, "works without a
+        // server" contradicts the report line at the bottom.
+        if (!b.paired) {
+            Panel(Modifier.semantics(mergeDescendants = true) {}) {
+                Text(stringResource(R.string.no_apps_standalone_title), fontWeight = FontWeight.SemiBold)
+                Gap(6)
+                Text(
+                    stringResource(R.string.no_apps_standalone_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = c.text2,
+                )
+            }
+            Gap(20)
         }
-        Gap(20)
         Secondary(stringResource(R.string.demo_start), actions.startDemo, Modifier.fillMaxWidth())
         Gap(8)
         LinkRow(pluralStringResource(R.plurals.no_apps_see_supported, b.apps.size, b.apps.size), actions.showSupported)

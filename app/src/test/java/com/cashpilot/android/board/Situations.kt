@@ -136,5 +136,8 @@ object Situations {
     /** Nothing supported installed, no server: what a store reviewer sees. */
     val empty = board(apps(emptyMap(), emptySet()), settings = Settings(setupCompleted = true), lastHeartbeat = 0, earnings = null, earningsAsOf = 0)
 
+    /** Nothing supported installed, but a server is set and the last report went through. */
+    val emptyPaired = board(apps(emptyMap(), emptySet()), earnings = null)
+
     val four = linkedMapOf("healthy" to healthy, "problems" to problems, "standalone" to standalone, "blind" to blind)
 }
