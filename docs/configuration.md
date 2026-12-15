@@ -25,6 +25,8 @@ A CashPilotClub server from 3.5.0 on also listens on its fleet port, `8443` by d
 - `CASHPILOT_UI_FLEET_URL`, for example `https://192.168.1.10:8443`, goes in **Server address**;
 - `CASHPILOT_UI_KEY`, 64 hex characters, goes in **Server key**.
 
+Keep the **API key** filled in too, with the server's `CASHPILOT_API_KEY`. The server key only checks the server; the phone still enrolls with the API key.
+
 With a server key, each report checks the server before it sends anything. The server's certificate chain must be signed by exactly that key ([the check](https://geiserx.github.io/CashPilot/fleet-transport/#52-verifying-by-pin)). No certificate authority and no host name play a part, so a self-signed server on a LAN address works. A server holding another key gets nothing: Test connection says **… is not the server with this key**, and the home screen shows the report as failed. Android 8 and 9 have no TLS 1.3 of their own, so the app brings Conscrypt for this connection.
 
 - The field accepts exactly the 64 characters, in either case. Anything else turns it red, and no report is sent.
