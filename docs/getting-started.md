@@ -16,6 +16,8 @@ The app is not on Google Play or F-Droid yet. The APK on GitHub is the only buil
 
 To update, install the newer APK over the old one. Settings are kept.
 
+To get updates without checking by hand, use [Obtainium](https://github.com/ImranR98/Obtainium) instead of step 1. With Obtainium installed, open [this link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.cashpilot.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FGeiserX%2FCashPilot-android%22%2C%22author%22%3A%22GeiserX%22%2C%22name%22%3A%22CashPilotClub%20for%20Android%22%7D) on the phone. It adds CashPilotClub for Android to Obtainium, which checks GitHub for each new release and offers it as an update. Confirm the import, then tap **Install** in Obtainium.
+
 ## First run
 
 The first launch walks through three short steps.
