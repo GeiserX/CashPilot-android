@@ -29,7 +29,7 @@ CashPilotClub Android is the Android agent of [CashPilotClub](https://github.com
 
 ## Features
 
-- Watches 18 earning apps: Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Wipter, Nodepay, Teneo, Trees App, Noderr, Uprock and AntGain. The Google Play build leaves out the six that Play does not carry (Honeygain, Repocket, PacketStream, Noderr, Uprock, AntGain); the APK here and on F-Droid has all 18. The CashPilotClub catalogue lists Trees App and AntGain as not verified yet
+- Watches 18 earning apps: Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Wipter, Nodepay, Teneo, Trees App, Noderr, Uprock and AntGain. The APK here has all 18. A Google Play build, not published yet, leaves out the six that Play does not carry (Honeygain, Repocket, PacketStream, Noderr, Uprock, AntGain). The CashPilotClub catalogue lists Trees App and AntGain as not verified yet
 - One line says whether every app is running; when one is not, the home screen says what and gives the button that fixes it, such as **Open**
 - Detects each app from its ongoing notification, and confirms activity from its network traffic and recent use
 - Joins your fleet: a report every 15 minutes through WorkManager, so the phone appears next to Docker workers and CashPilotClub Desktop

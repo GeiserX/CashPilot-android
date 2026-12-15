@@ -60,7 +60,7 @@ The server side of this is on CashPilotClub's [fleet page](https://geiserx.githu
 
 ## Monitored apps
 
-The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases and F-Droid watches all 18. The Google Play build watches the first 12 and leaves out the last 6, which Google Play does not carry or Play Protect removes. The CashPilotClub catalogue lists Trees App and AntGain as not verified yet.
+The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases watches all 18. The Google Play build, which is not published yet, watches the first 12 and leaves out the last 6, which Google Play does not carry or Play Protect removes. The CashPilotClub catalogue lists Trees App and AntGain as not verified yet.
 
 | App | Slug | Package | Builds |
 |---|---|---|---|

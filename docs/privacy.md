@@ -80,8 +80,8 @@ On the seventh such day the app asks Google Play once to offer a review.
 You can dismiss it. The app sends Play no monitoring data and receives no
 review result. If you submit a rating or text, Google Play handles it under
 [its review rules](https://developer.android.com/guide/playcore/in-app-review).
-You can delete it through Google Play. The GitHub and F-Droid builds have
-no review feature.
+You can delete it through Google Play. The APK from GitHub
+Releases has no review feature.
 
 ## Links you tap
 
