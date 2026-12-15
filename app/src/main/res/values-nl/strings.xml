@@ -261,7 +261,7 @@
     <string name="report_sends_phone">De fabrikant en het model van de telefoon, de Android-versie en het CPU-type, de versie van deze app en een willekeurige ID die deze app heeft gemaakt. De server die deze telefoon met app 1.1.0 of ouder gebruikte, krijgt ook de naam die hij al kent, met daarin de eerste 8 tekens van de Android-ID van de telefoon, tot die server de telefoon naar de willekeurige ID verhuist.</string>
     <string name="report_sends_key">De API-sleutel die je hebt ingevoerd, of de eigen sleutel van de telefoon zodra de server er een uitgeeft, zodat de server weet dat het rapport van jou is.</string>
     <string name="report_never">Het stuurt nooit</string>
-    <string name="report_never_body">De tekst van meldingen, je contacten, je locatie of wat dan ook over andere apps. Niets gaat naar de ontwikkelaar.</string>
+    <string name="report_never_body">De tekst van meldingen, je contacten, je locatie of wat dan ook over apps die niet gevolgd worden. Niets gaat naar de ontwikkelaar.</string>
     <string name="report_continue">Verbinden en versturen</string>
     <string name="settings_section_phone">Deze telefoon</string>
     <string name="settings_notif_off">Uit · kan actieve apps niet zien</string>

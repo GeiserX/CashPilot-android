@@ -241,7 +241,7 @@
     <string name="report_sends_phone">スマートフォンのメーカーとモデル、Android のバージョンと CPU の種類、このアプリのバージョン、そしてこのアプリが作成したランダムな ID。このスマートフォンがアプリ 1.1.0 以前で使っていたサーバーには、そのサーバーがスマートフォンをランダムな ID に移すまで、既に知っている名前も送られます。この名前にはスマートフォンの Android ID の先頭 8 文字が含まれます。</string>
     <string name="report_sends_key">入力した API キー、またはサーバーがキーを発行した後はスマートフォン自身のキー。レポートがあなたのものだとサーバーが分かるようにするためです。</string>
     <string name="report_never">送信しないもの</string>
-    <string name="report_never_body">通知の本文、連絡先、位置情報、ほかのアプリに関する情報は一切送信しません。開発者には何も送信されません。</string>
+    <string name="report_never_body">通知の本文、連絡先、位置情報、監視していないアプリに関する情報は一切送信しません。開発者には何も送信されません。</string>
     <string name="report_continue">接続して送信</string>
     <string name="settings_section_phone">このスマートフォン</string>
     <string name="settings_notif_off">オフ · 実行中のアプリを確認できません</string>

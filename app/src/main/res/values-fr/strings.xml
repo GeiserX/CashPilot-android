@@ -281,7 +281,7 @@
     <string name="report_sends_phone">Le fabricant et le modèle du téléphone, sa version d\'Android et son type de processeur, la version de cette application et un identifiant aléatoire créé par cette application. Le serveur que ce téléphone utilisait avec l\'application 1.1.0 ou antérieure reçoit aussi le nom qu\'il connaît déjà, qui contient les 8 premiers caractères de l\'identifiant Android du téléphone, jusqu\'à ce que ce serveur fasse passer le téléphone à l\'identifiant aléatoire.</string>
     <string name="report_sends_key">La clé API que vous avez saisie, ou la clé propre au téléphone dès que le serveur en émet une, pour que le serveur sache que le rapport vient de vous.</string>
     <string name="report_never">Ce qu\'il n\'envoie jamais</string>
-    <string name="report_never_body">Le texte des notifications, vos contacts, votre position, ni quoi que ce soit sur les autres applications. Rien ne va au développeur.</string>
+    <string name="report_never_body">Le texte des notifications, vos contacts, votre position, ni quoi que ce soit sur les applications non surveillées. Rien ne va au développeur.</string>
     <string name="report_continue">Connecter et envoyer</string>
     <string name="settings_section_phone">Ce téléphone</string>
     <string name="settings_notif_off">Désactivé · applications en marche invisibles</string>

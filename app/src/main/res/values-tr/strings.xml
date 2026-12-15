@@ -284,7 +284,7 @@
     <string name="report_sends_phone">Telefonun üreticisi ve modeli, Android sürümü ve CPU türü, bu uygulamanın sürümü ve bu uygulamanın oluşturduğu rastgele bir kimlik. Bu telefonun uygulamanın 1.1.0 veya daha eski sürümüyle kullandığı sunucu, telefonu rastgele kimliğe taşıyana kadar zaten bildiği, telefonun Android kimliğinin (Android ID) ilk 8 karakterini içeren adı da alır.</string>
     <string name="report_sends_key">Girdiğiniz API anahtarı ya da sunucu bir anahtar verdiğinde telefonun kendi anahtarı; böylece sunucu raporun size ait olduğunu bilir.</string>
     <string name="report_never">Asla göndermedikleri</string>
-    <string name="report_never_body">Bildirim metinleri, kişileriniz, konumunuz veya diğer uygulamalar hakkında herhangi bir şey. Geliştiriciye hiçbir şey gitmez.</string>
+    <string name="report_never_body">Bildirim metinleri, kişileriniz, konumunuz veya izlenmeyen uygulamalar hakkında herhangi bir şey. Geliştiriciye hiçbir şey gitmez.</string>
     <string name="report_continue">Bağlan ve gönder</string>
     <string name="settings_section_phone">Bu telefon</string>
     <string name="settings_notif_off">Kapalı · çalışan uygulamalar görülemiyor</string>
