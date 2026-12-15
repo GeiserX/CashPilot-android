@@ -124,6 +124,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val lastHeartbeat: StateFlow<Long> = Heartbeat.lastHeartbeat
     val lastHeartbeatFailed: StateFlow<Boolean> = Heartbeat.lastHeartbeatFailed
 
+    /** The name Fleet shows for this phone: the one the last accepted report carried. */
+    val reportedName: StateFlow<String?> = Heartbeat.reportedName
+
     /**
      * What the server says these platforms earned.
      *
@@ -211,20 +214,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** What the last connection test said; NONE until one runs or after the fields change. */
     val pairResult: StateFlow<PairResult> = _pairResult.asStateFlow()
 
-    private val _pairName = MutableStateFlow<String?>(null)
-
-    /**
-     * The worker name the report behind an OK [pairResult] carried, which is the
-     * name Fleet shows. Null for any other result. Set before the result, so
-     * Connected never shows with the name of an earlier test.
-     */
-    val pairName: StateFlow<String?> = _pairName.asStateFlow()
-
-    private fun showPair(report: Heartbeat.Report) {
-        _pairName.value = report.name
-        _pairResult.value = pairResultOf(report.outcome)
-    }
-
     private var testJob: Job? = null
 
     /** The fields changed: any result, even one still on its way, is about other details. */
@@ -260,11 +249,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _pairResult.value = PairResult.SAVE_FAILED
                 return@launch
             }
-            val report = withContext(Dispatchers.IO) { Heartbeat.report(app) }
+            val outcome = withContext(Dispatchers.IO) { Heartbeat.sendOnce(app) }
             // An edit while the report was out cancelled this job: its answer is
             // about details that are no longer in the fields, so it is not shown.
             coroutineContext.ensureActive()
-            showPair(report)
+            _pairResult.value = pairResultOf(outcome)
         }
     }
 
@@ -278,11 +267,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         testJob?.cancel()
         testJob = viewModelScope.launch {
             _pairResult.value = PairResult.TESTING
-            val report = withContext(Dispatchers.IO) { Heartbeat.report(getApplication()) }
+            val outcome = withContext(Dispatchers.IO) { Heartbeat.sendOnce(getApplication()) }
             // An edit while the report was out cancelled this job: its answer is
             // about details that are no longer in the fields, so it is not shown.
             coroutineContext.ensureActive()
-            showPair(report)
+            _pairResult.value = pairResultOf(outcome)
         }
     }
 

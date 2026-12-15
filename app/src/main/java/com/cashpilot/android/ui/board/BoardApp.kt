@@ -57,10 +57,11 @@ fun BoardApp(vm: MainViewModel) {
     val earnings by vm.earnings.collectAsState()
     val earningsAsOf by vm.earningsAsOf.collectAsState()
     val pair by vm.pairResult.collectAsState()
-    // Connected quotes the name the accepted report carried. The settings may
-    // already name the phone otherwise: a reply that moved the worker to the
-    // install id drops the old name, but Fleet shows it until the next report.
-    val pairName by vm.pairName.collectAsState()
+    // Connected quotes the name the last accepted report carried, scheduled
+    // ones included. The settings may already name the phone otherwise: a reply
+    // that moved the worker to the install id drops the old name, but Fleet
+    // shows it until the next report.
+    val reportedName by vm.reportedName.collectAsState()
     val refreshing by vm.isRefreshing.collectAsState()
 
     val stack = rememberSaveable(saver = listSaver<SnapshotStateList<String>, String>({ it.toList() }, { it.toMutableStateList() })) {
@@ -171,7 +172,7 @@ fun BoardApp(vm: MainViewModel) {
                     actions.allowNotifications, actions.allowUsage, actions.openBattery,
                 ) { step = 2 }
                 else -> OnboardServer(
-                    url, key, settingsActions.onUrl, settingsActions.onKey, pair, pairName ?: PhoneIdentity.workerName(settings),
+                    url, key, settingsActions.onUrl, settingsActions.onKey, pair, reportedName ?: PhoneIdentity.workerName(settings),
                     onTest = settingsActions.testConnection,
                     onFinish = { vm.finishSetup(keepServer = true) },
                     onSkip = { url = ""; key = ""; uiKey = ""; vm.finishSetup(keepServer = false) },
@@ -184,7 +185,7 @@ fun BoardApp(vm: MainViewModel) {
         val screen: @Composable () -> Unit = {
             when {
                 route == SETTINGS -> SettingsScreen(
-                    board, ServerForm(url, key, settings.apiKey, pair, uiKey), BuildConfig.VERSION_NAME, pairName ?: PhoneIdentity.workerName(settings),
+                    board, ServerForm(url, key, settings.apiKey, pair, uiKey), BuildConfig.VERSION_NAME, reportedName ?: PhoneIdentity.workerName(settings),
                     language, actions, settingsActions, BuildConfig.SUPPORT_LINKS, ::pop,
                 )
                 // A pick that changes the language recreates the activity, and the

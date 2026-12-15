@@ -391,6 +391,15 @@ class ServerSaveFlowTest {
             connectedQuotesTheSentName(fake)
             assertEquals(oldName, fake.names.single())
             assertEquals("", saved().legacyName)
+            // The next report, here the one the worker sends when the app is
+            // opened again, carries the install id name, and the server stores
+            // it. Connected, still on screen, must follow it.
+            assertEquals(Heartbeat.Outcome.SENT, runBlocking { Heartbeat.sendOnce(app) })
+            assertEquals(2, fake.names.size)
+            val next = fake.names.last()!!
+            assertTrue(next.endsWith("(${installId.take(8)})"))
+            waitFor { shown(app.getString(R.string.pair_ok_body, next)) }
+            assertFalse(shown(app.getString(R.string.pair_ok_body, oldName)))
         }
     }
 

@@ -49,7 +49,7 @@ import kotlinx.coroutines.sync.withLock
  *
  * The process is no longer kept alive between heartbeats, so what the UI shows
  * about the last one ([lastHeartbeat], [lastHeartbeatFailed], [earnings],
- * [earningsAsOf]) is written to disk after each run and read back by [restore]
+ * [earningsAsOf], [reportedName]) is written to disk after each run and read back by [restore]
  * when the process starts. Without that, every cold start would say "no
  * heartbeat yet" and "nothing read yet" for up to 15 minutes.
  */
@@ -62,17 +62,6 @@ object Heartbeat {
      * address or the network.
      */
     enum class Outcome { SENT, NOT_CONFIGURED, URL_REFUSED, KEY_REFUSED, REJECTED, NOT_CASHPILOT, UNREACHABLE, SAVE_FAILED, PIN_INVALID, PIN_REFUSED }
-
-    /**
-     * One send's [outcome] and, when the server accepted it, the worker [name]
-     * the report carried. The server stores that name and Fleet shows it until
-     * the next report, even when this reply moved the worker to the install id
-     * and the phone already dropped its old name.
-     */
-    data class Report(val outcome: Outcome, val name: String? = null)
-
-    /** The name of the report the server accepted in the current [report] run; written only under [sendLock]. */
-    private var acceptedName: String? = null
 
     /**
      * The pin a report to [settings] must use: null with no server key, the 32
@@ -115,6 +104,7 @@ object Heartbeat {
     private const val K_EARNINGS_AS_OF = "earnings_as_of"
     private const val K_SERVER = "server_url"
     private const val K_UI_KEY = "ui_key"
+    private const val K_NAME = "reported_name"
 
     /**
      * The periodic job and the "now" job can run at the same time. One at a
@@ -130,6 +120,15 @@ object Heartbeat {
     /** Timestamp of last successful heartbeat (0 = never). */
     private val _lastHeartbeat = MutableStateFlow(0L)
     val lastHeartbeat: StateFlow<Long> = _lastHeartbeat.asStateFlow()
+
+    /**
+     * The worker name the last report this server accepted carried, or null if
+     * it accepted none yet. The server stores each report's name, so this is the
+     * name Fleet shows, even when that reply moved the worker to the install id
+     * and the next report will carry another name.
+     */
+    private val _reportedName = MutableStateFlow<String?>(null)
+    val reportedName: StateFlow<String?> = _reportedName.asStateFlow()
 
     /** Whether the last heartbeat attempt failed. */
     private val _lastHeartbeatFailed = MutableStateFlow(false)
@@ -215,6 +214,7 @@ object Heartbeat {
             runCatching { HeartbeatJson.decodeFromString(Earnings.serializer(), it) }.getOrNull()
         }
         _earningsAsOf.value = p.getLong(K_EARNINGS_AS_OF, 0L)
+        _reportedName.value = p.getString(K_NAME, null)
         reportedServer = p.getString(K_SERVER, "") ?: ""
         reportedUiKey = p.getString(K_UI_KEY, "") ?: ""
     }
@@ -247,6 +247,7 @@ object Heartbeat {
         _lastHeartbeatFailed.value = false
         _earnings.value = null
         _earningsAsOf.value = 0L
+        _reportedName.value = null
         persist(context)
     }
 
@@ -256,6 +257,7 @@ object Heartbeat {
             .putBoolean(K_FAILED, _lastHeartbeatFailed.value)
             .putString(K_EARNINGS, _earnings.value?.let { HeartbeatJson.encodeToString(Earnings.serializer(), it) })
             .putLong(K_EARNINGS_AS_OF, _earningsAsOf.value)
+            .putString(K_NAME, _reportedName.value)
             .putString(K_SERVER, reportedServer)
             .putString(K_UI_KEY, reportedUiKey)
             .apply()
@@ -266,10 +268,7 @@ object Heartbeat {
      * Settings are read inside the lock, so each run uses what is stored when it
      * starts, not what was stored when it was queued.
      */
-    suspend fun sendOnce(context: Context): Outcome = report(context).outcome
-
-    /** [sendOnce], with the name the server accepted the report under. */
-    suspend fun report(context: Context): Report = sendLock.withLock {
+    suspend fun sendOnce(context: Context): Outcome = sendLock.withLock {
         // The install id is stored before any report goes, so every report names
         // the phone the same way. A failed write sends nothing; the next run retries.
         // The board shows the failure too, or scheduled reports would stop
@@ -289,15 +288,13 @@ object Heartbeat {
                 _lastHeartbeatFailed.value = true
                 persist(context)
             }
-            return@withLock Report(Outcome.SAVE_FAILED)
+            return@withLock Outcome.SAVE_FAILED
         }
         val settings = SettingsStore.settings(context).first()
         matchServer(context, settings.serverUrl, settings.uiKey)
-        if (settings.serverUrl.isBlank() || settings.activeKey.isBlank()) return@withLock Report(Outcome.NOT_CONFIGURED)
-        acceptedName = null
+        if (settings.serverUrl.isBlank() || settings.activeKey.isBlank()) return@withLock Outcome.NOT_CONFIGURED
         try {
-            val outcome = send(context, settings)
-            Report(outcome, acceptedName.takeIf { outcome == Outcome.SENT })
+            send(context, settings)
         } finally {
             persist(context)
         }
@@ -434,8 +431,8 @@ object Heartbeat {
                 Log.w(TAG, "Heartbeat answered ${response.status.value}, but not by a CashPilot server")
                 Outcome.NOT_CASHPILOT
             } else if (response.status.isSuccess()) {
-                acceptedName = heartbeat.name
                 ifStillServer(settings) {
+                    _reportedName.value = heartbeat.name
                     _lastHeartbeat.value = System.currentTimeMillis()
                     _lastHeartbeatFailed.value = false
                     if (body != null) recordEarnings(body, System.currentTimeMillis())
