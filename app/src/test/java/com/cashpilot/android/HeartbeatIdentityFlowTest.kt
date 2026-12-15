@@ -44,6 +44,8 @@ class HeartbeatIdentityFlowTest {
         val bodies = mutableListOf<JsonObject>()
         val accepted = mutableListOf<Boolean>()
         val bearers = mutableListOf<String?>()
+        /** Runs while a heartbeat is being answered, before the reply goes. */
+        @Volatile var onRequest: () -> Unit = {}
         private val issued = Json.parseToJsonElement(reply).jsonObject["worker_key"]?.jsonPrimitive?.content
         private val identity = testFleetIdentity()
         val pin = identity.pin
@@ -54,6 +56,7 @@ class HeartbeatIdentityFlowTest {
                 bearers += bearer
                 val ok = bearer == "Bearer $key" || (issued != null && bearer == "Bearer $issued")
                 accepted += ok
+                onRequest()
                 val bytes = (if (ok) reply else """{"detail":"no"}""").toByteArray()
                 ex.responseHeaders.set("Content-Type", "application/json")
                 ex.sendResponseHeaders(if (ok) 200 else 401, bytes.size.toLong())
@@ -199,6 +202,29 @@ class HeartbeatIdentityFlowTest {
             assertEquals(1, server.bodies.size)
         } finally {
             Heartbeat.identityWriter = saved
+            server.stop()
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
+        }
+    }
+
+    @Test
+    fun `a report already out when the same server is saved with a trailing slash is still recorded`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val server = Fake("fleet", """{"status":"ok","worker_id":6}""")
+        try {
+            SettingsStore.update(app) { Settings(serverUrl = server.url, apiKey = "fleet", uiKey = server.pin) }
+            Heartbeat.matchServer(app, server.url, server.pin)
+            assertEquals(0L, Heartbeat.lastHeartbeat.value)
+            // The owner saves the same server another way while the report is out.
+            server.onRequest = { Heartbeat.matchServer(app, server.url + "/", server.pin) }
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            assertTrue("the accepted report was dropped", Heartbeat.lastHeartbeat.value > 0)
+            assertEquals(server.bodies.single().str("name"), Heartbeat.reportedName.value)
+            // A new process shows the name with that server.
+            Heartbeat.restore(app)
+            assertEquals(server.bodies.single().str("name"), Heartbeat.reportedName.value)
+        } finally {
             server.stop()
             SettingsStore.update(app) { Settings() }
             Heartbeat.matchServer(app, "")

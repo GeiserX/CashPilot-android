@@ -227,8 +227,8 @@ object Heartbeat {
      *
      * The same server written another way (a trailing slash, the host in
      * capitals) keeps what its last report said; only the stored spelling
-     * moves, because [ifStillServer] compares it exactly with the URL each
-     * report was sent to.
+     * moves. [ifStillServer] treats the two spellings as one server too, so a
+     * report already out when the spelling changed is still recorded.
      */
     @Synchronized
     fun matchServer(context: Context, serverUrl: String, uiKey: String = reportedUiKey) {
@@ -251,6 +251,9 @@ object Heartbeat {
         persist(context)
     }
 
+    // Under the same monitor as [matchServer] and [ifStillServer], so the name,
+    // server and key written together always belong to one server.
+    @Synchronized
     internal fun persist(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putLong(K_LAST, _lastHeartbeat.value)
@@ -303,7 +306,7 @@ object Heartbeat {
     /** Record the outcome only if the server and UI key did not change while the request was out. */
     private inline fun ifStillServer(settings: Settings, block: () -> Unit) {
         synchronized(this) {
-            if (reportedServer == settings.serverUrl && reportedUiKey == settings.uiKey) block()
+            if (ServerUrlPolicy.sameServer(reportedServer, settings.serverUrl) && reportedUiKey == settings.uiKey) block()
         }
     }
 
