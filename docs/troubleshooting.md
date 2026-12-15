@@ -46,7 +46,7 @@ Symptom, cause, fix. The texts in bold are what the app shows.
 
 ## Not sending to …: it needs https://
 
-**Cause:** the server address does not use HTTPS. The app sends no requests to that address.
+**Cause:** the server address does not use HTTPS. The app sends no requests to that address, also on your own network. The server's docs list LAN addresses where plain `http://` works for workers and Desktop; this app does not accept them.
 
 **Fix:** enter the server's `https://` address in Settings and test the connection. See [how to use HTTPS on your LAN or VPN](configuration.md#the-server-url-use-https) if the server only speaks HTTP.
 
