@@ -190,6 +190,18 @@ object Heartbeat {
         }
 
     /**
+     * The name to keep as the one Fleet shows, after the server accepted a
+     * report [sent] under that name with [used]. None when the reply says the
+     * server moved the worker to the install id: the old name holds the start
+     * of the Android ID, and [PhoneIdentity.afterReply] forgets it then, so no
+     * copy of it may stay here either. The next report carries the new name.
+     */
+    fun nameToKeep(sent: String, used: Settings, body: WorkerHeartbeatResponse?): String? {
+        val asked = PhoneIdentity.moveTo(used)
+        return if (asked != null && body?.clientId == asked) null else sent
+    }
+
+    /**
      * What to store after a 401 to a report sent with [used]: the per-worker key
      * is cleared only if it is still the one that was refused. A key stored since
      * then came from a newer, accepted report.
@@ -435,7 +447,7 @@ object Heartbeat {
                 Outcome.NOT_CASHPILOT
             } else if (response.status.isSuccess()) {
                 ifStillServer(settings) {
-                    _reportedName.value = heartbeat.name
+                    _reportedName.value = nameToKeep(heartbeat.name, settings, body)
                     _lastHeartbeat.value = System.currentTimeMillis()
                     _lastHeartbeatFailed.value = false
                     if (body != null) recordEarnings(body, System.currentTimeMillis())

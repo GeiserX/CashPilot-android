@@ -16,6 +16,7 @@ design/
 research/
 notes/
 requirements-docs.txt
+user-journeys.md
 """
 nav = [
   { Home = "index.md" },

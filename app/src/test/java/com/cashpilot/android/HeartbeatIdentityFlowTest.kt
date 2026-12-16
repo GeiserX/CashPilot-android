@@ -232,6 +232,35 @@ class HeartbeatIdentityFlowTest {
     }
 
     @Test
+    fun `a server that moves the worker to the install id leaves no copy of the old name`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val id = "0123456789abcdef0123456789abcdef"
+        val oldName = "samsung SM-A515F (a1b2c3d4)"
+        val server = Fake("fleet", """{"status":"ok","worker_id":7,"client_id":"$id"}""")
+        try {
+            SettingsStore.update(app) {
+                Settings(serverUrl = server.url, apiKey = "fleet", uiKey = server.pin, installId = id, legacyName = oldName, legacyServer = server.url)
+            }
+            Heartbeat.matchServer(app, server.url, server.pin)
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            assertEquals(oldName, server.bodies.single().str("name"))
+            assertEquals(id, server.bodies.single().str("new_client_id"))
+            // The move is confirmed: the settings forget the old name, and so
+            // does the heartbeat state, in memory, on disk and after a restart.
+            assertEquals("", SettingsStore.settings(app).first().legacyName)
+            assertEquals(null, Heartbeat.reportedName.value)
+            val prefs = app.getSharedPreferences(Heartbeat.PREFS, android.content.Context.MODE_PRIVATE)
+            assertFalse("the old name stayed on disk", prefs.all.values.any { it.toString().contains("a1b2c3d4") })
+            Heartbeat.restore(app)
+            assertEquals(null, Heartbeat.reportedName.value)
+        } finally {
+            server.stop()
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
+        }
+    }
+
+    @Test
     fun `the saved UI key typed in upper case keeps the last report`() = runBlocking {
         val app = RuntimeEnvironment.getApplication()
         val server = Fake("fleet", """{"status":"ok","worker_id":5}""")

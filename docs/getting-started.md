@@ -7,7 +7,7 @@ CashPilotClub Android installs from an APK on the project's GitHub releases. It 
 - A phone or tablet on **Android 8.0 (API 26) or later**. No root.
 - Optional: a [CashPilotClub](https://geiserx.github.io/CashPilot/) server, version 1.73.2 or later, or CashPilotClub Desktop 0.39.6 or later, that the phone can reach, and its fleet key. Older releases mark the phone offline between its 15-minute reports. Without a server the app still shows which apps are running on the phone; the server adds the fleet view and the earnings figures.
 
-The app is not on Google Play or F-Droid yet. The APK on GitHub is the only build you can install, signed with the project's release key.
+Google Play is in closed testing: only invited testers can install the Play build. The app is not on F-Droid yet. For everyone else, the APK on GitHub is the build to install. It is signed with the project's release key.
 
 ## Install
 

@@ -94,7 +94,7 @@ Minor items the re-walks reported. Nothing in them is fixed, and the judge found
 - The docs home lists Honeygain among the Google Play apps, but the README says the Play build leaves Honeygain out.
 - The release page shows a SHA-256 digest, but no doc says how to check it.
 - Three pages describe the referral links in three different ways.
-- The Server key is called "Optional", but a server reached only over plain HTTP needs it, unless you put an HTTPS proxy in front.
+- The Server key is called "Optional", but the docs do not say that the app sends it only to an `https://` address. A server reached only over plain HTTP cannot use the key. Give the app an HTTPS address instead, for example through an HTTPS proxy.
 - "1.73.2 or newer (including 2.x)" does not say that 3.x qualifies.
 - Getting started says "This address needs https://". Troubleshooting says "Not sending to …: it needs https://". The docs don't say whether these are two screens.
 - The docs do not say how to find the server's LAN address to put in place of `<this host>`.
@@ -123,7 +123,7 @@ Minor items the re-walks reported. Nothing in them is fixed, and the judge found
 
 - **Real devices.** Only one Android 16 emulator was used. No real phone, no manufacturer skin, no Android 13 or 14.
 - **Installing on the phone itself.** Every install used `adb install`. That skips Android's "Install unknown apps" prompt and any restricted-setting block on Notification access (C-05).
-- **Play, F-Droid and IzzyOnDroid installs.** None is published, so none could be installed.
+- **Play, F-Droid and IzzyOnDroid installs.** No walker could install any of them. Google Play is in closed testing and limited to invited testers, and the walkers were not invited. F-Droid and IzzyOnDroid do not list the app yet.
 - **The release-signed APK in the re-walk.** The re-walk ran a debug build served in place of the release file. It proves the fixed code, not the release artifact.
 - **The server's Fleet page.** Server onboarding needs a setup token from the server's logs, which only a person who installed the server has. No walker saw the phone listed in Fleet, its name there, its red "stopped reporting" state, or the server's labels for the keys.
 - **CF-9 later rounds.** 5f1275c and 1493365 were never re-walked. Both passed review.
