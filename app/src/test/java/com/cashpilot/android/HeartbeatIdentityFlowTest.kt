@@ -245,10 +245,11 @@ class HeartbeatIdentityFlowTest {
             assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
             assertEquals(oldName, server.bodies.single().str("name"))
             assertEquals(id, server.bodies.single().str("new_client_id"))
-            // The move is confirmed: the settings forget the old name, and so
-            // does the heartbeat state, in memory, on disk and after a restart.
+            // The move is confirmed: the settings forget the old name, and no
+            // durable copy of it stays on disk or survives a restart, while the
+            // live session can still quote what Fleet currently shows.
             assertEquals("", SettingsStore.settings(app).first().legacyName)
-            assertEquals(null, Heartbeat.reportedName.value)
+            assertEquals(oldName, Heartbeat.reportedName.value)
             val prefs = app.getSharedPreferences(Heartbeat.PREFS, android.content.Context.MODE_PRIVATE)
             assertFalse("the old name stayed on disk", prefs.all.values.any { it.toString().contains("a1b2c3d4") })
             Heartbeat.restore(app)

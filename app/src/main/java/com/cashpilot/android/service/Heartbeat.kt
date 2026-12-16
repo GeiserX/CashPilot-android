@@ -116,6 +116,8 @@ object Heartbeat {
     /** The server URL the state below belongs to. Results for any other server are not shown. */
     @Volatile private var reportedServer = ""
     @Volatile private var reportedUiKey = ""
+    /** Durable copy of [reportedName] written to disk; null after a migration drops the legacy name. */
+    @Volatile private var persistedReportedName: String? = null
 
     /** Timestamp of last successful heartbeat (0 = never). */
     private val _lastHeartbeat = MutableStateFlow(0L)
@@ -190,11 +192,12 @@ object Heartbeat {
         }
 
     /**
-     * The name to keep as the one Fleet shows, after the server accepted a
-     * report [sent] under that name with [used]. None when the reply says the
+     * The name to persist on disk for [reportedName], after the server accepted
+     * a report [sent] under that name with [used]. None when the reply says the
      * server moved the worker to the install id: the old name holds the start
      * of the Android ID, and [PhoneIdentity.afterReply] forgets it then, so no
-     * copy of it may stay here either. The next report carries the new name.
+     * durable copy of it may stay on disk either. The live session still shows
+     * [sent] until the next report updates Fleet to the new name.
      */
     fun nameToKeep(sent: String, used: Settings, body: WorkerHeartbeatResponse?): String? {
         val asked = PhoneIdentity.moveTo(used)
@@ -226,7 +229,9 @@ object Heartbeat {
             runCatching { HeartbeatJson.decodeFromString(Earnings.serializer(), it) }.getOrNull()
         }
         _earningsAsOf.value = p.getLong(K_EARNINGS_AS_OF, 0L)
-        _reportedName.value = p.getString(K_NAME, null)
+        val restoredName = p.getString(K_NAME, null)
+        _reportedName.value = restoredName
+        persistedReportedName = restoredName
         reportedServer = p.getString(K_SERVER, "") ?: ""
         reportedUiKey = p.getString(K_UI_KEY, "") ?: ""
     }
@@ -260,6 +265,7 @@ object Heartbeat {
         _earnings.value = null
         _earningsAsOf.value = 0L
         _reportedName.value = null
+        persistedReportedName = null
         persist(context)
     }
 
@@ -272,7 +278,7 @@ object Heartbeat {
             .putBoolean(K_FAILED, _lastHeartbeatFailed.value)
             .putString(K_EARNINGS, _earnings.value?.let { HeartbeatJson.encodeToString(Earnings.serializer(), it) })
             .putLong(K_EARNINGS_AS_OF, _earningsAsOf.value)
-            .putString(K_NAME, _reportedName.value)
+            .putString(K_NAME, persistedReportedName)
             .putString(K_SERVER, reportedServer)
             .putString(K_UI_KEY, reportedUiKey)
             .apply()
@@ -447,7 +453,8 @@ object Heartbeat {
                 Outcome.NOT_CASHPILOT
             } else if (response.status.isSuccess()) {
                 ifStillServer(settings) {
-                    _reportedName.value = nameToKeep(heartbeat.name, settings, body)
+                    _reportedName.value = heartbeat.name
+                    persistedReportedName = nameToKeep(heartbeat.name, settings, body)
                     _lastHeartbeat.value = System.currentTimeMillis()
                     _lastHeartbeatFailed.value = false
                     if (body != null) recordEarnings(body, System.currentTimeMillis())
