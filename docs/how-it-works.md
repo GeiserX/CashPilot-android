@@ -13,7 +13,7 @@ It sends periodic heartbeats to your CashPilotClub server, so the fleet view sho
 ```
 CashPilotClub Server (fleet dashboard)
         ^
-        | POST /api/workers/heartbeat (Bearer auth; HTTPS if the server URL uses it)
+        | POST /api/workers/heartbeat (Bearer auth, HTTPS only)
         |
 CashPilotClub Android
 ├── HeartbeatWorker (WorkManager, POST every 15 min)

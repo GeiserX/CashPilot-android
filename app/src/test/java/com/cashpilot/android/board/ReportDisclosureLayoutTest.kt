@@ -38,4 +38,18 @@ class ReportDisclosureLayoutTest {
         rule.onNodeWithText("Connect and send").assertIsDisplayed()
         rule.onNodeWithText("Not now").assertIsDisplayed()
     }
+
+    @Test
+    fun theNeverListExcludesOnlyTheAppsThatAreNotWatched() {
+        // The sends list covers each watched app, and the report carries only
+        // those (AppDetector.detectAll filters by enabledSlugs). "Other apps"
+        // left the reader to guess which apps the never list meant.
+        rule.setContent {
+            CashPilotTheme(darkTheme = true) { ReportDisclosureScreen("https://cashpilot.home.example", {}, {}) }
+        }
+        rule.onNodeWithText(
+            "Notification text, your contacts, your location, or anything about apps that are not watched. " +
+                "Nothing goes to the developer.",
+        ).assertExists()
+    }
 }

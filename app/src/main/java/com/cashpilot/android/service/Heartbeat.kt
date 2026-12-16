@@ -49,7 +49,7 @@ import kotlinx.coroutines.sync.withLock
  *
  * The process is no longer kept alive between heartbeats, so what the UI shows
  * about the last one ([lastHeartbeat], [lastHeartbeatFailed], [earnings],
- * [earningsAsOf]) is written to disk after each run and read back by [restore]
+ * [earningsAsOf], [reportedName]) is written to disk after each run and read back by [restore]
  * when the process starts. Without that, every cold start would say "no
  * heartbeat yet" and "nothing read yet" for up to 15 minutes.
  */
@@ -104,6 +104,7 @@ object Heartbeat {
     private const val K_EARNINGS_AS_OF = "earnings_as_of"
     private const val K_SERVER = "server_url"
     private const val K_UI_KEY = "ui_key"
+    private const val K_NAME = "reported_name"
 
     /**
      * The periodic job and the "now" job can run at the same time. One at a
@@ -115,10 +116,21 @@ object Heartbeat {
     /** The server URL the state below belongs to. Results for any other server are not shown. */
     @Volatile private var reportedServer = ""
     @Volatile private var reportedUiKey = ""
+    /** Durable copy of [reportedName] written to disk; null after a migration drops the legacy name. */
+    @Volatile private var persistedReportedName: String? = null
 
     /** Timestamp of last successful heartbeat (0 = never). */
     private val _lastHeartbeat = MutableStateFlow(0L)
     val lastHeartbeat: StateFlow<Long> = _lastHeartbeat.asStateFlow()
+
+    /**
+     * The worker name the last report this server accepted carried, or null if
+     * it accepted none yet. The server stores each report's name, so this is the
+     * name Fleet shows, even when that reply moved the worker to the install id
+     * and the next report will carry another name.
+     */
+    private val _reportedName = MutableStateFlow<String?>(null)
+    val reportedName: StateFlow<String?> = _reportedName.asStateFlow()
 
     /** Whether the last heartbeat attempt failed. */
     private val _lastHeartbeatFailed = MutableStateFlow(false)
@@ -180,6 +192,19 @@ object Heartbeat {
         }
 
     /**
+     * The name to persist on disk for [reportedName], after the server accepted
+     * a report [sent] under that name with [used]. None when the reply says the
+     * server moved the worker to the install id: the old name holds the start
+     * of the Android ID, and [PhoneIdentity.afterReply] forgets it then, so no
+     * durable copy of it may stay on disk either. The live session still shows
+     * [sent] until the next report updates Fleet to the new name.
+     */
+    fun nameToKeep(sent: String, used: Settings, body: WorkerHeartbeatResponse?): String? {
+        val asked = PhoneIdentity.moveTo(used)
+        return if (asked != null && body?.clientId == asked) null else sent
+    }
+
+    /**
      * What to store after a 401 to a report sent with [used]: the per-worker key
      * is cleared only if it is still the one that was refused. A key stored since
      * then came from a newer, accepted report.
@@ -204,6 +229,9 @@ object Heartbeat {
             runCatching { HeartbeatJson.decodeFromString(Earnings.serializer(), it) }.getOrNull()
         }
         _earningsAsOf.value = p.getLong(K_EARNINGS_AS_OF, 0L)
+        val restoredName = p.getString(K_NAME, null)
+        _reportedName.value = restoredName
+        persistedReportedName = restoredName
         reportedServer = p.getString(K_SERVER, "") ?: ""
         reportedUiKey = p.getString(K_UI_KEY, "") ?: ""
     }
@@ -216,8 +244,8 @@ object Heartbeat {
      *
      * The same server written another way (a trailing slash, the host in
      * capitals) keeps what its last report said; only the stored spelling
-     * moves, because [ifStillServer] compares it exactly with the URL each
-     * report was sent to.
+     * moves. [ifStillServer] treats the two spellings as one server too, so a
+     * report already out when the spelling changed is still recorded.
      */
     @Synchronized
     fun matchServer(context: Context, serverUrl: String, uiKey: String = reportedUiKey) {
@@ -236,15 +264,21 @@ object Heartbeat {
         _lastHeartbeatFailed.value = false
         _earnings.value = null
         _earningsAsOf.value = 0L
+        _reportedName.value = null
+        persistedReportedName = null
         persist(context)
     }
 
+    // Under the same monitor as [matchServer] and [ifStillServer], so the name,
+    // server and key written together always belong to one server.
+    @Synchronized
     internal fun persist(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putLong(K_LAST, _lastHeartbeat.value)
             .putBoolean(K_FAILED, _lastHeartbeatFailed.value)
             .putString(K_EARNINGS, _earnings.value?.let { HeartbeatJson.encodeToString(Earnings.serializer(), it) })
             .putLong(K_EARNINGS_AS_OF, _earningsAsOf.value)
+            .putString(K_NAME, persistedReportedName)
             .putString(K_SERVER, reportedServer)
             .putString(K_UI_KEY, reportedUiKey)
             .apply()
@@ -290,7 +324,7 @@ object Heartbeat {
     /** Record the outcome only if the server and UI key did not change while the request was out. */
     private inline fun ifStillServer(settings: Settings, block: () -> Unit) {
         synchronized(this) {
-            if (reportedServer == settings.serverUrl && reportedUiKey == settings.uiKey) block()
+            if (ServerUrlPolicy.sameServer(reportedServer, settings.serverUrl) && reportedUiKey == settings.uiKey) block()
         }
     }
 
@@ -392,7 +426,7 @@ object Heartbeat {
             }
 
             val heartbeat = WorkerHeartbeat(
-                name = PhoneIdentity.name("${Build.MANUFACTURER} ${Build.MODEL}", settings),
+                name = PhoneIdentity.workerName(settings),
                 containers = containers,
                 apps = apps,
                 systemInfo = SystemInfo(
@@ -419,6 +453,8 @@ object Heartbeat {
                 Outcome.NOT_CASHPILOT
             } else if (response.status.isSuccess()) {
                 ifStillServer(settings) {
+                    _reportedName.value = heartbeat.name
+                    persistedReportedName = nameToKeep(heartbeat.name, settings, body)
                     _lastHeartbeat.value = System.currentTimeMillis()
                     _lastHeartbeatFailed.value = false
                     if (body != null) recordEarnings(body, System.currentTimeMillis())

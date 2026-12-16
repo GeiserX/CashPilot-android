@@ -85,7 +85,7 @@ val LOCALE_SHOTS = listOf("ar", "de", "ja", "es")
 
 object Screens {
     private const val VERSION = "1.0.0"
-    private const val DEVICE = "Google Pixel 8"
+    private const val DEVICE = "Google Pixel 8 (a1b2c3d4)"
     private val none = BoardActions()
 
     /** The row a user is most likely to tap: a stopped app, else the shared one, else the first. */
@@ -123,6 +123,7 @@ object Screens {
         addAll(both("disclose_usage") { DisclosureScreen(Access.USAGE, {}, {}) })
         addAll(both("report_disclosure_https") { ReportDisclosureScreen("https://cashpilot.home.example", {}, {}) })
         addAll(both("home_no_apps") { HomeScreen(Situations.empty, none) })
+        addAll(both("home_no_apps_paired") { HomeScreen(Situations.emptyPaired, none) })
         addAll(both("home_demo") { DemoFrame({}) { HomeScreen(Demo.board(NOW), none) } })
         addAll(both("language_system") { LanguageScreen("", {}) {} })
         addAll(both("language_picked") { LanguageScreen("es", {}) {} })

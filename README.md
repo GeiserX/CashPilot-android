@@ -29,7 +29,7 @@ CashPilotClub Android is the Android agent of [CashPilotClub](https://github.com
 
 ## Features
 
-- Watches 18 earning apps: Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Wipter, Nodepay, Teneo, Trees App, Noderr, Uprock and AntGain. The Google Play build leaves out the six that Play does not carry (Honeygain, Repocket, PacketStream, Noderr, Uprock, AntGain); the APK here and on F-Droid has all 18. The CashPilotClub catalogue lists Trees App and AntGain as not verified yet
+- Watches 18 earning apps: Honeygain, EarnApp, MystNodes, Traffmonetizer, Repocket, PacketStream, Bytelixir, ByteBenefit, Grass, Titan Network, Nodle Cash, Wipter, Nodepay, Teneo, Trees App, Noderr, Uprock and AntGain. The APK here has all 18. A Google Play build, not published yet, leaves out the six that Play does not carry (Honeygain, Repocket, PacketStream, Noderr, Uprock, AntGain). The CashPilotClub catalogue lists Trees App and AntGain as not verified yet
 - One line says whether every app is running; when one is not, the home screen says what and gives the button that fixes it, such as **Open**
 - Detects each app from its ongoing notification, and confirms activity from its network traffic and recent use
 - Joins your fleet: a report every 15 minutes through WorkManager, so the phone appears next to Docker workers and CashPilotClub Desktop
@@ -43,7 +43,7 @@ CashPilotClub Android is the Android agent of [CashPilotClub](https://github.com
 
 1. Download `app-release.apk` from the [latest release](https://github.com/GeiserX/CashPilot-android/releases/latest) and install it. To get updates without checking by hand, tap the **Get it on Obtainium** badge above on your phone instead. It adds CashPilotClub for Android to [Obtainium](https://github.com/ImranR98/Obtainium), which checks GitHub for each new release and offers it as an update. The badge only adds the app to Obtainium: confirm the import, then tap **Install** in Obtainium before you go on to step 2.
 2. Grant Notification Access and Usage Access. Turning battery optimisation off for CashPilotClub is optional and makes late reports less likely; Android can still delay them.
-3. In Settings, enter your CashPilotClub server’s `https://` URL and the fleet key (`CASHPILOT_API_KEY` on the server). [Set up HTTPS on a local network](docs/configuration.md#the-server-url-use-https) if your server still uses plain HTTP.
+3. In Settings, enter your CashPilotClub server’s `https://` URL and the fleet key (`CASHPILOT_API_KEY` on the server). Plain `http://` does not work, also on your own network, even where the server's docs say it does. [Set up HTTPS on a local network](docs/configuration.md#the-server-url-use-https) if your server still uses plain HTTP.
 4. Tap **Test connection**. On the screen that lists what a report sends, tap **Connect and send**. Nothing is saved or sent before that.
 
 Needs Android 8.0 (API 26) or later. To report to a server, it needs a reachable CashPilotClub server, 1.73.2 or newer (including 2.x), or CashPilotClub Desktop 0.39.6 or newer (including 1.x).

@@ -225,7 +225,7 @@
     <string name="welcome_fact_private_title">Nulla lascia questo telefono</string>
     <string name="welcome_fact_private_body">Tranne verso il tuo server, se ne aggiungi uno. Niente pubblicità, nessun tracciamento.</string>
     <string name="permissions_title">Fai vedere le tue app a CashPilotClub</string>
-    <string name="permissions_lead">Android nasconde lo stato delle altre app. Due interruttori nelle impostazioni di sistema risolvono il problema; poi torni subito qui.</string>
+    <string name="permissions_lead">Android nasconde lo stato delle altre app. Due interruttori nelle impostazioni di sistema risolvono il problema. Poi premi Indietro per tornare qui.</string>
     <string name="permissions_without">Senza entrambi, CashPilotClub non distingue un\'app in esecuzione da una ferma. Puoi consentirli più tardi da Impostazioni.</string>
     <string name="permissions_continue">Continua</string>
     <string name="permissions_continue_without">Continua senza</string>
@@ -281,7 +281,7 @@
     <string name="report_sends_phone">Il produttore e il modello del telefono, la versione di Android e il tipo di CPU, la versione di questa app e un ID casuale creato da questa app. Il server che questo telefono usava con l\'app 1.1.0 o precedente riceve anche il nome che conosce già, che contiene i primi 8 caratteri dell\'ID Android del telefono, finché quel server non sposta il telefono sull\'ID casuale.</string>
     <string name="report_sends_key">La chiave API che hai inserito, oppure la chiave propria del telefono quando il server ne rilascia una, così il server sa che il report è tuo.</string>
     <string name="report_never">Cosa non invia mai</string>
-    <string name="report_never_body">Il testo delle notifiche, i tuoi contatti, la tua posizione o qualsiasi cosa sulle altre app. Nulla va allo sviluppatore.</string>
+    <string name="report_never_body">Il testo delle notifiche, i tuoi contatti, la tua posizione o qualsiasi cosa sulle app non monitorate. Nulla va allo sviluppatore.</string>
     <string name="report_continue">Collega e invia</string>
     <string name="settings_section_phone">Questo telefono</string>
     <string name="settings_notif_off">Disattivato · app in esecuzione non visibili</string>

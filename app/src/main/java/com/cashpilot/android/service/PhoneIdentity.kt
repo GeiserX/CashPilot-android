@@ -1,5 +1,6 @@
 package com.cashpilot.android.service
 
+import android.os.Build
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.util.ServerUrlPolicy
 import java.util.UUID
@@ -54,6 +55,12 @@ object PhoneIdentity {
     /** Whether reports to the saved server go under the old name. */
     fun legacyActive(settings: Settings): Boolean =
         settings.legacyName.isNotBlank() && sameServer(settings.serverUrl, settings.legacyServer)
+
+    /**
+     * The name the heartbeat sends, which the server stores and its fleet page
+     * shows as is. The app quotes it after Connect, so both come from here.
+     */
+    fun workerName(settings: Settings): String = name("${Build.MANUFACTURER} ${Build.MODEL}", settings)
 
     /** The worker name: the old name for the server that knows it, else "<device> (<id prefix>)". */
     fun name(device: String, settings: Settings): String =

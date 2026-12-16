@@ -191,7 +191,7 @@
     <string name="welcome_fact_private_title">任何数据都不会离开这部手机</string>
     <string name="welcome_fact_private_body">除非发送到你添加的自有服务器。没有广告，没有跟踪。</string>
     <string name="permissions_title">让 CashPilotClub 看到你的应用</string>
-    <string name="permissions_lead">Android 会隐藏其他应用的状态。在系统设置中开启两个开关即可解决，之后会直接回到这里。</string>
+    <string name="permissions_lead">Android 会隐藏其他应用的状态。在系统设置中开启两个开关即可解决。之后按返回键回到这里。</string>
     <string name="permissions_without">两项都未允许时，CashPilotClub 无法区分运行中和已停止。你可以稍后在“设置”中允许。</string>
     <string name="permissions_continue">继续</string>
     <string name="permissions_continue_without">不授权，继续</string>
@@ -241,7 +241,7 @@
     <string name="report_sends_phone">手机的制造商和型号、Android 版本和 CPU 类型、本应用的版本，以及本应用生成的一个随机 ID。这部手机在 1.1.0 及更早版本的应用中使用过的服务器，还会收到它已知的名称，其中包含手机 Android ID 的前 8 个字符，直到该服务器把这部手机改为使用随机 ID。</string>
     <string name="report_sends_key">你输入的 API 密钥，或者在服务器签发密钥后使用手机自己的密钥，让服务器知道这份报告是你的。</string>
     <string name="report_never">它从不发送</string>
-    <string name="report_never_body">通知文字、你的联系人、你的位置，或有关其他应用的任何内容。不会向开发者发送任何内容。</string>
+    <string name="report_never_body">通知文字、你的联系人、你的位置，或有关未被监视的应用的任何内容。不会向开发者发送任何内容。</string>
     <string name="report_continue">连接并发送</string>
     <string name="settings_section_phone">这部手机</string>
     <string name="settings_notif_off">关闭 · 无法查看运行中的应用</string>

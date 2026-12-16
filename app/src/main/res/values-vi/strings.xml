@@ -191,7 +191,7 @@
     <string name="welcome_fact_private_title">Không có gì rời khỏi điện thoại này</string>
     <string name="welcome_fact_private_body">Ngoại trừ đến máy chủ của riêng bạn, nếu bạn thêm. Không quảng cáo, không theo dõi.</string>
     <string name="permissions_title">Cho phép CashPilotClub thấy ứng dụng của bạn</string>
-    <string name="permissions_lead">Android ẩn trạng thái của các ứng dụng khác. Hai công tắc trong cài đặt hệ thống sẽ khắc phục điều đó; bạn sẽ quay lại ngay đây.</string>
+    <string name="permissions_lead">Android ẩn trạng thái của các ứng dụng khác. Hai công tắc trong cài đặt hệ thống sẽ khắc phục điều đó. Sau đó, nhấn Quay lại để trở về đây.</string>
     <string name="permissions_without">Thiếu cả hai, CashPilotClub không phân biệt được ứng dụng đang chạy với ứng dụng đã dừng. Bạn có thể cho phép sau trong Cài đặt.</string>
     <string name="permissions_continue">Tiếp tục</string>
     <string name="permissions_continue_without">Tiếp tục mà không cấp</string>
@@ -241,7 +241,7 @@
     <string name="report_sends_phone">Hãng sản xuất và kiểu máy của điện thoại, phiên bản Android và loại CPU, phiên bản của ứng dụng này, và một ID ngẫu nhiên do ứng dụng này tạo. Máy chủ mà điện thoại này đã dùng với ứng dụng phiên bản 1.1.0 trở về trước cũng nhận tên mà máy chủ đó đã biết, chứa 8 ký tự đầu của Android ID của điện thoại, cho đến khi máy chủ đó chuyển điện thoại sang ID ngẫu nhiên.</string>
     <string name="report_sends_key">Khóa API bạn đã nhập, hoặc khóa riêng của điện thoại khi máy chủ cấp một khóa, để máy chủ biết báo cáo là của bạn.</string>
     <string name="report_never">Không bao giờ gửi</string>
-    <string name="report_never_body">Nội dung thông báo, danh bạ, vị trí của bạn, hay bất kỳ điều gì về các ứng dụng khác. Không có gì được gửi đến nhà phát triển.</string>
+    <string name="report_never_body">Nội dung thông báo, danh bạ, vị trí của bạn, hay bất kỳ điều gì về các ứng dụng không được theo dõi. Không có gì được gửi đến nhà phát triển.</string>
     <string name="report_continue">Kết nối và gửi</string>
     <string name="settings_section_phone">Điện thoại này</string>
     <string name="settings_notif_off">Tắt · không thấy ứng dụng đang chạy</string>

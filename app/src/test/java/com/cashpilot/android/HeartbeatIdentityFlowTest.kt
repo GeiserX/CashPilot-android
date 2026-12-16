@@ -44,6 +44,8 @@ class HeartbeatIdentityFlowTest {
         val bodies = mutableListOf<JsonObject>()
         val accepted = mutableListOf<Boolean>()
         val bearers = mutableListOf<String?>()
+        /** Runs while a heartbeat is being answered, before the reply goes. */
+        @Volatile var onRequest: () -> Unit = {}
         private val issued = Json.parseToJsonElement(reply).jsonObject["worker_key"]?.jsonPrimitive?.content
         private val identity = testFleetIdentity()
         val pin = identity.pin
@@ -54,6 +56,7 @@ class HeartbeatIdentityFlowTest {
                 bearers += bearer
                 val ok = bearer == "Bearer $key" || (issued != null && bearer == "Bearer $issued")
                 accepted += ok
+                onRequest()
                 val bytes = (if (ok) reply else """{"detail":"no"}""").toByteArray()
                 ex.responseHeaders.set("Content-Type", "application/json")
                 ex.sendResponseHeaders(if (ok) 200 else 401, bytes.size.toLong())
@@ -199,6 +202,59 @@ class HeartbeatIdentityFlowTest {
             assertEquals(1, server.bodies.size)
         } finally {
             Heartbeat.identityWriter = saved
+            server.stop()
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
+        }
+    }
+
+    @Test
+    fun `a report already out when the same server is saved with a trailing slash is still recorded`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val server = Fake("fleet", """{"status":"ok","worker_id":6}""")
+        try {
+            SettingsStore.update(app) { Settings(serverUrl = server.url, apiKey = "fleet", uiKey = server.pin) }
+            Heartbeat.matchServer(app, server.url, server.pin)
+            assertEquals(0L, Heartbeat.lastHeartbeat.value)
+            // The owner saves the same server another way while the report is out.
+            server.onRequest = { Heartbeat.matchServer(app, server.url + "/", server.pin) }
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            assertTrue("the accepted report was dropped", Heartbeat.lastHeartbeat.value > 0)
+            assertEquals(server.bodies.single().str("name"), Heartbeat.reportedName.value)
+            // A new process shows the name with that server.
+            Heartbeat.restore(app)
+            assertEquals(server.bodies.single().str("name"), Heartbeat.reportedName.value)
+        } finally {
+            server.stop()
+            SettingsStore.update(app) { Settings() }
+            Heartbeat.matchServer(app, "")
+        }
+    }
+
+    @Test
+    fun `a server that moves the worker to the install id leaves no copy of the old name`() = runBlocking {
+        val app = RuntimeEnvironment.getApplication()
+        val id = "0123456789abcdef0123456789abcdef"
+        val oldName = "samsung SM-A515F (a1b2c3d4)"
+        val server = Fake("fleet", """{"status":"ok","worker_id":7,"client_id":"$id"}""")
+        try {
+            SettingsStore.update(app) {
+                Settings(serverUrl = server.url, apiKey = "fleet", uiKey = server.pin, installId = id, legacyName = oldName, legacyServer = server.url)
+            }
+            Heartbeat.matchServer(app, server.url, server.pin)
+            assertEquals(Heartbeat.Outcome.SENT, Heartbeat.sendOnce(app))
+            assertEquals(oldName, server.bodies.single().str("name"))
+            assertEquals(id, server.bodies.single().str("new_client_id"))
+            // The move is confirmed: the settings forget the old name, and no
+            // durable copy of it stays on disk or survives a restart, while the
+            // live session can still quote what Fleet currently shows.
+            assertEquals("", SettingsStore.settings(app).first().legacyName)
+            assertEquals(oldName, Heartbeat.reportedName.value)
+            val prefs = app.getSharedPreferences(Heartbeat.PREFS, android.content.Context.MODE_PRIVATE)
+            assertFalse("the old name stayed on disk", prefs.all.values.any { it.toString().contains("a1b2c3d4") })
+            Heartbeat.restore(app)
+            assertEquals(null, Heartbeat.reportedName.value)
+        } finally {
             server.stop()
             SettingsStore.update(app) { Settings() }
             Heartbeat.matchServer(app, "")

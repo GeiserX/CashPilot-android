@@ -261,7 +261,7 @@
     <string name="welcome_fact_private_body">Poza twoim własnym serwerem, jeśli go dodasz. Bez reklam, bez śledzenia.</string>
 
     <string name="permissions_title">Pozwól CashPilotClub widzieć twoje aplikacje</string>
-    <string name="permissions_lead">Android ukrywa stan innych aplikacji. Dwa przełączniki w ustawieniach systemu to zmieniają; od razu wrócisz tutaj.</string>
+    <string name="permissions_lead">Android ukrywa stan innych aplikacji. Dwa przełączniki w ustawieniach systemu to zmieniają. Potem naciśnij Wstecz, aby tu wrócić.</string>
     <string name="permissions_without">Bez obu CashPilotClub nie odróżni działających aplikacji od zatrzymanych. Możesz zezwolić później w Ustawieniach.</string>
     <string name="permissions_continue">Dalej</string>
     <string name="permissions_continue_without">Dalej bez nich</string>
@@ -324,7 +324,7 @@
     <string name="report_sends_phone">Producenta i model telefonu, jego wersję Androida i typ procesora, wersję tej aplikacji oraz losowy identyfikator utworzony przez tę aplikację. Serwer, którego ten telefon używał z aplikacją w wersji 1.1.0 lub starszej, dostaje też nazwę, którą już zna i która zawiera pierwsze 8 znaków Android ID telefonu, dopóki ten serwer nie przeniesie telefonu na losowy identyfikator.</string>
     <string name="report_sends_key">Wpisany przez ciebie klucz API albo własny klucz telefonu, gdy serwer go wyda, aby serwer wiedział, że raport jest twój.</string>
     <string name="report_never">Nigdy nie wysyła</string>
-    <string name="report_never_body">Treści powiadomień, twoich kontaktów, twojej lokalizacji ani niczego o innych aplikacjach. Nic nie trafia do dewelopera.</string>
+    <string name="report_never_body">Treści powiadomień, twoich kontaktów, twojej lokalizacji ani niczego o nieobserwowanych aplikacjach. Nic nie trafia do dewelopera.</string>
     <string name="report_continue">Połącz i wyślij</string>
     <string name="settings_section_phone">Ten telefon</string>
     <string name="settings_notif_off">Wyłączony · nie widzi działających aplikacji</string>

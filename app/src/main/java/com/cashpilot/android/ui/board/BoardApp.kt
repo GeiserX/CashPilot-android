@@ -1,5 +1,7 @@
 package com.cashpilot.android.ui.board
 
+import android.annotation.SuppressLint
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -28,13 +30,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.cashpilot.android.BuildConfig
 import com.cashpilot.android.model.Settings
+import com.cashpilot.android.service.AppNotificationListener
+import com.cashpilot.android.service.PhoneIdentity
 import com.cashpilot.android.ui.MainViewModel
 import com.cashpilot.android.util.FleetPin
 import com.cashpilot.android.util.ServerUrlPolicy
 import kotlinx.coroutines.delay
 
-/** The device name the server lists this phone under, minus the short id it appends. */
-val deviceName: String get() = "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}"
 
 /**
  * The app: onboarding until setup is done, then the board and the screens it
@@ -55,6 +57,11 @@ fun BoardApp(vm: MainViewModel) {
     val earnings by vm.earnings.collectAsState()
     val earningsAsOf by vm.earningsAsOf.collectAsState()
     val pair by vm.pairResult.collectAsState()
+    // Connected quotes the name the last accepted report carried, scheduled
+    // ones included. The settings may already name the phone otherwise: a reply
+    // that moved the worker to the install id drops the old name, but Fleet
+    // shows it until the next report.
+    val reportedName by vm.reportedName.collectAsState()
     val refreshing by vm.isRefreshing.collectAsState()
 
     val stack = rememberSaveable(saver = listSaver<SnapshotStateList<String>, String>({ it.toList() }, { it.toMutableStateList() })) {
@@ -143,10 +150,7 @@ fun BoardApp(vm: MainViewModel) {
                 kind,
                 onContinue = {
                     pop()
-                    openSystem(
-                        context,
-                        if (kind == Access.NOTIFICATIONS) AndroidSettings.ACTION_NOTIFICATION_LISTENER_SETTINGS else AndroidSettings.ACTION_USAGE_ACCESS_SETTINGS,
-                    )
+                    accessIntents(kind, context.packageName).any { open(context, it) }
                 },
                 onNotNow = { pop() },
             )
@@ -168,7 +172,7 @@ fun BoardApp(vm: MainViewModel) {
                     actions.allowNotifications, actions.allowUsage, actions.openBattery,
                 ) { step = 2 }
                 else -> OnboardServer(
-                    url, key, settingsActions.onUrl, settingsActions.onKey, pair, deviceName,
+                    url, key, settingsActions.onUrl, settingsActions.onKey, pair, reportedName ?: PhoneIdentity.workerName(settings),
                     onTest = settingsActions.testConnection,
                     onFinish = { vm.finishSetup(keepServer = true) },
                     onSkip = { url = ""; key = ""; uiKey = ""; vm.finishSetup(keepServer = false) },
@@ -181,7 +185,7 @@ fun BoardApp(vm: MainViewModel) {
         val screen: @Composable () -> Unit = {
             when {
                 route == SETTINGS -> SettingsScreen(
-                    board, ServerForm(url, key, settings.apiKey, pair, uiKey), BuildConfig.VERSION_NAME, deviceName,
+                    board, ServerForm(url, key, settings.apiKey, pair, uiKey), BuildConfig.VERSION_NAME, reportedName ?: PhoneIdentity.workerName(settings),
                     language, actions, settingsActions, BuildConfig.SUPPORT_LINKS, ::pop,
                 )
                 // A pick that changes the language recreates the activity, and the
@@ -250,7 +254,39 @@ fun hasDraft(
         (uiKeySynced && FleetPin.normalise(uiKey) != saved.uiKey)
 
 private fun openSystem(context: Context, action: String) {
-    runCatching { context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    open(context, Intent(action))
+}
+
+private fun open(context: Context, intent: Intent): Boolean =
+    runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+
+/**
+ * Where Continue to Android settings goes for [kind], in the order tried: this
+ * app's own switch where Android has a page for it (notification access from
+ * Android 11, usage access from Android 10), then the list of every app. A
+ * phone whose Settings has no such page has no activity for that intent, so
+ * starting it fails and the list opens instead. Either way Android stays in
+ * Settings after the switch; the step's text tells the user to press Back.
+ * The API 30 constants are used only when [sdk], the running release by
+ * default, is 30 or newer; lint cannot see that through the parameter.
+ */
+@SuppressLint("InlinedApi")
+internal fun accessIntents(kind: Access, packageName: String, sdk: Int = Build.VERSION.SDK_INT): List<Intent> = when (kind) {
+    Access.NOTIFICATIONS -> listOfNotNull(
+        if (sdk >= Build.VERSION_CODES.R) {
+            Intent(AndroidSettings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
+                AndroidSettings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                ComponentName(packageName, AppNotificationListener::class.java.name).flattenToString(),
+            )
+        } else {
+            null
+        },
+        Intent(AndroidSettings.ACTION_NOTIFICATION_LISTENER_SETTINGS),
+    )
+    Access.USAGE -> listOfNotNull(
+        if (sdk >= Build.VERSION_CODES.Q) Intent(AndroidSettings.ACTION_USAGE_ACCESS_SETTINGS, Uri.fromParts("package", packageName, null)) else null,
+        Intent(AndroidSettings.ACTION_USAGE_ACCESS_SETTINGS),
+    )
 }
 
 private fun openUri(context: Context, uri: String): Boolean = runCatching {

@@ -261,7 +261,7 @@
     <string name="welcome_fact_private_body">Окрім вашого власного сервера, якщо ви його додасте. Без реклами, без стеження.</string>
 
     <string name="permissions_title">Дозвольте CashPilotClub бачити ваші застосунки</string>
-    <string name="permissions_lead">Android приховує стан інших застосунків. Це виправляють два перемикачі в системних налаштуваннях; потім ви одразу повернетеся сюди.</string>
+    <string name="permissions_lead">Android приховує стан інших застосунків. Це виправляють два перемикачі в системних налаштуваннях. Потім натисніть «Назад», щоб повернутися сюди.</string>
     <string name="permissions_without">Без обох CashPilotClub не відрізнить працюючі застосунки від зупинених. Дозволити їх можна пізніше в налаштуваннях.</string>
     <string name="permissions_continue">Продовжити</string>
     <string name="permissions_continue_without">Продовжити без них</string>
@@ -324,7 +324,7 @@
     <string name="report_sends_phone">Виробника й модель телефона, версію Android і тип процесора, версію цього застосунку та випадковий ID, створений цим застосунком. Сервер, з яким цей телефон працював у застосунку версії 1.1.0 чи ранішої, також отримує ім\'я, яке він уже знає і яке містить перші 8 символів Android ID телефона, доки цей сервер не переведе телефон на випадковий ID.</string>
     <string name="report_sends_key">Введений вами API-ключ або власний ключ телефона, щойно сервер його видасть, щоб сервер знав, що звіт ваш.</string>
     <string name="report_never">Ніколи не надсилає</string>
-    <string name="report_never_body">Текст сповіщень, ваші контакти, ваше місцезнаходження чи будь-що про інші застосунки. Розробнику нічого не надходить.</string>
+    <string name="report_never_body">Текст сповіщень, ваші контакти, ваше місцезнаходження чи будь-що про застосунки, які не відстежуються. Розробнику нічого не надходить.</string>
     <string name="report_continue">Підключити й надіслати</string>
     <string name="settings_section_phone">Цей телефон</string>
     <string name="settings_notif_off">Вимк. · не бачить працюючих застосунків</string>

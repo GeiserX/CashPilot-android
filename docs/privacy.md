@@ -59,15 +59,16 @@ connection. The report holds:
   Desktop, keeps getting the old name. Once the app has saved its random id,
   it never reads the Android ID again; if that save fails, the next try
   reads it once more. Clearing the app's data drops the copy.
-- The server key you entered, or the phone's own key once the server issues
-  one, so the server knows the report is yours.
+- The API key you entered (the server's fleet key), or the phone's own key
+  once the server issues one, so the server knows the report is yours.
 
 The server is software you run yourself. The developer cannot see it or what it
 stores. To delete the data, delete this phone's worker in your CashPilotClub
 server.
 
-The app sends the server's key and reports over HTTPS only, including on your
-local network.
+The app sends the API key, the phone's own key and reports over HTTPS only,
+including on your local network. It never sends the **Server key**: the app
+uses that key only to check that it talks to the right server.
 
 ## Google Play reviews
 
@@ -80,8 +81,8 @@ On the seventh such day the app asks Google Play once to offer a review.
 You can dismiss it. The app sends Play no monitoring data and receives no
 review result. If you submit a rating or text, Google Play handles it under
 [its review rules](https://developer.android.com/guide/playcore/in-app-review).
-You can delete it through Google Play. The GitHub and F-Droid builds have
-no review feature.
+You can delete it through Google Play. The APK from GitHub
+Releases has no review feature.
 
 ## Links you tap
 

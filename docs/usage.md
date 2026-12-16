@@ -47,7 +47,7 @@ With a server paired, each report's answer can carry what the server has recorde
 
 ## No supported app installed
 
-The home screen says **No supported app on this phone yet**, explains that CashPilotClub works without a server, and offers **Show a demo with sample data** and the list of supported apps. Installed apps appear by themselves.
+The home screen says **No supported app on this phone yet**, explains that CashPilotClub works without a server (only while no server is set), and offers **Show a demo with sample data** and the list of supported apps. Installed apps appear by themselves.
 
 ## Supported apps
 

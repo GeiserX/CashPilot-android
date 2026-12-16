@@ -227,7 +227,7 @@
     <string name="welcome_fact_private_body">Eklerseniz kendi sunucunuz dışında. Reklam yok, izleme yok.</string>
 
     <string name="permissions_title">CashPilotClub uygulamalarınızı görebilsin</string>
-    <string name="permissions_lead">Android diğer uygulamaların durumunu gizler. Sistem ayarlarındaki iki anahtar bunu düzeltir; hemen buraya geri dönersiniz.</string>
+    <string name="permissions_lead">Android diğer uygulamaların durumunu gizler. Sistem ayarlarındaki iki anahtar bunu düzeltir. Ardından buraya dönmek için Geri\'ye basın.</string>
     <string name="permissions_without">İkisi olmadan CashPilotClub çalışan ve durmuş uygulamaları ayırt edemez. Bunlara daha sonra Ayarlar bölümünden izin verebilirsiniz.</string>
     <string name="permissions_continue">Devam</string>
     <string name="permissions_continue_without">Bunlar olmadan devam</string>
@@ -284,7 +284,7 @@
     <string name="report_sends_phone">Telefonun üreticisi ve modeli, Android sürümü ve CPU türü, bu uygulamanın sürümü ve bu uygulamanın oluşturduğu rastgele bir kimlik. Bu telefonun uygulamanın 1.1.0 veya daha eski sürümüyle kullandığı sunucu, telefonu rastgele kimliğe taşıyana kadar zaten bildiği, telefonun Android kimliğinin (Android ID) ilk 8 karakterini içeren adı da alır.</string>
     <string name="report_sends_key">Girdiğiniz API anahtarı ya da sunucu bir anahtar verdiğinde telefonun kendi anahtarı; böylece sunucu raporun size ait olduğunu bilir.</string>
     <string name="report_never">Asla göndermedikleri</string>
-    <string name="report_never_body">Bildirim metinleri, kişileriniz, konumunuz veya diğer uygulamalar hakkında herhangi bir şey. Geliştiriciye hiçbir şey gitmez.</string>
+    <string name="report_never_body">Bildirim metinleri, kişileriniz, konumunuz veya izlenmeyen uygulamalar hakkında herhangi bir şey. Geliştiriciye hiçbir şey gitmez.</string>
     <string name="report_continue">Bağlan ve gönder</string>
     <string name="settings_section_phone">Bu telefon</string>
     <string name="settings_notif_off">Kapalı · çalışan uygulamalar görülemiyor</string>

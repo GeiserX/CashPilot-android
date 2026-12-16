@@ -124,6 +124,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val lastHeartbeat: StateFlow<Long> = Heartbeat.lastHeartbeat
     val lastHeartbeatFailed: StateFlow<Boolean> = Heartbeat.lastHeartbeatFailed
 
+    /** The name Fleet shows for this phone: the one the last accepted report carried. */
+    val reportedName: StateFlow<String?> = Heartbeat.reportedName
+
     /**
      * What the server says these platforms earned.
      *

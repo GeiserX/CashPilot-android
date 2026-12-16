@@ -225,7 +225,7 @@
     <string name="welcome_fact_private_title">Rien ne quitte ce téléphone</string>
     <string name="welcome_fact_private_body">Sauf vers votre propre serveur, si vous en ajoutez un. Pas de publicité, pas de pistage.</string>
     <string name="permissions_title">Laissez CashPilotClub voir vos applications</string>
-    <string name="permissions_lead">Android masque l\'état des autres applications. Deux boutons dans les paramètres du système règlent cela ; vous revenez ensuite directement ici.</string>
+    <string name="permissions_lead">Android masque l\'état des autres applications. Deux boutons dans les paramètres du système règlent cela. Appuyez ensuite sur Retour pour revenir ici.</string>
     <string name="permissions_without">Sans les deux, CashPilotClub ne peut pas distinguer une application en marche d\'une application arrêtée. Vous pourrez les autoriser plus tard dans Paramètres.</string>
     <string name="permissions_continue">Continuer</string>
     <string name="permissions_continue_without">Continuer sans</string>
@@ -281,7 +281,7 @@
     <string name="report_sends_phone">Le fabricant et le modèle du téléphone, sa version d\'Android et son type de processeur, la version de cette application et un identifiant aléatoire créé par cette application. Le serveur que ce téléphone utilisait avec l\'application 1.1.0 ou antérieure reçoit aussi le nom qu\'il connaît déjà, qui contient les 8 premiers caractères de l\'identifiant Android du téléphone, jusqu\'à ce que ce serveur fasse passer le téléphone à l\'identifiant aléatoire.</string>
     <string name="report_sends_key">La clé API que vous avez saisie, ou la clé propre au téléphone dès que le serveur en émet une, pour que le serveur sache que le rapport vient de vous.</string>
     <string name="report_never">Ce qu\'il n\'envoie jamais</string>
-    <string name="report_never_body">Le texte des notifications, vos contacts, votre position, ni quoi que ce soit sur les autres applications. Rien ne va au développeur.</string>
+    <string name="report_never_body">Le texte des notifications, vos contacts, votre position, ni quoi que ce soit sur les applications non surveillées. Rien ne va au développeur.</string>
     <string name="report_continue">Connecter et envoyer</string>
     <string name="settings_section_phone">Ce téléphone</string>
     <string name="settings_notif_off">Désactivé · applications en marche invisibles</string>

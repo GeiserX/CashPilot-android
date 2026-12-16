@@ -208,7 +208,7 @@
     <string name="welcome_fact_private_title">इस फ़ोन से कुछ भी बाहर नहीं जाता</string>
     <string name="welcome_fact_private_body">सिवाय आपके अपने सर्वर के, अगर आप उसे जोड़ते हैं। न विज्ञापन, न ट्रैकिंग।</string>
     <string name="permissions_title">CashPilotClub को अपने ऐप देखने दें</string>
-    <string name="permissions_lead">Android दूसरे ऐप की स्थिति छिपाता है। सिस्टम सेटिंग में दो स्विच इसे ठीक कर देते हैं; आप सीधे यहीं वापस आ जाएँगे।</string>
+    <string name="permissions_lead">Android दूसरे ऐप की स्थिति छिपाता है। सिस्टम सेटिंग में दो स्विच इसे ठीक कर देते हैं। फिर यहाँ लौटने के लिए वापस दबाएँ।</string>
     <string name="permissions_without">दोनों के बिना CashPilotClub यह नहीं बता सकता कि कौन-सा ऐप चल रहा है और कौन-सा रुका है। आप बाद में सेटिंग से अनुमति दे सकते हैं।</string>
     <string name="permissions_continue">जारी रखें</string>
     <string name="permissions_continue_without">इनके बिना जारी रखें</string>
@@ -261,7 +261,7 @@
     <string name="report_sends_phone">फ़ोन बनाने वाली कंपनी और मॉडल, उसका Android वर्शन और CPU टाइप, इस ऐप का वर्शन, और इस ऐप का बनाया एक रैंडम ID। जिस सर्वर को यह फ़ोन ऐप 1.1.0 या उससे पुराने वर्शन के साथ इस्तेमाल करता था, उसे वह नाम भी मिलता है जिसे वह पहले से जानता है और जिसमें फ़ोन के Android ID के पहले 8 अक्षर होते हैं, जब तक वह सर्वर फ़ोन को रैंडम ID पर नहीं ले जाता।</string>
     <string name="report_sends_key">आपकी डाली हुई API कुंजी, या सर्वर के कुंजी जारी करने के बाद फ़ोन की अपनी कुंजी, ताकि सर्वर जान सके कि रिपोर्ट आपकी है।</string>
     <string name="report_never">यह क्या कभी नहीं भेजता</string>
-    <string name="report_never_body">सूचनाओं का टेक्स्ट, आपके संपर्क, आपकी लोकेशन, या दूसरे ऐप के बारे में कुछ भी। डेवलपर को कुछ नहीं जाता।</string>
+    <string name="report_never_body">सूचनाओं का टेक्स्ट, आपके संपर्क, आपकी लोकेशन, या बिना निगरानी वाले ऐप के बारे में कुछ भी। डेवलपर को कुछ नहीं जाता।</string>
     <string name="report_continue">कनेक्ट करें और भेजें</string>
     <string name="settings_section_phone">यह फ़ोन</string>
     <string name="settings_notif_off">बंद · चल रहे ऐप नहीं दिखते</string>

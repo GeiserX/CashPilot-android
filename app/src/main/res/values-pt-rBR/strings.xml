@@ -225,7 +225,7 @@
     <string name="welcome_fact_private_title">Nada sai deste celular</string>
     <string name="welcome_fact_private_body">Exceto para o seu próprio servidor, se você adicionar um. Sem anúncios, sem rastreamento.</string>
     <string name="permissions_title">Deixe o CashPilotClub ver seus apps</string>
-    <string name="permissions_lead">O Android esconde o estado dos outros apps. Duas chaves nas configurações do sistema resolvem isso, e você volta direto para cá.</string>
+    <string name="permissions_lead">O Android esconde o estado dos outros apps. Duas chaves nas configurações do sistema resolvem isso. Depois, toque em Voltar para retornar aqui.</string>
     <string name="permissions_without">Sem as duas, o CashPilotClub não consegue distinguir um app em execução de um parado. Você pode permiti-las depois em Configurações.</string>
     <string name="permissions_continue">Continuar</string>
     <string name="permissions_continue_without">Continuar sem elas</string>
@@ -281,7 +281,7 @@
     <string name="report_sends_phone">O fabricante e o modelo do celular, a versão do Android e o tipo de CPU, a versão deste app e um ID aleatório que este app criou. O servidor que este celular usava com o app 1.1.0 ou anterior também recebe o nome que já conhece, que contém os 8 primeiros caracteres do ID do Android do celular, até que esse servidor passe o celular para o ID aleatório.</string>
     <string name="report_sends_key">A chave de API que você digitou, ou a chave própria do celular assim que o servidor emitir uma, para que o servidor saiba que o relatório é seu.</string>
     <string name="report_never">Ele nunca envia</string>
-    <string name="report_never_body">O texto das notificações, seus contatos, sua localização ou qualquer coisa sobre outros apps. Nada vai para o desenvolvedor.</string>
+    <string name="report_never_body">O texto das notificações, seus contatos, sua localização ou qualquer coisa sobre apps não monitorados. Nada vai para o desenvolvedor.</string>
     <string name="report_continue">Conectar e enviar</string>
     <string name="settings_section_phone">Este celular</string>
     <string name="settings_notif_off">Desativado · não vê os apps em execução</string>
