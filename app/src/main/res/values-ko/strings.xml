@@ -178,7 +178,7 @@
     <string name="supported_installed">설치됨</string>
     <string name="supported_section_bandwidth">대역폭 공유</string>
     <string name="supported_section_depin">DePIN 및 네트워크 노드</string>
-    <string name="supported_section_sms">수동 SMS</string>
+    <string name="supported_section_sms">패시브 SMS</string>
     <string name="payout_cash">현금</string>
     <string name="payout_cash_and_crypto">현금 및 암호화폐</string>
     <string name="payout_crypto">암호화폐</string>

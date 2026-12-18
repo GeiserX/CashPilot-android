@@ -111,7 +111,7 @@ POST to `{serverUrl}/api/workers/heartbeat` with bearer auth (fleet API key via 
 
 Two product flavours (`app/build.gradle.kts`): sideload keeps applicationId `com.cashpilot.android`, play uses `club.cashpilot.android`:
 
-- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (12 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (Honeygain, Repocket, PacketStream, Noderr, Uprock, AntGain: off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
+- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (11 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (13 apps: Honeygain, EarnApp, Earn.fm, PacketStream, ByteBenefit, Repocket, AntGain, ProxyBase Markets, Uprock, Noderr, Money SMS, McMoney, SMS Profit — off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
 - **play**: the AAB for Google Play. Watches `KnownApps.everywhere` only.
 
 The release APK is the sideload build, the AAB the play build; `release.yml` publishes them as `app-release.apk` and `app-release.aab`.
@@ -125,7 +125,7 @@ When adding new apps:
 
 An app added in a release starts switched on for existing users too: `SettingsStore` keeps the set of apps it knew (`seen_slugs`), and `Settings.enabledFrom` switches on every app not in it.
 
-Dropped: IPRoyal Pawns (ended bandwidth sharing in 2026), Peer2Profit and GagaNode (dead), PassiveApp.
+Dropped: IPRoyal Pawns (ended bandwidth sharing in 2026), Traffmonetizer (no official Android build), Peer2Profit and GagaNode (dead), PassiveApp.
 
 ## APK Installation via adb
 

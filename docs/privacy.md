@@ -12,11 +12,11 @@ says what the app reads on your phone, what it sends, and where it sends it.
 
 ## What the app reads on the phone
 
-The app watches a fixed list of 18 earning apps (12 in the Google Play build). For each of them it reads:
+The app watches a fixed list of 24 earning apps (11 in the Google Play build), listed in [Configuration](configuration.md#monitored-apps). When an update adds newly supported apps to that list, they start switched on for existing installs too; you can switch any app off at any time in **Settings → Apps to watch**. For each watched app it reads:
 
 | What | How | Used for |
 |---|---|---|
-| Is it installed? | `<queries>` for those 18 package names (12 in the Google Play build) (not `QUERY_ALL_PACKAGES`) | The app list |
+| Is it installed? | `<queries>` for those 24 package names (11 in the Google Play build) (not `QUERY_ALL_PACKAGES`) | The app list |
 | Is its ongoing notification up? | Notification access, if you grant it | Whether the app is alive. The app reads only the package name and the "ongoing" flag of a notification, never its title or text. |
 | When was it last in use? | Usage access, if you grant it | Whether the app is alive |
 | How many bytes did it move in the last 24 hours? | Network usage history, covered by usage access | Telling a quiet app from a working one |
@@ -86,10 +86,11 @@ Releases has no review feature.
 
 ## Links you tap
 
-The "Install" button of an app you do not have opens that app's sign-up page or
-store page in your browser. Every install link carries CashPilotClub's referral
-code, and the app marks each one "Referral". After that, the provider's own privacy
-policy applies.
+For an app you do not have, **Sign up** opens the provider's sign-up page in your
+browser (including CashPilotClub's referral code where available, disclosed at the
+top of the Supported apps screen), and **Download** opens the Google Play page or
+the provider's official APK download page directly. After that, the provider's own
+privacy policy applies.
 
 ## Data on the phone
 
