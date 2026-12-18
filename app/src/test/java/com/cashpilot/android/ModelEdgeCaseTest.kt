@@ -430,11 +430,12 @@ class ModelEdgeCaseTest {
     @Test
     fun `specific known apps exist`() {
         val slugs = KnownApps.all.map { it.slug }
-        assertTrue("earnapp" in slugs)
+        assertTrue("trees-app" in slugs)
         assertTrue("wipter" in slugs)
         assertTrue("grass" in slugs)
-        // IPRoyal Pawns ended bandwidth sharing; no build watches it.
+        // IPRoyal Pawns ended bandwidth sharing; Traffmonetizer is dead on Android.
         assertFalse("iproyal" in slugs)
+        assertFalse("traffmonetizer" in slugs)
         assertTrue("titan" in slugs)
     }
 

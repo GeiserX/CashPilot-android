@@ -2,6 +2,7 @@ package com.cashpilot.android.ui.board
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -32,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -66,18 +69,36 @@ fun toneSoft(tone: Tone): Color {
 }
 
 /**
- * A two-letter tile per app. Decorative: the app's name is always written next
- * to it, so TalkBack skips it.
+ * Official app logo when [logoRes] is set, otherwise a two-letter coloured tile.
+ * Decorative: the app's name is always written next to it, so TalkBack skips it.
  */
 @Composable
-fun AppMark(name: String, size: Int = 40, dim: Boolean = false) {
+fun AppMark(name: String, size: Int = 40, dim: Boolean = false, @DrawableRes logoRes: Int = 0) {
     val c = LocalPalette.current
+    val shape = RoundedCornerShape((size / 4).dp)
+    if (logoRes != 0) {
+        Box(
+            Modifier.size(size.dp).clip(shape)
+                .background(c.raised)
+                .border(1.dp, c.line, shape)
+                .clearAndSetSemantics { },
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(logoRes),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+        return
+    }
     val hues = listOf(0xFF8B5CF6, 0xFF22D3EE, 0xFFF472B6, 0xFF46B37F, 0xFFE0A53C, 0xFF3987E5, 0xFFD95926)
     val base = Color(hues[(name.hashCode() and 0x7fffffff) % hues.size])
     val words = name.split(" ").filter { it.isNotEmpty() }
     val letters = if (words.size > 1) "${words[0][0]}${words[1][0]}" else name.take(2)
     Box(
-        Modifier.size(size.dp).clip(RoundedCornerShape((size / 4).dp))
+        Modifier.size(size.dp).clip(shape)
             .background(if (dim) c.raised else base.copy(alpha = if (c.dark) 0.22f else 0.16f))
             .clearAndSetSemantics { },
         contentAlignment = Alignment.Center,
@@ -223,7 +244,7 @@ fun BackBar(title: String?, onBack: () -> Unit) {
         IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
             Ic(R.drawable.ic_arrow_back, tint = LocalPalette.current.text, size = 24, description = stringResource(R.string.back))
         }
-        if (title != null) Heading(title, style = MaterialTheme.typography.titleLarge)
+        if (title != null) Heading(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
     }
 }
 

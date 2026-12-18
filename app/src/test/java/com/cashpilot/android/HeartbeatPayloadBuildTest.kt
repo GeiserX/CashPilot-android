@@ -203,7 +203,7 @@ class HeartbeatPayloadBuildTest {
 
     @Test
     fun `enabled slugs filtering mirrors detectAll pattern`() {
-        val enabledSlugs = setOf("earnapp", "wipter", "grass")
+        val enabledSlugs = setOf("trees-app", "wipter", "grass")
         val filtered = KnownApps.all
             .filter { it.slug in enabledSlugs }
 

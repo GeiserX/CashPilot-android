@@ -4,12 +4,14 @@
     <string name="back">Назад</string>
     <string name="details">Подробнее</string>
     <string name="action_open">Открыть</string>
-    <string name="action_get">Установить</string>
+    <string name="action_sign_up">Регистрация</string>
+    <string name="action_download">Скачать</string>
     <string name="action_exit">Выйти</string>
     <string name="action_allow">Разрешить</string>
     <string name="action_turn_on">Включить</string>
     <string name="action_open_app">Открыть %1$s</string>
-    <string name="action_get_app">Установить %1$s</string>
+    <string name="action_sign_up_app">Регистрация в %1$s</string>
+    <string name="action_download_app">Скачать %1$s</string>
     <string name="action_check_connection">Проверить подключение</string>
     <string name="action_fix_address">Исправить адрес</string>
     <string name="action_open_battery">Настройки батареи</string>
@@ -239,11 +241,22 @@
     <string name="supported_title">Поддерживаемые приложения</string>
     <string name="supported_intro_all">Приложения, за которыми может следить CashPilotClub. Сколько платит каждое из них, зависит от провайдера, вашего подключения и региона.</string>
     <string name="supported_intro_missing">CashPilotClub может следить за этими приложениями, если вы их установите. Сколько платит каждое из них, зависит от провайдера, вашего подключения и региона.</string>
-    <string name="supported_referral_note">Ссылки с пометкой «Реферал» содержат реферальный код CashPilotClub, который поддерживает разработку CashPilotClub. Остальные ведут на страницу загрузки у провайдера или в магазин приложений.</string>
+    <string name="supported_referral_note">Ссылки регистрации содержат реферальный код CashPilotClub, если он доступен, что поддерживает разработку CashPilotClub. Кнопка «Скачать» открывает магазин приложений или официальную страницу загрузки поставщика напрямую.</string>
     <string name="supported_installed">Установлено</string>
-    <string name="supported_referral">Реферал · страница регистрации провайдера</string>
-    <string name="supported_store">Страница в магазине</string>
-    <string name="supported_download">Страница загрузки провайдера</string>
+    <string name="supported_section_bandwidth">Обмен трафиком</string>
+    <string name="supported_section_depin">DePIN и сетевые узлы</string>
+    <string name="supported_section_sms">Пассивные SMS</string>
+    <string name="payout_cash">Деньги</string>
+    <string name="payout_cash_and_crypto">Деньги и крипто</string>
+    <string name="payout_crypto">Крипто</string>
+    <string name="payout_token_seasons">Крипто (сезонные награды)</string>
+    <string name="payout_points_prelaunch">Баллы (до запуска)</string>
+    <string name="payout_testnet_points">Токены тестнета</string>
+    <string name="source_google_play">Google Play</string>
+    <string name="source_direct_apk">Прямой APK</string>
+    <string name="supported_sim_required">Нужна SIM-карта</string>
+    <string name="supported_subtitle">%1$s · %2$s</string>
+    <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>
 
     <string name="demo_banner">Демо · тестовые данные, здесь всё ненастоящее</string>
 

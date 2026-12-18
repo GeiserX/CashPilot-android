@@ -125,14 +125,14 @@ class AccessibilityTest {
         rule.setContent { CashPilotTheme(darkTheme = true) { HomeScreen(Situations.problems, BoardActions()) } }
         val spoken = nodes().map(::label).filter { it.isNotBlank() }
         fun at(prefix: String) = spoken.indexOfFirst { it.startsWith(prefix) }.also { assertTrue("'$prefix' is not read at all: $spoken", it >= 0) }
-        val order = listOf("CashPilotClub", "Settings", "2 of 6 apps stopped", "No report has reached", "4 things need you", "1. Grass stopped", "2. Traffmonetizer stopped", "Grass Stopped", "Traffmonetizer Stopped", "Your server reports")
+        val order = listOf("CashPilotClub", "Settings", "2 of 6 apps stopped", "No report has reached", "4 things need you", "1. Grass stopped", "2. Teneo stopped", "Grass Stopped", "Teneo Stopped", "Your server reports")
         val indexes = order.map(::at)
         assertEquals("read in the wrong order: $spoken", indexes.sorted(), indexes)
         // Each row says its figure once, after the state, and in words where
         // the screen shows a symbol.
         for (row in listOf(
             "Grass Stopped · last opened 3 h ago, Nothing read yet",
-            "Traffmonetizer Stopped · last opened yesterday, $1.05",
+            "Teneo Stopped · last opened yesterday, $1.05",
             "MystNodes Running · 1.46 GB in 24 h, $6.40 for the whole account",
         )) {
             assertEquals("'$row' should be read exactly once: $spoken", 1, spoken.count { it == row })

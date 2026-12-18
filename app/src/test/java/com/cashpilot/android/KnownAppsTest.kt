@@ -1,5 +1,6 @@
 package com.cashpilot.android
 
+import com.cashpilot.android.model.InstallSource
 import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.model.MonitoredApp
 import org.junit.jupiter.api.Assertions.*
@@ -38,25 +39,35 @@ class KnownAppsTest {
 
     @Test
     fun `byPackage lookup returns correct app`() {
-        val app = KnownApps.byPackage["com.brd.earnapp.play"]
+        val app = KnownApps.byPackage["com.trees.treesapp"]
         assertNotNull(app)
-        assertEquals("earnapp", app!!.slug)
-        assertEquals("EarnApp", app.displayName)
+        assertEquals("trees-app", app!!.slug)
+        assertEquals("Trees App", app.displayName)
+        if (BuildConfig.FLAVOR == "sideload") {
+            val earnapp = KnownApps.byPackage["com.brd.earnapp"]
+            assertNotNull(earnapp)
+            assertEquals("earnapp", earnapp!!.slug)
+            assertEquals("EarnApp", earnapp.displayName)
+        }
     }
 
     @Test
     fun `each build watches exactly its own apps`() {
         val slugs = KnownApps.all.map { it.slug }.toSet()
         when (BuildConfig.FLAVOR) {
-            // Off Google Play (Honeygain, Repocket, PacketStream, Noderr, AntGain) or
-            // removed by Play Protect (Uprock): a Play listing must not send
-            // people to them, so only the sideload build watches them.
-            "play" -> assertEquals(emptySet<String>(), slugs intersect SIDELOAD_ONLY)
-            "sideload" -> assertEquals(SIDELOAD_ONLY, slugs intersect SIDELOAD_ONLY)
+            "play" -> {
+                assertEquals(emptySet<String>(), slugs intersect SIDELOAD_ONLY)
+                assertEquals(11, KnownApps.all.size)
+            }
+            "sideload" -> {
+                assertEquals(SIDELOAD_ONLY, slugs intersect SIDELOAD_ONLY)
+                assertEquals(24, KnownApps.all.size)
+            }
             else -> fail("unknown flavour ${BuildConfig.FLAVOR}")
         }
-        // IPRoyal Pawns ended bandwidth sharing in 2026; no build watches it.
+        // IPRoyal Pawns ended bandwidth sharing in 2026; Traffmonetizer is dead on Android.
         assertFalse("iproyal" in slugs)
+        assertFalse("traffmonetizer" in slugs)
     }
 
     @Test
@@ -65,15 +76,21 @@ class KnownAppsTest {
     }
 
     @Test
-    fun `an app without a referral link that is off Play has a download page`() {
-        // install() opens referralUrl, then downloadUrl, then the Play page.
-        // Noderr has no referral programme and no Play listing, so without its
-        // download page the Get button would open a Play page that does not exist.
-        if (BuildConfig.FLAVOR == "sideload") {
-            assertEquals("https://micronodes.noderr.xyz/", KnownApps.bySlug.getValue("noderr").downloadUrl)
-        }
+    fun `install source, download url, referral url and logo invariants hold`() {
         KnownApps.all.forEach { app ->
-            assertTrue(app.referralUrl == null || app.downloadUrl == null, "${app.slug}: a referral link and a download page; the referral link always wins, so drop the download page")
+            assertTrue(app.logoRes != 0, "${app.slug}: missing official logo drawable")
+            if (app.referralUrl != null) {
+                assertTrue(app.referralUrl.startsWith("https://"), "${app.slug}: referralUrl must be https")
+            }
+            when (app.installSource) {
+                InstallSource.DIRECT_APK -> {
+                    assertNotNull(app.downloadUrl, "${app.slug}: direct APK app must have a downloadUrl")
+                    assertTrue(app.downloadUrl!!.startsWith("https://"), "${app.slug}: downloadUrl must be https")
+                }
+                InstallSource.GOOGLE_PLAY -> {
+                    assertNull(app.downloadUrl, "${app.slug}: Google Play app should have null downloadUrl")
+                }
+            }
         }
     }
 
@@ -257,12 +274,14 @@ class KnownAppsTest {
         const val FETCH_TRIES = 3
 
         /**
-         * The catalogue's live Android earners the play build leaves out. Each
-         * one is off Google Play or removed by Play Protect, checked 2026-12-09:
-         * Honeygain, Repocket, PacketStream and Noderr return 404 on Play;
-         * Uprock's app is removed by Play Protect. AntGain ships only an APK
-         * from its own site and returns 404 on Play, checked 2026-12-10.
+         * The catalogue's live Android earners the play build leaves out because
+         * they distribute direct APKs outside Google Play or are removed by
+         * Play Protect.
          */
-        val SIDELOAD_ONLY = setOf("honeygain", "repocket", "packetstream", "noderr", "uprock", "antgain")
+        val SIDELOAD_ONLY = setOf(
+            "honeygain", "earnapp", "earnfm", "packetstream", "bytebenefit",
+            "repocket", "antgain", "proxybase-xyz", "uprock", "noderr",
+            "money-sms", "mcmoney", "sms-profit",
+        )
     }
 }

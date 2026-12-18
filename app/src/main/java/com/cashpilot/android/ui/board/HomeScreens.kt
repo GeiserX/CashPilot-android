@@ -54,7 +54,8 @@ data class BoardActions(
     val openSettings: () -> Unit = {},
     val showSupported: () -> Unit = {},
     val showAllSupported: () -> Unit = {},
-    val install: (AppRow) -> Unit = {},
+    val signUp: (AppRow) -> Unit = {},
+    val downloadApp: (AppRow) -> Unit = {},
     val allowNotifications: () -> Unit = {},
     val allowUsage: () -> Unit = {},
     val openBattery: () -> Unit = {},
@@ -210,7 +211,7 @@ private fun BoardRow(a: AppRow, money: RowMoney?, now: Long, actions: BoardActio
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppMark(a.name)
+        AppMark(a.name, logoRes = a.logoRes)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -309,7 +310,7 @@ fun AppDetailScreen(a: AppRow, b: Board, actions: BoardActions, onBack: () -> Un
         BackBar(null, onBack)
         Column(Modifier.padding(horizontal = 20.dp)) {
             Gap(8)
-            AppMark(a.name, 64)
+            AppMark(a.name, 64, logoRes = a.logoRes)
             Gap(16)
             Heading(a.name)
             Gap(6)
@@ -463,14 +464,15 @@ fun NoAppsHome(b: Board, actions: BoardActions) {
 }
 
 /**
- * The supported apps, with the referral disclosure at the top. From the home
- * screen, the ones this phone does not have; from Settings ([all]), every one,
- * the installed ones with Open instead of Get.
+ * The supported apps, grouped by status and category, with the referral
+ * disclosure once at the top. From the home screen, the ones this phone does
+ * not have; from Settings ([all]), every one, with installed apps first.
  */
 @Composable
 fun SupportedAppsScreen(b: Board, actions: BoardActions, all: Boolean = false, onBack: () -> Unit) {
     val c = LocalPalette.current
-    val rows = if (all) b.apps else b.notInstalled.ifEmpty { b.apps }
+    val s = strings()
+    val sections = b.supportedSections(all)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BackBar(stringResource(R.string.supported_title), onBack)
         Column(Modifier.padding(horizontal = 16.dp)) {
@@ -487,39 +489,94 @@ fun SupportedAppsScreen(b: Board, actions: BoardActions, all: Boolean = false, o
                     color = c.text2,
                 )
             }
-            Gap(12)
-            Panel(pad = PaddingValues(vertical = 4.dp)) {
-                rows.forEachIndexed { i, a ->
-                    val have = a.state != AppState.NOT_INSTALLED
-                    if (i > 0) Divider(Modifier.padding(start = 70.dp))
-                    Row(
-                        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(horizontal = 16.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        AppMark(a.name)
-                        Spacer(Modifier.width(14.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(a.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text(
-                                stringResource(
-                                    when {
-                                        have -> R.string.supported_installed
-                                        a.referralUrl != null -> R.string.supported_referral
-                                        a.downloadUrl != null -> R.string.supported_download
-                                        else -> R.string.supported_store
-                                    },
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = c.muted,
-                            )
+            sections.forEach { section ->
+                Gap(16)
+                SectionLabel(
+                    stringResource(
+                        when (section.kind) {
+                            SupportedSectionKind.INSTALLED -> R.string.supported_installed
+                            SupportedSectionKind.BANDWIDTH -> R.string.supported_section_bandwidth
+                            SupportedSectionKind.DEPIN -> R.string.supported_section_depin
+                            SupportedSectionKind.SMS -> R.string.supported_section_sms
+                        },
+                    ),
+                )
+                Panel(pad = PaddingValues(vertical = 4.dp)) {
+                    section.rows.forEachIndexed { i, a ->
+                        val have = a.state != AppState.NOT_INSTALLED
+                        if (i > 0) Divider(Modifier.padding(start = 70.dp))
+                        if (have) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                AppMark(a.name, logoRes = a.logoRes)
+                                Spacer(Modifier.width(14.dp))
+                                Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+                                    Text(a.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                                    Text(
+                                        stringResource(R.string.supported_installed),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = c.muted,
+                                    )
+                                }
+                                Spacer(Modifier.width(8.dp))
+                                val named = stringResource(R.string.action_open_app, a.name)
+                                SmallAction(
+                                    stringResource(R.string.action_open),
+                                    { actions.openApp(a) },
+                                    color = c.text,
+                                    modifier = Modifier.semantics { contentDescription = named },
+                                )
+                            }
+                        } else {
+                            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    AppMark(a.name, logoRes = a.logoRes)
+                                    Spacer(Modifier.width(14.dp))
+                                    Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+                                        Text(a.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                                        Text(
+                                            a.supportedSubtitle(s),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = c.text2,
+                                        )
+                                    }
+                                }
+                                Row(
+                                    Modifier.fillMaxWidth().padding(start = 54.dp, top = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    val downloadDesc = stringResource(R.string.action_download_app, a.name)
+                                    if (a.referralUrl != null) {
+                                        val signUpDesc = stringResource(R.string.action_sign_up_app, a.name)
+                                        SmallAction(
+                                            stringResource(R.string.action_sign_up),
+                                            { actions.signUp(a) },
+                                            filled = true,
+                                            modifier = Modifier.weight(1f).semantics { contentDescription = signUpDesc },
+                                        )
+                                        Spacer(Modifier.width(8.dp))
+                                        IconButton(
+                                            onClick = { actions.downloadApp(a) },
+                                            modifier = Modifier
+                                                .size(48.dp)
+                                                .clip(RoundedCornerShape(10.dp))
+                                                .border(1.dp, c.line, RoundedCornerShape(10.dp)),
+                                        ) {
+                                            Ic(R.drawable.ic_download, tint = c.text, size = 20, description = downloadDesc)
+                                        }
+                                    } else {
+                                        SmallAction(
+                                            stringResource(R.string.action_download),
+                                            { actions.downloadApp(a) },
+                                            filled = true,
+                                            modifier = Modifier.weight(1f).semantics { contentDescription = downloadDesc },
+                                        )
+                                    }
+                                }
+                            }
                         }
-                        val named = stringResource(if (have) R.string.action_open_app else R.string.action_get_app, a.name)
-                        SmallAction(
-                            stringResource(if (have) R.string.action_open else R.string.action_get),
-                            { if (have) actions.openApp(a) else actions.install(a) },
-                            color = c.text,
-                            modifier = Modifier.semantics { contentDescription = named },
-                        )
                     }
                 }
             }

@@ -23,12 +23,14 @@
     <string name="back">Back</string>
     <string name="details">Details</string>
     <string name="action_open">Open</string>
-    <string name="action_get">Get</string>
+    <string name="action_sign_up">Sign up</string>
+    <string name="action_download">Download</string>
     <string name="action_exit">Exit</string>
     <string name="action_allow">Allow</string>
     <string name="action_turn_on">Turn on</string>
     <string name="action_open_app">Open %1$s</string>
-    <string name="action_get_app">Get %1$s</string>
+    <string name="action_sign_up_app">Sign up for %1$s</string>
+    <string name="action_download_app">Download %1$s</string>
     <string name="action_check_connection">Check connection</string>
     <string name="action_fix_address">Fix the address</string>
     <string name="action_open_battery">Open battery settings</string>
@@ -251,15 +253,26 @@
         <item quantity="other">See the %1$d supported apps</item>
     </plurals>
 
-    <!-- The supported apps. "Referral" in supported_referral_note names the label in supported_referral: keep them the same word. -->
+    <!-- The supported apps. -->
     <string name="supported_title">Supported apps</string>
     <string name="supported_intro_all">The apps CashPilotClub can watch. What any of them pays depends on the provider, your connection and your region.</string>
     <string name="supported_intro_missing">CashPilotClub can watch these apps if you install them. What any of them pays depends on the provider, your connection and your region.</string>
-    <string name="supported_referral_note">Links marked Referral include CashPilotClub\'s referral code, which supports CashPilotClub\'s development. The others go to the provider\'s download page or the app store.</string>
+    <string name="supported_referral_note">Sign up links include CashPilotClub\'s referral code where available, which supports CashPilotClub\'s development. Download opens the app store or the provider\'s official download page directly.</string>
     <string name="supported_installed">Installed</string>
-    <string name="supported_referral">Referral · provider\'s sign-up page</string>
-    <string name="supported_store">App store page</string>
-    <string name="supported_download">Provider\'s download page</string>
+    <string name="supported_section_bandwidth">Bandwidth sharing</string>
+    <string name="supported_section_depin">DePIN &amp; network nodes</string>
+    <string name="supported_section_sms">Passive SMS</string>
+    <string name="payout_cash">Cash</string>
+    <string name="payout_cash_and_crypto">Cash &amp; crypto</string>
+    <string name="payout_crypto">Crypto</string>
+    <string name="payout_token_seasons">Crypto (season rewards)</string>
+    <string name="payout_points_prelaunch">Points (pre-launch)</string>
+    <string name="payout_testnet_points">Testnet tokens</string>
+    <string name="source_google_play">Google Play</string>
+    <string name="source_direct_apk">Direct APK</string>
+    <string name="supported_sim_required">SIM required</string>
+    <string name="supported_subtitle">%1$s · %2$s</string>
+    <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>
 
     <!-- Demo mode -->
     <string name="demo_banner">Demo · sample data, nothing here is real</string>
