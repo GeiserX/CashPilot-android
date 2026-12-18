@@ -1,31 +1,159 @@
 package com.cashpilot.android.model
 
+import com.cashpilot.android.R
+
 /**
  * Apps only the sideload build (GitHub Releases, F-Droid) watches. None of
- * them can sit in a Google Play listing: Honeygain, Repocket, PacketStream,
- * Noderr and AntGain ship their Android app outside Play, and Play Protect
- * removes Uprock's.
+ * them can sit in a Google Play listing: they ship direct APKs outside Google
+ * Play or are removed by Play Protect.
+ *
  * The play flavour's FlavourApps has an empty list, and the package queries
  * for these apps live in src/sideload/AndroidManifest.xml.
- *
- * Package names come from each provider's own APK: PacketStream's
- * dist/android/version.json and `aapt2 dump badging` of its APK and Noderr's,
- * the APKMirror listing for Honeygain and Repocket, an installed Uprock, and
- * the manifest of AntGain's APK from cdn.iprobe.io (v1.1.4).
  */
 object FlavourApps {
     val extra = listOf(
-        MonitoredApp("honeygain", "com.honeygain.make.money", "Honeygain",
-            referralUrl = "https://dashboard.honeygain.com/ref/SERGIB4014"),
-        MonitoredApp("repocket", "com.app.repocket", "Repocket",
-            referralUrl = "https://link.repocket.com/b1zM"),
-        MonitoredApp("packetstream", "io.packetstream.packeter", "PacketStream",
-            referralUrl = "https://packetstream.io/?psr=7xgZ"),
-        MonitoredApp("noderr", "com.noderr.micronode", "Noderr",
-            downloadUrl = "https://micronodes.noderr.xyz/"),
-        MonitoredApp("uprock", "com.uprock.mining", "Uprock",
-            referralUrl = "https://link.uprock.com/i/33e8492e"),
-        MonitoredApp("antgain", "com.antgain.mobile", "AntGain",
-            referralUrl = "https://link.antgain.app/L3R06636"),
+        MonitoredApp(
+            slug = "honeygain",
+            packageName = "com.honeygain.make.money",
+            displayName = "Honeygain",
+            referralUrl = "https://dashboard.honeygain.com/ref/SERGIB4014",
+            downloadUrl = "https://download.honeygain.com/android-app/honeygain_app.apk",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH_AND_CRYPTO,
+            logoRes = R.drawable.logo_honeygain,
+        ),
+        MonitoredApp(
+            slug = "earnapp",
+            packageName = "com.brd.earnapp",
+            displayName = "EarnApp",
+            referralUrl = "https://earnapp.com/i/TSMD9wSm",
+            downloadUrl = "https://earnapp.com/",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH,
+            logoRes = R.drawable.logo_earnapp,
+        ),
+        MonitoredApp(
+            slug = "earnfm",
+            packageName = "com.earn_fm.app",
+            displayName = "Earn.fm",
+            referralUrl = "https://earn.fm/ref/GEISYB91",
+            downloadUrl = "https://sdk-cdn.earn.fm/earnfm-release.apk",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH_AND_CRYPTO,
+            logoRes = R.drawable.logo_earnfm,
+        ),
+        MonitoredApp(
+            slug = "packetstream",
+            packageName = "io.packetstream.packeter",
+            displayName = "PacketStream",
+            referralUrl = "https://packetstream.io/?psr=7xgZ",
+            downloadUrl = "https://packetstream.io/download",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH,
+            logoRes = R.drawable.logo_packetstream,
+        ),
+        MonitoredApp(
+            slug = "bytebenefit",
+            packageName = "io.bytebenefit.app",
+            displayName = "ByteBenefit",
+            referralUrl = "https://bytebenefit.io/invited?ref=Brl4z3",
+            downloadUrl = "https://app.bytebenefit.io/download/latest-android-build",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH_AND_CRYPTO,
+            logoRes = R.drawable.logo_bytebenefit,
+        ),
+        MonitoredApp(
+            slug = "repocket",
+            packageName = "com.app.repocket",
+            displayName = "Repocket",
+            referralUrl = "https://link.repocket.com/b1zM",
+            downloadUrl = "https://repocket.com/",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH_AND_CRYPTO,
+            logoRes = R.drawable.logo_repocket,
+        ),
+        MonitoredApp(
+            slug = "antgain",
+            packageName = "com.antgain.mobile",
+            displayName = "AntGain",
+            referralUrl = "https://link.antgain.app/L3R06636",
+            downloadUrl = "https://antgain.app/download",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH_AND_CRYPTO,
+            logoRes = R.drawable.logo_antgain,
+        ),
+        MonitoredApp(
+            slug = "proxybase-xyz",
+            packageName = "xyz.proxybase.desktop",
+            displayName = "ProxyBase Markets",
+            referralUrl = "https://proxybase.xyz/console?ref=cashpilot",
+            downloadUrl = "https://github.com/proxybasehq/proxybase-gui/releases/latest",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CRYPTO,
+            logoRes = R.drawable.logo_proxybase_xyz,
+        ),
+        MonitoredApp(
+            slug = "uprock",
+            packageName = "com.uprock.mining",
+            displayName = "Uprock",
+            referralUrl = "https://link.uprock.com/i/33e8492e",
+            downloadUrl = "https://uprock.com/",
+            category = AppCategory.DEPIN,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CRYPTO,
+            logoRes = R.drawable.logo_uprock,
+        ),
+        MonitoredApp(
+            slug = "noderr",
+            packageName = "com.noderr.micronode",
+            displayName = "Noderr",
+            referralUrl = null,
+            downloadUrl = "https://micronodes.noderr.xyz/",
+            category = AppCategory.DEPIN,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.TESTNET_POINTS,
+            logoRes = R.drawable.logo_noderr,
+        ),
+        MonitoredApp(
+            slug = "money-sms",
+            packageName = "com.moneysmsapp",
+            displayName = "Money SMS",
+            referralUrl = null,
+            downloadUrl = "https://moneysmsapp.com/",
+            category = AppCategory.SMS,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH_AND_CRYPTO,
+            logoRes = R.drawable.logo_money_sms,
+        ),
+        MonitoredApp(
+            slug = "mcmoney",
+            packageName = "com.cmtelecom.mcmoney",
+            displayName = "McMoney",
+            referralUrl = null,
+            downloadUrl = "https://cdn.cm.com/mcmoney/McMoney-v3.12.3.apk",
+            category = AppCategory.SMS,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH,
+            logoRes = R.drawable.logo_mcmoney,
+        ),
+        MonitoredApp(
+            slug = "sms-profit",
+            packageName = "net.smsprofit",
+            displayName = "SMS Profit",
+            referralUrl = null,
+            downloadUrl = "https://smsprofit.net/app_download/smsProfitAPK/smsProfitApp-1.2.7.apk",
+            category = AppCategory.SMS,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH_AND_CRYPTO,
+            logoRes = R.drawable.logo_sms_profit,
+        ),
     )
 }

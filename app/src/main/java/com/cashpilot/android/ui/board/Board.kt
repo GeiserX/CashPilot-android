@@ -1,8 +1,12 @@
 package com.cashpilot.android.ui.board
 
+import androidx.annotation.DrawableRes
 import com.cashpilot.android.R
+import com.cashpilot.android.model.AppCategory
 import com.cashpilot.android.model.Earnings
+import com.cashpilot.android.model.InstallSource
 import com.cashpilot.android.model.KnownApps
+import com.cashpilot.android.model.PayoutType
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.service.Heartbeat
 import com.cashpilot.android.ui.AppDisplayInfo
@@ -60,10 +64,14 @@ data class AppRow(
     /** The provider reports one balance for the whole account, not this phone. */
     val shared: Boolean,
     val referralUrl: String?,
-    /** The provider's own download page, for an app with no referral link that is not on Play. */
+    /** The provider's own download page or direct APK URL, for an app outside Google Play. */
     val downloadUrl: String? = null,
     /** False when detection has no reading for this app (switched off, or no access): its data use and last-opened time are unknown, not zero. */
     val measured: Boolean = true,
+    val category: AppCategory = AppCategory.BANDWIDTH,
+    val installSource: InstallSource = InstallSource.GOOGLE_PLAY,
+    val payoutType: PayoutType = PayoutType.CASH,
+    @DrawableRes val logoRes: Int = 0,
 )
 
 data class Board(
@@ -127,6 +135,10 @@ data class Board(
                         referralUrl = info.app.referralUrl,
                         downloadUrl = info.app.downloadUrl,
                         measured = info.status != null,
+                        category = info.app.category,
+                        installSource = info.app.installSource,
+                        payoutType = info.app.payoutType,
+                        logoRes = info.app.logoRes,
                     )
                 },
                 server = when {
@@ -224,8 +236,8 @@ object Words {
 
     /** The well-known apps the welcome screen names, and how many more there are. */
     fun supportedSample(s: Strings): String {
-        // The best-known four this build watches: Honeygain is only in the sideload build.
-        val names = listOf("honeygain", "earnapp", "grass", "mysterium", "traffmonetizer")
+        // The best-known four this build watches: Honeygain and EarnApp are only in the sideload build.
+        val names = listOf("honeygain", "earnapp", "grass", "mysterium", "bytelixir", "wipter")
             .mapNotNull { KnownApps.bySlug[it]?.displayName }
             .take(4)
         val more = KnownApps.all.size - names.size
@@ -500,4 +512,73 @@ fun pairMessage(s: Strings, result: PairResult, host: String, deviceName: String
     PairResult.SAVE_FAILED -> PairMessage(Tone.BAD, s.get(R.string.pair_save_failed_title), s.get(R.string.pair_save_failed_body))
     PairResult.PIN_INVALID -> PairMessage(Tone.BAD, s.get(R.string.ui_key), s.get(R.string.ui_key_invalid))
     PairResult.PIN_REFUSED -> PairMessage(Tone.BAD, s.get(R.string.pair_pin_refused_title, host), s.get(R.string.pair_pin_refused_body))
+}
+
+// ---------------------------------------------------------------------------
+// Supported apps screen: sections, deterministic sort, and row subtitles.
+// ---------------------------------------------------------------------------
+
+enum class SupportedSectionKind { INSTALLED, BANDWIDTH, DEPIN, SMS }
+
+data class SupportedSection(val kind: SupportedSectionKind, val rows: List<AppRow>)
+
+fun PayoutType.sortRank(): Int = when (this) {
+    PayoutType.CASH -> 0
+    PayoutType.CASH_AND_CRYPTO -> 1
+    PayoutType.CRYPTO -> 2
+    PayoutType.TOKEN_SEASONS -> 3
+    PayoutType.POINTS_PRELAUNCH -> 4
+    PayoutType.TESTNET_POINTS -> 5
+}
+
+/**
+ * Groups rows for [SupportedAppsScreen], omitting empty sections.
+ * When [all] is true and installed apps exist, an Installed section comes first.
+ * Uninstalled apps are grouped by category and sorted cash/direct first, then by name.
+ */
+fun Board.supportedSections(all: Boolean): List<SupportedSection> = buildList {
+    val rows = if (all) apps else notInstalled.ifEmpty { apps }
+    if (all) {
+        val installedRows = rows.filter { it.state != AppState.NOT_INSTALLED }
+            .sortedBy { it.name.lowercase() }
+        if (installedRows.isNotEmpty()) {
+            add(SupportedSection(SupportedSectionKind.INSTALLED, installedRows))
+        }
+    }
+    val remaining = if (all) rows.filter { it.state == AppState.NOT_INSTALLED } else rows
+    val byCategory = remaining.groupBy { it.category }
+    val order = listOf(
+        AppCategory.BANDWIDTH to SupportedSectionKind.BANDWIDTH,
+        AppCategory.DEPIN to SupportedSectionKind.DEPIN,
+        AppCategory.SMS to SupportedSectionKind.SMS,
+    )
+    for ((cat, kind) in order) {
+        val list = byCategory[cat].orEmpty()
+            .sortedWith(compareBy<AppRow>({ it.payoutType.sortRank() }, { it.name.lowercase() }))
+        if (list.isNotEmpty()) add(SupportedSection(kind, list))
+    }
+}
+
+fun AppRow.supportedSubtitle(s: Strings): String {
+    val payout = s.get(
+        when (payoutType) {
+            PayoutType.CASH -> R.string.payout_cash
+            PayoutType.CASH_AND_CRYPTO -> R.string.payout_cash_and_crypto
+            PayoutType.CRYPTO -> R.string.payout_crypto
+            PayoutType.TOKEN_SEASONS -> R.string.payout_token_seasons
+            PayoutType.POINTS_PRELAUNCH -> R.string.payout_points_prelaunch
+            PayoutType.TESTNET_POINTS -> R.string.payout_testnet_points
+        },
+    )
+    val source = s.get(
+        when (installSource) {
+            InstallSource.GOOGLE_PLAY -> R.string.source_google_play
+            InstallSource.DIRECT_APK -> R.string.source_direct_apk
+        },
+    )
+    return if (category == AppCategory.SMS) {
+        s.get(R.string.supported_subtitle_sms, payout, s.get(R.string.supported_sim_required), source)
+    } else {
+        s.get(R.string.supported_subtitle, payout, source)
+    }
 }

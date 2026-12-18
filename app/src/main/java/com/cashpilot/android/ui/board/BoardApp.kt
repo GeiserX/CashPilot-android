@@ -110,7 +110,8 @@ fun BoardApp(vm: MainViewModel) {
         openSettings = { if (!demo) push(SETTINGS) },
         showSupported = { push(SUPPORTED) },
         showAllSupported = { push(SUPPORTED_ALL) },
-        install = { if (!demo) install(context, it) },
+        signUp = { if (!demo) signUp(context, it) },
+        downloadApp = { if (!demo) downloadApp(context, it) },
         allowNotifications = { push(DISCLOSE + Access.NOTIFICATIONS.name) },
         allowUsage = { push(DISCLOSE + Access.USAGE.name) },
         openBattery = { openSystem(context, AndroidSettings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS) },
@@ -306,18 +307,30 @@ private fun openApp(context: Context, a: AppRow) {
 }
 
 /**
- * Where Get goes, in the order tried: the provider's sign-up page when there is
- * a referral link, then its download page, otherwise the store page. After the
- * first address the rest are only a fallback for a phone that cannot open it;
- * no screen offers them as a second link.
+ * Where Download goes: the provider's official download page or direct APK when
+ * distributed outside Google Play, otherwise the Play Store listing.
  */
-internal fun installUris(a: AppRow): List<String> = listOfNotNull(
-    a.referralUrl,
-    a.downloadUrl,
-    "market://details?id=${a.packageName}",
-    "https://play.google.com/store/apps/details?id=${a.packageName}",
-)
+internal fun downloadUris(a: AppRow): List<String> =
+    if (a.downloadUrl != null) {
+        listOf(a.downloadUrl)
+    } else {
+        listOf(
+            "market://details?id=${a.packageName}",
+            "https://play.google.com/store/apps/details?id=${a.packageName}",
+        )
+    }
 
-private fun install(context: Context, a: AppRow) {
-    installUris(a).any { openUri(context, it) }
+/**
+ * Where Sign up goes: the provider's referral sign-up page first, falling back
+ * to [downloadUris] if the phone cannot open it.
+ */
+internal fun signUpUris(a: AppRow): List<String> =
+    listOfNotNull(a.referralUrl) + downloadUris(a)
+
+private fun signUp(context: Context, a: AppRow) {
+    signUpUris(a).any { openUri(context, it) }
+}
+
+private fun downloadApp(context: Context, a: AppRow) {
+    downloadUris(a).any { openUri(context, it) }
 }

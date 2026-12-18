@@ -11,18 +11,17 @@
          These are the apps every build watches (KnownApps.everywhere); the
          sideload-only ones are in src/sideload/AndroidManifest.xml. -->
     <queries>
-        <package android:name="com.brd.earnapp.play" />
+        <package android:name="com.trees.treesapp" />
         <package android:name="network.mysterium.provider" />
-        <package android:name="com.traffmonetizer.client" />
         <package android:name="com.bytelixir.blapp" />
-        <package android:name="io.bytebenefit.app" />
-        <package android:name="io.getgrass.www" />
-        <package android:name="com.titan_network_vip.titan_app" />
-        <package android:name="io.nodle.cash" />
         <package android:name="com.wipter.app" />
+        <package android:name="com.bringyour.network" />
+        <package android:name="com.acurast.attested.executor.sbs.canary" />
+        <package android:name="io.nodle.cash" />
+        <package android:name="io.getgrass.www" />
         <package android:name="ai.nodepay.mobileapp" />
         <package android:name="teneo.node" />
-        <package android:name="com.trees.treesapp" />
+        <package android:name="com.titan_network_vip.titan_app" />
     </queries>
 
     <application

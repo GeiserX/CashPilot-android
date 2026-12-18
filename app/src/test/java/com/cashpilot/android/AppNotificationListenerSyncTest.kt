@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test
  */
 class AppNotificationListenerSyncTest {
 
-    private val earnapp = "com.brd.earnapp.play"
+    private val earnapp = "com.trees.treesapp"
     private val mysterium = "network.mysterium.provider"
 
     @BeforeEach

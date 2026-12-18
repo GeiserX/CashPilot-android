@@ -159,7 +159,7 @@ fun SettingsScreen(
                             .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        AppMark(a.name, 32)
+                        AppMark(a.name, 32, logoRes = a.logoRes)
                         Spacer(Modifier.width(12.dp))
                         Text(a.name, Modifier.weight(1f))
                         Switch(checked = a.state != AppState.DISABLED, onCheckedChange = null)

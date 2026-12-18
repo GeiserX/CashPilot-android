@@ -4,12 +4,14 @@
     <string name="back">Wstecz</string>
     <string name="details">Szczegóły</string>
     <string name="action_open">Otwórz</string>
-    <string name="action_get">Pobierz</string>
+    <string name="action_sign_up">Zarejestruj się</string>
+    <string name="action_download">Pobierz</string>
     <string name="action_exit">Wyjdź</string>
     <string name="action_allow">Zezwól</string>
     <string name="action_turn_on">Włącz</string>
     <string name="action_open_app">Otwórz %1$s</string>
-    <string name="action_get_app">Pobierz %1$s</string>
+    <string name="action_sign_up_app">Zarejestruj się w %1$s</string>
+    <string name="action_download_app">Pobierz %1$s</string>
     <string name="action_check_connection">Sprawdź połączenie</string>
     <string name="action_fix_address">Popraw adres</string>
     <string name="action_open_battery">Otwórz ustawienia baterii</string>
@@ -239,11 +241,22 @@
     <string name="supported_title">Obsługiwane aplikacje</string>
     <string name="supported_intro_all">Aplikacje, które CashPilotClub może obserwować. Ile płaci każda z nich, zależy od dostawcy, twojego połączenia i regionu.</string>
     <string name="supported_intro_missing">CashPilotClub może obserwować te aplikacje, jeśli je zainstalujesz. Ile płaci każda z nich, zależy od dostawcy, twojego połączenia i regionu.</string>
-    <string name="supported_referral_note">Linki oznaczone jako Polecenie zawierają kod polecający CashPilotClub, który wspiera rozwój CashPilotClub. Pozostałe prowadzą do strony pobierania dostawcy lub do sklepu z aplikacjami.</string>
+    <string name="supported_referral_note">Linki rejestracji zawierają kod polecający CashPilotClub, gdy jest dostępny, wspierając rozwój CashPilotClub. Pobierz otwiera bezpośrednio sklep z aplikacjami lub oficjalną stronę pobierania dostawcy.</string>
     <string name="supported_installed">Zainstalowana</string>
-    <string name="supported_referral">Polecenie · strona rejestracji dostawcy</string>
-    <string name="supported_store">Strona w sklepie</string>
-    <string name="supported_download">Strona pobierania dostawcy</string>
+    <string name="supported_section_bandwidth">Udostępnianie łącza</string>
+    <string name="supported_section_depin">DePIN i węzły sieciowe</string>
+    <string name="supported_section_sms">Pasywne SMS</string>
+    <string name="payout_cash">Gotówka</string>
+    <string name="payout_cash_and_crypto">Gotówka i krypto</string>
+    <string name="payout_crypto">Krypto</string>
+    <string name="payout_token_seasons">Krypto (nagrody sezonowe)</string>
+    <string name="payout_points_prelaunch">Punkty (przed premierą)</string>
+    <string name="payout_testnet_points">Tokeny testnet</string>
+    <string name="source_google_play">Google Play</string>
+    <string name="source_direct_apk">Bezpośredni APK</string>
+    <string name="supported_sim_required">Wymagana karta SIM</string>
+    <string name="supported_subtitle">%1$s · %2$s</string>
+    <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>
 
     <string name="demo_banner">Demo · przykładowe dane, nic tu nie jest prawdziwe</string>
 

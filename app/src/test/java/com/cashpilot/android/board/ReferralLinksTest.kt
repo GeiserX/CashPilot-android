@@ -21,7 +21,8 @@ import com.cashpilot.android.ui.board.ServerForm
 import com.cashpilot.android.ui.board.SettingsActions
 import com.cashpilot.android.ui.board.SettingsScreen
 import com.cashpilot.android.ui.board.SupportedAppsScreen
-import com.cashpilot.android.ui.board.installUris
+import com.cashpilot.android.ui.board.downloadUris
+import com.cashpilot.android.ui.board.signUpUris
 import com.cashpilot.android.ui.theme.CashPilotTheme
 import java.lang.reflect.Modifier
 import java.net.URI
@@ -35,15 +36,13 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * One link per provider. A provider with a referral link is offered that link
- * and nothing else: no second "plain", "direct" or store link to the same
- * provider anywhere on the same screen. A provider with no referral link keeps
- * its one store link.
+ * Verifies the two-button Sign up + Download link contract across every screen:
  *
- * Every screen that shows providers is drawn in every situation, every
- * clickable node on it is clicked, and each click is traced to the provider it
- * opens. The actions are recorded by reflection, so an action added later is
- * traced too, without editing this test.
+ *  - An uninstalled provider with a referral URL exposes a Sign up button (opening
+ *    its exact referral URL) and a Download button (opening the store or official
+ *    download page directly).
+ *  - An uninstalled provider without a referral URL exposes only a Download button.
+ *  - No screen duplicates signUp or downloadApp for the same provider.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -136,39 +135,52 @@ class ReferralLinksTest {
     }
 
     @Test
-    fun aProviderWithAReferralLinkIsOfferedOnlyThatLink() {
+    fun everyProviderExposesExactlyTheExpectedSignUpAndDownloadActions() {
         val links = allLinks()
 
-        // At most one link per provider on a screen.
-        val doubled = links.groupBy { it.screen to it.provider }.filter { (_, l) -> l.map { it.node }.distinct().size > 1 }
+        // No duplicate action of the same kind for the same provider on a screen.
+        val doubled = links.groupBy { Triple(it.screen, it.provider, it.action) }
+            .filter { (_, l) -> l.map { it.node }.distinct().size > 1 }
         assertTrue(
-            "A provider is offered more than one link on one screen:\n" + doubled.values.joinToString("\n"),
+            "A provider has duplicate actions of the same kind on one screen:\n" + doubled.values.joinToString("\n"),
             doubled.isEmpty(),
         )
 
-        // A provider with a referral link is only ever opened through it: Get, with the referral link.
-        val plain = links.filter { l ->
-            val referral = KnownApps.bySlug[l.provider]?.referralUrl ?: return@filter false
-            !(l.action == "install" && (l.arg as? AppRow)?.referralUrl == referral)
+        // Every provider link is either signUp (with matching referralUrl) or downloadApp.
+        val bad = links.filter { l ->
+            val app = KnownApps.bySlug[l.provider] ?: return@filter true
+            when (l.action) {
+                "signUp" -> app.referralUrl == null || (l.arg as? AppRow)?.referralUrl != app.referralUrl
+                "downloadApp" -> (l.arg as? AppRow)?.packageName != app.packageName
+                else -> true
+            }
         }
-        assertTrue("A plain link to a provider that has a referral link:\n" + plain.joinToString("\n"), plain.isEmpty())
+        assertTrue("Unexpected provider action:\n" + bad.joinToString("\n"), bad.isEmpty())
 
-        // Both checks pass on screens with no links at all, so prove the clicks
-        // reach the links: with nothing installed, every provider has its one Get.
-        val get = links.filter { it.screen == "supported_all_empty" }
-        assertEquals(KnownApps.all.map { it.slug }.sorted(), get.map { it.provider }.sorted())
-        assertTrue(get.toString(), get.all { it.action == "install" })
+        // With nothing installed, every provider with a referral has both signUp and downloadApp,
+        // and every provider without a referral has only downloadApp.
+        val emptyLinks = links.filter { it.screen == "supported_all_empty" }
+        val signUps = emptyLinks.filter { it.action == "signUp" }.map { it.provider }.sorted()
+        val downloads = emptyLinks.filter { it.action == "downloadApp" }.map { it.provider }.sorted()
+        assertEquals(KnownApps.all.filter { it.referralUrl != null }.map { it.slug }.sorted(), signUps)
+        assertEquals(KnownApps.all.map { it.slug }.sorted(), downloads)
     }
 
-    private fun row(referral: String?) =
-        AppRow("x", "X", "com.example.x", AppState.NOT_INSTALLED, null, 0, null, false, referral)
+    private fun row(referral: String?, download: String? = null) =
+        AppRow("x", "X", "com.example.x", AppState.NOT_INSTALLED, null, 0, null, false, referral, download)
 
     @Test
-    fun getOpensTheReferralLinkWhenThereIsOne() {
-        for (app in KnownApps.all.filter { it.referralUrl != null }) {
-            val r = row(app.referralUrl).copy(slug = app.slug, packageName = app.packageName)
-            assertEquals(app.slug, app.referralUrl, installUris(r).first())
+    fun signUpAndDownloadResolveToExpectedUris() {
+        for (app in KnownApps.all) {
+            val r = row(app.referralUrl, app.downloadUrl).copy(slug = app.slug, packageName = app.packageName)
+            if (app.referralUrl != null) {
+                assertEquals(app.slug, app.referralUrl, signUpUris(r).first())
+            }
+            val expectedDownload = app.downloadUrl ?: "market://details?id=${app.packageName}"
+            assertEquals(app.slug, expectedDownload, downloadUris(r).first())
         }
-        assertEquals("market://details?id=com.example.x", installUris(row(null)).first())
+        assertEquals("market://details?id=com.example.x", downloadUris(row(null, null)).first())
+        assertEquals("https://example.com/app.apk", downloadUris(row("https://ref.example", "https://example.com/app.apk")).first())
+        assertEquals("https://ref.example", signUpUris(row("https://ref.example", "https://example.com/app.apk")).first())
     }
 }

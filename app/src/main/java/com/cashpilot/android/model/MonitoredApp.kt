@@ -1,6 +1,17 @@
 package com.cashpilot.android.model
 
+import androidx.annotation.DrawableRes
+import com.cashpilot.android.R
 import kotlinx.serialization.Serializable
+
+@Serializable
+enum class AppCategory { BANDWIDTH, DEPIN, SMS }
+
+@Serializable
+enum class InstallSource { GOOGLE_PLAY, DIRECT_APK }
+
+@Serializable
+enum class PayoutType { CASH, CASH_AND_CRYPTO, CRYPTO, TOKEN_SEASONS, POINTS_PRELAUNCH, TESTNET_POINTS }
 
 /**
  * A passive income app that CashPilot monitors on this device.
@@ -11,13 +22,17 @@ data class MonitoredApp(
     val slug: String,
     val packageName: String,
     val displayName: String,
-    /** Web referral URL (opens browser, tracks referral, redirects to Play Store). Null = direct Play Store link. */
+    /** Web referral sign-up URL. Null when the provider has no referral programme. */
     val referralUrl: String? = null,
     /**
-     * Where to get an app that has no referral link and is not on Google Play,
-     * such as the provider's own APK page. Null = the Play Store page.
+     * Direct APK or provider download page for apps distributed outside Google Play.
+     * Null = Google Play listing. May be set alongside [referralUrl].
      */
     val downloadUrl: String? = null,
+    val category: AppCategory = AppCategory.BANDWIDTH,
+    val installSource: InstallSource = InstallSource.GOOGLE_PLAY,
+    val payoutType: PayoutType = PayoutType.CASH,
+    @DrawableRes val logoRes: Int = 0,
 )
 
 /**
@@ -32,30 +47,116 @@ data class MonitoredApp(
 object KnownApps {
     /** Apps every build watches. Each one is on Google Play. */
     val everywhere = listOf(
-        MonitoredApp("earnapp", "com.brd.earnapp.play", "EarnApp",
-            referralUrl = "https://earnapp.com/i/TSMD9wSm"),
-        MonitoredApp("mysterium", "network.mysterium.provider", "MystNodes",
-            referralUrl = "https://mystnodes.co/?referral_code=do7v7YOoBBpbOstKQovX2pUvZYKia4ZhH3QIdNtE"),
-        MonitoredApp("traffmonetizer", "com.traffmonetizer.client", "Traffmonetizer",
-            referralUrl = "https://traffmonetizer.io/?aff=2111758"),
-        MonitoredApp("bytelixir", "com.bytelixir.blapp", "Bytelixir",
-            referralUrl = "https://bytelixir.com/r/OYEIRE0VSZBZ"),
-        MonitoredApp("bytebenefit", "io.bytebenefit.app", "ByteBenefit",
-            referralUrl = "https://bytebenefit.io/invited?ref=Brl4z3"),
-        MonitoredApp("grass", "io.getgrass.www", "Grass",
-            referralUrl = "https://app.grass.io/register?referralCode=kn8FNEPnUr2tMqE"),
-        MonitoredApp("titan", "com.titan_network_vip.titan_app", "Titan Network",
-            referralUrl = "https://edge.titannet.info/signup?inviteCode=2GKKJ495"),
-        MonitoredApp("nodle", "io.nodle.cash", "Nodle Cash",
-            referralUrl = "https://join.nodle.com/p/YDFoLA4iO08LI7igSskPjw"),
-        MonitoredApp("wipter", "com.wipter.app", "Wipter",
-            referralUrl = "https://wipter.com/register?via=FB1373FBDA"),
-        MonitoredApp("nodepay", "ai.nodepay.mobileapp", "Nodepay",
-            referralUrl = "https://nodepay.ai/ref/0wzzyznen64j9zx"),
-        MonitoredApp("teneo", "teneo.node", "Teneo",
-            referralUrl = "https://hub.teneo.pro/signup?ref=PSA3BHPJ"),
-        MonitoredApp("trees-app", "com.trees.treesapp", "Trees App",
-            referralUrl = "https://api.trees.app/invite/?invite_code=Q73XKFB3"),
+        MonitoredApp(
+            slug = "trees-app",
+            packageName = "com.trees.treesapp",
+            displayName = "Trees App",
+            referralUrl = "https://api.trees.app/invite/?invite_code=Q73XKFB3",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.CASH,
+            logoRes = R.drawable.logo_trees_app,
+        ),
+        MonitoredApp(
+            slug = "mysterium",
+            packageName = "network.mysterium.provider",
+            displayName = "MystNodes",
+            referralUrl = "https://mystnodes.co/?referral_code=do7v7YOoBBpbOstKQovX2pUvZYKia4ZhH3QIdNtE",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.CRYPTO,
+            logoRes = R.drawable.logo_mysterium,
+        ),
+        MonitoredApp(
+            slug = "bytelixir",
+            packageName = "com.bytelixir.blapp",
+            displayName = "Bytelixir",
+            referralUrl = "https://bytelixir.com/r/OYEIRE0VSZBZ",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.CRYPTO,
+            logoRes = R.drawable.logo_bytelixir,
+        ),
+        MonitoredApp(
+            slug = "wipter",
+            packageName = "com.wipter.app",
+            displayName = "Wipter",
+            referralUrl = "https://wipter.com/register?via=FB1373FBDA",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.CRYPTO,
+            logoRes = R.drawable.logo_wipter,
+        ),
+        MonitoredApp(
+            slug = "urnetwork",
+            packageName = "com.bringyour.network",
+            displayName = "URnetwork",
+            referralUrl = "https://ur.io/c?bonus=1Q3G19",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.CRYPTO,
+            logoRes = R.drawable.logo_urnetwork,
+        ),
+        MonitoredApp(
+            slug = "acurast",
+            packageName = "com.acurast.attested.executor.sbs.canary",
+            displayName = "Acurast Lite",
+            referralUrl = null,
+            category = AppCategory.DEPIN,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.CRYPTO,
+            logoRes = R.drawable.logo_acurast,
+        ),
+        MonitoredApp(
+            slug = "nodle",
+            packageName = "io.nodle.cash",
+            displayName = "Nodle Cash",
+            referralUrl = "https://join.nodle.com/p/YDFoLA4iO08LI7igSskPjw",
+            category = AppCategory.DEPIN,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.CRYPTO,
+            logoRes = R.drawable.logo_nodle,
+        ),
+        MonitoredApp(
+            slug = "grass",
+            packageName = "io.getgrass.www",
+            displayName = "Grass",
+            referralUrl = "https://app.grass.io/register?referralCode=kn8FNEPnUr2tMqE",
+            category = AppCategory.DEPIN,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.TOKEN_SEASONS,
+            logoRes = R.drawable.logo_grass,
+        ),
+        MonitoredApp(
+            slug = "nodepay",
+            packageName = "ai.nodepay.mobileapp",
+            displayName = "Nodepay",
+            referralUrl = "https://nodepay.ai/ref/0wzzyznen64j9zx",
+            category = AppCategory.DEPIN,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.TOKEN_SEASONS,
+            logoRes = R.drawable.logo_nodepay,
+        ),
+        MonitoredApp(
+            slug = "teneo",
+            packageName = "teneo.node",
+            displayName = "Teneo",
+            referralUrl = "https://hub.teneo.pro/signup?ref=PSA3BHPJ",
+            category = AppCategory.DEPIN,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.POINTS_PRELAUNCH,
+            logoRes = R.drawable.logo_teneo,
+        ),
+        MonitoredApp(
+            slug = "titan",
+            packageName = "com.titan_network_vip.titan_app",
+            displayName = "Titan Network",
+            referralUrl = "https://edge.titannet.info/signup?inviteCode=2GKKJ495",
+            category = AppCategory.DEPIN,
+            installSource = InstallSource.GOOGLE_PLAY,
+            payoutType = PayoutType.POINTS_PRELAUNCH,
+            logoRes = R.drawable.logo_titan,
+        ),
     )
 
     val all = everywhere + FlavourApps.extra

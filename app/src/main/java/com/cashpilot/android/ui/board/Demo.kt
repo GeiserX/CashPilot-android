@@ -21,11 +21,11 @@ object Demo {
     fun board(now: Long): Board {
         data class S(val state: AppState, val agoMin: Long, val mb: Long, val usd: Double?, val shared: Boolean = false)
         val sample = mapOf(
-            "earnapp" to S(AppState.RUNNING, 4, 450, 1.20),
+            "trees-app" to S(AppState.RUNNING, 4, 450, 1.20),
             "bytelixir" to S(AppState.RUNNING, 4, 690, 0.80),
             "mysterium" to S(AppState.RUNNING, 4, 1500, 2.00, shared = true),
             "grass" to S(AppState.STOPPED, 3 * 60, 4, null),
-            "traffmonetizer" to S(AppState.RUNNING, 4, 250, 0.50),
+            "teneo" to S(AppState.RUNNING, 4, 250, 0.50),
         )
         val rows = KnownApps.all.map { app ->
             val s = sample[app.slug]
@@ -40,6 +40,10 @@ object Demo {
                 shared = s?.shared == true,
                 referralUrl = app.referralUrl,
                 downloadUrl = app.downloadUrl,
+                category = app.category,
+                installSource = app.installSource,
+                payoutType = app.payoutType,
+                logoRes = app.logoRes,
             )
         }.sortedWith(compareBy({ AppPresentation.attentionRank(it.state) }, { it.name.lowercase() }))
         return Board(

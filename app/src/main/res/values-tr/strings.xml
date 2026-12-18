@@ -4,12 +4,14 @@
     <string name="back">Geri</string>
     <string name="details">Ayrıntılar</string>
     <string name="action_open">Aç</string>
-    <string name="action_get">Yükle</string>
+    <string name="action_sign_up">Kaydol</string>
+    <string name="action_download">İndir</string>
     <string name="action_exit">Çık</string>
     <string name="action_allow">İzin ver</string>
     <string name="action_turn_on">Etkinleştir</string>
     <string name="action_open_app">%1$s uygulamasını aç</string>
-    <string name="action_get_app">%1$s uygulamasını yükle</string>
+    <string name="action_sign_up_app">%1$s için kaydol</string>
+    <string name="action_download_app">%1$s uygulamasını indir</string>
     <string name="action_check_connection">Bağlantıyı denetle</string>
     <string name="action_fix_address">Adresi düzelt</string>
     <string name="action_open_battery">Pil ayarlarını aç</string>
@@ -205,11 +207,22 @@
     <string name="supported_title">Desteklenen uygulamalar</string>
     <string name="supported_intro_all">CashPilotClub ile izlenebilen uygulamalar. Her birinin ne ödediği sağlayıcıya, bağlantınıza ve bölgenize bağlıdır.</string>
     <string name="supported_intro_missing">Bu uygulamaları yüklerseniz CashPilotClub onları izleyebilir. Her birinin ne ödediği sağlayıcıya, bağlantınıza ve bölgenize bağlıdır.</string>
-    <string name="supported_referral_note">Referans olarak işaretli bağlantılar, CashPilotClub geliştirmesini destekleyen CashPilotClub referans kodunu içerir. Diğerleri sağlayıcının indirme sayfasına veya uygulama mağazasına gider.</string>
+    <string name="supported_referral_note">Kaydol bağlantıları mevcut olduğunda CashPilotClub referans kodunu içerir ve CashPilotClub gelişimini destekler. İndir doğrudan uygulama mağazasını veya sağlayıcının resmi indirme sayfasını açar.</string>
     <string name="supported_installed">Yüklü</string>
-    <string name="supported_referral">Referans · sağlayıcının kayıt sayfası</string>
-    <string name="supported_store">Uygulama mağazası sayfası</string>
-    <string name="supported_download">Sağlayıcının indirme sayfası</string>
+    <string name="supported_section_bandwidth">Bant genişliği paylaşımı</string>
+    <string name="supported_section_depin">DePIN ve ağ düğümleri</string>
+    <string name="supported_section_sms">Pasif SMS</string>
+    <string name="payout_cash">Nakit</string>
+    <string name="payout_cash_and_crypto">Nakit ve kripto</string>
+    <string name="payout_crypto">Kripto</string>
+    <string name="payout_token_seasons">Kripto (sezon ödülleri)</string>
+    <string name="payout_points_prelaunch">Puan (ön lansman)</string>
+    <string name="payout_testnet_points">Testnet tokenları</string>
+    <string name="source_google_play">Google Play</string>
+    <string name="source_direct_apk">Doğrudan APK</string>
+    <string name="supported_sim_required">SIM gerekli</string>
+    <string name="supported_subtitle">%1$s · %2$s</string>
+    <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>
 
     <string name="demo_banner">Demo · örnek veriler, buradaki hiçbir şey gerçek değil</string>
 

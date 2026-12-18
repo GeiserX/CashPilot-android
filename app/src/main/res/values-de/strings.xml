@@ -4,12 +4,14 @@
     <string name="back">Zurück</string>
     <string name="details">Details</string>
     <string name="action_open">Öffnen</string>
-    <string name="action_get">Holen</string>
+    <string name="action_sign_up">Registrieren</string>
+    <string name="action_download">Herunterladen</string>
     <string name="action_exit">Beenden</string>
     <string name="action_allow">Erlauben</string>
     <string name="action_turn_on">Einschalten</string>
     <string name="action_open_app">%1$s öffnen</string>
-    <string name="action_get_app">%1$s holen</string>
+    <string name="action_sign_up_app">Bei %1$s registrieren</string>
+    <string name="action_download_app">%1$s herunterladen</string>
     <string name="action_check_connection">Verbindung prüfen</string>
     <string name="action_fix_address">Adresse korrigieren</string>
     <string name="action_open_battery">Akku-Einstellungen öffnen</string>
@@ -205,11 +207,22 @@
     <string name="supported_title">Unterstützte Apps</string>
     <string name="supported_intro_all">Die Apps, die CashPilotClub überwachen kann. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
     <string name="supported_intro_missing">CashPilotClub kann diese Apps überwachen, wenn du sie installierst. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
-    <string name="supported_referral_note">Links mit „Empfehlung“ enthalten den Empfehlungscode von CashPilotClub, der die Entwicklung von CashPilotClub unterstützt. Die anderen führen zur Downloadseite des Anbieters oder zum App-Store.</string>
+    <string name="supported_referral_note">Registrierungslinks enthalten, sofern verfügbar, den Empfehlungscode von CashPilotClub und unterstützen so die Entwicklung von CashPilotClub. Herunterladen öffnet direkt den App-Store oder die offizielle Download-Seite des Anbieters.</string>
     <string name="supported_installed">Installiert</string>
-    <string name="supported_referral">Empfehlung · Registrierungsseite des Anbieters</string>
-    <string name="supported_store">App-Store-Seite</string>
-    <string name="supported_download">Downloadseite des Anbieters</string>
+    <string name="supported_section_bandwidth">Bandbreiten-Sharing</string>
+    <string name="supported_section_depin">DePIN &amp; Netzwerkknoten</string>
+    <string name="supported_section_sms">Passive SMS</string>
+    <string name="payout_cash">Bargeld</string>
+    <string name="payout_cash_and_crypto">Bargeld &amp; Krypto</string>
+    <string name="payout_crypto">Krypto</string>
+    <string name="payout_token_seasons">Krypto (Saison-Belohnungen)</string>
+    <string name="payout_points_prelaunch">Punkte (Vorabphase)</string>
+    <string name="payout_testnet_points">Testnet-Token</string>
+    <string name="source_google_play">Google Play</string>
+    <string name="source_direct_apk">Direkte APK</string>
+    <string name="supported_sim_required">SIM erforderlich</string>
+    <string name="supported_subtitle">%1$s · %2$s</string>
+    <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>
 
     <string name="demo_banner">Demo · Beispieldaten, nichts hier ist echt</string>
 

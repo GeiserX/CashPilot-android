@@ -13,6 +13,7 @@ import com.cashpilot.android.ui.board.Board
 import com.cashpilot.android.ui.board.Demo
 import com.cashpilot.android.ui.board.PairResult
 import com.cashpilot.android.ui.board.ServerState
+import com.cashpilot.android.ui.board.SupportedSectionKind
 import com.cashpilot.android.ui.board.TaskKind
 import com.cashpilot.android.ui.board.Tone
 import com.cashpilot.android.ui.board.Words
@@ -26,6 +27,9 @@ import com.cashpilot.android.ui.board.rowLine
 import com.cashpilot.android.ui.board.rowMoney
 import com.cashpilot.android.ui.board.serverLine
 import com.cashpilot.android.ui.board.serverSetting
+import com.cashpilot.android.ui.board.sortRank
+import com.cashpilot.android.ui.board.supportedSections
+import com.cashpilot.android.ui.board.supportedSubtitle
 import com.cashpilot.android.ui.board.tasks
 import com.cashpilot.android.ui.board.tasksToShow
 import com.cashpilot.android.ui.board.verdict
@@ -127,8 +131,8 @@ class BoardTest {
     fun `unknown apps are never counted as running`() {
         // One access missing: some apps resolve UNKNOWN. "All running" would be a claim nobody measured.
         val apps = Situations.apps(
-            mapOf("earnapp" to Situations.running("earnapp", 1, 1), "grass" to null),
-            setOf("earnapp", "grass"),
+            mapOf("trees-app" to Situations.running("trees-app", 1, 1), "grass" to null),
+            setOf("trees-app", "grass"),
         )
         val v = Situations.board(apps, usage = false).verdict(English)
         assertEquals("1 of 2 apps running", v.title)
@@ -137,7 +141,7 @@ class BoardTest {
 
     @Test
     fun `everything running but the server failing is not a green verdict`() {
-        val b = Situations.board(Situations.apps(mapOf("earnapp" to Situations.running("earnapp", 1, 1)), setOf("earnapp")), failed = true)
+        val b = Situations.board(Situations.apps(mapOf("trees-app" to Situations.running("trees-app", 1, 1)), setOf("trees-app")), failed = true)
         val v = b.verdict(English)
         assertEquals(Tone.WARN, v.tone)
         assertEquals("Your app is running", v.title)
@@ -155,13 +159,13 @@ class BoardTest {
         // Android knows when an app was last opened, not when it stopped, so no
         // task claims a stop time and none is ranked by one.
         assertEquals("grass", t[0].slug)
-        assertEquals("traffmonetizer", t[1].slug)
-        assertEquals("Traffmonetizer stopped", t[1].title)
+        assertEquals("teneo", t[1].slug)
+        assertEquals("Teneo stopped", t[1].title)
     }
 
     @Test
     fun `every installed app switched off reads as nothing watched, never all running`() {
-        val installed = setOf("earnapp", "grass")
+        val installed = setOf("trees-app", "grass")
         val b = Situations.board(Situations.apps(emptyMap(), installed, disabled = installed))
         assertTrue(b.watched.isEmpty())
         val v = b.verdict(English)
@@ -182,7 +186,7 @@ class BoardTest {
 
     @Test
     fun `a single non-app problem is shown on its own`() {
-        val b = Situations.board(Situations.apps(mapOf("earnapp" to Situations.running("earnapp", 1, 1)), setOf("earnapp")), battery = false)
+        val b = Situations.board(Situations.apps(mapOf("trees-app" to Situations.running("trees-app", 1, 1)), setOf("trees-app")), battery = false)
         assertEquals(listOf(TaskKind.BATTERY), b.tasksToShow(English).map { it.kind })
     }
 
@@ -194,7 +198,7 @@ class BoardTest {
 
     @Test
     fun `one access missing is a task`() {
-        val b = Situations.board(Situations.apps(emptyMap(), setOf("earnapp")), notif = false)
+        val b = Situations.board(Situations.apps(emptyMap(), setOf("trees-app")), notif = false)
         assertEquals(listOf(TaskKind.NOTIFICATIONS), b.tasks(English).map { it.kind })
     }
 
@@ -215,8 +219,8 @@ class BoardTest {
 
     @Test
     fun `data use is labelled as the last 24 hours, not today`() {
-        val earnapp = Situations.healthy.watched.first { it.slug == "earnapp" }
-        assertEquals("Running · 450.0 MB in 24 h", earnapp.rowLine(English, NOW))
+        val trees = Situations.healthy.watched.first { it.slug == "trees-app" }
+        assertEquals("Running · 450.0 MB in 24 h", trees.rowLine(English, NOW))
     }
 
     @Test
@@ -246,7 +250,7 @@ class BoardTest {
 
     @Test
     fun `paired but never read is not zero`() {
-        val b = Situations.board(Situations.apps(emptyMap(), setOf("earnapp")), earnings = null)
+        val b = Situations.board(Situations.apps(emptyMap(), setOf("trees-app")), earnings = null)
         assertEquals(EarningsPresentation.Mode.NOTHING_READ, b.earningsMode)
         assertEquals("Nothing read yet", b.earningsLine(English).value)
     }
@@ -274,7 +278,7 @@ class BoardTest {
     fun `a whole-account figure is starred in the detail`() {
         val b = Situations.healthy
         assertEquals("$6.40 *", b.appEarnings(English, b.apps.first { it.slug == "mysterium" }))
-        assertEquals("$4.12", b.appEarnings(English, b.apps.first { it.slug == "earnapp" }))
+        assertEquals("$4.12", b.appEarnings(English, b.apps.first { it.slug == "trees-app" }))
         assertEquals("Nothing read yet", b.appEarnings(English, b.apps.first { it.slug == "grass" }))
     }
 
@@ -302,13 +306,13 @@ class BoardTest {
             }
         }
         assertEquals("$6.40 *", b.rowMoney(English, b.apps.first { it.slug == "mysterium" })!!.text)
-        assertEquals("$4.12", b.rowMoney(English, b.apps.first { it.slug == "earnapp" })!!.text)
+        assertEquals("$4.12", b.rowMoney(English, b.apps.first { it.slug == "trees-app" })!!.text)
     }
 
     @Test
     fun `a stopped app keeps its figure on the row`() {
         val b = Situations.problems
-        assertEquals("$1.05", b.rowMoney(English, b.apps.first { it.slug == "traffmonetizer" })!!.text)
+        assertEquals("$1.05", b.rowMoney(English, b.apps.first { it.slug == "teneo" })!!.text)
     }
 
     @Test
@@ -320,18 +324,18 @@ class BoardTest {
 
     @Test
     fun `an app the phone cannot see keeps the figure the server sent`() {
-        // Earnings arrived, but this phone has no reading for earnapp, so it
+        // Earnings arrived, but this phone has no reading for trees-app, so it
         // reads UNKNOWN. The figure is the account's and still true.
-        // Notification access off: the phone cannot see earnapp run, yet the
+        // Notification access off: the phone cannot see trees-app run, yet the
         // board is not blind, so the rows are on screen.
         val b = Situations.board(
-            Situations.apps(mapOf("wipter" to Situations.running("wipter", 655, 41)), setOf("earnapp", "wipter")),
+            Situations.apps(mapOf("wipter" to Situations.running("wipter", 655, 41)), setOf("trees-app", "wipter")),
             notif = false,
         )
-        val earnapp = b.apps.first { it.slug == "earnapp" }
-        assertEquals(AppState.UNKNOWN, earnapp.state)
-        assertEquals("$4.12", b.appEarnings(English, earnapp))
-        assertEquals("$4.12", b.rowMoney(English, earnapp)!!.text)
+        val trees = b.apps.first { it.slug == "trees-app" }
+        assertEquals(AppState.UNKNOWN, trees.state)
+        assertEquals("$4.12", b.appEarnings(English, trees))
+        assertEquals("$4.12", b.rowMoney(English, trees)!!.text)
         assertFalse(b.blind)
     }
 
@@ -391,24 +395,24 @@ class BoardTest {
 
     @Test
     fun `a report overdue by more than an hour is late, not fine`() {
-        val late = Situations.board(Situations.apps(emptyMap(), setOf("earnapp")), lastHeartbeat = NOW - 2 * 60 * 60 * 1000L)
+        val late = Situations.board(Situations.apps(emptyMap(), setOf("trees-app")), lastHeartbeat = NOW - 2 * 60 * 60 * 1000L)
         assertEquals(ServerState.LATE, late.server)
         assertEquals(Tone.WARN, late.serverLine(English).tone)
         assertEquals("Last report 2 h ago · reports are late", late.serverLine(English).text)
         assertTrue(late.tasks(English).any { it.kind == TaskKind.SERVER && it.title == "Reports are late" })
-        val onTime = Situations.board(Situations.apps(emptyMap(), setOf("earnapp")), lastHeartbeat = NOW - 50 * 60 * 1000L)
+        val onTime = Situations.board(Situations.apps(emptyMap(), setOf("trees-app")), lastHeartbeat = NOW - 50 * 60 * 1000L)
         assertEquals(ServerState.OK, onTime.server)
     }
 
     @Test
     fun `no reading shows as not measured, never 0 B or never`() {
-        val b = Situations.board(Situations.apps(emptyMap(), setOf("earnapp", "grass"), disabled = setOf("grass")))
+        val b = Situations.board(Situations.apps(emptyMap(), setOf("trees-app", "grass"), disabled = setOf("grass")))
         val grass = b.apps.first { it.slug == "grass" }
         assertEquals("Not measured" to "Not measured", b.measuredUse(English, grass))
-        val blindUsage = Situations.board(Situations.apps(mapOf("earnapp" to Situations.running("earnapp", 1, 1)), setOf("earnapp")), usage = false)
-        assertEquals("Not measured" to "Not measured", blindUsage.measuredUse(English, blindUsage.apps.first { it.slug == "earnapp" }))
-        val earnapp = Situations.healthy.apps.first { it.slug == "earnapp" }
-        assertEquals("450.0 MB", Situations.healthy.measuredUse(English, earnapp).first)
+        val blindUsage = Situations.board(Situations.apps(mapOf("trees-app" to Situations.running("trees-app", 1, 1)), setOf("trees-app")), usage = false)
+        assertEquals("Not measured" to "Not measured", blindUsage.measuredUse(English, blindUsage.apps.first { it.slug == "trees-app" }))
+        val trees = Situations.healthy.apps.first { it.slug == "trees-app" }
+        assertEquals("450.0 MB", Situations.healthy.measuredUse(English, trees).first)
     }
 
     @Test
@@ -443,9 +447,58 @@ class BoardTest {
 
     @Test
     fun `the welcome screen counts the rest of the supported apps`() {
-        // Honeygain leads where the build watches it; the play build does not.
-        val named = if (BuildConfig.FLAVOR == "play") "EarnApp, Grass, MystNodes, Traffmonetizer" else "Honeygain, EarnApp, Grass, MystNodes"
+        // Honeygain and EarnApp lead where the build watches them; the play build does not.
+        val named = if (BuildConfig.FLAVOR == "play") "Grass, MystNodes, Bytelixir, Wipter" else "Honeygain, EarnApp, Grass, MystNodes"
         assertEquals("$named and ${KnownApps.all.size - 4} more", Words.supportedSample(English))
+    }
+
+    // ---- Supported apps sections & subtitles ---------------------------------
+
+    @Test
+    fun `supported sections group installed first when all is true and omit empty sections`() {
+        val allSections = Situations.healthy.supportedSections(all = true)
+        assertEquals(SupportedSectionKind.INSTALLED, allSections.first().kind)
+        assertEquals(6, allSections.first().rows.size)
+        val expectedKinds = if (BuildConfig.FLAVOR == "sideload") {
+            listOf(SupportedSectionKind.INSTALLED, SupportedSectionKind.BANDWIDTH, SupportedSectionKind.DEPIN, SupportedSectionKind.SMS)
+        } else {
+            listOf(SupportedSectionKind.INSTALLED, SupportedSectionKind.BANDWIDTH, SupportedSectionKind.DEPIN)
+        }
+        assertEquals(expectedKinds, allSections.map { it.kind })
+        assertEquals(KnownApps.all.size, allSections.sumOf { it.rows.size })
+
+        // When all == false, no Installed section appears and only not-installed apps are shown.
+        val missingSections = Situations.healthy.supportedSections(all = false)
+        assertFalse(missingSections.any { it.kind == SupportedSectionKind.INSTALLED })
+        assertEquals(KnownApps.all.size - 6, missingSections.sumOf { it.rows.size })
+
+        // When nothing is installed, Installed section is omitted even when all == true.
+        val emptySections = Situations.empty.supportedSections(all = true)
+        assertFalse(emptySections.any { it.kind == SupportedSectionKind.INSTALLED })
+    }
+
+    @Test
+    fun `uninstalled sections sort by payout rank then name`() {
+        val sections = Situations.empty.supportedSections(all = false)
+        for (sec in sections) {
+            val sorted = sec.rows.sortedWith(compareBy({ it.payoutType.sortRank() }, { it.name.lowercase() }))
+            assertEquals(sorted.map { it.slug }, sec.rows.map { it.slug }, sec.kind.name)
+        }
+    }
+
+    @Test
+    fun `supported subtitles describe payout, SIM requirement for SMS, and install source`() {
+        val empty = Situations.empty
+        val trees = empty.apps.first { it.slug == "trees-app" }
+        assertEquals("Cash · Google Play", trees.supportedSubtitle(English))
+        val grass = empty.apps.first { it.slug == "grass" }
+        assertEquals("Crypto (season rewards) · Google Play", grass.supportedSubtitle(English))
+        if (BuildConfig.FLAVOR == "sideload") {
+            val honeygain = empty.apps.first { it.slug == "honeygain" }
+            assertEquals("Cash & crypto · Direct APK", honeygain.supportedSubtitle(English))
+            val mcmoney = empty.apps.first { it.slug == "mcmoney" }
+            assertEquals("Cash · SIM required · Direct APK", mcmoney.supportedSubtitle(English))
+        }
     }
 
     private val incomePromise = Regex("""(?i)earn up to|guarantee|make money|passive income of|\bget paid\b|free money""")

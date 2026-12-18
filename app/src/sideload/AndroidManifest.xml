@@ -5,10 +5,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <queries>
         <package android:name="com.honeygain.make.money" />
-        <package android:name="com.app.repocket" />
+        <package android:name="com.brd.earnapp" />
+        <package android:name="com.earn_fm.app" />
         <package android:name="io.packetstream.packeter" />
-        <package android:name="com.noderr.micronode" />
-        <package android:name="com.uprock.mining" />
+        <package android:name="io.bytebenefit.app" />
+        <package android:name="com.app.repocket" />
         <package android:name="com.antgain.mobile" />
+        <package android:name="xyz.proxybase.desktop" />
+        <package android:name="com.uprock.mining" />
+        <package android:name="com.noderr.micronode" />
+        <package android:name="com.moneysmsapp" />
+        <package android:name="com.cmtelecom.mcmoney" />
+        <package android:name="net.smsprofit" />
     </queries>
 </manifest>

@@ -132,6 +132,7 @@ object Screens {
         for (tag in LOCALE_SHOTS) {
             add(Shot("home_problems_${tag}_dark", true, locale = tag) { HomeScreen(Situations.problems, none) })
             add(Shot("settings_healthy_${tag}_light", false, locale = tag) { SettingsScreen(Situations.healthy, form(Situations.healthy), VERSION, DEVICE, "", none, SettingsActions()) {} })
+            add(Shot("supported_healthy_${tag}_dark", true, locale = tag) { SupportedAppsScreen(Situations.healthy, none) {} })
             add(Shot("onboard_2_permissions_${tag}_dark", true, locale = tag) { OnboardPermissions(false, false, false, {}, {}, {}) {} })
             add(Shot("disclose_notifications_${tag}_light", false, locale = tag) { DisclosureScreen(Access.NOTIFICATIONS, {}, {}) })
             add(Shot("report_disclosure_${tag}_dark", true, locale = tag) { ReportDisclosureScreen("https://cashpilot.local:8443/fleet", {}, {}) })
@@ -142,5 +143,7 @@ object Screens {
         add(Shot("font130_onboard_2_permissions_dark", true, 1.3f) { OnboardPermissions(false, false, false, {}, {}, {}) {} })
         add(Shot("font130_report_disclosure_dark", true, 1.3f) { ReportDisclosureScreen("https://cashpilot.local:8443/fleet", {}, {}) })
         add(Shot("font130_settings_healthy_light", false, 1.3f) { SettingsScreen(Situations.healthy, form(Situations.healthy), VERSION, DEVICE, "", none, SettingsActions()) {} })
+        add(Shot("font130_supported_healthy_dark", true, 1.3f) { SupportedAppsScreen(Situations.healthy, none) {} })
+        add(Shot("font130_supported_all_healthy_light", false, 1.3f) { SupportedAppsScreen(Situations.healthy, none, all = true) {} })
     }
 }
