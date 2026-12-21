@@ -69,7 +69,7 @@ The server side of this is on CashPilotClub's [fleet page](https://geiserx.githu
 
 ## Monitored apps
 
-The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases watches all 24. The Google Play build watches the first 11 and leaves out the remaining 13, which Google Play does not carry or Play Protect removes.
+The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases watches all 20. The Google Play build watches the first 10 and leaves out the remaining 10, which Google Play does not carry or Play Protect removes.
 
 | App | Slug | Package | Builds |
 |---|---|---|---|
@@ -78,7 +78,6 @@ The app knows these apps. The slug is the name the CashPilotClub server uses for
 | Bytelixir | `bytelixir` | `com.bytelixir.blapp` | all |
 | Wipter | `wipter` | `com.wipter.app` | all |
 | URnetwork | `urnetwork` | `com.bringyour.network` | all |
-| Acurast Lite | `acurast` | `com.acurast.attested.executor.sbs.canary` | all |
 | Nodle Cash | `nodle` | `io.nodle.cash` | all |
 | Grass | `grass` | `io.getgrass.www` | all |
 | Nodepay | `nodepay` | `ai.nodepay.mobileapp` | all |
@@ -94,11 +93,8 @@ The app knows these apps. The slug is the name the CashPilotClub server uses for
 | ProxyBase Markets | `proxybase-xyz` | `xyz.proxybase.desktop` | APK only |
 | Uprock | `uprock` | `com.uprock.mining` | APK only |
 | Noderr | `noderr` | `com.noderr.micronode` | APK only |
-| Money SMS | `money-sms` | `com.moneysmsapp` | APK only |
-| McMoney | `mcmoney` | `com.cmtelecom.mcmoney` | APK only |
-| SMS Profit | `sms-profit` | `net.smsprofit` | APK only |
 
-IPRoyal Pawns (ended bandwidth sharing) and Traffmonetizer (no official Android build) are no longer watched.
+IPRoyal Pawns (ended bandwidth sharing) and Traffmonetizer (no official Android build) are no longer watched. Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilotClub catalog does not list them.
 
 An app added in an update starts switched on, also for people who saved settings before.
 

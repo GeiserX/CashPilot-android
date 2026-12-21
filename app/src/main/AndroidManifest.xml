@@ -16,7 +16,6 @@
         <package android:name="com.bytelixir.blapp" />
         <package android:name="com.wipter.app" />
         <package android:name="com.bringyour.network" />
-        <package android:name="com.acurast.attested.executor.sbs.canary" />
         <package android:name="io.nodle.cash" />
         <package android:name="io.getgrass.www" />
         <package android:name="ai.nodepay.mobileapp" />

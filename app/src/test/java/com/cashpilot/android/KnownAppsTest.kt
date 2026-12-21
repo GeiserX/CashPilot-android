@@ -57,11 +57,11 @@ class KnownAppsTest {
         when (BuildConfig.FLAVOR) {
             "play" -> {
                 assertEquals(emptySet<String>(), slugs intersect SIDELOAD_ONLY)
-                assertEquals(11, KnownApps.all.size)
+                assertEquals(10, KnownApps.all.size)
             }
             "sideload" -> {
                 assertEquals(SIDELOAD_ONLY, slugs intersect SIDELOAD_ONLY)
-                assertEquals(24, KnownApps.all.size)
+                assertEquals(20, KnownApps.all.size)
             }
             else -> fail("unknown flavour ${BuildConfig.FLAVOR}")
         }
@@ -281,7 +281,6 @@ class KnownAppsTest {
         val SIDELOAD_ONLY = setOf(
             "honeygain", "earnapp", "earnfm", "packetstream", "bytebenefit",
             "repocket", "antgain", "proxybase-xyz", "uprock", "noderr",
-            "money-sms", "mcmoney", "sms-profit",
         )
     }
 }
