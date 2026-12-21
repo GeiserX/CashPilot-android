@@ -98,16 +98,6 @@ object KnownApps {
             logoRes = R.drawable.logo_urnetwork,
         ),
         MonitoredApp(
-            slug = "acurast",
-            packageName = "com.acurast.attested.executor.sbs.canary",
-            displayName = "Acurast Lite",
-            referralUrl = null,
-            category = AppCategory.DEPIN,
-            installSource = InstallSource.GOOGLE_PLAY,
-            payoutType = PayoutType.CRYPTO,
-            logoRes = R.drawable.logo_acurast,
-        ),
-        MonitoredApp(
             slug = "nodle",
             packageName = "io.nodle.cash",
             displayName = "Nodle Cash",

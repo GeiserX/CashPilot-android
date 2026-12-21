@@ -3,6 +3,8 @@ package com.cashpilot.android.board
 import com.cashpilot.android.BuildConfig
 import com.cashpilot.android.R
 import com.cashpilot.android.board.Situations.NOW
+import com.cashpilot.android.model.AppCategory
+import com.cashpilot.android.model.InstallSource
 import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.model.WorkerHeartbeatResponse
@@ -459,12 +461,11 @@ class BoardTest {
         val allSections = Situations.healthy.supportedSections(all = true)
         assertEquals(SupportedSectionKind.INSTALLED, allSections.first().kind)
         assertEquals(6, allSections.first().rows.size)
-        val expectedKinds = if (BuildConfig.FLAVOR == "sideload") {
-            listOf(SupportedSectionKind.INSTALLED, SupportedSectionKind.BANDWIDTH, SupportedSectionKind.DEPIN, SupportedSectionKind.SMS)
-        } else {
-            listOf(SupportedSectionKind.INSTALLED, SupportedSectionKind.BANDWIDTH, SupportedSectionKind.DEPIN)
-        }
-        assertEquals(expectedKinds, allSections.map { it.kind })
+        // No watched app is in the SMS category today, so neither build has an SMS section.
+        assertEquals(
+            listOf(SupportedSectionKind.INSTALLED, SupportedSectionKind.BANDWIDTH, SupportedSectionKind.DEPIN),
+            allSections.map { it.kind },
+        )
         assertEquals(KnownApps.all.size, allSections.sumOf { it.rows.size })
 
         // When all == false, no Installed section appears and only not-installed apps are shown.
@@ -496,9 +497,10 @@ class BoardTest {
         if (BuildConfig.FLAVOR == "sideload") {
             val honeygain = empty.apps.first { it.slug == "honeygain" }
             assertEquals("Cash & crypto · Direct APK", honeygain.supportedSubtitle(English))
-            val mcmoney = empty.apps.first { it.slug == "mcmoney" }
-            assertEquals("Cash · SIM required · Direct APK", mcmoney.supportedSubtitle(English))
         }
+        // No watched app is in the SMS category today; the SMS wording still has to hold for one.
+        val sms = trees.copy(category = AppCategory.SMS, installSource = InstallSource.DIRECT_APK)
+        assertEquals("Cash · SIM required · Direct APK", sms.supportedSubtitle(English))
     }
 
     private val incomePromise = Regex("""(?i)earn up to|guarantee|make money|passive income of|\bget paid\b|free money""")
