@@ -174,9 +174,8 @@ class ReferralLinksTest {
     fun signUpAndDownloadResolveToExpectedUris() {
         for (app in KnownApps.all) {
             val r = row(app.referralUrl, app.downloadUrl).copy(slug = app.slug, packageName = app.packageName, installSource = app.installSource)
-            if (app.referralUrl != null) {
-                assertEquals(app.slug, app.referralUrl, signUpUris(r).first())
-            }
+            // Nothing after the sign-up page: a failed Sign up must not open a store or start a download.
+            assertEquals(app.slug, listOfNotNull(app.referralUrl), signUpUris(r))
             val expectedDownload = when (app.installSource) {
                 InstallSource.GOOGLE_PLAY -> "market://details?id=${app.packageName}"
                 InstallSource.DIRECT_APK -> app.downloadUrl

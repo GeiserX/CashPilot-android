@@ -320,12 +320,8 @@ internal fun downloadUris(a: AppRow): List<String> = when {
     else -> emptyList()
 }
 
-/**
- * Where Sign up goes: the provider's referral sign-up page first, falling back
- * to [downloadUris] if the phone cannot open it.
- */
-internal fun signUpUris(a: AppRow): List<String> =
-    listOfNotNull(a.referralUrl) + downloadUris(a)
+/** Where Sign up goes: the provider's referral sign-up page, and nowhere else. */
+internal fun signUpUris(a: AppRow): List<String> = listOfNotNull(a.referralUrl)
 
 private fun signUp(context: Context, a: AppRow) {
     signUpUris(a).any { openUri(context, it) }
