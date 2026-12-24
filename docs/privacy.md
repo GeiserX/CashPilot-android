@@ -16,7 +16,7 @@ The app watches a fixed list of 20 earning apps (10 in the Google Play build), l
 
 | What | How | Used for |
 |---|---|---|
-| Is it installed? | `<queries>` for those 24 package names (11 in the Google Play build) (not `QUERY_ALL_PACKAGES`) | The app list |
+| Is it installed? | `<queries>` for the package names of those 20 apps (10 in the Google Play build). EarnApp has two. Not `QUERY_ALL_PACKAGES`. | The app list |
 | Is its ongoing notification up? | Notification access, if you grant it | Whether the app is alive. The app reads only the package name and the "ongoing" flag of a notification, never its title or text. |
 | When was it last in use? | Usage access, if you grant it | Whether the app is alive |
 | How many bytes did it move in the last 24 hours? | Network usage history, covered by usage access | Telling a quiet app from a working one |

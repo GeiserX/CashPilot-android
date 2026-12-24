@@ -23,13 +23,13 @@ class KnownAppsTest {
 
     @Test
     fun `all apps have unique package names`() {
-        val packages = KnownApps.all.map { it.packageName }
+        val packages = KnownApps.all.flatMap { it.packages }
         assertEquals(packages.size, packages.toSet().size, "Duplicate package names found")
     }
 
     @Test
     fun `byPackage map contains all entries`() {
-        assertEquals(KnownApps.all.size, KnownApps.byPackage.size)
+        assertEquals(KnownApps.all.sumOf { it.packages.size }, KnownApps.byPackage.size)
     }
 
     @Test

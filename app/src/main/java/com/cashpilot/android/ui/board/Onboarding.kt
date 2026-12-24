@@ -10,9 +10,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -21,10 +24,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -38,6 +53,10 @@ import com.cashpilot.android.R
 import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.ui.theme.LocalPalette
 import com.cashpilot.android.util.ServerUrlPolicy
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.first
 
 // ---------------------------------------------------------------------------
 // Onboarding: three short steps. The two permissions come first; the optional
@@ -65,6 +84,9 @@ private fun StepDots(at: Int) {
  * Title and lead on top, the body scrolls, the buttons stay at the bottom at any font size.
  * With [typing], a phone in landscape scrolls the buttons too: the keyboard
  * leaves about 150 dp there, and fixed buttons would cover the focused field.
+ * So does a small phone with large text, where fixed buttons would leave too
+ * little room for the result of a connection test. [tail] is empty space, in
+ * pixels, at the very end of what scrolls.
  */
 @Composable
 private fun OnboardFrame(
@@ -73,11 +95,13 @@ private fun OnboardFrame(
     lead: String,
     bottom: @Composable ColumnScope.() -> Unit,
     typing: Boolean = false,
+    tail: Int = 0,
     body: @Composable ColumnScope.() -> Unit,
 ) {
     // The screen's height, not the space left: opening the keyboard must not switch the layout.
-    val scrollAll = typing && LocalConfiguration.current.screenHeightDp < 480
+    val scrollAll = typing && LocalConfiguration.current.screenHeightDp <= 480 * LocalDensity.current.fontScale
     val scroll = rememberScrollState()
+    val end = @Composable { Spacer(Modifier.height(with(LocalDensity.current) { tail.toDp() })) }
     Column(
         Modifier.fillMaxSize().then(if (scrollAll) Modifier.verticalScroll(scroll) else Modifier)
             .padding(horizontal = 24.dp).padding(top = 32.dp, bottom = 16.dp),
@@ -90,9 +114,11 @@ private fun OnboardFrame(
             Text(lead, style = MaterialTheme.typography.bodyLarge, color = LocalPalette.current.text2)
             Gap(24)
             body()
+            if (!scrollAll) end()
         }
         Gap(12)
         bottom()
+        if (scrollAll) end()
     }
 }
 
@@ -274,9 +300,40 @@ fun ServerFields(
     }
 }
 
+/**
+ * What the last test said. Each result in [newResults] is new to the user: it
+ * is read out and scrolled into view, once. A [result] that is only shown
+ * again, after a rotation or on return to the page, does neither.
+ */
 @Composable
-fun PairNotice(result: PairResult, host: String, deviceName: String) {
+fun PairNotice(
+    result: PairResult,
+    host: String,
+    deviceName: String,
+    newResults: Flow<PairResult>,
+    modifier: Modifier = Modifier,
+    /** The button that ends setup. A success brings it into view too, if both fit. */
+    finish: BringIntoViewRequester? = null,
+) {
     val m = pairMessage(strings(), result, host, deviceName) ?: return
+    val shown by rememberUpdatedState(result to m)
+    val view = LocalView.current
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(newResults) {
+        newResults.collectLatest { new ->
+            val message = snapshotFlow { shown }.first { it.first == new }.second
+            // Not a live region: a notice that starts outside the visible part of
+            // the page is not in the accessibility tree, so its arrival is not read.
+            @Suppress("DEPRECATION")
+            view.announceForAccessibility("${message.title}. ${message.body}")
+            // The next frame knows the size of the new text.
+            withFrameNanos {}
+            finish?.bringIntoView()
+            // Last, so the notice wins if both do not fit. If it is too tall for the space above a
+            // closing keyboard, its top shows, and the rest appears as that space grows.
+            requester.bringIntoView()
+        }
+    }
     Notice(
         m.tone, m.title, m.body,
         when (m.tone) {
@@ -284,6 +341,7 @@ fun PairNotice(result: PairResult, host: String, deviceName: String) {
             Tone.MUTED -> R.drawable.ic_cloud
             else -> R.drawable.ic_warning
         },
+        modifier.bringIntoViewRequester(requester),
     )
 }
 
@@ -300,29 +358,37 @@ fun OnboardServer(
     onSkip: () -> Unit,
     uiKey: String = "",
     onUiKey: (String) -> Unit = {},
-) = OnboardFrame(
-    2,
-    stringResource(R.string.server_title),
-    stringResource(R.string.server_lead),
-    bottom = {
-        if (result == PairResult.OK) {
-            Primary(stringResource(R.string.server_finish), onFinish, Modifier.fillMaxWidth())
-        } else {
-            Primary(
-                stringResource(if (result == PairResult.TESTING) R.string.testing else R.string.action_test_connection),
-                onTest,
-                Modifier.fillMaxWidth(),
-                enabled = url.isNotBlank() && key.isNotBlank() && result != PairResult.TESTING,
-            )
-        }
-        Gap(8)
-        Secondary(stringResource(R.string.server_skip), onSkip, Modifier.fillMaxWidth())
-    },
-    typing = true,
+    newResults: Flow<PairResult> = emptyFlow(),
 ) {
-    ServerFields(url, key, onUrl, onKey, showAddressHint = result != PairResult.URL_REFUSED, uiKey = uiKey, onUiKey = onUiKey)
-    Gap(16)
-    PairNotice(result, Board.hostOf(url), deviceName)
+    val finish = remember { BringIntoViewRequester() }
+    val focus = LocalFocusManager.current
+    var noticeHeight by remember { mutableIntStateOf(0) }
+    OnboardFrame(
+        2,
+        stringResource(R.string.server_title),
+        stringResource(R.string.server_lead),
+        bottom = {
+            if (result == PairResult.OK) {
+                Primary(stringResource(R.string.server_finish), onFinish, Modifier.fillMaxWidth().bringIntoViewRequester(finish))
+            } else {
+                Primary(
+                    stringResource(if (result == PairResult.TESTING) R.string.testing else R.string.action_test_connection),
+                    { focus.clearFocus(); onTest() },
+                    Modifier.fillMaxWidth(),
+                    enabled = url.isNotBlank() && key.isNotBlank() && result != PairResult.TESTING,
+                )
+            }
+            Gap(8)
+            Secondary(stringResource(R.string.server_skip), onSkip, Modifier.fillMaxWidth())
+        },
+        typing = true,
+        // An edit clears the result. Its space stays, or the page would move under the field being typed in.
+        tail = if (result == PairResult.NONE) noticeHeight else 0,
+    ) {
+        ServerFields(url, key, onUrl, onKey, showAddressHint = result != PairResult.URL_REFUSED, uiKey = uiKey, onUiKey = onUiKey)
+        Gap(16)
+        PairNotice(result, Board.hostOf(url), deviceName, newResults, Modifier.onSizeChanged { noticeHeight = it.height }, finish)
+    }
 }
 
 enum class Access { NOTIFICATIONS, USAGE }

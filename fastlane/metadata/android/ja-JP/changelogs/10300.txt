@@ -1,0 +1,1 @@
+「接続をテスト」の結果が常に画面に表示されるようになりました。Android 8～10 でキーボードを閉じた後に画面の半分が空白のままになる問題を修正しました。「対応アプリ」に公式ロゴと各ボタンの行き先を表示します。すべての版で URnetwork を監視します。GitHub 版は Earn.fm と ProxyBase Markets も監視し、EarnApp と ByteBenefit は GitHub 版だけになりました。Traffmonetizer は公式 Android アプリがないため削除しました。

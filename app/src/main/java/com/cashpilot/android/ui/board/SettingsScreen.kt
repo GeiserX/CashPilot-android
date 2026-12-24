@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -28,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import com.cashpilot.android.R
 import com.cashpilot.android.ui.AppState
 import com.cashpilot.android.ui.theme.LocalPalette
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 
 /** What Settings can ask for, on top of the board actions. */
 data class SettingsActions(
@@ -82,10 +85,12 @@ fun SettingsScreen(
     settings: SettingsActions,
     /** GitHub Sponsors and Buy Me a Coffee in About. The app passes BuildConfig.SUPPORT_LINKS. */
     supportLinks: Boolean = true,
+    newResults: Flow<PairResult> = emptyFlow(),
     onBack: () -> Unit,
 ) {
     val c = LocalPalette.current
     val s = strings()
+    val focus = LocalFocusManager.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         BackBar(stringResource(R.string.settings_title), onBack)
         Column(Modifier.padding(horizontal = 16.dp)) {
@@ -110,14 +115,14 @@ fun SettingsScreen(
                     Gap(12)
                     Secondary(
                         stringResource(if (form.result == PairResult.TESTING) R.string.testing else R.string.action_test_connection),
-                        settings.testConnection,
+                        { focus.clearFocus(); settings.testConnection() },
                         Modifier.fillMaxWidth(),
                     )
                     Gap(4)
                     Text(stringResource(R.string.settings_test_hint), style = MaterialTheme.typography.bodySmall, color = c.muted)
                     if (form.result != PairResult.NONE) {
                         Gap(12)
-                        PairNotice(form.result, Board.hostOf(form.url), deviceName)
+                        PairNotice(form.result, Board.hostOf(form.url), deviceName, newResults)
                     }
                 }
             }

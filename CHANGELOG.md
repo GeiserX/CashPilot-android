@@ -7,14 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-24
+
+### Added
+
+- **Every app shows its official logo.** The logos replace the two-letter tiles on the home screen, on each app's page, in Settings and in Supported apps.
+- **URnetwork is watched in every build, and the APK also watches Earn.fm and ProxyBase Markets.** After the update they start switched on. You can switch any app off in Settings > Apps to watch.
+
 ### Changed
 
+- **Supported apps is in groups.** Settings lists the apps you have first. The others are split into bandwidth sharing and DePIN & network nodes. Each one says how it pays, such as cash, crypto or points, and where the app comes from.
 - **Each supported app you do not have shows where its buttons go.** **Sign up** opens the provider's website with CashPilotClub's referral code. Next to it, **Play Store** opens the app's Google Play listing, or **Download** opens the provider's own download when the app is not on Google Play. EarnApp, Repocket and Uprock show only **Sign up**, because no official link gives their Android app directly. These replace the single **Get** button, in all 20 languages.
+- **EarnApp and ByteBenefit are now only in the APK build.** The Google Play build no longer watches them. The APK now also finds the EarnApp app from EarnApp's own site (`com.brd.earnapp`). The one from Google Play that 1.2.0 watched (`com.brd.earnapp.play`) keeps working, and both count as one app.
+- **The two access buttons in setup open CashPilotClub's own switch.** Notification access does this from Android 11 and usage access from Android 10. Older phones, and phones without such a page, still open the list of all apps. The page now says to press Back to return.
+
+### Removed
+
+- **Traffmonetizer is no longer watched.** It has no official Android app.
 
 ### Fixed
 
+- **The result of Test connection is always on screen.** On a small phone the answer could land below the visible part of the page, so a failed test looked as if nothing had happened. Setup and Settings now close the keyboard and scroll to the result, and TalkBack reads it out once. Typing clears the result without moving the field.
 - **A closed keyboard no longer leaves half the screen empty on Android 8 to 10.** After you typed the server details and tapped Test connection, the page that says what a report sends could open squeezed into the top half, with its text cut off. It now uses the full height. In setup on a phone in landscape, the field you type in stays visible above the keyboard.
 - **The 1.2.0 notes named F-Droid and IzzyOnDroid as places to get the APK. Neither lists the app yet.** The APK on GitHub Releases is the download anyone can install. Google Play is in closed testing, so only invited testers get the Play build. The rest of those notes still holds for that APK: it is the `sideload` build and keeps the app ID `com.cashpilot.android`.
+- **Connected names this phone as your server's Fleet page lists it.** It used to leave out the short ID at the end of the name, so two phones of the same model looked the same.
+- **A new Server key clears the last report and figures.** They came from the server that the old key checked, so they no longer stay on screen as if the new one had sent them.
+- **The page before the first report names the right key.** It said that each report sends the server key. A report sends the API key, or the phone's own key once the server issues one, and never the Server key.
+- **The empty home screen no longer says the app works without a server when you have set one.**
 
 ## [1.2.0] - 2026-12-13
 

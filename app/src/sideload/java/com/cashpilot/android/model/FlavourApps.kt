@@ -34,6 +34,8 @@ object FlavourApps {
             installSource = InstallSource.PROVIDER_SITE,
             payoutType = PayoutType.CASH,
             logoRes = R.drawable.logo_earnapp,
+            // The Google Play edition, the only one 1.2.0 watched. Phones still run it.
+            extraPackages = listOf("com.brd.earnapp.play"),
         ),
         MonitoredApp(
             slug = "earnfm",
