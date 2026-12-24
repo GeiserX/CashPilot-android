@@ -84,7 +84,7 @@ hide:
 
 ## Disclosure
 
-Tapping an app that is not installed opens its signup page. For most apps that is a referral link: if you sign up through it, the maintainer may earn a commission, at no cost to you. To avoid it, install the app from its own website or the Play Store instead.
+For an app that is not installed, **Sign up** opens the provider's website through a referral link: if you sign up through it, the maintainer may earn a commission, at no cost to you. To avoid it, use the **Play Store** or **Download** button next to it, which goes straight to the app.
 
 ## Getting help
 

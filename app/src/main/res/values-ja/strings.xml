@@ -5,13 +5,15 @@
     <string name="details">詳細</string>
     <string name="action_open">開く</string>
     <string name="action_sign_up">登録</string>
+    <string name="action_play_store">Play ストア</string>
     <string name="action_download">ダウンロード</string>
     <string name="action_exit">終了</string>
     <string name="action_allow">許可</string>
     <string name="action_turn_on">オンにする</string>
     <string name="action_open_app">%1$s を開く</string>
-    <string name="action_sign_up_app">%1$s に登録</string>
-    <string name="action_download_app">%1$s をダウンロード</string>
+    <string name="action_sign_up_app">提供元のウェブサイトで %1$s に登録</string>
+    <string name="action_play_store_app">%1$s を Play ストアで表示</string>
+    <string name="action_download_app">%1$s を提供元からダウンロード</string>
     <string name="action_check_connection">接続を確認</string>
     <string name="action_fix_address">アドレスを修正</string>
     <string name="action_open_battery">バッテリー設定を開く</string>
@@ -174,7 +176,7 @@
     <string name="supported_title">対応アプリ</string>
     <string name="supported_intro_all">CashPilotClub が監視できるアプリです。どのアプリの支払額も、プロバイダー、接続環境、地域によって異なります。</string>
     <string name="supported_intro_missing">これらのアプリをインストールすると、CashPilotClub で監視できます。どのアプリの支払額も、プロバイダー、接続環境、地域によって異なります。</string>
-    <string name="supported_referral_note">登録リンクには利用可能な場合に CashPilotClub の紹介コードが含まれ、CashPilotClub の開発を支援します。ダウンロードはアプリストアまたは提供元の公式ダウンロードページを直接開きます。</string>
+    <string name="supported_referral_note">「登録」は CashPilotClub の紹介コード付きで提供元のウェブサイトを開き、CashPilotClub の開発を支援します。「Play ストア」と「ダウンロード」は紹介コードなしで直接アプリに移動します。</string>
     <string name="supported_installed">インストール済み</string>
     <string name="supported_section_bandwidth">帯域共有</string>
     <string name="supported_section_depin">DePIN・ネットワークノード</string>

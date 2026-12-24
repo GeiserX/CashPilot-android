@@ -5,13 +5,15 @@
     <string name="details">Details</string>
     <string name="action_open">Öffnen</string>
     <string name="action_sign_up">Registrieren</string>
+    <string name="action_play_store">Play Store</string>
     <string name="action_download">Herunterladen</string>
     <string name="action_exit">Beenden</string>
     <string name="action_allow">Erlauben</string>
     <string name="action_turn_on">Einschalten</string>
     <string name="action_open_app">%1$s öffnen</string>
-    <string name="action_sign_up_app">Bei %1$s registrieren</string>
-    <string name="action_download_app">%1$s herunterladen</string>
+    <string name="action_sign_up_app">Auf der Website des Anbieters bei %1$s registrieren</string>
+    <string name="action_play_store_app">%1$s im Play Store ansehen</string>
+    <string name="action_download_app">%1$s beim Anbieter herunterladen</string>
     <string name="action_check_connection">Verbindung prüfen</string>
     <string name="action_fix_address">Adresse korrigieren</string>
     <string name="action_open_battery">Akku-Einstellungen öffnen</string>
@@ -207,7 +209,7 @@
     <string name="supported_title">Unterstützte Apps</string>
     <string name="supported_intro_all">Die Apps, die CashPilotClub überwachen kann. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
     <string name="supported_intro_missing">CashPilotClub kann diese Apps überwachen, wenn du sie installierst. Was jede davon zahlt, hängt vom Anbieter, deiner Verbindung und deiner Region ab.</string>
-    <string name="supported_referral_note">Registrierungslinks enthalten, sofern verfügbar, den Empfehlungscode von CashPilotClub und unterstützen so die Entwicklung von CashPilotClub. Herunterladen öffnet direkt den App-Store oder die offizielle Download-Seite des Anbieters.</string>
+    <string name="supported_referral_note">„Registrieren“ öffnet die Website des Anbieters mit dem Empfehlungscode von CashPilotClub und unterstützt so die Entwicklung von CashPilotClub. „Play Store“ und „Herunterladen“ führen direkt zur App, ohne Empfehlungscode.</string>
     <string name="supported_installed">Installiert</string>
     <string name="supported_section_bandwidth">Bandbreiten-Sharing</string>
     <string name="supported_section_depin">DePIN &amp; Netzwerkknoten</string>

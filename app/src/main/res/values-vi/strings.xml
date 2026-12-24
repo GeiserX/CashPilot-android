@@ -5,13 +5,15 @@
     <string name="details">Chi tiết</string>
     <string name="action_open">Mở</string>
     <string name="action_sign_up">Đăng ký</string>
+    <string name="action_play_store">CH Play</string>
     <string name="action_download">Tải xuống</string>
     <string name="action_exit">Thoát</string>
     <string name="action_allow">Cho phép</string>
     <string name="action_turn_on">Bật</string>
     <string name="action_open_app">Mở %1$s</string>
-    <string name="action_sign_up_app">Đăng ký %1$s</string>
-    <string name="action_download_app">Tải xuống %1$s</string>
+    <string name="action_sign_up_app">Đăng ký %1$s trên trang web của nhà cung cấp</string>
+    <string name="action_play_store_app">Xem %1$s trên CH Play</string>
+    <string name="action_download_app">Tải xuống %1$s từ nhà cung cấp</string>
     <string name="action_check_connection">Kiểm tra kết nối</string>
     <string name="action_fix_address">Sửa địa chỉ</string>
     <string name="action_open_battery">Mở cài đặt pin</string>
@@ -174,7 +176,7 @@
     <string name="supported_title">Ứng dụng được hỗ trợ</string>
     <string name="supported_intro_all">Các ứng dụng CashPilotClub có thể theo dõi. Mức chi trả của mỗi ứng dụng tùy thuộc vào nhà cung cấp, kết nối và khu vực của bạn.</string>
     <string name="supported_intro_missing">CashPilotClub có thể theo dõi các ứng dụng này nếu bạn cài chúng. Mức chi trả của mỗi ứng dụng tùy thuộc vào nhà cung cấp, kết nối và khu vực của bạn.</string>
-    <string name="supported_referral_note">Liên kết Đăng ký bao gồm mã giới thiệu của CashPilotClub khi có sẵn, giúp hỗ trợ phát triển CashPilotClub. Tải xuống mở trực tiếp cửa hàng ứng dụng hoặc trang tải chính thức của nhà cung cấp.</string>
+    <string name="supported_referral_note">Đăng ký mở trang web của nhà cung cấp kèm mã giới thiệu của CashPilotClub, giúp hỗ trợ phát triển CashPilotClub. CH Play và Tải xuống đi thẳng đến ứng dụng, không có mã giới thiệu.</string>
     <string name="supported_installed">Đã cài đặt</string>
     <string name="supported_section_bandwidth">Chia sẻ băng thông</string>
     <string name="supported_section_depin">DePIN &amp; nút mạng</string>

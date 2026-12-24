@@ -5,13 +5,15 @@
     <string name="details">Détails</string>
     <string name="action_open">Ouvrir</string>
     <string name="action_sign_up">S\'inscrire</string>
+    <string name="action_play_store">Play Store</string>
     <string name="action_download">Télécharger</string>
     <string name="action_exit">Quitter</string>
     <string name="action_allow">Autoriser</string>
     <string name="action_turn_on">Activer</string>
     <string name="action_open_app">Ouvrir %1$s</string>
-    <string name="action_sign_up_app">S\'inscrire sur %1$s</string>
-    <string name="action_download_app">Télécharger %1$s</string>
+    <string name="action_sign_up_app">S\'inscrire à %1$s sur le site du fournisseur</string>
+    <string name="action_play_store_app">Voir %1$s sur le Play Store</string>
+    <string name="action_download_app">Télécharger %1$s auprès du fournisseur</string>
     <string name="action_check_connection">Vérifier la connexion</string>
     <string name="action_fix_address">Corriger l\'adresse</string>
     <string name="action_open_battery">Ouvrir les paramètres de batterie</string>
@@ -208,7 +210,7 @@
     <string name="supported_title">Applications compatibles</string>
     <string name="supported_intro_all">Les applications que CashPilotClub peut surveiller. Ce que chacune rapporte dépend du fournisseur, de votre connexion et de votre région.</string>
     <string name="supported_intro_missing">CashPilotClub peut surveiller ces applications si vous les installez. Ce que chacune rapporte dépend du fournisseur, de votre connexion et de votre région.</string>
-    <string name="supported_referral_note">Les liens d\'inscription incluent le code de parrainage de CashPilotClub lorsqu\'il est disponible, ce qui soutient le développement de CashPilotClub. Télécharger ouvre directement le magasin d\'applications ou la page de téléchargement officielle du fournisseur.</string>
+    <string name="supported_referral_note">S\'inscrire ouvre le site du fournisseur avec le code de parrainage de CashPilotClub, ce qui soutient le développement de CashPilotClub. Play Store et Télécharger mènent directement à l\'application, sans code de parrainage.</string>
     <string name="supported_installed">Installée</string>
     <string name="supported_section_bandwidth">Partage de bande passante</string>
     <string name="supported_section_depin">DePIN et nœuds réseau</string>

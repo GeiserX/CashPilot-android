@@ -5,13 +5,15 @@
     <string name="details">รายละเอียด</string>
     <string name="action_open">เปิด</string>
     <string name="action_sign_up">สมัครใช้งาน</string>
+    <string name="action_play_store">Play Store</string>
     <string name="action_download">ดาวน์โหลด</string>
     <string name="action_exit">ออก</string>
     <string name="action_allow">อนุญาต</string>
     <string name="action_turn_on">เปิด</string>
     <string name="action_open_app">เปิด %1$s</string>
-    <string name="action_sign_up_app">สมัครใช้งาน %1$s</string>
-    <string name="action_download_app">ดาวน์โหลด %1$s</string>
+    <string name="action_sign_up_app">สมัครใช้งาน %1$s บนเว็บไซต์ของผู้ให้บริการ</string>
+    <string name="action_play_store_app">ดู %1$s ใน Play Store</string>
+    <string name="action_download_app">ดาวน์โหลด %1$s จากผู้ให้บริการ</string>
     <string name="action_check_connection">ตรวจสอบการเชื่อมต่อ</string>
     <string name="action_fix_address">แก้ไขที่อยู่</string>
     <string name="action_open_battery">เปิดการตั้งค่าแบตเตอรี่</string>
@@ -174,7 +176,7 @@
     <string name="supported_title">แอปที่รองรับ</string>
     <string name="supported_intro_all">แอปที่ CashPilotClub ติดตามได้ จำนวนเงินที่แต่ละแอปจ่ายขึ้นอยู่กับผู้ให้บริการ การเชื่อมต่อ และภูมิภาคของคุณ</string>
     <string name="supported_intro_missing">CashPilotClub ติดตามแอปเหล่านี้ได้หากติดตั้งไว้ จำนวนเงินที่แต่ละแอปจ่ายขึ้นอยู่กับผู้ให้บริการ การเชื่อมต่อ และภูมิภาคของคุณ</string>
-    <string name="supported_referral_note">ลิงก์สมัครใช้งานจะรวมรหัสแนะนำของ CashPilotClub เมื่อมีให้บริการ เพื่อสนับสนุนการพัฒนา CashPilotClub ส่วนปุ่มดาวน์โหลดจะเปิดร้านค้าแอปหรือหน้าดาวน์โหลดอย่างเป็นทางการของผู้ให้บริการโดยตรง</string>
+    <string name="supported_referral_note">“สมัครใช้งาน” จะเปิดเว็บไซต์ของผู้ให้บริการพร้อมรหัสแนะนำของ CashPilotClub ซึ่งช่วยสนับสนุนการพัฒนา CashPilotClub ส่วน “Play Store” และ “ดาวน์โหลด” จะไปที่แอปโดยตรงโดยไม่มีรหัสแนะนำ</string>
     <string name="supported_installed">ติดตั้งแล้ว</string>
     <string name="supported_section_bandwidth">แชร์แบนด์วิดท์</string>
     <string name="supported_section_depin">DePIN และโหนดเครือข่าย</string>

@@ -1,15 +1,19 @@
 package com.cashpilot.android.board
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import android.content.res.Configuration
 import android.view.View
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import java.util.Locale
 import com.cashpilot.android.board.Situations.NOW
 import com.cashpilot.android.ui.AppState
@@ -145,5 +149,12 @@ object Screens {
         add(Shot("font130_settings_healthy_light", false, 1.3f) { SettingsScreen(Situations.healthy, form(Situations.healthy), VERSION, DEVICE, "", none, SettingsActions()) {} })
         add(Shot("font130_supported_healthy_dark", true, 1.3f) { SupportedAppsScreen(Situations.healthy, none) {} })
         add(Shot("font130_supported_all_healthy_light", false, 1.3f) { SupportedAppsScreen(Situations.healthy, none, all = true) {} })
+        // Every kind of offer above the fold, then on a 320 dp wide phone in
+        // Polish, whose labels do not fit in one row. The outer Box lets the
+        // inner one be narrower than the canvas.
+        addAll(both("supported_offers") { SupportedAppsScreen(Situations.offers, none) {} })
+        add(Shot("font130_narrow_supported_offers_pl_light", false, 1.3f, "pl") {
+            Box { Box(Modifier.width(320.dp)) { SupportedAppsScreen(Situations.offers, none) {} } }
+        })
     }
 }

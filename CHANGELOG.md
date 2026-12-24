@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Each supported app you do not have shows where its buttons go.** **Sign up** opens the provider's website with CashPilotClub's referral code. Next to it, **Play Store** opens the app's Google Play listing, or **Download** opens the provider's own download when the app is not on Google Play. These replace the single **Get** button, in all 20 languages.
+
 ### Fixed
 
 - **The 1.2.0 notes named F-Droid and IzzyOnDroid as places to get the APK. Neither lists the app yet.** The APK on GitHub Releases is the download anyone can install. Google Play is in closed testing, so only invited testers get the Play build. The rest of those notes still holds for that APK: it is the `sideload` build and keeps the app ID `com.cashpilot.android`.

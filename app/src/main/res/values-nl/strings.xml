@@ -5,13 +5,15 @@
     <string name="details">Details</string>
     <string name="action_open">Openen</string>
     <string name="action_sign_up">Aanmelden</string>
+    <string name="action_play_store">Play Store</string>
     <string name="action_download">Downloaden</string>
     <string name="action_exit">Sluiten</string>
     <string name="action_allow">Toestaan</string>
     <string name="action_turn_on">Aanzetten</string>
     <string name="action_open_app">%1$s openen</string>
-    <string name="action_sign_up_app">Aanmelden bij %1$s</string>
-    <string name="action_download_app">%1$s downloaden</string>
+    <string name="action_sign_up_app">Aanmelden bij %1$s op de website van de aanbieder</string>
+    <string name="action_play_store_app">%1$s bekijken in de Play Store</string>
+    <string name="action_download_app">%1$s downloaden bij de aanbieder</string>
     <string name="action_check_connection">Verbinding controleren</string>
     <string name="action_fix_address">Adres corrigeren</string>
     <string name="action_open_battery">Batterij-instellingen openen</string>
@@ -191,7 +193,7 @@
     <string name="supported_title">Ondersteunde apps</string>
     <string name="supported_intro_all">De apps die CashPilotClub kan volgen. Wat elk ervan uitbetaalt, hangt af van de aanbieder, je verbinding en je regio.</string>
     <string name="supported_intro_missing">CashPilotClub kan deze apps volgen als je ze installeert. Wat elk ervan uitbetaalt, hangt af van de aanbieder, je verbinding en je regio.</string>
-    <string name="supported_referral_note">Aanmeldlinks bevatten waar beschikbaar de verwijzingscode van CashPilotClub, wat de ontwikkeling van CashPilotClub steunt. Downloaden opent rechtstreeks de appwinkel of de officiële downloadpagina van de aanbieder.</string>
+    <string name="supported_referral_note">Aanmelden opent de website van de aanbieder met de verwijzingscode van CashPilotClub, wat de ontwikkeling van CashPilotClub steunt. Play Store en Downloaden gaan rechtstreeks naar de app, zonder verwijzingscode.</string>
     <string name="supported_installed">Geïnstalleerd</string>
     <string name="supported_section_bandwidth">Bandbreedte delen</string>
     <string name="supported_section_depin">DePIN &amp; netwerknodes</string>

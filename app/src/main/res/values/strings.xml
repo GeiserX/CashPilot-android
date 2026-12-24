@@ -13,6 +13,7 @@
       the app names (EarnApp, Grass...).
     - "Fleet" and "Reveal API Key" name the server dashboard's own page and
       button: use the words the CashPilotClub web UI uses in your language.
+    - "Play Store" is the name Google gives its store app in your language.
     - https://, http://, 192.168.x.x, 10.x.x.x, .local and .lan stay as written.
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
@@ -24,13 +25,15 @@
     <string name="details">Details</string>
     <string name="action_open">Open</string>
     <string name="action_sign_up">Sign up</string>
+    <string name="action_play_store">Play Store</string>
     <string name="action_download">Download</string>
     <string name="action_exit">Exit</string>
     <string name="action_allow">Allow</string>
     <string name="action_turn_on">Turn on</string>
     <string name="action_open_app">Open %1$s</string>
-    <string name="action_sign_up_app">Sign up for %1$s</string>
-    <string name="action_download_app">Download %1$s</string>
+    <string name="action_sign_up_app">Sign up for %1$s on the provider\'s website</string>
+    <string name="action_play_store_app">See %1$s in the Play Store</string>
+    <string name="action_download_app">Download %1$s from the provider</string>
     <string name="action_check_connection">Check connection</string>
     <string name="action_fix_address">Fix the address</string>
     <string name="action_open_battery">Open battery settings</string>
@@ -257,7 +260,7 @@
     <string name="supported_title">Supported apps</string>
     <string name="supported_intro_all">The apps CashPilotClub can watch. What any of them pays depends on the provider, your connection and your region.</string>
     <string name="supported_intro_missing">CashPilotClub can watch these apps if you install them. What any of them pays depends on the provider, your connection and your region.</string>
-    <string name="supported_referral_note">Sign up links include CashPilotClub\'s referral code where available, which supports CashPilotClub\'s development. Download opens the app store or the provider\'s official download page directly.</string>
+    <string name="supported_referral_note">Sign up opens the provider\'s website with CashPilotClub\'s referral code, which supports CashPilotClub\'s development. Play Store and Download go straight to the app, with no referral code.</string>
     <string name="supported_installed">Installed</string>
     <string name="supported_section_bandwidth">Bandwidth sharing</string>
     <string name="supported_section_depin">DePIN &amp; network nodes</string>

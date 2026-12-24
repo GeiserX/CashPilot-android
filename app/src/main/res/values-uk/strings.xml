@@ -5,13 +5,15 @@
     <string name="details">Докладно</string>
     <string name="action_open">Відкрити</string>
     <string name="action_sign_up">Реєстрація</string>
+    <string name="action_play_store">Play Маркет</string>
     <string name="action_download">Завантажити</string>
     <string name="action_exit">Вийти</string>
     <string name="action_allow">Дозволити</string>
     <string name="action_turn_on">Увімкнути</string>
     <string name="action_open_app">Відкрити %1$s</string>
-    <string name="action_sign_up_app">Реєстрація в %1$s</string>
-    <string name="action_download_app">Завантажити %1$s</string>
+    <string name="action_sign_up_app">Реєстрація в %1$s на сайті постачальника</string>
+    <string name="action_play_store_app">Переглянути %1$s у Play Маркеті</string>
+    <string name="action_download_app">Завантажити %1$s у постачальника</string>
     <string name="action_check_connection">Перевірити з\'єднання</string>
     <string name="action_fix_address">Виправити адресу</string>
     <string name="action_open_battery">Налаштування батареї</string>
@@ -241,7 +243,7 @@
     <string name="supported_title">Підтримувані застосунки</string>
     <string name="supported_intro_all">Застосунки, за якими може стежити CashPilotClub. Скільки платить кожен із них, залежить від провайдера, вашого з\'єднання та регіону.</string>
     <string name="supported_intro_missing">CashPilotClub може стежити за цими застосунками, якщо ви їх встановите. Скільки платить кожен із них, залежить від провайдера, вашого з\'єднання та регіону.</string>
-    <string name="supported_referral_note">Посилання реєстрації містять реферальний код CashPilotClub, коли він доступний, що підтримує розробку CashPilotClub. Кнопка «Завантажити» відкриває магазин застосунків або офіційну сторінку завантаження постачальника напряму.</string>
+    <string name="supported_referral_note">«Реєстрація» відкриває сайт постачальника з реферальним кодом CashPilotClub, що підтримує розробку CashPilotClub. «Play Маркет» і «Завантажити» ведуть прямо до застосунку, без реферального коду.</string>
     <string name="supported_installed">Встановлено</string>
     <string name="supported_section_bandwidth">Спільний трафік</string>
     <string name="supported_section_depin">DePIN і мережеві вузли</string>

@@ -5,13 +5,15 @@
     <string name="details">세부정보</string>
     <string name="action_open">열기</string>
     <string name="action_sign_up">가입</string>
+    <string name="action_play_store">Play 스토어</string>
     <string name="action_download">다운로드</string>
     <string name="action_exit">종료</string>
     <string name="action_allow">허용</string>
     <string name="action_turn_on">켜기</string>
     <string name="action_open_app">%1$s 열기</string>
-    <string name="action_sign_up_app">%1$s 가입</string>
-    <string name="action_download_app">%1$s 다운로드</string>
+    <string name="action_sign_up_app">제공업체 웹사이트에서 %1$s 가입</string>
+    <string name="action_play_store_app">Play 스토어에서 %1$s 보기</string>
+    <string name="action_download_app">제공업체에서 %1$s 다운로드</string>
     <string name="action_check_connection">연결 확인</string>
     <string name="action_fix_address">주소 수정</string>
     <string name="action_open_battery">배터리 설정 열기</string>
@@ -174,7 +176,7 @@
     <string name="supported_title">지원되는 앱</string>
     <string name="supported_intro_all">CashPilotClub이 감시할 수 있는 앱입니다. 각 앱의 지급액은 제공업체, 연결 상태, 지역에 따라 다릅니다.</string>
     <string name="supported_intro_missing">이 앱을 설치하면 CashPilotClub이 감시할 수 있습니다. 각 앱의 지급액은 제공업체, 연결 상태, 지역에 따라 다릅니다.</string>
-    <string name="supported_referral_note">가입 링크에는 가능한 경우 CashPilotClub 추천 코드가 포함되어 CashPilotClub 개발을 지원합니다. 다운로드는 앱 스토어 또는 제공업체의 공식 다운로드 페이지를 직접 엽니다.</string>
+    <string name="supported_referral_note">‘가입’은 CashPilotClub 추천 코드와 함께 제공업체 웹사이트를 열어 CashPilotClub 개발을 지원합니다. ‘Play 스토어’와 ‘다운로드’는 추천 코드 없이 앱으로 바로 이동합니다.</string>
     <string name="supported_installed">설치됨</string>
     <string name="supported_section_bandwidth">대역폭 공유</string>
     <string name="supported_section_depin">DePIN 및 네트워크 노드</string>

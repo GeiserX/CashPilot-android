@@ -5,13 +5,15 @@
     <string name="details">Подробнее</string>
     <string name="action_open">Открыть</string>
     <string name="action_sign_up">Регистрация</string>
+    <string name="action_play_store">Play Маркет</string>
     <string name="action_download">Скачать</string>
     <string name="action_exit">Выйти</string>
     <string name="action_allow">Разрешить</string>
     <string name="action_turn_on">Включить</string>
     <string name="action_open_app">Открыть %1$s</string>
-    <string name="action_sign_up_app">Регистрация в %1$s</string>
-    <string name="action_download_app">Скачать %1$s</string>
+    <string name="action_sign_up_app">Регистрация в %1$s на сайте поставщика</string>
+    <string name="action_play_store_app">Посмотреть %1$s в Play Маркете</string>
+    <string name="action_download_app">Скачать %1$s у поставщика</string>
     <string name="action_check_connection">Проверить подключение</string>
     <string name="action_fix_address">Исправить адрес</string>
     <string name="action_open_battery">Настройки батареи</string>
@@ -241,7 +243,7 @@
     <string name="supported_title">Поддерживаемые приложения</string>
     <string name="supported_intro_all">Приложения, за которыми может следить CashPilotClub. Сколько платит каждое из них, зависит от провайдера, вашего подключения и региона.</string>
     <string name="supported_intro_missing">CashPilotClub может следить за этими приложениями, если вы их установите. Сколько платит каждое из них, зависит от провайдера, вашего подключения и региона.</string>
-    <string name="supported_referral_note">Ссылки регистрации содержат реферальный код CashPilotClub, если он доступен, что поддерживает разработку CashPilotClub. Кнопка «Скачать» открывает магазин приложений или официальную страницу загрузки поставщика напрямую.</string>
+    <string name="supported_referral_note">«Регистрация» открывает сайт поставщика с реферальным кодом CashPilotClub, что поддерживает разработку CashPilotClub. «Play Маркет» и «Скачать» ведут прямо к приложению, без реферального кода.</string>
     <string name="supported_installed">Установлено</string>
     <string name="supported_section_bandwidth">Обмен трафиком</string>
     <string name="supported_section_depin">DePIN и сетевые узлы</string>

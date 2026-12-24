@@ -5,13 +5,15 @@
     <string name="details">详情</string>
     <string name="action_open">打开</string>
     <string name="action_sign_up">注册</string>
+    <string name="action_play_store">Play 商店</string>
     <string name="action_download">下载</string>
     <string name="action_exit">退出</string>
     <string name="action_allow">允许</string>
     <string name="action_turn_on">开启</string>
     <string name="action_open_app">打开 %1$s</string>
-    <string name="action_sign_up_app">注册 %1$s</string>
-    <string name="action_download_app">下载 %1$s</string>
+    <string name="action_sign_up_app">在服务商网站注册 %1$s</string>
+    <string name="action_play_store_app">在 Play 商店中查看 %1$s</string>
+    <string name="action_download_app">从服务商处下载 %1$s</string>
     <string name="action_check_connection">检查连接</string>
     <string name="action_fix_address">修改地址</string>
     <string name="action_open_battery">打开电池设置</string>
@@ -174,7 +176,7 @@
     <string name="supported_title">支持的应用</string>
     <string name="supported_intro_all">CashPilotClub 可以监视的应用。任何应用的收益都取决于提供商、你的网络连接和所在地区。</string>
     <string name="supported_intro_missing">安装这些应用后，CashPilotClub 就可以监视它们。任何应用的收益都取决于提供商、你的网络连接和所在地区。</string>
-    <string name="supported_referral_note">注册链接在可用时包含 CashPilotClub 的推荐码，用于支持 CashPilotClub 的开发。下载按钮直接打开应用商店或服务商的官方下载页面。</string>
+    <string name="supported_referral_note">“注册”会打开服务商网站，并附带 CashPilotClub 的推荐码，用于支持 CashPilotClub 的开发。“Play 商店”和“下载”直接前往应用，不带推荐码。</string>
     <string name="supported_installed">已安装</string>
     <string name="supported_section_bandwidth">带宽共享</string>
     <string name="supported_section_depin">DePIN 与网络节点</string>

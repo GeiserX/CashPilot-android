@@ -5,13 +5,15 @@
     <string name="details">Detalles</string>
     <string name="action_open">Abrir</string>
     <string name="action_sign_up">Registrarse</string>
+    <string name="action_play_store">Play Store</string>
     <string name="action_download">Descargar</string>
     <string name="action_exit">Salir</string>
     <string name="action_allow">Permitir</string>
     <string name="action_turn_on">Activar</string>
     <string name="action_open_app">Abrir %1$s</string>
-    <string name="action_sign_up_app">Registrarse en %1$s</string>
-    <string name="action_download_app">Descargar %1$s</string>
+    <string name="action_sign_up_app">Registrarse en %1$s en la web del proveedor</string>
+    <string name="action_play_store_app">Ver %1$s en Play Store</string>
+    <string name="action_download_app">Descargar %1$s desde el proveedor</string>
     <string name="action_check_connection">Comprobar conexión</string>
     <string name="action_fix_address">Corregir la dirección</string>
     <string name="action_open_battery">Abrir ajustes de batería</string>
@@ -208,7 +210,7 @@
     <string name="supported_title">Apps compatibles</string>
     <string name="supported_intro_all">Las apps que CashPilotClub puede vigilar. Lo que paga cada una depende del proveedor, de tu conexión y de tu región.</string>
     <string name="supported_intro_missing">CashPilotClub puede vigilar estas apps si las instalas. Lo que paga cada una depende del proveedor, de tu conexión y de tu región.</string>
-    <string name="supported_referral_note">Los enlaces de registro incluyen el código de referido de CashPilotClub cuando está disponible, lo que apoya el desarrollo de CashPilotClub. Descargar abre directamente la tienda de apps o la página oficial de descarga del proveedor.</string>
+    <string name="supported_referral_note">Registrarse abre la web del proveedor con el código de referido de CashPilotClub, lo que apoya el desarrollo de CashPilotClub. Play Store y Descargar llevan directamente a la app, sin código de referido.</string>
     <string name="supported_installed">Instalada</string>
     <string name="supported_section_bandwidth">Compartición de ancho de banda</string>
     <string name="supported_section_depin">DePIN y nodos de red</string>
