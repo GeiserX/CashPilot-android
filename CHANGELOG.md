@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.3.0] - 2026-12-24
+## [1.3.0] - 2026-12-25
 
 ### Added
 
@@ -17,13 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Supported apps is in groups.** Settings lists the apps you have first. The others are split into bandwidth sharing and DePIN & network nodes. Each one says how it pays, such as cash, crypto or points, and where the app comes from.
-- **Each supported app you do not have shows where its buttons go.** **Sign up** opens the provider's website with CashPilotClub's referral code. Next to it, **Play Store** opens the app's Google Play listing, or **Download** opens the provider's own download when the app is not on Google Play. EarnApp, Repocket and Uprock show only **Sign up**, because no official link gives their Android app directly. These replace the single **Get** button, in all 20 languages.
+- **Each supported app you do not have shows where its buttons go.** **Sign up** opens the provider's website with CashPilotClub's referral code. Next to it, **Play Store** opens the app's Google Play listing, or **Download** opens the provider's own download when the app is not on Google Play. EarnApp and Uprock show only **Sign up**, because no official link gives their Android app directly. These replace the single **Get** button, in all 20 languages.
 - **EarnApp and ByteBenefit are now only in the APK build.** The Google Play build no longer watches them. The APK now also finds the EarnApp app from EarnApp's own site (`com.brd.earnapp`). The one from Google Play that 1.2.0 watched (`com.brd.earnapp.play`) keeps working, and both count as one app.
 - **The two access buttons in setup open CashPilotClub's own switch.** Notification access does this from Android 11 and usage access from Android 10. Older phones, and phones without such a page, still open the list of all apps. The page now says to press Back to return.
 
 ### Removed
 
 - **Traffmonetizer is no longer watched.** It has no official Android app.
+- **Repocket is no longer watched.** Its website says that individual bandwidth sharing has ended: https://repocket.com/
 
 ### Fixed
 

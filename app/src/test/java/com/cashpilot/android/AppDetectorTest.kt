@@ -5,6 +5,7 @@ package com.cashpilot.android
 import android.app.usage.UsageStatsManager
 import android.net.ConnectivityManager
 import com.cashpilot.android.model.KnownApps
+import com.cashpilot.android.model.Settings
 import com.cashpilot.android.service.AppDetector
 import com.cashpilot.android.service.DetectionSources
 import com.cashpilot.android.service.TrafficBucket
@@ -225,6 +226,15 @@ class AppDetectorTest {
         // mysterium is enabled but not installed; traffmonetizer is installed but off.
         val result = detector(sources).detectAll(setOf(earnapp.slug, mysterium.slug))
         assertEquals(listOf(earnapp.slug), result.map { it.slug })
+    }
+
+    @Test
+    fun `an app dropped in an update is not reported, although it is installed and in the saved list`() {
+        // 1.2.0 watched Repocket and saved its slug. It ended bandwidth sharing in 2026.
+        val saved = setOf("repocket", mysterium.slug)
+        val sources = FakeSources(uids = mapOf("com.app.repocket" to 10_004, mysterium.packageName to 10_002))
+        val result = detector(sources).detectAll(Settings.enabledFrom(stored = saved, seen = saved))
+        assertEquals(listOf(mysterium.slug), result.map { it.slug })
     }
 
     @Test

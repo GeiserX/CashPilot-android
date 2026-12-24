@@ -22,16 +22,16 @@ reaches each one. The listed name is **CashPilotClub**. The package is
   application ID is `com.cashpilot.android`. It watches every Android earner in
   the catalogue.
 - **play** is the AAB for Google Play. Its application ID is
-  `club.cashpilot.android`. It leaves out Honeygain, Repocket,
-  PacketStream, Noderr, Uprock and AntGain, which Google Play does not carry or
-  Play Protect removes.
+  `club.cashpilot.android`. It leaves out Honeygain, EarnApp, Earn.fm,
+  PacketStream, ByteBenefit, AntGain, ProxyBase Markets, Uprock and Noderr,
+  which Google Play does not carry or Play Protect removes.
 
 `release.yml` builds `assembleSideloadRelease` and `bundlePlayRelease` and
 publishes them as `app-release.apk` and `app-release.aab`, the names every
 earlier release used. The F-Droid recipe builds the `sideload` flavour.
 
 `fastlane/metadata/android/` describes the sideload build. The Play listing
-must not name the six sideload-only apps.
+must not name the nine sideload-only apps.
 
 ## What a release does
 
@@ -52,7 +52,7 @@ must not name the six sideload-only apps.
 
 `fastlane/metadata/android/` is the one source for F-Droid and IzzyOnDroid, and
 it describes the sideload build. The Play listing takes its
-graphics from here and a copy of the text that leaves out the six
+graphics from here and a copy of the text that leaves out the nine
 sideload-only apps. Check the screenshots for their names too. `en-US/` holds the title, short and full descriptions, the 512x512
 icon, the 1024x500 feature graphic and five phone screenshots. Twenty locales,
 `en-US` included, have their own text and changelogs. The screenshots show sample data only.

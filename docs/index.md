@@ -84,7 +84,7 @@ hide:
 
 ## Disclosure
 
-For an app that is not installed, **Sign up** opens the provider's website through a referral link: if you sign up through it, the maintainer may earn a commission, at no cost to you. To avoid it, use the **Play Store** or **Download** button next to it, which goes straight to the app. EarnApp, Repocket and Uprock have only **Sign up**, because no official link gives their Android app without an account.
+For an app that is not installed, **Sign up** opens the provider's website through a referral link: if you sign up through it, the maintainer may earn a commission, at no cost to you. To avoid it, use the **Play Store** or **Download** button next to it, which goes straight to the app. EarnApp and Uprock have only **Sign up**, because no official link gives their Android app without an account.
 
 ## Getting help
 
