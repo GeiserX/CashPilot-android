@@ -37,9 +37,13 @@
         android:theme="@style/Theme.CashPilotAndroid"
         tools:targetApi="31">
 
+        <!-- adjustResize: the app draws edge to edge and pads by the keyboard's
+             inset itself. On Android 8 to 10 the default mode does not report
+             that inset going away, so its space stayed empty (KeyboardInsetTest). -->
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.CashPilotAndroid">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

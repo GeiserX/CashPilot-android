@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A closed keyboard no longer leaves half the screen empty on Android 8 to 10.** After you typed the server details and tapped Test connection, the page that says what a report sends could open squeezed into the top half, with its text cut off. It now uses the full height.
 - **The 1.2.0 notes named F-Droid and IzzyOnDroid as places to get the APK. Neither lists the app yet.** The APK on GitHub Releases is the download anyone can install. Google Play is in closed testing, so only invited testers get the Play build. The rest of those notes still holds for that APK: it is the `sideload` build and keeps the app ID `com.cashpilot.android`.
 
 ## [1.2.0] - 2026-12-13
