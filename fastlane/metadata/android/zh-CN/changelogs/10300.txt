@@ -1,0 +1,1 @@
+“测试连接”的结果现在始终显示在屏幕上。在 Android 8 至 10 上，关闭键盘后不再留下半屏空白。“支持的应用”显示官方标志，并说明每个按钮通往哪里。所有版本都会监控 URnetwork。GitHub 版本还会监控 Earn.fm 和 ProxyBase Markets，并且只有它仍监控 EarnApp 和 ByteBenefit。Traffmonetizer 没有官方 Android 应用，因此已移除。

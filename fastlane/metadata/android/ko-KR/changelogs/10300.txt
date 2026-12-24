@@ -1,0 +1,1 @@
+연결 테스트 결과가 이제 항상 화면에 보입니다. Android 8~10에서 키보드를 닫은 뒤 화면 절반이 비어 있던 문제를 고쳤습니다. 지원되는 앱에 공식 로고와 각 버튼이 여는 곳이 표시됩니다. 모든 빌드가 URnetwork를 감시합니다. GitHub 버전은 Earn.fm과 ProxyBase Markets도 감시하며, EarnApp과 ByteBenefit은 이제 GitHub 버전만 감시합니다. Traffmonetizer는 공식 Android 앱이 없어 제외했습니다.
