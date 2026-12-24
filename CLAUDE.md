@@ -119,6 +119,7 @@ The release APK is the sideload build, the AAB the play build; `release.yml` pub
 When adding new apps:
 1. **Verify exact package name** via `adb shell pm list packages | grep -i <name>`, or `aapt2 dump badging` on the provider's APK. Play Store URLs are unreliable
 2. On Play and not removed by Play Protect: add to `KnownApps.everywhere` and to `<queries>` in `src/main/AndroidManifest.xml`. Otherwise: add to `FlavourApps.extra` and `<queries>` in `src/sideload/`, and to `SIDELOAD_ONLY` in `KnownAppsTest`
+   Set `installSource` to what the link really gives: `GOOGLE_PLAY` for a live Play listing, with no `downloadUrl`; `DIRECT_APK` for a `downloadUrl` that reaches an APK without signing up; `PROVIDER_SITE` for an app with neither, which shows only Sign up
 3. The slug must be the file name of the app's entry in the CashPilot catalogue (`services/<folder>/<slug>.yml`)
 4. Update the README, `docs/configuration.md` and the store listing counts
 5. `KnownAppsTest` checks, with `CATALOG_DRIFT=1` (the Catalog drift workflow, weekly and on each push to main, never on a PR), that each referral link matches the catalogue and that each flavour watches exactly the live (`active` or `beta`) catalogue entries whose `platforms` list `android`. Run it locally with `CATALOG_DRIFT=1 ./gradlew testSideloadDebugUnitTest --tests '*KnownAppsTest*'`; check the report says 0 skipped

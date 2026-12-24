@@ -9,6 +9,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performSemanticsAction
 import com.cashpilot.android.board.Situations.NOW
+import com.cashpilot.android.model.InstallSource
 import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.ui.AppState
 import com.cashpilot.android.ui.board.AppDetailScreen
@@ -157,13 +158,13 @@ class ReferralLinksTest {
         }
         assertTrue("Unexpected provider action:\n" + bad.joinToString("\n"), bad.isEmpty())
 
-        // With nothing installed, every provider with a referral has both signUp and downloadApp,
-        // and every provider without a referral has only downloadApp.
+        // With nothing installed, every provider with a referral has signUp, and every one
+        // that can be had without signing up has downloadApp.
         val emptyLinks = links.filter { it.screen == "supported_all_empty" }
         val signUps = emptyLinks.filter { it.action == "signUp" }.map { it.provider }.sorted()
         val downloads = emptyLinks.filter { it.action == "downloadApp" }.map { it.provider }.sorted()
         assertEquals(KnownApps.all.filter { it.referralUrl != null }.map { it.slug }.sorted(), signUps)
-        assertEquals(KnownApps.all.map { it.slug }.sorted(), downloads)
+        assertEquals(KnownApps.all.filter { it.installSource != InstallSource.PROVIDER_SITE }.map { it.slug }.sorted(), downloads)
     }
 
     private fun row(referral: String?, download: String? = null) =
@@ -172,12 +173,15 @@ class ReferralLinksTest {
     @Test
     fun signUpAndDownloadResolveToExpectedUris() {
         for (app in KnownApps.all) {
-            val r = row(app.referralUrl, app.downloadUrl).copy(slug = app.slug, packageName = app.packageName)
-            if (app.referralUrl != null) {
-                assertEquals(app.slug, app.referralUrl, signUpUris(r).first())
+            val r = row(app.referralUrl, app.downloadUrl).copy(slug = app.slug, packageName = app.packageName, installSource = app.installSource)
+            // Nothing after the sign-up page: a failed Sign up must not open a store or start a download.
+            assertEquals(app.slug, listOfNotNull(app.referralUrl), signUpUris(r))
+            val expectedDownload = when (app.installSource) {
+                InstallSource.GOOGLE_PLAY -> "market://details?id=${app.packageName}"
+                InstallSource.DIRECT_APK -> app.downloadUrl
+                InstallSource.PROVIDER_SITE -> null
             }
-            val expectedDownload = app.downloadUrl ?: "market://details?id=${app.packageName}"
-            assertEquals(app.slug, expectedDownload, downloadUris(r).first())
+            assertEquals(app.slug, expectedDownload, downloadUris(r).firstOrNull())
         }
         assertEquals("market://details?id=com.example.x", downloadUris(row(null, null)).first())
         assertEquals("https://example.com/app.apk", downloadUris(row("https://ref.example", "https://example.com/app.apk")).first())

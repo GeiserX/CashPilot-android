@@ -5,13 +5,15 @@
     <string name="details">Szczegóły</string>
     <string name="action_open">Otwórz</string>
     <string name="action_sign_up">Zarejestruj się</string>
+    <string name="action_play_store">Sklep Play</string>
     <string name="action_download">Pobierz</string>
     <string name="action_exit">Wyjdź</string>
     <string name="action_allow">Zezwól</string>
     <string name="action_turn_on">Włącz</string>
     <string name="action_open_app">Otwórz %1$s</string>
-    <string name="action_sign_up_app">Zarejestruj się w %1$s</string>
-    <string name="action_download_app">Pobierz %1$s</string>
+    <string name="action_sign_up_app">Zarejestruj się w %1$s na stronie dostawcy</string>
+    <string name="action_play_store_app">Zobacz %1$s w Sklepie Play</string>
+    <string name="action_download_app">Pobierz %1$s od dostawcy</string>
     <string name="action_check_connection">Sprawdź połączenie</string>
     <string name="action_fix_address">Popraw adres</string>
     <string name="action_open_battery">Otwórz ustawienia baterii</string>
@@ -241,7 +243,7 @@
     <string name="supported_title">Obsługiwane aplikacje</string>
     <string name="supported_intro_all">Aplikacje, które CashPilotClub może obserwować. Ile płaci każda z nich, zależy od dostawcy, twojego połączenia i regionu.</string>
     <string name="supported_intro_missing">CashPilotClub może obserwować te aplikacje, jeśli je zainstalujesz. Ile płaci każda z nich, zależy od dostawcy, twojego połączenia i regionu.</string>
-    <string name="supported_referral_note">Linki rejestracji zawierają kod polecający CashPilotClub, gdy jest dostępny, wspierając rozwój CashPilotClub. Pobierz otwiera bezpośrednio sklep z aplikacjami lub oficjalną stronę pobierania dostawcy.</string>
+    <string name="supported_referral_note">„Zarejestruj się” otwiera stronę dostawcy z kodem polecającym CashPilotClub, co wspiera rozwój CashPilotClub. „Sklep Play” i „Pobierz” prowadzą prosto do aplikacji, bez kodu polecającego.</string>
     <string name="supported_installed">Zainstalowana</string>
     <string name="supported_section_bandwidth">Udostępnianie łącza</string>
     <string name="supported_section_depin">DePIN i węzły sieciowe</string>
@@ -254,6 +256,7 @@
     <string name="payout_testnet_points">Tokeny testnet</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">Bezpośredni APK</string>
+    <string name="source_provider_site">Strona dostawcy</string>
     <string name="supported_sim_required">Wymagana karta SIM</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

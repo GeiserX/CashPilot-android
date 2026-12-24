@@ -5,13 +5,15 @@
     <string name="details">Detail</string>
     <string name="action_open">Buka</string>
     <string name="action_sign_up">Daftar</string>
+    <string name="action_play_store">Play Store</string>
     <string name="action_download">Unduh</string>
     <string name="action_exit">Keluar</string>
     <string name="action_allow">Izinkan</string>
     <string name="action_turn_on">Aktifkan</string>
     <string name="action_open_app">Buka %1$s</string>
-    <string name="action_sign_up_app">Daftar ke %1$s</string>
-    <string name="action_download_app">Unduh %1$s</string>
+    <string name="action_sign_up_app">Daftar ke %1$s di situs web penyedia</string>
+    <string name="action_play_store_app">Lihat %1$s di Play Store</string>
+    <string name="action_download_app">Unduh %1$s dari penyedia</string>
     <string name="action_check_connection">Cek koneksi</string>
     <string name="action_fix_address">Perbaiki alamat</string>
     <string name="action_open_battery">Buka setelan baterai</string>
@@ -174,7 +176,7 @@
     <string name="supported_title">Aplikasi yang didukung</string>
     <string name="supported_intro_all">Aplikasi yang dapat dipantau CashPilotClub. Berapa yang dibayar tiap aplikasi bergantung pada penyedia, koneksi, dan wilayah Anda.</string>
     <string name="supported_intro_missing">CashPilotClub dapat memantau aplikasi ini jika Anda memasangnya. Berapa yang dibayar tiap aplikasi bergantung pada penyedia, koneksi, dan wilayah Anda.</string>
-    <string name="supported_referral_note">Tautan Daftar menyertakan kode referal CashPilotClub jika tersedia, yang mendukung pengembangan CashPilotClub. Unduh membuka langsung toko aplikasi atau halaman unduhan resmi penyedia.</string>
+    <string name="supported_referral_note">Daftar membuka situs web penyedia dengan kode referal CashPilotClub, yang mendukung pengembangan CashPilotClub. Play Store dan Unduh langsung menuju aplikasi, tanpa kode referal.</string>
     <string name="supported_installed">Terpasang</string>
     <string name="supported_section_bandwidth">Berbagi bandwidth</string>
     <string name="supported_section_depin">DePIN &amp; node jaringan</string>
@@ -187,6 +189,7 @@
     <string name="payout_testnet_points">Token testnet</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">APK langsung</string>
+    <string name="source_provider_site">Situs web penyedia</string>
     <string name="supported_sim_required">Perlu SIM</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

@@ -139,5 +139,8 @@ object Situations {
     /** Nothing supported installed, but a server is set and the last report went through. */
     val emptyPaired = board(apps(emptyMap(), emptySet()), earnings = null)
 
+    /** Not installed, one of each offer: on Google Play, the provider's own download, sign-up only, and one with no referral link. */
+    val offers = empty.copy(apps = empty.apps.filter { it.slug in setOf("trees-app", "honeygain", "repocket", "noderr") })
+
     val four = linkedMapOf("healthy" to healthy, "problems" to problems, "standalone" to standalone, "blind" to blind)
 }

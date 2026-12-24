@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Each supported app you do not have shows where its buttons go.** **Sign up** opens the provider's website with CashPilotClub's referral code. Next to it, **Play Store** opens the app's Google Play listing, or **Download** opens the provider's own download when the app is not on Google Play. EarnApp, Repocket and Uprock show only **Sign up**, because no official link gives their Android app directly. These replace the single **Get** button, in all 20 languages.
+
 ### Fixed
 
 - **The result of Test connection is always on screen.** On a small phone the answer could land below the visible part of the page, so a failed test looked as if nothing had happened. Setup and Settings now close the keyboard and scroll to the result, and TalkBack reads it out once. Typing clears the result without moving the field.

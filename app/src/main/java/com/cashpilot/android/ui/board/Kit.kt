@@ -35,12 +35,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cashpilot.android.R
@@ -199,6 +202,38 @@ fun SmallAction(
             border = BorderStroke(1.dp, c.lineStrong),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = color),
         ) { Text(text, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelLarge) }
+    }
+}
+
+/**
+ * Buttons that share the full width in one row: equal columns when every label
+ * fits its column on one line, else each as wide as its label needs. When even
+ * that is too wide they go one under the other, so a long language or a large
+ * font moves a button down instead of cutting its text.
+ */
+@Composable
+fun SideBySideOrStacked(modifier: Modifier = Modifier, gap: Dp = 8.dp, content: @Composable () -> Unit) {
+    Layout(content, modifier.fillMaxWidth()) { measurables, constraints ->
+        val space = gap.roundToPx()
+        val count = measurables.size.coerceAtLeast(1)
+        val room = constraints.maxWidth - space * (count - 1)
+        val needs = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val inRow = needs.sum() <= room
+        val widths = when {
+            needs.all { it <= room / count } -> needs.map { room / count }
+            inRow -> needs.map { it + (room - needs.sum()) / count }
+            else -> needs.map { constraints.maxWidth }
+        }
+        val placed = measurables.mapIndexed { i, m -> m.measure(Constraints.fixedWidth(widths[i])) }
+        val height = if (inRow) placed.maxOfOrNull { it.height } ?: 0 else placed.sumOf { it.height } + space * (count - 1)
+        layout(constraints.maxWidth, height) {
+            var x = 0
+            var y = 0
+            for (p in placed) {
+                p.placeRelative(x, y)
+                if (inRow) x += p.width + space else y += p.height + space
+            }
+        }
     }
 }
 
