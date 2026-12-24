@@ -35,7 +35,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -330,9 +329,9 @@ fun PairNotice(
             // The next frame knows the size of the new text.
             withFrameNanos {}
             finish?.bringIntoView()
+            // Last, so the notice wins if both do not fit. If it is too tall for the space above a
+            // closing keyboard, its top shows, and the rest appears as that space grows.
             requester.bringIntoView()
-            // Too tall for the space above a closing keyboard: show its top, and the rest appears as that space grows.
-            requester.bringIntoView(Rect(0f, 0f, 1f, 1f))
         }
     }
     Notice(
