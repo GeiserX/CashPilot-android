@@ -28,12 +28,15 @@ import com.cashpilot.android.util.SettingsStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -214,12 +217,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** What the last connection test said; NONE until one runs or after the fields change. */
     val pairResult: StateFlow<PairResult> = _pairResult.asStateFlow()
 
+    /** Each result as it arrives, for the form to scroll to and read out once. It waits here until a form shows. */
+    private val newResults = Channel<PairResult>(Channel.CONFLATED)
+    val newPairResults: Flow<PairResult> = newResults.receiveAsFlow()
+
+    private fun show(result: PairResult) {
+        _pairResult.value = result
+        newResults.trySend(result)
+    }
+
+    private fun clearResult() {
+        _pairResult.value = PairResult.NONE
+        newResults.tryReceive()
+    }
+
     private var testJob: Job? = null
 
     /** The fields changed: any result, even one still on its way, is about other details. */
     fun clearPairResult() {
         testJob?.cancel()
-        _pairResult.value = PairResult.NONE
+        clearResult()
     }
 
     /**
@@ -235,10 +252,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         testJob?.cancel()
         testJob = viewModelScope.launch {
             if (url.isNotBlank() && !ServerUrlPolicy.allowsToken(url)) {
-                _pairResult.value = PairResult.URL_REFUSED
+                show(PairResult.URL_REFUSED)
                 return@launch
             }
-            _pairResult.value = PairResult.TESTING
+            show(PairResult.TESTING)
             val app = getApplication<Application>()
             try {
                 saveServer(url, key, uiKey)
@@ -246,14 +263,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 throw e
             } catch (e: Exception) {
                 Log.w("MainViewModel", "Could not save the server details: ${e.javaClass.simpleName}")
-                _pairResult.value = PairResult.SAVE_FAILED
+                show(PairResult.SAVE_FAILED)
                 return@launch
             }
             val outcome = withContext(Dispatchers.IO) { Heartbeat.sendOnce(app) }
             // An edit while the report was out cancelled this job: its answer is
             // about details that are no longer in the fields, so it is not shown.
             coroutineContext.ensureActive()
-            _pairResult.value = pairResultOf(outcome)
+            show(pairResultOf(outcome))
         }
     }
 
@@ -266,12 +283,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun checkSaved() {
         testJob?.cancel()
         testJob = viewModelScope.launch {
-            _pairResult.value = PairResult.TESTING
+            show(PairResult.TESTING)
             val outcome = withContext(Dispatchers.IO) { Heartbeat.sendOnce(getApplication()) }
             // An edit while the report was out cancelled this job: its answer is
             // about details that are no longer in the fields, so it is not shown.
             coroutineContext.ensureActive()
-            _pairResult.value = pairResultOf(outcome)
+            show(pairResultOf(outcome))
         }
     }
 
@@ -297,7 +314,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 SettingsStore.update(getApplication()) { it.copy(serverUrl = "", apiKey = "", workerKey = "", uiKey = "", setupCompleted = true) }
                 Heartbeat.matchServer(getApplication(), "", "")
             }
-            _pairResult.value = PairResult.NONE
+            clearResult()
         }
     }
 

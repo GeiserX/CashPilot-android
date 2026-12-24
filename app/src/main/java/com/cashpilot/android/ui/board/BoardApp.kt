@@ -179,6 +179,7 @@ fun BoardApp(vm: MainViewModel) {
                     onSkip = { url = ""; key = ""; uiKey = ""; vm.finishSetup(keepServer = false) },
                     uiKey = uiKey,
                     onUiKey = settingsActions.onUiKey,
+                    newResults = vm.newPairResults,
                 )
             }
             return@Box
@@ -187,7 +188,7 @@ fun BoardApp(vm: MainViewModel) {
             when {
                 route == SETTINGS -> SettingsScreen(
                     board, ServerForm(url, key, settings.apiKey, pair, uiKey), BuildConfig.VERSION_NAME, reportedName ?: PhoneIdentity.workerName(settings),
-                    language, actions, settingsActions, BuildConfig.SUPPORT_LINKS, ::pop,
+                    language, actions, settingsActions, BuildConfig.SUPPORT_LINKS, vm.newPairResults, ::pop,
                 )
                 // A pick that changes the language recreates the activity, and the
                 // saved stack brings the user back here in that language. A pick

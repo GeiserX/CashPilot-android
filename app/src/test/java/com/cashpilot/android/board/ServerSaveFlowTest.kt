@@ -5,9 +5,13 @@ import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.provider.Settings.Secure
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -67,6 +71,8 @@ class ServerSaveFlowTest {
 
     @get:Rule
     val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val rotation = StateRestorationTester(rule)
 
     private val app get() = RuntimeEnvironment.getApplication()
     private val installId = "0123456789abcdef0123456789abcdef"
@@ -146,7 +152,7 @@ class ServerSaveFlowTest {
             }
             val vm = MainViewModel(app)
             if (home) vm.refreshStatuses()
-            rule.setContent { CashPilotTheme(darkTheme = true) { BoardApp(vm) } }
+            rotation.setContent { CashPilotTheme(darkTheme = true) { BoardApp(vm) } }
             body(fake)
         } finally {
             fake.stop()
@@ -228,6 +234,40 @@ class ServerSaveFlowTest {
         assertEquals(address, saved().serverUrl)
         assertEquals("fleet-key", saved().apiKey)
         assertFalse(saved().setupCompleted)
+    }
+
+    /**
+     * The test starts on the disclosure page, so the form comes back with a
+     * result that is new: it is read out. The same result shown again, after a
+     * rotation or on return to the page, is not.
+     */
+    @Test
+    fun theFirstReportsResultIsSaidOnce() {
+        val accessibility = app.getSystemService(AccessibilityManager::class.java)
+        shadowOf(accessibility).setEnabled(true)
+        fun said(title: Int) = shadowOf(accessibility).sentAccessibilityEvents
+            .count { it.eventType == AccessibilityEvent.TYPE_ANNOUNCEMENT && it.text.joinToString().startsWith(app.getString(title)) }
+        withServer(saved = { Settings(serverUrl = it, setupCompleted = true, installId = installId) }) {
+            openSettings()
+            field("API key").performTextInput("fleet-key")
+            testConnection()
+            rule.onNodeWithText("Connect and send").performClick()
+            waitFor { shown("Connected") }
+            settle()
+            assertEquals(1, said(R.string.pair_ok_title))
+            rule.onNodeWithText(app.getString(R.string.pair_ok_title)).assertIsDisplayed()
+
+            rotation.emulateSavedInstanceStateRestore()
+            settle()
+            rule.onNodeWithText(app.getString(R.string.pair_ok_title)).assertExists()
+            assertEquals("said again after a rotation", 1, said(R.string.pair_ok_title))
+
+            back()
+            openSettings()
+            settle()
+            rule.onNodeWithText(app.getString(R.string.pair_ok_title)).assertExists()
+            assertEquals("said again on return", 1, said(R.string.pair_ok_title))
+        }
     }
 
     @Test

@@ -8,11 +8,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,13 +28,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusManager
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -55,6 +54,9 @@ import com.cashpilot.android.R
 import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.ui.theme.LocalPalette
 import com.cashpilot.android.util.ServerUrlPolicy
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 
 // ---------------------------------------------------------------------------
@@ -299,38 +301,39 @@ fun ServerFields(
     }
 }
 
-/** Counts the taps on Test connection, so a second test with the same result shows its notice again. */
-class ConnectionTest {
-    var taps by mutableIntStateOf(0)
-        private set
-
-    /** Closes the keyboard, which would cover the result, and runs [test]. */
-    fun start(focus: FocusManager, test: () -> Unit) {
-        focus.clearFocus()
-        taps++
-        test()
-    }
-}
-
+/**
+ * What the last test said. Each result in [newResults] is new to the user: it
+ * is read out and scrolled into view, once. A [result] that is only shown
+ * again, after a rotation or on return to the page, does neither.
+ */
 @Composable
-fun PairNotice(result: PairResult, host: String, deviceName: String, test: ConnectionTest, modifier: Modifier = Modifier) {
+fun PairNotice(
+    result: PairResult,
+    host: String,
+    deviceName: String,
+    newResults: Flow<PairResult>,
+    modifier: Modifier = Modifier,
+    /** The button that ends setup. A success brings it into view too, if both fit. */
+    finish: BringIntoViewRequester? = null,
+) {
     val m = pairMessage(strings(), result, host, deviceName) ?: return
+    val shown by rememberUpdatedState(result to m)
     val view = LocalView.current
-    val density = LocalDensity.current
-    val ime = WindowInsets.ime
     val requester = remember { BringIntoViewRequester() }
-    LaunchedEffect(result, test.taps) {
-        // Not a live region: a notice that starts outside the visible part of
-        // the page is not in the accessibility tree, so its arrival is not read.
-        @Suppress("DEPRECATION")
-        view.announceForAccessibility("${m.title}. ${m.body}")
-        // The next frame knows the size of the new text.
-        withFrameNanos {}
-        requester.bringIntoView()
-        // A notice taller than the space above the keyboard needs a second go once it has closed.
-        snapshotFlow { ime.getBottom(density) }.first { it == 0 }
-        withFrameNanos {}
-        requester.bringIntoView()
+    LaunchedEffect(newResults) {
+        newResults.collectLatest { new ->
+            val message = snapshotFlow { shown }.first { it.first == new }.second
+            // Not a live region: a notice that starts outside the visible part of
+            // the page is not in the accessibility tree, so its arrival is not read.
+            @Suppress("DEPRECATION")
+            view.announceForAccessibility("${message.title}. ${message.body}")
+            // The next frame knows the size of the new text.
+            withFrameNanos {}
+            finish?.bringIntoView()
+            requester.bringIntoView()
+            // Too tall for the space above a closing keyboard: show its top, and the rest appears as that space grows.
+            requester.bringIntoView(Rect(0f, 0f, 1f, 1f))
+        }
     }
     Notice(
         m.tone, m.title, m.body,
@@ -356,8 +359,9 @@ fun OnboardServer(
     onSkip: () -> Unit,
     uiKey: String = "",
     onUiKey: (String) -> Unit = {},
+    newResults: Flow<PairResult> = emptyFlow(),
 ) {
-    val test = remember { ConnectionTest() }
+    val finish = remember { BringIntoViewRequester() }
     val focus = LocalFocusManager.current
     var noticeHeight by remember { mutableIntStateOf(0) }
     OnboardFrame(
@@ -366,11 +370,11 @@ fun OnboardServer(
         stringResource(R.string.server_lead),
         bottom = {
             if (result == PairResult.OK) {
-                Primary(stringResource(R.string.server_finish), onFinish, Modifier.fillMaxWidth())
+                Primary(stringResource(R.string.server_finish), onFinish, Modifier.fillMaxWidth().bringIntoViewRequester(finish))
             } else {
                 Primary(
                     stringResource(if (result == PairResult.TESTING) R.string.testing else R.string.action_test_connection),
-                    { test.start(focus, onTest) },
+                    { focus.clearFocus(); onTest() },
                     Modifier.fillMaxWidth(),
                     enabled = url.isNotBlank() && key.isNotBlank() && result != PairResult.TESTING,
                 )
@@ -384,7 +388,7 @@ fun OnboardServer(
     ) {
         ServerFields(url, key, onUrl, onKey, showAddressHint = result != PairResult.URL_REFUSED, uiKey = uiKey, onUiKey = onUiKey)
         Gap(16)
-        PairNotice(result, Board.hostOf(url), deviceName, test, Modifier.onSizeChanged { noticeHeight = it.height })
+        PairNotice(result, Board.hostOf(url), deviceName, newResults, Modifier.onSizeChanged { noticeHeight = it.height }, finish)
     }
 }
 
