@@ -8,11 +8,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -21,10 +26,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusManager
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -38,6 +55,7 @@ import com.cashpilot.android.R
 import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.ui.theme.LocalPalette
 import com.cashpilot.android.util.ServerUrlPolicy
+import kotlinx.coroutines.flow.first
 
 // ---------------------------------------------------------------------------
 // Onboarding: three short steps. The two permissions come first; the optional
@@ -65,6 +83,9 @@ private fun StepDots(at: Int) {
  * Title and lead on top, the body scrolls, the buttons stay at the bottom at any font size.
  * With [typing], a phone in landscape scrolls the buttons too: the keyboard
  * leaves about 150 dp there, and fixed buttons would cover the focused field.
+ * So does a small phone with large text, where fixed buttons would leave too
+ * little room for the result of a connection test. [tail] is empty space, in
+ * pixels, at the very end of what scrolls.
  */
 @Composable
 private fun OnboardFrame(
@@ -73,11 +94,13 @@ private fun OnboardFrame(
     lead: String,
     bottom: @Composable ColumnScope.() -> Unit,
     typing: Boolean = false,
+    tail: Int = 0,
     body: @Composable ColumnScope.() -> Unit,
 ) {
     // The screen's height, not the space left: opening the keyboard must not switch the layout.
-    val scrollAll = typing && LocalConfiguration.current.screenHeightDp < 480
+    val scrollAll = typing && LocalConfiguration.current.screenHeightDp <= 480 * LocalDensity.current.fontScale
     val scroll = rememberScrollState()
+    val end = @Composable { Spacer(Modifier.height(with(LocalDensity.current) { tail.toDp() })) }
     Column(
         Modifier.fillMaxSize().then(if (scrollAll) Modifier.verticalScroll(scroll) else Modifier)
             .padding(horizontal = 24.dp).padding(top = 32.dp, bottom = 16.dp),
@@ -90,9 +113,11 @@ private fun OnboardFrame(
             Text(lead, style = MaterialTheme.typography.bodyLarge, color = LocalPalette.current.text2)
             Gap(24)
             body()
+            if (!scrollAll) end()
         }
         Gap(12)
         bottom()
+        if (scrollAll) end()
     }
 }
 
@@ -274,9 +299,39 @@ fun ServerFields(
     }
 }
 
+/** Counts the taps on Test connection, so a second test with the same result shows its notice again. */
+class ConnectionTest {
+    var taps by mutableIntStateOf(0)
+        private set
+
+    /** Closes the keyboard, which would cover the result, and runs [test]. */
+    fun start(focus: FocusManager, test: () -> Unit) {
+        focus.clearFocus()
+        taps++
+        test()
+    }
+}
+
 @Composable
-fun PairNotice(result: PairResult, host: String, deviceName: String) {
+fun PairNotice(result: PairResult, host: String, deviceName: String, test: ConnectionTest, modifier: Modifier = Modifier) {
     val m = pairMessage(strings(), result, host, deviceName) ?: return
+    val view = LocalView.current
+    val density = LocalDensity.current
+    val ime = WindowInsets.ime
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(result, test.taps) {
+        // Not a live region: a notice that starts outside the visible part of
+        // the page is not in the accessibility tree, so its arrival is not read.
+        @Suppress("DEPRECATION")
+        view.announceForAccessibility("${m.title}. ${m.body}")
+        // The next frame knows the size of the new text.
+        withFrameNanos {}
+        requester.bringIntoView()
+        // A notice taller than the space above the keyboard needs a second go once it has closed.
+        snapshotFlow { ime.getBottom(density) }.first { it == 0 }
+        withFrameNanos {}
+        requester.bringIntoView()
+    }
     Notice(
         m.tone, m.title, m.body,
         when (m.tone) {
@@ -284,6 +339,7 @@ fun PairNotice(result: PairResult, host: String, deviceName: String) {
             Tone.MUTED -> R.drawable.ic_cloud
             else -> R.drawable.ic_warning
         },
+        modifier.bringIntoViewRequester(requester),
     )
 }
 
@@ -300,29 +356,36 @@ fun OnboardServer(
     onSkip: () -> Unit,
     uiKey: String = "",
     onUiKey: (String) -> Unit = {},
-) = OnboardFrame(
-    2,
-    stringResource(R.string.server_title),
-    stringResource(R.string.server_lead),
-    bottom = {
-        if (result == PairResult.OK) {
-            Primary(stringResource(R.string.server_finish), onFinish, Modifier.fillMaxWidth())
-        } else {
-            Primary(
-                stringResource(if (result == PairResult.TESTING) R.string.testing else R.string.action_test_connection),
-                onTest,
-                Modifier.fillMaxWidth(),
-                enabled = url.isNotBlank() && key.isNotBlank() && result != PairResult.TESTING,
-            )
-        }
-        Gap(8)
-        Secondary(stringResource(R.string.server_skip), onSkip, Modifier.fillMaxWidth())
-    },
-    typing = true,
 ) {
-    ServerFields(url, key, onUrl, onKey, showAddressHint = result != PairResult.URL_REFUSED, uiKey = uiKey, onUiKey = onUiKey)
-    Gap(16)
-    PairNotice(result, Board.hostOf(url), deviceName)
+    val test = remember { ConnectionTest() }
+    val focus = LocalFocusManager.current
+    var noticeHeight by remember { mutableIntStateOf(0) }
+    OnboardFrame(
+        2,
+        stringResource(R.string.server_title),
+        stringResource(R.string.server_lead),
+        bottom = {
+            if (result == PairResult.OK) {
+                Primary(stringResource(R.string.server_finish), onFinish, Modifier.fillMaxWidth())
+            } else {
+                Primary(
+                    stringResource(if (result == PairResult.TESTING) R.string.testing else R.string.action_test_connection),
+                    { test.start(focus, onTest) },
+                    Modifier.fillMaxWidth(),
+                    enabled = url.isNotBlank() && key.isNotBlank() && result != PairResult.TESTING,
+                )
+            }
+            Gap(8)
+            Secondary(stringResource(R.string.server_skip), onSkip, Modifier.fillMaxWidth())
+        },
+        typing = true,
+        // An edit clears the result. Its space stays, or the page would move under the field being typed in.
+        tail = if (result == PairResult.NONE) noticeHeight else 0,
+    ) {
+        ServerFields(url, key, onUrl, onKey, showAddressHint = result != PairResult.URL_REFUSED, uiKey = uiKey, onUiKey = onUiKey)
+        Gap(16)
+        PairNotice(result, Board.hostOf(url), deviceName, test, Modifier.onSizeChanged { noticeHeight = it.height })
+    }
 }
 
 enum class Access { NOTIFICATIONS, USAGE }
