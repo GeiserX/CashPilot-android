@@ -92,7 +92,6 @@ class IconGoldenTest {
         "chevron_right" to R.drawable.ic_chevron_right,
         "cloud" to R.drawable.ic_cloud,
         "cloud_off" to R.drawable.ic_cloud_off,
-        "download" to R.drawable.ic_download,
         "notifications" to R.drawable.ic_notifications,
         "query_stats" to R.drawable.ic_query_stats,
         "settings" to R.drawable.ic_settings,

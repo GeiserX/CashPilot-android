@@ -17,7 +17,7 @@ La configurazione richiede tre passaggi e spiega ogni autorizzazione prima che A
 
 Privacy: nessun account, nessuna analisi, nessuna pubblicità. I dati vanno solo al server che imposti. L'app non fa nessun'altra richiesta.
 
-App supportate: i link contrassegnati con Referral includono il codice referral di CashPilotClub, che sostiene lo sviluppo di CashPilotClub. Gli altri portano allo store.
+App supportate: i link Registrati includono il codice referral di CashPilotClub, che sostiene lo sviluppo di CashPilotClub. I pulsanti Play Store e Scarica portano direttamente all'app, senza codice referral.
 
 CashPilotClub è software libero con licenza GPL-3.0-or-later.
 

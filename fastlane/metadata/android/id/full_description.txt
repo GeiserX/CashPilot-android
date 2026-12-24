@@ -17,7 +17,7 @@ Penyiapan terdiri dari tiga langkah dan menjelaskan setiap izin sebelum Android 
 
 Privasi: tanpa akun, tanpa analitik, tanpa iklan. Data hanya dikirim ke server yang Anda atur. Aplikasi tidak membuat permintaan lain apa pun.
 
-Aplikasi yang didukung: tautan bertanda Referal menyertakan kode referal CashPilotClub, yang mendukung pengembangan CashPilotClub. Tautan lainnya mengarah ke toko aplikasi.
+Aplikasi yang didukung: tautan Daftar menyertakan kode referal CashPilotClub, yang mendukung pengembangan CashPilotClub. Tombol Play Store dan Unduh langsung menuju aplikasi, tanpa kode referal.
 
 CashPilotClub adalah perangkat lunak bebas dengan lisensi GPL-3.0-or-later.
 

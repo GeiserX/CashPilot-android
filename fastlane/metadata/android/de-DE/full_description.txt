@@ -17,7 +17,7 @@ Die Einrichtung hat drei Schritte und erklärt jede Berechtigung, bevor Android 
 
 Datenschutz: kein Konto, keine Analyse, keine Werbung. Daten gehen nur an den Server, den du festlegst. Die App stellt keine andere Anfrage.
 
-Unterstützte Apps: Links mit „Empfehlung“ enthalten den Empfehlungscode von CashPilotClub, der die Entwicklung von CashPilotClub unterstützt. Die anderen führen zum App-Store.
+Unterstützte Apps: „Registrieren“-Links enthalten den Empfehlungscode von CashPilotClub, der die Entwicklung von CashPilotClub unterstützt. „Play Store“ und „Herunterladen“ führen direkt zur App, ohne Empfehlungscode.
 
 CashPilotClub ist freie Software unter der Lizenz GPL-3.0-or-later.
 

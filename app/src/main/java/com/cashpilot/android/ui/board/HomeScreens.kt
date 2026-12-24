@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cashpilot.android.R
+import com.cashpilot.android.model.InstallSource
 import com.cashpilot.android.ui.AppState
 import com.cashpilot.android.ui.theme.LocalPalette
 import com.cashpilot.android.ui.theme.Tnum
@@ -543,38 +544,8 @@ fun SupportedAppsScreen(b: Board, actions: BoardActions, all: Boolean = false, o
                                         )
                                     }
                                 }
-                                Row(
-                                    Modifier.fillMaxWidth().padding(start = 54.dp, top = 10.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    val downloadDesc = stringResource(R.string.action_download_app, a.name)
-                                    if (a.referralUrl != null) {
-                                        val signUpDesc = stringResource(R.string.action_sign_up_app, a.name)
-                                        SmallAction(
-                                            stringResource(R.string.action_sign_up),
-                                            { actions.signUp(a) },
-                                            filled = true,
-                                            modifier = Modifier.weight(1f).semantics { contentDescription = signUpDesc },
-                                        )
-                                        Spacer(Modifier.width(8.dp))
-                                        IconButton(
-                                            onClick = { actions.downloadApp(a) },
-                                            modifier = Modifier
-                                                .size(48.dp)
-                                                .clip(RoundedCornerShape(10.dp))
-                                                .border(1.dp, c.line, RoundedCornerShape(10.dp)),
-                                        ) {
-                                            Ic(R.drawable.ic_download, tint = c.text, size = 20, description = downloadDesc)
-                                        }
-                                    } else {
-                                        SmallAction(
-                                            stringResource(R.string.action_download),
-                                            { actions.downloadApp(a) },
-                                            filled = true,
-                                            modifier = Modifier.weight(1f).semantics { contentDescription = downloadDesc },
-                                        )
-                                    }
-                                }
+                                Gap(10)
+                                OfferButtons(a, actions)
                             }
                         }
                     }
@@ -582,6 +553,38 @@ fun SupportedAppsScreen(b: Board, actions: BoardActions, all: Boolean = false, o
             }
             Gap(24)
         }
+    }
+}
+
+/** Whether the store button opens Google Play. */
+internal val AppRow.onPlayStore: Boolean get() = installSource == InstallSource.GOOGLE_PLAY
+
+/**
+ * What an app that is not installed offers: Sign up, filled, with the referral
+ * link when there is one, then the outlined button that goes straight to the
+ * app and says where that is. An app nobody can get without signing up has no
+ * second button.
+ */
+@Composable
+private fun OfferButtons(a: AppRow, actions: BoardActions) {
+    SideBySideOrStacked {
+        if (a.referralUrl != null) {
+            val signUp = stringResource(R.string.action_sign_up_app, a.name)
+            SmallAction(
+                stringResource(R.string.action_sign_up),
+                { actions.signUp(a) },
+                filled = true,
+                modifier = Modifier.semantics { contentDescription = signUp },
+            )
+        }
+        if (!a.onPlayStore && a.downloadUrl == null) return@SideBySideOrStacked
+        val get = stringResource(if (a.onPlayStore) R.string.action_play_store_app else R.string.action_download_app, a.name)
+        SmallAction(
+            stringResource(if (a.onPlayStore) R.string.action_play_store else R.string.action_download),
+            { actions.downloadApp(a) },
+            color = LocalPalette.current.text,
+            modifier = Modifier.semantics { contentDescription = get },
+        )
     }
 }
 

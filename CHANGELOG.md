@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Each supported app you do not have shows where its buttons go.** **Sign up** opens the provider's website with CashPilotClub's referral code. Next to it, **Play Store** opens the app's Google Play listing, or **Download** opens the provider's own download when the app is not on Google Play. EarnApp, Repocket and Uprock show only **Sign up**, because no official link gives their Android app directly. These replace the single **Get** button, in all 20 languages.
+
 ### Fixed
 
 - **A closed keyboard no longer leaves half the screen empty on Android 8 to 10.** After you typed the server details and tapped Test connection, the page that says what a report sends could open squeezed into the top half, with its text cut off. It now uses the full height. In setup on a phone in landscape, the field you type in stays visible above the keyboard.

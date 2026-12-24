@@ -17,7 +17,7 @@ Tatlong hakbang ang setup at ipinapaliwanag nito ang bawat pahintulot bago ito h
 
 Privacy: walang account, walang analytics, walang ads. Sa server lang na itinakda mo napupunta ang data. Walang ibang request na ginagawa ang app.
 
-Mga suportadong app: may kasamang referral code ng CashPilotClub ang mga link na may markang Referral, na sumusuporta sa pag-develop ng CashPilotClub. Sa app store pumupunta ang iba.
+Mga suportadong app: may kasamang referral code ng CashPilotClub ang mga link na Mag-sign up, na sumusuporta sa pag-develop ng CashPilotClub. Direkta sa app ang mga button na Play Store at I-download, nang walang referral code.
 
 Ang CashPilotClub ay free software sa ilalim ng lisensyang GPL-3.0-or-later.
 

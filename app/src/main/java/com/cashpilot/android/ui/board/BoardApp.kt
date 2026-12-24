@@ -308,24 +308,20 @@ private fun openApp(context: Context, a: AppRow) {
 
 /**
  * Where Download goes: the provider's official download page or direct APK when
- * distributed outside Google Play, otherwise the Play Store listing.
+ * distributed outside Google Play, otherwise the Play Store listing. Nowhere
+ * for an app that has neither.
  */
-internal fun downloadUris(a: AppRow): List<String> =
-    if (a.downloadUrl != null) {
-        listOf(a.downloadUrl)
-    } else {
-        listOf(
-            "market://details?id=${a.packageName}",
-            "https://play.google.com/store/apps/details?id=${a.packageName}",
-        )
-    }
+internal fun downloadUris(a: AppRow): List<String> = when {
+    a.downloadUrl != null -> listOf(a.downloadUrl)
+    a.onPlayStore -> listOf(
+        "market://details?id=${a.packageName}",
+        "https://play.google.com/store/apps/details?id=${a.packageName}",
+    )
+    else -> emptyList()
+}
 
-/**
- * Where Sign up goes: the provider's referral sign-up page first, falling back
- * to [downloadUris] if the phone cannot open it.
- */
-internal fun signUpUris(a: AppRow): List<String> =
-    listOfNotNull(a.referralUrl) + downloadUris(a)
+/** Where Sign up goes: the provider's referral sign-up page, and nowhere else. */
+internal fun signUpUris(a: AppRow): List<String> = listOfNotNull(a.referralUrl)
 
 private fun signUp(context: Context, a: AppRow) {
     signUpUris(a).any { openUri(context, it) }

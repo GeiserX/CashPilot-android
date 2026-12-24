@@ -88,8 +88,8 @@ Releases has no review feature.
 
 For an app you do not have, **Sign up** opens the provider's sign-up page in your
 browser (including CashPilotClub's referral code where available, disclosed at the
-top of the Supported apps screen), and **Download** opens the Google Play page or
-the provider's official APK download page directly. After that, the provider's own
+top of the Supported apps screen), **Play Store** opens the app's Google Play
+page, and **Download** opens the provider's own download. After that, the provider's own
 privacy policy applies.
 
 ## Data on the phone

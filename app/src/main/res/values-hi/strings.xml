@@ -5,13 +5,15 @@
     <string name="details">विवरण</string>
     <string name="action_open">खोलें</string>
     <string name="action_sign_up">साइन अप करें</string>
+    <string name="action_play_store">Play Store</string>
     <string name="action_download">डाउनलोड करें</string>
     <string name="action_exit">बाहर निकलें</string>
     <string name="action_allow">अनुमति दें</string>
     <string name="action_turn_on">चालू करें</string>
     <string name="action_open_app">%1$s खोलें</string>
-    <string name="action_sign_up_app">%1$s के लिए साइन अप करें</string>
-    <string name="action_download_app">%1$s डाउनलोड करें</string>
+    <string name="action_sign_up_app">प्रदाता की वेबसाइट पर %1$s के लिए साइन अप करें</string>
+    <string name="action_play_store_app">%1$s को Play Store में देखें</string>
+    <string name="action_download_app">प्रदाता से %1$s डाउनलोड करें</string>
     <string name="action_check_connection">कनेक्शन जाँचें</string>
     <string name="action_fix_address">पता ठीक करें</string>
     <string name="action_open_battery">बैटरी सेटिंग खोलें</string>
@@ -191,7 +193,7 @@
     <string name="supported_title">समर्थित ऐप</string>
     <string name="supported_intro_all">वे ऐप जिनकी CashPilotClub निगरानी कर सकता है। कोई भी ऐप कितना देता है, यह प्रदाता, आपके कनेक्शन और आपके इलाके पर निर्भर करता है।</string>
     <string name="supported_intro_missing">अगर आप ये ऐप इंस्टॉल करते हैं, तो CashPilotClub इनकी निगरानी कर सकता है। कोई भी ऐप कितना देता है, यह प्रदाता, आपके कनेक्शन और आपके इलाके पर निर्भर करता है।</string>
-    <string name="supported_referral_note">साइन अप लिंक में उपलब्ध होने पर CashPilotClub का रेफ़रल कोड शामिल होता है, जो CashPilotClub के विकास में मदद करता है। डाउनलोड सीधे ऐप स्टोर या प्रदाता के आधिकारिक डाउनलोड पेज को खोलता है।</string>
+    <string name="supported_referral_note">“साइन अप करें” CashPilotClub के रेफ़रल कोड के साथ प्रदाता की वेबसाइट खोलता है, जिससे CashPilotClub के विकास में मदद मिलती है। “Play Store” और “डाउनलोड करें” बिना रेफ़रल कोड के सीधे ऐप पर ले जाते हैं।</string>
     <string name="supported_installed">इंस्टॉल है</string>
     <string name="supported_section_bandwidth">बैंडविड्थ शेयरिंग</string>
     <string name="supported_section_depin">DePIN और नेटवर्क नोड्स</string>
@@ -204,6 +206,7 @@
     <string name="payout_testnet_points">टेस्टनेट टोकन</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">सीधा APK</string>
+    <string name="source_provider_site">प्रदाता की वेबसाइट</string>
     <string name="supported_sim_required">SIM आवश्यक</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

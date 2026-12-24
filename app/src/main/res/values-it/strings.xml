@@ -5,13 +5,15 @@
     <string name="details">Dettagli</string>
     <string name="action_open">Apri</string>
     <string name="action_sign_up">Registrati</string>
+    <string name="action_play_store">Play Store</string>
     <string name="action_download">Scarica</string>
     <string name="action_exit">Esci</string>
     <string name="action_allow">Consenti</string>
     <string name="action_turn_on">Attiva</string>
     <string name="action_open_app">Apri %1$s</string>
-    <string name="action_sign_up_app">Registrati su %1$s</string>
-    <string name="action_download_app">Scarica %1$s</string>
+    <string name="action_sign_up_app">Registrati a %1$s sul sito del fornitore</string>
+    <string name="action_play_store_app">Vedi %1$s sul Play Store</string>
+    <string name="action_download_app">Scarica %1$s dal fornitore</string>
     <string name="action_check_connection">Verifica connessione</string>
     <string name="action_fix_address">Correggi l\'indirizzo</string>
     <string name="action_open_battery">Apri impostazioni batteria</string>
@@ -208,7 +210,7 @@
     <string name="supported_title">App supportate</string>
     <string name="supported_intro_all">Le app che CashPilotClub può monitorare. Quanto rende ciascuna dipende dal fornitore, dalla tua connessione e dalla tua zona.</string>
     <string name="supported_intro_missing">CashPilotClub può monitorare queste app se le installi. Quanto rende ciascuna dipende dal fornitore, dalla tua connessione e dalla tua zona.</string>
-    <string name="supported_referral_note">I link Registrati includono il codice referral di CashPilotClub quando disponibile, sostenendo lo sviluppo di CashPilotClub. Scarica apre direttamente lo store o la pagina di download ufficiale del fornitore.</string>
+    <string name="supported_referral_note">Registrati apre il sito del fornitore con il codice referral di CashPilotClub, che sostiene lo sviluppo di CashPilotClub. Play Store e Scarica portano direttamente all\'app, senza codice referral.</string>
     <string name="supported_installed">Installata</string>
     <string name="supported_section_bandwidth">Condivisione banda</string>
     <string name="supported_section_depin">DePIN e nodi di rete</string>
@@ -221,6 +223,7 @@
     <string name="payout_testnet_points">Token testnet</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">APK diretto</string>
+    <string name="source_provider_site">Sito del fornitore</string>
     <string name="supported_sim_required">SIM richiesta</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>
