@@ -7,8 +7,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class AppCategory { BANDWIDTH, DEPIN, SMS }
 
+/** Where a person gets the app. PROVIDER_SITE: no link reaches it without signing up on the provider's website first. */
 @Serializable
-enum class InstallSource { GOOGLE_PLAY, DIRECT_APK }
+enum class InstallSource { GOOGLE_PLAY, DIRECT_APK, PROVIDER_SITE }
 
 @Serializable
 enum class PayoutType { CASH, CASH_AND_CRYPTO, CRYPTO, TOKEN_SEASONS, POINTS_PRELAUNCH, TESTNET_POINTS }
@@ -26,7 +27,7 @@ data class MonitoredApp(
     val referralUrl: String? = null,
     /**
      * Direct APK or provider download page for apps distributed outside Google Play.
-     * Null = Google Play listing. May be set alongside [referralUrl].
+     * Null unless [installSource] is DIRECT_APK. May be set alongside [referralUrl].
      */
     val downloadUrl: String? = null,
     val category: AppCategory = AppCategory.BANDWIDTH,

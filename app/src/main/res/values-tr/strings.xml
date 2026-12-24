@@ -222,6 +222,7 @@
     <string name="payout_testnet_points">Testnet tokenları</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">Doğrudan APK</string>
+    <string name="source_provider_site">Sağlayıcının web sitesi</string>
     <string name="supported_sim_required">SIM gerekli</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

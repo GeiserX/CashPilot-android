@@ -87,6 +87,10 @@ class KnownAppsTest {
                     assertNotNull(app.downloadUrl, "${app.slug}: direct APK app must have a downloadUrl")
                     assertTrue(app.downloadUrl!!.startsWith("https://"), "${app.slug}: downloadUrl must be https")
                 }
+                InstallSource.PROVIDER_SITE -> {
+                    assertNull(app.downloadUrl, "${app.slug}: an app got only by signing up should have null downloadUrl")
+                    assertNotNull(app.referralUrl, "${app.slug}: without a sign-up link this app would offer nothing")
+                }
                 InstallSource.GOOGLE_PLAY -> {
                     assertNull(app.downloadUrl, "${app.slug}: Google Play app should have null downloadUrl")
                 }

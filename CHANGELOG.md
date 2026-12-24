@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Each supported app you do not have shows where its buttons go.** **Sign up** opens the provider's website with CashPilotClub's referral code. Next to it, **Play Store** opens the app's Google Play listing, or **Download** opens the provider's own download when the app is not on Google Play. These replace the single **Get** button, in all 20 languages.
+- **Each supported app you do not have shows where its buttons go.** **Sign up** opens the provider's website with CashPilotClub's referral code. Next to it, **Play Store** opens the app's Google Play listing, or **Download** opens the provider's own download when the app is not on Google Play. EarnApp, Repocket and Uprock show only **Sign up**, because no official link gives their Android app directly. These replace the single **Get** button, in all 20 languages.
 
 ### Fixed
 

@@ -206,6 +206,7 @@
     <string name="payout_testnet_points">Mga testnet token</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">Direktang APK</string>
+    <string name="source_provider_site">Website ng provider</string>
     <string name="supported_sim_required">Kailangan ng SIM</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

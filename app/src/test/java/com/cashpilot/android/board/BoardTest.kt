@@ -497,6 +497,8 @@ class BoardTest {
         if (BuildConfig.FLAVOR == "sideload") {
             val honeygain = empty.apps.first { it.slug == "honeygain" }
             assertEquals("Cash & crypto · Direct APK", honeygain.supportedSubtitle(English))
+            val repocket = empty.apps.first { it.slug == "repocket" }
+            assertEquals("Cash & crypto · Provider's website", repocket.supportedSubtitle(English))
         }
         // No watched app is in the SMS category today; the SMS wording still has to hold for one.
         val sms = trees.copy(category = AppCategory.SMS, installSource = InstallSource.DIRECT_APK)

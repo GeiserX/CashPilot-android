@@ -51,7 +51,7 @@ The home screen says **No supported app on this phone yet**, explains that CashP
 
 ## Supported apps
 
-The list of apps CashPilotClub can watch, with a note at the top: **Sign up** opens the provider's website with CashPilotClub's referral code, which supports the project. **Play Store** opens the app's Google Play listing, and **Download** opens the provider's own download for an app that is not on Google Play. Neither carries a referral code. What any app pays depends on the provider, your connection and your region.
+The list of apps CashPilotClub can watch, with a note at the top: **Sign up** opens the provider's website with CashPilotClub's referral code, which supports the project. **Play Store** opens the app's Google Play listing, and **Download** opens the provider's own download for an app that is not on Google Play. Neither carries a referral code. An app that has no official direct download shows only **Sign up**. What any app pays depends on the provider, your connection and your region.
 
 ## Demo mode
 

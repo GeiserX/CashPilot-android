@@ -189,6 +189,7 @@
     <string name="payout_testnet_points">测试网代币</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">直接下载 APK</string>
+    <string name="source_provider_site">服务商网站</string>
     <string name="supported_sim_required">需要 SIM 卡</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

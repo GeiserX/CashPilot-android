@@ -189,6 +189,7 @@
     <string name="payout_testnet_points">테스트넷 토큰</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">직접 APK</string>
+    <string name="source_provider_site">제공업체 웹사이트</string>
     <string name="supported_sim_required">SIM 필요</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

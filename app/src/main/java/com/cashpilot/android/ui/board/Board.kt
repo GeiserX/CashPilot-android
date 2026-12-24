@@ -574,6 +574,7 @@ fun AppRow.supportedSubtitle(s: Strings): String {
         when (installSource) {
             InstallSource.GOOGLE_PLAY -> R.string.source_google_play
             InstallSource.DIRECT_APK -> R.string.source_direct_apk
+            InstallSource.PROVIDER_SITE -> R.string.source_provider_site
         },
     )
     return if (category == AppCategory.SMS) {

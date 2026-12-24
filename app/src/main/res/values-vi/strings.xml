@@ -189,6 +189,7 @@
     <string name="payout_testnet_points">Token testnet</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">APK trực tiếp</string>
+    <string name="source_provider_site">Trang web của nhà cung cấp</string>
     <string name="supported_sim_required">Cần SIM</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

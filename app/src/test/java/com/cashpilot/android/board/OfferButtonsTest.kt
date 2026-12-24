@@ -24,6 +24,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
+import com.cashpilot.android.model.InstallSource
 import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.ui.AppState
@@ -53,7 +54,8 @@ import org.robolectric.shadows.ShadowLooper
 /**
  * The two buttons of an app that is not installed: Sign up opens the referral
  * link, the other one opens the app's Google Play listing or the provider's
- * own download, and its label says which.
+ * own download, and its label says which. An app nobody can get without signing
+ * up has only Sign up.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -65,8 +67,8 @@ class OfferButtonsTest {
 
     private val app get() = RuntimeEnvironment.getApplication()
 
-    private fun row(slug: String, referral: String?, download: String?) =
-        AppRow(slug, slug, "com.example.$slug", AppState.NOT_INSTALLED, null, 0, null, false, referral, download)
+    private fun row(slug: String, referral: String?, download: String?, source: InstallSource = if (download == null) InstallSource.GOOGLE_PLAY else InstallSource.DIRECT_APK) =
+        AppRow(slug, slug, "com.example.$slug", AppState.NOT_INSTALLED, null, 0, null, false, referral, download, installSource = source)
 
     /** The address Android is asked to open when the button described as [description] is tapped. */
     private fun opened(description: String, label: String): String? {
@@ -96,10 +98,13 @@ class OfferButtonsTest {
             } else {
                 rule.onAllNodes(hasContentDescription(signUp)).assertCountEquals(0)
             }
-            if (a.downloadUrl != null) {
-                assertEquals(a.slug, a.downloadUrl, opened("Download ${a.displayName} from the provider", "Download"))
-            } else {
-                assertEquals(a.slug, "market://details?id=${a.packageName}", opened("See ${a.displayName} in the Play Store", "Play Store"))
+            val download = "Download ${a.displayName} from the provider"
+            val play = "See ${a.displayName} in the Play Store"
+            when (a.installSource) {
+                InstallSource.DIRECT_APK -> assertEquals(a.slug, a.downloadUrl, opened(download, "Download"))
+                InstallSource.GOOGLE_PLAY -> assertEquals(a.slug, "market://details?id=${a.packageName}", opened(play, "Play Store"))
+                InstallSource.PROVIDER_SITE ->
+                    rule.onAllNodes(hasContentDescription(download) or hasContentDescription(play)).assertCountEquals(0)
             }
         }
     }
@@ -113,21 +118,23 @@ class OfferButtonsTest {
                 row("play", null, null),
                 row("apk", "https://ref.example/2", "https://apk.example/2"),
                 row("apkonly", null, "https://apk.example/3"),
+                row("signuponly", "https://ref.example/4", null, InstallSource.PROVIDER_SITE),
             ),
         )
         val actions = BoardActions(signUp = { calls += "signUp ${it.slug}" }, downloadApp = { calls += "store ${it.slug}" })
         rule.setContent { CashPilotTheme(darkTheme = true) { SupportedAppsScreen(board, actions) {} } }
 
-        rule.onAllNodes(hasText("Sign up") and hasClickAction()).assertCountEquals(2)
+        rule.onAllNodes(hasText("Sign up") and hasClickAction()).assertCountEquals(3)
         rule.onAllNodes(hasText("Play Store") and hasClickAction()).assertCountEquals(2)
         rule.onAllNodes(hasText("Download") and hasClickAction()).assertCountEquals(2)
         for (d in listOf(
             "Sign up for both on the provider's website", "See both in the Play Store", "See play in the Play Store",
             "Sign up for apk on the provider's website", "Download apk from the provider", "Download apkonly from the provider",
+            "Sign up for signuponly on the provider's website",
         )) {
             rule.onNodeWithContentDescription(d).performScrollTo().performClick()
         }
-        assertEquals(listOf("signUp both", "store both", "store play", "signUp apk", "store apk", "store apkonly"), calls)
+        assertEquals(listOf("signUp both", "store both", "store play", "signUp apk", "store apk", "store apkonly", "signUp signuponly"), calls)
     }
 
     // ---- The labels fit ---------------------------------------------------------

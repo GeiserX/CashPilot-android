@@ -5,7 +5,9 @@ import com.cashpilot.android.R
 /**
  * Apps only the sideload build (GitHub Releases, F-Droid) watches. None of
  * them can sit in a Google Play listing: they ship direct APKs outside Google
- * Play or are removed by Play Protect.
+ * Play or are removed by Play Protect. EarnApp gives its APK only after
+ * sign-up, and the Repocket and Uprock sites send Android to Google Play
+ * listings that no longer exist, so those three have no download link.
  *
  * The play flavour's FlavourApps has an empty list, and the package queries
  * for these apps live in src/sideload/AndroidManifest.xml.
@@ -28,9 +30,8 @@ object FlavourApps {
             packageName = "com.brd.earnapp",
             displayName = "EarnApp",
             referralUrl = "https://earnapp.com/i/TSMD9wSm",
-            downloadUrl = "https://earnapp.com/",
             category = AppCategory.BANDWIDTH,
-            installSource = InstallSource.DIRECT_APK,
+            installSource = InstallSource.PROVIDER_SITE,
             payoutType = PayoutType.CASH,
             logoRes = R.drawable.logo_earnapp,
         ),
@@ -50,7 +51,7 @@ object FlavourApps {
             packageName = "io.packetstream.packeter",
             displayName = "PacketStream",
             referralUrl = "https://packetstream.io/?psr=7xgZ",
-            downloadUrl = "https://packetstream.io/download",
+            downloadUrl = "https://client-dl.packetstream.io/dist/android/packeter-latest.apk",
             category = AppCategory.BANDWIDTH,
             installSource = InstallSource.DIRECT_APK,
             payoutType = PayoutType.CASH,
@@ -72,9 +73,8 @@ object FlavourApps {
             packageName = "com.app.repocket",
             displayName = "Repocket",
             referralUrl = "https://link.repocket.com/b1zM",
-            downloadUrl = "https://repocket.com/",
             category = AppCategory.BANDWIDTH,
-            installSource = InstallSource.DIRECT_APK,
+            installSource = InstallSource.PROVIDER_SITE,
             payoutType = PayoutType.CASH_AND_CRYPTO,
             logoRes = R.drawable.logo_repocket,
         ),
@@ -105,9 +105,8 @@ object FlavourApps {
             packageName = "com.uprock.mining",
             displayName = "Uprock",
             referralUrl = "https://link.uprock.com/i/33e8492e",
-            downloadUrl = "https://uprock.com/",
             category = AppCategory.DEPIN,
-            installSource = InstallSource.DIRECT_APK,
+            installSource = InstallSource.PROVIDER_SITE,
             payoutType = PayoutType.CRYPTO,
             logoRes = R.drawable.logo_uprock,
         ),

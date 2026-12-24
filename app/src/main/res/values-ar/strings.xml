@@ -274,6 +274,7 @@
     <string name="payout_testnet_points">رموز شبكة الاختبار</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">ملف APK مباشر</string>
+    <string name="source_provider_site">موقع مقدّم الخدمة</string>
     <string name="supported_sim_required">يتطلب شريحة SIM</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

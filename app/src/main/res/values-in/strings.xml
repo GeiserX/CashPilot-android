@@ -189,6 +189,7 @@
     <string name="payout_testnet_points">Token testnet</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">APK langsung</string>
+    <string name="source_provider_site">Situs web penyedia</string>
     <string name="supported_sim_required">Perlu SIM</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

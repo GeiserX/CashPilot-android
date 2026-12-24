@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cashpilot.android.R
+import com.cashpilot.android.model.InstallSource
 import com.cashpilot.android.ui.AppState
 import com.cashpilot.android.ui.theme.LocalPalette
 import com.cashpilot.android.ui.theme.Tnum
@@ -555,13 +556,14 @@ fun SupportedAppsScreen(b: Board, actions: BoardActions, all: Boolean = false, o
     }
 }
 
-/** Whether the store button opens Google Play. An app with its own [AppRow.downloadUrl] is not there. */
-internal val AppRow.onPlayStore: Boolean get() = downloadUrl == null
+/** Whether the store button opens Google Play. */
+internal val AppRow.onPlayStore: Boolean get() = installSource == InstallSource.GOOGLE_PLAY
 
 /**
  * What an app that is not installed offers: Sign up, filled, with the referral
  * link when there is one, then the outlined button that goes straight to the
- * app and says where that is.
+ * app and says where that is. An app nobody can get without signing up has no
+ * second button.
  */
 @Composable
 private fun OfferButtons(a: AppRow, actions: BoardActions) {
@@ -575,6 +577,7 @@ private fun OfferButtons(a: AppRow, actions: BoardActions) {
                 modifier = Modifier.semantics { contentDescription = signUp },
             )
         }
+        if (!a.onPlayStore && a.downloadUrl == null) return@SideBySideOrStacked
         val get = stringResource(if (a.onPlayStore) R.string.action_play_store_app else R.string.action_download_app, a.name)
         SmallAction(
             stringResource(if (a.onPlayStore) R.string.action_play_store else R.string.action_download),

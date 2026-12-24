@@ -206,6 +206,7 @@
     <string name="payout_testnet_points">Testnet-tokens</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">Directe APK</string>
+    <string name="source_provider_site">Website van de aanbieder</string>
     <string name="supported_sim_required">SIM vereist</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

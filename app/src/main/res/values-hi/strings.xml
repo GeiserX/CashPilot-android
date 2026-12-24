@@ -206,6 +206,7 @@
     <string name="payout_testnet_points">टेस्टनेट टोकन</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">सीधा APK</string>
+    <string name="source_provider_site">प्रदाता की वेबसाइट</string>
     <string name="supported_sim_required">SIM आवश्यक</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

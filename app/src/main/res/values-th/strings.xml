@@ -189,6 +189,7 @@
     <string name="payout_testnet_points">โทเคนเทสต์เน็ต</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">APK โดยตรง</string>
+    <string name="source_provider_site">เว็บไซต์ของผู้ให้บริการ</string>
     <string name="supported_sim_required">ต้องใช้ซิมการ์ด</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>

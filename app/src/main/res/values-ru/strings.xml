@@ -256,6 +256,7 @@
     <string name="payout_testnet_points">Токены тестнета</string>
     <string name="source_google_play">Google Play</string>
     <string name="source_direct_apk">Прямой APK</string>
+    <string name="source_provider_site">Сайт поставщика</string>
     <string name="supported_sim_required">Нужна SIM-карта</string>
     <string name="supported_subtitle">%1$s · %2$s</string>
     <string name="supported_subtitle_sms">%1$s · %2$s · %3$s</string>
