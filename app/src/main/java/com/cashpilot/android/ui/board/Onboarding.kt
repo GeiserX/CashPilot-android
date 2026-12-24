@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -60,11 +61,28 @@ private fun StepDots(at: Int) {
     }
 }
 
-/** Title and lead on top, the body scrolls, the buttons stay at the bottom at any font size. */
+/**
+ * Title and lead on top, the body scrolls, the buttons stay at the bottom at any font size.
+ * With [typing], a phone in landscape scrolls the buttons too: the keyboard
+ * leaves about 150 dp there, and fixed buttons would cover the focused field.
+ */
 @Composable
-private fun OnboardFrame(step: Int, title: String, lead: String, bottom: @Composable ColumnScope.() -> Unit, body: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().padding(horizontal = 24.dp).padding(top = 32.dp, bottom = 16.dp)) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+private fun OnboardFrame(
+    step: Int,
+    title: String,
+    lead: String,
+    bottom: @Composable ColumnScope.() -> Unit,
+    typing: Boolean = false,
+    body: @Composable ColumnScope.() -> Unit,
+) {
+    // The screen's height, not the space left: opening the keyboard must not switch the layout.
+    val scrollAll = typing && LocalConfiguration.current.screenHeightDp < 480
+    val scroll = rememberScrollState()
+    Column(
+        Modifier.fillMaxSize().then(if (scrollAll) Modifier.verticalScroll(scroll) else Modifier)
+            .padding(horizontal = 24.dp).padding(top = 32.dp, bottom = 16.dp),
+    ) {
+        Column(if (scrollAll) Modifier else Modifier.weight(1f).verticalScroll(scroll)) {
             if (step >= 0) StepDots(step)
             Gap(24)
             Heading(title)
@@ -300,6 +318,7 @@ fun OnboardServer(
         Gap(8)
         Secondary(stringResource(R.string.server_skip), onSkip, Modifier.fillMaxWidth())
     },
+    typing = true,
 ) {
     ServerFields(url, key, onUrl, onKey, showAddressHint = result != PairResult.URL_REFUSED, uiKey = uiKey, onUiKey = onUiKey)
     Gap(16)
