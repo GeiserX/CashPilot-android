@@ -84,7 +84,7 @@ The app knows these apps. The slug is the name the CashPilotClub server uses for
 | Teneo | `teneo` | `teneo.node` | all |
 | Titan Network | `titan` | `com.titan_network_vip.titan_app` | all |
 | Honeygain | `honeygain` | `com.honeygain.make.money` | APK only |
-| EarnApp | `earnapp` | `com.brd.earnapp` | APK only |
+| EarnApp | `earnapp` | `com.brd.earnapp` or `com.brd.earnapp.play` | APK only |
 | Earn.fm | `earnfm` | `com.earn_fm.app` | APK only |
 | PacketStream | `packetstream` | `io.packetstream.packeter` | APK only |
 | ByteBenefit | `bytebenefit` | `io.bytebenefit.app` | APK only |

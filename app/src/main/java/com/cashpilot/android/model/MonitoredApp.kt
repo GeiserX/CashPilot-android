@@ -34,7 +34,12 @@ data class MonitoredApp(
     val installSource: InstallSource = InstallSource.GOOGLE_PLAY,
     val payoutType: PayoutType = PayoutType.CASH,
     @DrawableRes val logoRes: Int = 0,
-)
+    /** Other packages that count as this same app, such as its Google Play edition. */
+    val extraPackages: List<String> = emptyList(),
+) {
+    /** Every package that counts as this app, [packageName] first. */
+    val packages: List<String> get() = listOf(packageName) + extraPackages
+}
 
 /**
  * The earning apps this build watches: the ones every build watches, plus
@@ -152,7 +157,7 @@ object KnownApps {
 
     val all = everywhere + FlavourApps.extra
 
-    val byPackage = all.associateBy { it.packageName }
+    val byPackage = all.flatMap { app -> app.packages.map { it to app } }.toMap()
     val bySlug = all.associateBy { it.slug }
 
     /**

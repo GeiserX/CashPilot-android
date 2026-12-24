@@ -72,6 +72,8 @@ data class AppRow(
     val installSource: InstallSource = InstallSource.GOOGLE_PLAY,
     val payoutType: PayoutType = PayoutType.CASH,
     @DrawableRes val logoRes: Int = 0,
+    /** Every package that counts as this app, in the order Open tries them. */
+    val packages: List<String> = listOf(packageName),
 )
 
 data class Board(
@@ -139,6 +141,7 @@ data class Board(
                         installSource = info.app.installSource,
                         payoutType = info.app.payoutType,
                         logoRes = info.app.logoRes,
+                        packages = info.app.packages,
                     )
                 },
                 server = when {

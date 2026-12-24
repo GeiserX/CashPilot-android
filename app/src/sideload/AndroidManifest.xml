@@ -6,6 +6,7 @@
     <queries>
         <package android:name="com.honeygain.make.money" />
         <package android:name="com.brd.earnapp" />
+        <package android:name="com.brd.earnapp.play" />
         <package android:name="com.earn_fm.app" />
         <package android:name="io.packetstream.packeter" />
         <package android:name="io.bytebenefit.app" />

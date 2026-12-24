@@ -295,13 +295,15 @@ private fun openUri(context: Context, uri: String): Boolean = runCatching {
     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }.isSuccess
 
-/** Start the app itself. If it has no launcher entry, its system settings page, where Force stop and Open live. */
+/** Start the app itself, under the package that is installed. If it has no launcher entry, its system settings page, where Force stop and Open live. */
 private fun openApp(context: Context, a: AppRow) {
-    val launch = context.packageManager.getLaunchIntentForPackage(a.packageName)
+    val pm = context.packageManager
+    val launch = a.packages.firstNotNullOfOrNull(pm::getLaunchIntentForPackage)
     if (launch != null && runCatching { context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
+    val installed = a.packages.firstOrNull { runCatching { pm.getApplicationInfo(it, 0) }.isSuccess } ?: a.packageName
     runCatching {
         context.startActivity(
-            Intent(AndroidSettings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${a.packageName}"))
+            Intent(AndroidSettings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$installed"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )
     }

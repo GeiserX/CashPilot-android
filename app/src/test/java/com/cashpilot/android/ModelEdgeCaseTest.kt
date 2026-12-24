@@ -383,7 +383,7 @@ class ModelEdgeCaseTest {
 
     @Test
     fun `KnownApps count is consistent`() {
-        assertEquals(KnownApps.all.size, KnownApps.byPackage.size)
+        assertEquals(KnownApps.all.sumOf { it.packages.size }, KnownApps.byPackage.size)
         assertEquals(KnownApps.all.size, KnownApps.bySlug.size)
     }
 

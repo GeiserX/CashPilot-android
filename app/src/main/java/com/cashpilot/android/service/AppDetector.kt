@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import com.cashpilot.android.model.AppStatus
 import com.cashpilot.android.model.KnownApps
+import com.cashpilot.android.model.MonitoredApp
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -32,12 +33,13 @@ class AppDetector internal constructor(
     fun detectAll(enabledSlugs: Set<String>): List<AppStatus> {
         val watched = KnownApps.all
             .filter { it.slug in enabledSlugs }
-            .mapNotNull { app -> sources.uidOf(app.packageName)?.let { uid -> app to uid } }
+            .map { app -> app to installedUids(app) }
+            .filter { (_, uids) -> uids.isNotEmpty() }
         if (watched.isEmpty()) return emptyList()
 
         val now = clock()
-        val packages = watched.mapTo(HashSet()) { it.first.packageName }
-        val uids = watched.mapTo(HashSet()) { it.second }
+        val packages = watched.flatMapTo(HashSet()) { it.first.packages }
+        val uids = watched.flatMapTo(HashSet()) { it.second }
 
         // Ask what we can actually SEE before reading absence as absence. The
         // system services are handed out even when the permission is denied --
@@ -54,11 +56,11 @@ class AppDetector internal constructor(
         // Use a 2h window for the "running" heuristic to avoid stale 24h false positives
         val traffic2h = trafficByUid(uids, start = now - 2 * HOUR, end = now)
 
-        return watched.map { (app, uid) ->
-            val notificationActive = ongoing?.contains(app.packageName) ?: false
-            val lastActive = lastUsed?.get(app.packageName)
-            val (tx24h, rx24h) = traffic24h.totals[uid] ?: NO_TRAFFIC
-            val (tx2h, rx2h) = traffic2h.totals[uid] ?: NO_TRAFFIC
+        return watched.map { (app, appUids) ->
+            val notificationActive = ongoing != null && app.packages.any { it in ongoing }
+            val lastActive = lastUsed?.let { used -> app.packages.mapNotNull(used::get).maxOrNull() }
+            val (tx24h, rx24h) = traffic24h.of(appUids)
+            val (tx2h, rx2h) = traffic2h.of(appUids)
 
             // App is "running" if:
             // 1. It has an active foreground notification, OR
@@ -90,8 +92,11 @@ class AppDetector internal constructor(
         }
     }
 
-    /** Check whether a package is installed on this device. */
-    fun isInstalled(packageName: String): Boolean = sources.uidOf(packageName) != null
+    /** Check whether an app is installed on this device, under any of its packages. */
+    fun isInstalled(app: MonitoredApp): Boolean = installedUids(app).isNotEmpty()
+
+    /** The uids of [app]'s installed packages. A set, so a uid two packages share counts its traffic once. */
+    private fun installedUids(app: MonitoredApp): Set<Int> = app.packages.mapNotNullTo(HashSet(), sources::uidOf)
 
     /** Last foreground time in the past 24h per watched package; one device-wide query. */
     private fun lastActiveTimes(packages: Set<String>, now: Long): Map<String, Long>? {
@@ -112,7 +117,10 @@ class AppDetector internal constructor(
     private data class Traffic(
         val totals: Map<Int, Pair<Long, Long>>,
         val complete: Boolean,
-    )
+    ) {
+        fun of(uids: Set<Int>): Pair<Long, Long> =
+            uids.mapNotNull(totals::get).fold(NO_TRAFFIC) { (tx, rx), (t, r) -> (tx + t) to (rx + r) }
+    }
 
     /**
      * Bytes (tx, rx) per watched uid over Wi-Fi and mobile; one device-wide

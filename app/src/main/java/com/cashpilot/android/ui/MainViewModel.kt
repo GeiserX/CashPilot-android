@@ -178,7 +178,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val detected = detector.detectAll(enabled).associateBy { it.slug }
 
             val displayList = KnownApps.all.map { app ->
-                val installed = detector.isInstalled(app.packageName)
+                val installed = detector.isInstalled(app)
                 val isEnabled = app.slug in enabled
                 val status = detected[app.slug]
 
