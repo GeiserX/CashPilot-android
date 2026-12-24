@@ -17,7 +17,7 @@ Setup takes three steps and explains each permission before Android asks for it.
 
 Privacy: no account, no analytics, no ads. Data goes only to the server you set. The app makes no other request.
 
-Supported apps: links marked Referral include CashPilotClub's referral code, which supports CashPilotClub's development. The others go to the app store.
+Supported apps: Sign up links include CashPilotClub's referral code, which supports CashPilotClub's development. The Play Store and Download buttons go straight to the app, with no referral code.
 
 CashPilotClub is free software under the GPL-3.0-or-later license.
 

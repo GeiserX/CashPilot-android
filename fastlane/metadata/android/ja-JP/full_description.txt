@@ -17,7 +17,7 @@ Honeygain、EarnApp、MystNodes、Traffmonetizer、Repocket、PacketStream、Byt
 
 プライバシー：アカウント不要、分析なし、広告なし。データは設定したサーバーにのみ送られます。アプリはそれ以外のリクエストを一切行いません。
 
-対応アプリ：「紹介」と表示されたリンクには CashPilotClub の紹介コードが含まれており、CashPilotClub の開発の支援になります。それ以外のリンクはアプリストアに移動します。
+対応アプリ：「登録」のリンクには CashPilotClub の紹介コードが含まれており、CashPilotClub の開発の支援になります。「Play ストア」と「ダウンロード」のボタンは、紹介コードなしで直接アプリに移動します。
 
 CashPilotClub は GPL-3.0-or-later ライセンスのフリーソフトウェアです。
 
