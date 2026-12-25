@@ -27,6 +27,16 @@ CashPilotClub Android is the Android agent of [CashPilotClub](https://github.com
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.cashpilot.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FGeiserX%2FCashPilot-android%22%2C%22author%22%3A%22GeiserX%22%2C%22name%22%3A%22CashPilotClub%20for%20Android%22%7D"><img src="docs/images/badge_obtainium.png" alt="Get CashPilotClub for Android on Obtainium" height="54"/></a>
 </p>
 
+## Android testers wanted
+
+**We need your help.** If you find CashPilotClub useful, please join the Google Play test. Google only lets us publish the app after 12 people have been in the test for 14 days in a row.
+
+1. Join the [testers group](https://groups.google.com/g/geiserx-android-testers) with the Google account you use in the Play Store.
+2. Open the [test page](https://play.google.com/apps/testing/club.cashpilot.android) with the same account and tap **Become a tester**.
+3. Tap **download it on Google Play**, install the app, and keep it installed until the test ends.
+
+More details and help: [issue #202](https://github.com/GeiserX/CashPilot-android/issues/202).
+
 ## Features
 
 - Watches 19 earning apps: Trees App, MystNodes, Bytelixir, Wipter, URnetwork, Nodle Cash, Grass, Nodepay, Teneo, Titan Network, Honeygain, EarnApp, Earn.fm, PacketStream, ByteBenefit, Traffmonetizer, AntGain, ProxyBase Markets and Uprock. The APK here has all 19. The Google Play build watches the 10 carried on Google Play and leaves out the 9 off-Play / direct-APK apps
