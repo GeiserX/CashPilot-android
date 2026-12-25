@@ -58,11 +58,11 @@ Symptom, cause, fix. The texts in bold are what the app shows.
 
 ## Reporting a bug
 
-Open an [issue](https://github.com/GeiserX/CashPilot-android/issues) with:
+Open an [issue](https://github.com/GeiserX/CashPilotClub-android/issues) with:
 
 - the app version (Android's Settings, Apps, CashPilotClub) and the Android version;
 - the phone's maker and model;
 - the state the app shows and the one you expected, and the notification text;
 - whether a server is paired, and its CashPilotClub version.
 
-Leave out the server URL and the keys. For a security problem, follow the [security policy](https://github.com/GeiserX/CashPilot-android/blob/main/SECURITY.md) instead of opening an issue.
+Leave out the server URL and the keys. For a security problem, follow the [security policy](https://github.com/GeiserX/CashPilotClub-android/blob/main/SECURITY.md) instead of opening an issue.

@@ -11,7 +11,7 @@ Cómo lo sabe:
 
 Todo esto se lee en el móvil. Sin servidor, la lista de apps es toda la app.
 
-Con un servidor de CashPilotClub autoalojado (https://github.com/GeiserX/CashPilot), el móvil también se une a tu flota. La app envía el estado de las apps a tu servidor cada 15 minutos, sin notificación permanente, y muestra tus ganancias desde el servidor. Probar conexión envía un informe y te dice si el servidor respondió y aceptó tu clave de API. El móvil envía el estado de las apps, nunca el contenido de las notificaciones.
+Con un servidor de CashPilotClub autoalojado (https://github.com/GeiserX/CashPilotClub), el móvil también se une a tu flota. La app envía el estado de las apps a tu servidor cada 15 minutos, sin notificación permanente, y muestra tus ganancias desde el servidor. Probar conexión envía un informe y te dice si el servidor respondió y aceptó tu clave de API. El móvil envía el estado de las apps, nunca el contenido de las notificaciones.
 
 La configuración tiene tres pasos y explica cada permiso antes de que Android lo pida. Puedes saltarte los permisos o el servidor. La app está en 20 idiomas. Sigue el idioma del móvil, y en Ajustes > Idioma puedes elegir otro. Los temas claro y oscuro siguen al sistema. Cada control tiene una etiqueta que TalkBack lee, y las pantallas siguen cabiendo con texto más grande.
 

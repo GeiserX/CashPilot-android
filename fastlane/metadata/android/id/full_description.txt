@@ -11,7 +11,7 @@ Cara aplikasi ini tahu:
 
 Semua ini dibaca di ponsel. Tanpa server, daftar aplikasi adalah seluruh aplikasinya.
 
-Dengan server CashPilotClub yang di-host sendiri (https://github.com/GeiserX/CashPilot), ponsel juga bergabung ke armada Anda. Aplikasi mengirim status aplikasi-aplikasi tersebut ke server Anda setiap 15 menit, tanpa notifikasi permanen, dan menampilkan penghasilan Anda dari server. Uji koneksi mengirim satu laporan dan memberi tahu apakah server menjawab dan menerima kunci API Anda. Ponsel mengirim status aplikasi, tidak pernah isi notifikasi.
+Dengan server CashPilotClub yang di-host sendiri (https://github.com/GeiserX/CashPilotClub), ponsel juga bergabung ke armada Anda. Aplikasi mengirim status aplikasi-aplikasi tersebut ke server Anda setiap 15 menit, tanpa notifikasi permanen, dan menampilkan penghasilan Anda dari server. Uji koneksi mengirim satu laporan dan memberi tahu apakah server menjawab dan menerima kunci API Anda. Ponsel mengirim status aplikasi, tidak pernah isi notifikasi.
 
 Penyiapan terdiri dari tiga langkah dan menjelaskan setiap izin sebelum Android memintanya. Anda dapat melewati izin atau server. Aplikasi ini tersedia dalam 20 bahasa. Aplikasi mengikuti bahasa ponsel, dan Setelan > Bahasa memungkinkan Anda memilih bahasa lain. Tema terang dan gelap mengikuti sistem. Setiap kontrol memiliki label yang dibacakan TalkBack, dan layar tetap muat dengan teks yang lebih besar.
 

@@ -32,7 +32,7 @@ private val EnforceServerUrlPolicy = createClientPlugin("EnforceServerUrlPolicy"
 }
 
 /**
- * A client for the CashPilot server. With [pin], the 32 bytes of the server's
+ * A client for the CashPilotClub server. With [pin], the 32 bytes of the server's
  * endpoint id (`CASHPILOT_UI_KEY`), it talks to the server's fleet port as
  * docs/fleet-transport.md section 5 defines: TLS 1.3 only, HTTP/1.1, and the
  * server's chain accepted only by [FleetPin.verifyChain]. No certificate

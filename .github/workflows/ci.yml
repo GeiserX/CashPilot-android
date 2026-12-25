@@ -76,7 +76,7 @@ jobs:
 
       # Every English string exists in all 19 translations with the same
       # placeholders and plural "other" form. scripts/i18n_check.py is the
-      # shared CashPilot check, copied unchanged from the CashPilot repo.
+      # shared CashPilotClub check, copied unchanged from the CashPilotClub repo.
       # A translation whose English changed since it was written is reported
       # as stale (a warning): the hashes in i18n/ record what it translated.
       - name: Translations match the English strings
@@ -138,7 +138,8 @@ jobs:
 
       - name: Build signed release APK
         id: release-apk
-        if: github.repository == 'GeiserX/CashPilot-android' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        # Both names: the repository was CashPilot-android before its rename.
+        if: (github.repository == 'GeiserX/CashPilotClub-android' || github.repository == 'GeiserX/CashPilot-android') && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           CASHPILOT_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}

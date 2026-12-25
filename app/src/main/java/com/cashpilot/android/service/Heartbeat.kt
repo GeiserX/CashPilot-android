@@ -39,7 +39,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.sync.withLock
 
 /**
- * One heartbeat to the CashPilot server, and what the last one said.
+ * One heartbeat to the CashPilotClub server, and what the last one said.
  *
  * This used to live in a foreground service that posted every 30 seconds for as
  * long as the phone was on. [HeartbeatWorker] now runs it on WorkManager's
@@ -85,7 +85,7 @@ object Heartbeat {
         generateSequence(e) { it.cause }.take(16).any { it is FleetPin.PinMismatch }
 
     /**
-     * Whether a 2xx answer came from a CashPilot server that registered this
+     * Whether a 2xx answer came from a CashPilotClub server that registered this
      * phone. Both the web server and Desktop's fleet server answer
      * `{"status": "ok", "worker_id": ...}`; a login page, a proxy or another
      * endpoint answers 200 with something else, even a bare `{"status": "ok"}`.
@@ -449,7 +449,7 @@ object Heartbeat {
             val body = if (response.status.isSuccess()) runCatching { response.body<WorkerHeartbeatResponse>() }.getOrNull() else null
             if (response.status.isSuccess() && !acceptedBy(body)) {
                 ifStillServer(settings) { _lastHeartbeatFailed.value = true }
-                Log.w(TAG, "Heartbeat answered ${response.status.value}, but not by a CashPilot server")
+                Log.w(TAG, "Heartbeat answered ${response.status.value}, but not by a CashPilotClub server")
                 Outcome.NOT_CASHPILOT
             } else if (response.status.isSuccess()) {
                 ifStillServer(settings) {

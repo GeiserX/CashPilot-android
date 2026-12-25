@@ -78,7 +78,7 @@ class ServerSaveFlowTest {
     private val installId = "0123456789abcdef0123456789abcdef"
 
     /**
-     * A local CashPilot that accepts every report and records its Authorization
+     * A local CashPilotClub that accepts every report and records its Authorization
      * header. It answers under [base], so a server behind a path can be tested.
      */
     private class Fake(base: String = "", reply: String = """{"status":"ok","worker_id":1}""") {

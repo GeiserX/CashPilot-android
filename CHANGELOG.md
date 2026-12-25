@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The repository is now `GeiserX/CashPilotClub-android`.** The links in Settings, the store listing and the docs use the new address. The app ID and the signing key stay the same, so updates install over your current app.
+
 ## [1.3.2] - 2026-12-25
 
 ### Removed
@@ -204,4 +208,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Android 14+ foreground service compliance with `PROPERTY_SPECIAL_USE_FGS_SUBTYPE`
 - Backup disabled (`allowBackup="false"`) to prevent API key leakage
 
-[0.1.0]: https://github.com/GeiserX/CashPilot-android/releases/tag/v0.1.0
+[0.1.0]: https://github.com/GeiserX/CashPilotClub-android/releases/tag/v0.1.0

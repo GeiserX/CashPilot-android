@@ -15,7 +15,7 @@ set -euo pipefail
 
 tag="${1:?usage: scripts/release-notes.sh vX.Y.Z}"
 version="${tag#v}"
-repo="${GITHUB_REPOSITORY:-GeiserX/CashPilot-android}"
+repo="${GITHUB_REPOSITORY:-GeiserX/CashPilotClub-android}"
 cd "$(dirname "$0")/.."
 
 # Entries start "## [1.0.3] - 2026-11-27"; the entry ends at the next "## ".

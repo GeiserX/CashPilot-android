@@ -27,12 +27,12 @@ A CashPilotClub server from 3.5.0 on also listens on its fleet port, `8443` by d
 
 Keep the **API key** filled in too, with the server's `CASHPILOT_API_KEY`. The server key only checks the server; the phone still enrolls with the API key.
 
-With a server key, each report checks the server before it sends anything. The server's certificate chain must be signed by exactly that key ([the check](https://geiserx.github.io/CashPilot/fleet-transport/#52-verifying-by-pin)). No certificate authority and no host name play a part, so a self-signed server on a LAN address works. A server holding another key gets nothing: Test connection says **… is not the server with this key**, and the home screen shows the report as failed. Android 8 and 9 have no TLS 1.3 of their own, so the app brings Conscrypt for this connection.
+With a server key, each report checks the server before it sends anything. The server's certificate chain must be signed by exactly that key ([the check](https://geiserx.github.io/CashPilotClub/fleet-transport/#52-verifying-by-pin)). No certificate authority and no host name play a part, so a self-signed server on a LAN address works. A server holding another key gets nothing: Test connection says **… is not the server with this key**, and the home screen shows the report as failed. Android 8 and 9 have no TLS 1.3 of their own, so the app brings Conscrypt for this connection.
 
 - The field accepts exactly the 64 characters, in either case. Anything else turns it red, and no report is sent.
 - A server key needs an `https://` address. With an `http://` address the field turns red, and no report is sent.
 - Changing the server key drops the per-worker key, so the next report enrolls again with the API key.
-- The phone must reach the fleet port: on the same network, or over your VPN. With the server's defaults it cannot. The server owner sets these on the server, as CashPilotClub's [A phone on the fleet port](https://geiserx.github.io/CashPilot/fleet/#a-phone-on-the-fleet-port) shows:
+- The phone must reach the fleet port: on the same network, or over your VPN. With the server's defaults it cannot. The server owner sets these on the server, as CashPilotClub's [A phone on the fleet port](https://geiserx.github.io/CashPilotClub/fleet/#a-phone-on-the-fleet-port) shows:
     - `CASHPILOT_BIND_ADDR` defaults to `127.0.0.1`, which no phone can reach. Set it in the server's `.env` to the server's LAN or Tailscale address.
     - `CASHPILOT_BIND_ADDR` sets the host address for both the fleet port and the dashboard port `8080`. So a reverse proxy that targets `127.0.0.1:8080` stops reaching the dashboard after this change. Either point the proxy at the new address on port `8080`, or bind the dashboard alone to `127.0.0.1` in the UI `ports:` line of the server's compose file and leave the fleet port on `CASHPILOT_BIND_ADDR`.
     - In the `CASHPILOT_UI_FLEET_URL` line, replace `<this host>` with that same address.
@@ -44,7 +44,7 @@ With a server key, each report checks the server before it sends anything. The s
 
 All server addresses need `https://`, including LAN addresses, local names and addresses reached over a VPN. Reports stop if an older version saved an `http://` address. Enter an HTTPS address in Settings and test the connection to start reporting again.
 
-**The server's docs disagree with this app, and for the phone they are out of date.** CashPilotClub's fleet page has a list of LAN addresses and local names where [plain `http://` works](https://geiserx.github.io/CashPilot/fleet/#plain-http-only-on-your-own-network), and says the Android app uses the same list. That was true before 1.2.0. Since 1.2.0 this app refuses `http://` on every network, so an address from that list does not work here. For the phone, follow this page, not the server's. The server owner has two ways to give the phone an `https://` address:
+**The server's docs disagree with this app, and for the phone they are out of date.** CashPilotClub's fleet page has a list of LAN addresses and local names where [plain `http://` works](https://geiserx.github.io/CashPilotClub/fleet/#plain-http-only-on-your-own-network), and says the Android app uses the same list. That was true before 1.2.0. Since 1.2.0 this app refuses `http://` on every network, so an address from that list does not work here. For the phone, follow this page, not the server's. The server owner has two ways to give the phone an `https://` address:
 
 - **CashPilotClub 3.5.0 or later.** Use the [fleet port address and server key](#the-server-key-pinning-the-fleet-port). A private IP works, and the server can stay on your LAN or VPN.
 - **An HTTP-only server, including the CashPilotClub Desktop hub.** Run an HTTPS reverse proxy on the server host. Use a certificate Android trusts for the name the phone will use. Keep the proxy reachable only on your LAN or VPN and forward to the server's HTTP port over loopback. In the app, enter the proxy's `https://` address and the API key, and leave **Server key** blank. A name that resolves to a private IP on your network can use a certificate issued via DNS validation, without opening an inbound port to the internet.
@@ -58,7 +58,7 @@ CashPilotClub servers from 1.0.0 give every worker its own key; the shared `CASH
 3. The per-worker key lasts only while the saved API key stays the same. Saving a different API key with **Test connection** drops it, and an empty key counts as different. With a new key, the next heartbeat enrolls again with that key. With an empty key, the phone has no key left and stops reporting. Clearing the field without **Test connection** saves nothing, so the phone keeps reporting with the saved keys.
 4. If the server answers **401** to the per-worker key (for example after the worker was removed on the server), the app deletes that key and enrolls again on the next heartbeat with the fleet key.
 
-The server side of this is on CashPilotClub's [fleet page](https://geiserx.github.io/CashPilot/fleet/#authentication).
+The server side of this is on CashPilotClub's [fleet page](https://geiserx.github.io/CashPilotClub/fleet/#authentication).
 
 ## Heartbeat timing
 

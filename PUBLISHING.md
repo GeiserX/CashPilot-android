@@ -200,7 +200,7 @@ Keep any keystore out of this repository.
   data clear resets. A phone updated from 1.1.0 or older sends its old name,
   with the first 8 characters of its Android ID, copied once, only to the
   server it was set to at the update, together with the install id. A
-  CashPilot server that supports it moves that worker to the install id, and
+  CashPilotClub server that supports it moves that worker to the install id, and
   the app then deletes the copy. A Play install is never such a phone,
   because it is a separate app from the 1.1.0 APK.
 - **In-app disclosure of the report.** Before the first report to an address
@@ -246,7 +246,7 @@ any rating and text the user submits. Reviews are public on the store or
 private to the developer in a closed test. Check Play’s data safety guidance
 for the library before submission.
 
-The privacy policy is https://geiserx.github.io/CashPilot-android/privacy/
+The privacy policy is https://geiserx.github.io/CashPilotClub-android/privacy/
 (source `docs/privacy.md`), also linked from Settings in the app. Change it and
 this table together.
 

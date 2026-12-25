@@ -36,7 +36,7 @@ import java.util.concurrent.TimeUnit
  *
  * Google Play allows REQUEST_IGNORE_BATTERY_OPTIMIZATIONS only for chat, VoIP,
  * safety, automation and peripheral apps, and asks every special-use foreground
- * service for a justification. CashPilot is none of those, so it reports on a
+ * service for a justification. CashPilotClub is none of those, so it reports on a
  * WorkManager schedule and opens the battery settings LIST instead of the direct
  * exemption dialog.
  */

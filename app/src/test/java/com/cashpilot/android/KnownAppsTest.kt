@@ -159,7 +159,7 @@ class KnownAppsTest {
     }
 
     /**
-     * The referral links in KnownApps are copied by hand from the CashPilot web
+     * The referral links in KnownApps are copied by hand from the CashPilotClub web
      * catalog, and a copy drifts: Wipter's code reached the catalog after the
      * last sync, and 1.0.1 shipped without it. This reads each app's catalog
      * entry from the web repository's main branch and fails when the phone's

@@ -6,7 +6,7 @@
 
 Instead, please use GitHub's private vulnerability reporting:
 
-1. Go to https://github.com/GeiserX/CashPilot-android/security/advisories
+1. Go to https://github.com/GeiserX/CashPilotClub-android/security/advisories
 2. Click "Report a vulnerability"
 3. Fill out the form with details
 

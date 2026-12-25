@@ -11,7 +11,7 @@ Nasıl bilir:
 
 Bunların hepsi telefonda okunur. Sunucu olmadan uygulama listesi uygulamanın tamamıdır.
 
-Kendi barındırdığınız bir CashPilotClub sunucusuyla (https://github.com/GeiserX/CashPilot) telefon filonuza da katılır. Uygulama, kalıcı bir bildirim olmadan, uygulamaların durumunu her 15 dakikada bir sunucunuza gönderir ve sunucudaki kazancınızı gösterir. Bağlantıyı test et bir rapor gönderir ve sunucunun yanıt verip vermediğini ve API anahtarınızı kabul edip etmediğini söyler. Telefon uygulama durumunu gönderir, bildirim içeriğini asla göndermez.
+Kendi barındırdığınız bir CashPilotClub sunucusuyla (https://github.com/GeiserX/CashPilotClub) telefon filonuza da katılır. Uygulama, kalıcı bir bildirim olmadan, uygulamaların durumunu her 15 dakikada bir sunucunuza gönderir ve sunucudaki kazancınızı gösterir. Bağlantıyı test et bir rapor gönderir ve sunucunun yanıt verip vermediğini ve API anahtarınızı kabul edip etmediğini söyler. Telefon uygulama durumunu gönderir, bildirim içeriğini asla göndermez.
 
 Kurulum üç adımdan oluşur ve her izni Android istemeden önce açıklar. İzinleri veya sunucuyu atlayabilirsiniz. Uygulama 20 dilde kullanılabilir. Telefonun dilini izler; Ayarlar > Dil bölümünden başka bir dil seçebilirsiniz. Açık ve koyu temalar sistemi izler. Her kontrolün TalkBack'in okuduğu bir etiketi vardır ve ekranlar büyük metinle de sığar.
 

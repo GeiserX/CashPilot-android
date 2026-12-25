@@ -50,12 +50,12 @@ connection. The report holds:
   knows it by, which holds the first 8 characters of its Android ID, so the
   phone keeps its place there. The app copied that name once, at the first
   start after the update, and sends it only to the server it was set to then,
-  with the random id. A CashPilot server that can do so then moves the phone's
+  with the random id. A CashPilotClub server that can do so then moves the phone's
   worker to the random id and keeps its history, and its reply says so. Once
   the app has that reply and has saved the change, it deletes the copy and
   never sends the old name again. Until then, as when a reply is lost, the
   next report to that server carries the old name again. Reports to any other
-  server use the random id. An older server, or CashPilot
+  server use the random id. An older server, or CashPilotClub
   Desktop, keeps getting the old name. Once the app has saved its random id,
   it never reads the Android ID again; if that save fails, the next try
   reads it once more. Clearing the app's data drops the copy.
@@ -105,7 +105,7 @@ The app is not meant for children.
 ## Changes and contact
 
 A change to this policy is a commit to this page in the public repository:
-https://github.com/GeiserX/CashPilot-android/commits/main/docs/privacy.md
+https://github.com/GeiserX/CashPilotClub-android/commits/main/docs/privacy.md
 
 Questions go to the issue tracker:
-https://github.com/GeiserX/CashPilot-android/issues
+https://github.com/GeiserX/CashPilotClub-android/issues

@@ -18,7 +18,7 @@ import kotlinx.serialization.json.Json
 val HeartbeatJson = Json { ignoreUnknownKeys = true }
 
 /**
- * Heartbeat payload sent to CashPilot server.
+ * Heartbeat payload sent to CashPilotClub server.
  * Matches the WorkerHeartbeat schema at POST /api/workers/heartbeat.
  */
 @Serializable

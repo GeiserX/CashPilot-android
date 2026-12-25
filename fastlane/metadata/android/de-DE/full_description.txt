@@ -11,7 +11,7 @@ Woher es das weiß:
 
 All das wird auf dem Handy gelesen. Ohne Server ist die App-Liste die ganze App.
 
-Mit einem selbst gehosteten CashPilotClub-Server (https://github.com/GeiserX/CashPilot) tritt das Handy auch deiner Flotte bei. Die App sendet den Status der Apps alle 15 Minuten an deinen Server, ohne dauerhafte Benachrichtigung, und zeigt deine Einnahmen vom Server. Verbindung testen sendet einen Bericht und sagt dir, ob der Server geantwortet und deinen API-Schlüssel akzeptiert hat. Das Handy sendet den App-Status, nie den Inhalt von Benachrichtigungen.
+Mit einem selbst gehosteten CashPilotClub-Server (https://github.com/GeiserX/CashPilotClub) tritt das Handy auch deiner Flotte bei. Die App sendet den Status der Apps alle 15 Minuten an deinen Server, ohne dauerhafte Benachrichtigung, und zeigt deine Einnahmen vom Server. Verbindung testen sendet einen Bericht und sagt dir, ob der Server geantwortet und deinen API-Schlüssel akzeptiert hat. Das Handy sendet den App-Status, nie den Inhalt von Benachrichtigungen.
 
 Die Einrichtung hat drei Schritte und erklärt jede Berechtigung, bevor Android danach fragt. Du kannst die Berechtigungen oder den Server überspringen. Die App gibt es in 20 Sprachen. Sie folgt der Sprache des Handys, und unter Einstellungen > Sprache wählst du eine andere. Helles und dunkles Design folgen dem System. Jedes Bedienelement hat eine Beschriftung, die TalkBack vorliest, und die Bildschirme passen auch mit größerer Schrift.
 

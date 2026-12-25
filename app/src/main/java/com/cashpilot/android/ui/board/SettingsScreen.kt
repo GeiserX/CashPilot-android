@@ -45,10 +45,10 @@ data class SettingsActions(
 /** The server fields as typed, and what the last test said. */
 data class ServerForm(val url: String, val key: String, val savedKey: String, val result: PairResult, val uiKey: String = "")
 
-const val SOURCE_URL = "https://github.com/GeiserX/CashPilot-android"
+const val SOURCE_URL = "https://github.com/GeiserX/CashPilotClub-android"
 /** docs/privacy.md on the project site. */
-const val PRIVACY_URL = "https://geiserx.github.io/CashPilot-android/privacy/"
-const val SERVER_PROJECT_URL = "https://github.com/GeiserX/CashPilot"
+const val PRIVACY_URL = "https://geiserx.github.io/CashPilotClub-android/privacy/"
+const val SERVER_PROJECT_URL = "https://github.com/GeiserX/CashPilotClub"
 const val SPONSOR_URL = "https://github.com/sponsors/GeiserX"
 const val COFFEE_URL = "https://www.buymeacoffee.com/geiser"
 

@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * The install id through the real send path: real settings storage, the real
- * HTTP client, and local servers that answer like CashPilot and check the key.
+ * HTTP client, and local servers that answer like CashPilotClub and check the key.
  * One test, so one DataStore lives in the process.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -37,7 +37,7 @@ class HeartbeatIdentityFlowTest {
     private val androidId = "a1b2c3d4e5f60718"
 
     /**
-     * A local CashPilot that accepts the fleet [key] and any worker key it
+     * A local CashPilotClub that accepts the fleet [key] and any worker key it
      * issued, and records each body, its bearer and whether it was accepted.
      */
     private class Fake(val key: String, val reply: String) {
