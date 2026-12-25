@@ -1,0 +1,1 @@
+O Noderr não é mais monitorado, porque o código do app dele faz coisas que o site não explica. Após a atualização, o Noderr some do app e dos relatórios enviados ao seu servidor. Seus outros apps mantêm as configurações.

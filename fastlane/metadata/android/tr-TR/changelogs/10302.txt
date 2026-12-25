@@ -1,0 +1,1 @@
+Noderr artık izlenmiyor, çünkü uygulamasının kodu, sitesinin açıklamadığı şeyler yapıyor. Güncellemeden sonra Noderr uygulamadan ve sunucunuza giden raporlardan kalkar. Diğer uygulamalarınızın ayarları korunur.

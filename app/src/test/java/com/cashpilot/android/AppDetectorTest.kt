@@ -238,6 +238,17 @@ class AppDetectorTest {
     }
 
     @Test
+    fun `Noderr, dropped in 1_3_2, is not reported and every other saved choice stays`() {
+        // Saved by 1.3.1 with Noderr on and Grass switched off. All three are installed and running.
+        val grass = KnownApps.bySlug.getValue("grass")
+        val seen = KnownApps.all.map { it.slug }.toSet() + "noderr"
+        val uids = mapOf("com.noderr.micronode" to 10_006, mysterium.packageName to 10_002, grass.packageName to 10_007)
+        val sources = FakeSources(ongoing = uids.keys, uids = uids)
+        val result = detector(sources).detectAll(Settings.enabledFrom(stored = seen - "grass", seen = seen))
+        assertEquals(listOf(mysterium.slug to true), result.map { it.slug to it.running })
+    }
+
+    @Test
     fun `Traffmonetizer saved by 1_2_0 is reported again, in the APK build only`() {
         val pkg = "com.traffmonetizer.client"
         val saved = KnownApps.watchedIn110

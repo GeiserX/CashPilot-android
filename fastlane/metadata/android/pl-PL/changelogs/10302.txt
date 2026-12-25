@@ -1,0 +1,1 @@
+Noderr nie jest już obserwowany, ponieważ kod jego aplikacji robi rzeczy, których jego strona nie wyjaśnia. Po aktualizacji Noderr znika z aplikacji i z raportów wysyłanych na Twój serwer. Pozostałe aplikacje zachowują swoje ustawienia.

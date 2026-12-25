@@ -1,0 +1,1 @@
+Noderr wird nicht mehr überwacht, weil der Code seiner App Dinge tut, die seine Website nicht erklärt. Nach dem Update ist Noderr aus der App und aus den Berichten an deinen Server verschwunden. Deine anderen Apps behalten ihre Einstellungen.
