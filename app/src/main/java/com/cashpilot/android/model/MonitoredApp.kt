@@ -143,16 +143,6 @@ object KnownApps {
             payoutType = PayoutType.POINTS_PRELAUNCH,
             logoRes = R.drawable.logo_teneo,
         ),
-        MonitoredApp(
-            slug = "titan",
-            packageName = "com.titan_network_vip.titan_app",
-            displayName = "Titan Network",
-            referralUrl = "https://edge.titannet.info/signup?inviteCode=2GKKJ495",
-            category = AppCategory.DEPIN,
-            installSource = InstallSource.GOOGLE_PLAY,
-            payoutType = PayoutType.POINTS_PRELAUNCH,
-            logoRes = R.drawable.logo_titan,
-        ),
     )
 
     val all = everywhere + FlavourApps.extra

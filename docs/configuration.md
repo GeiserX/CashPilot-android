@@ -10,7 +10,7 @@ Everything the app stores, where you set it, and what it does. There are no conf
 | API key | Setup step 3, or Settings, Server | `api_key` | empty | The server's `CASHPILOT_API_KEY`. Used only until the phone has its own key (next section). |
 | Server key | Setup step 3, or Settings, Server | `ui_key` | empty | Optional. The server's endpoint id, the `CASHPILOT_UI_KEY` line on its Fleet page. With it, reports go only to a server that proves it holds that key ([next section](#the-server-key-pinning-the-fleet-port)). |
 | Per-worker key | Nothing to set: the server issues it | `worker_key` | empty | This phone's own key, received on its first heartbeat and used for every heartbeat after that. Saving a different API key or another server with **Test connection** drops it, so the next heartbeat enrolls again with the key you entered. The same server written with a trailing `/` or the host in capitals keeps it. |
-| Watched apps | Settings, Apps to watch, or an app's detail page | `enabled_slugs` | all on: 19 in the APK, 10 in the Google Play build | Which apps the home screen and the heartbeat include. A switched-off app leaves both. |
+| Watched apps | Settings, Apps to watch, or an app's detail page | `enabled_slugs` | all on: 18 in the APK, 9 in the Google Play build | Which apps the home screen and the heartbeat include. A switched-off app leaves both. |
 | Heartbeat interval | No control in the app | `heartbeat_interval` | 30 seconds | Stored but no longer used. Heartbeats run every 15 minutes, the shortest period Android's WorkManager allows. |
 | Setup completed | Finishing the three setup steps | `setup_completed` | false | Whether setup is shown at launch. An install that already had a URL and a key before this setting existed counts as set up. |
 
@@ -69,7 +69,7 @@ The server side of this is on CashPilotClub's [fleet page](https://geiserx.githu
 
 ## Monitored apps
 
-The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases watches all 19. The Google Play build watches the first 10 and leaves out the remaining 9, which Google Play does not carry or Play Protect removes.
+The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases watches all 18. The Google Play build watches the first 9 and leaves out the remaining 9, which Google Play does not carry or Play Protect removes.
 
 | App | Slug | Package | Builds |
 |---|---|---|---|
@@ -82,7 +82,6 @@ The app knows these apps. The slug is the name the CashPilotClub server uses for
 | Grass | `grass` | `io.getgrass.www` | all |
 | Nodepay | `nodepay` | `ai.nodepay.mobileapp` | all |
 | Teneo | `teneo` | `teneo.node` | all |
-| Titan Network | `titan` | `com.titan_network_vip.titan_app` | all |
 | Honeygain | `honeygain` | `com.honeygain.make.money` | APK only |
 | EarnApp | `earnapp` | `com.brd.earnapp` or `com.brd.earnapp.play` | APK only |
 | Earn.fm | `earnfm` | `com.earn_fm.app` | APK only |
@@ -93,7 +92,7 @@ The app knows these apps. The slug is the name the CashPilotClub server uses for
 | ProxyBase Markets | `proxybase-xyz` | `xyz.proxybase.desktop` | APK only |
 | Uprock | `uprock` | `com.uprock.mining` | APK only |
 
-IPRoyal Pawns and Repocket (both ended bandwidth sharing) are no longer watched. Neither is Noderr: its app's code does things its site does not explain. Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilotClub catalog does not list them.
+IPRoyal Pawns and Repocket (both ended bandwidth sharing) are no longer watched. Neither is Noderr: its app's code does things its site does not explain. Neither is Titan Network: Titan's own guide opens its Android app only for China ([sources](https://github.com/GeiserX/CashPilot/blob/main/docs/discontinued-services.md#titan-network-on-android)). Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilotClub catalog does not list them.
 
 An app added in an update starts switched on, also for people who saved settings before. Traffmonetizer, which came back in 1.3.1, is the exception. It stays off if you switched it off before, and it can be off if you first installed the app with 1.3.0. Switch it on in Settings > Apps to watch.
 

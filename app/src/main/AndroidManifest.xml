@@ -20,7 +20,6 @@
         <package android:name="io.getgrass.www" />
         <package android:name="ai.nodepay.mobileapp" />
         <package android:name="teneo.node" />
-        <package android:name="com.titan_network_vip.titan_app" />
     </queries>
 
     <application

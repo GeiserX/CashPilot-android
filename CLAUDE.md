@@ -1,7 +1,7 @@
 # CLAUDE.md — CashPilot Android
 
 ## Overview
-Android monitoring agent for CashPilot that tracks passive income apps (19 in the sideload build, 10 in the play build; see Known Apps) without root, reporting their status to the CashPilot fleet dashboard via periodic heartbeats.
+Android monitoring agent for CashPilot that tracks passive income apps (18 in the sideload build, 9 in the play build; see Known Apps) without root, reporting their status to the CashPilot fleet dashboard via periodic heartbeats.
 
 ## Tech Stack
 - Kotlin 2.1+
@@ -111,10 +111,12 @@ POST to `{serverUrl}/api/workers/heartbeat` with bearer auth (fleet API key via 
 
 Two product flavours (`app/build.gradle.kts`): sideload keeps applicationId `com.cashpilot.android`, play uses `club.cashpilot.android`:
 
-- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (10 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (9 apps: Honeygain, EarnApp, Earn.fm, PacketStream, ByteBenefit, Traffmonetizer, AntGain, ProxyBase Markets, Uprock — off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
+- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (9 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (9 apps: Honeygain, EarnApp, Earn.fm, PacketStream, ByteBenefit, Traffmonetizer, AntGain, ProxyBase Markets, Uprock — off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
 - **play**: the AAB for Google Play. Watches `KnownApps.everywhere` only.
 
 The release APK is the sideload build, the AAB the play build; `release.yml` publishes them as `app-release.apk` and `app-release.aab`.
+
+Titan Network is left out on purpose, with the reason in `LEFT_OUT` in `KnownAppsTest`. Do not add it back without reading the record linked there.
 
 When adding new apps:
 1. **Verify exact package name** via `adb shell pm list packages | grep -i <name>`, or `aapt2 dump badging` on the provider's APK. Play Store URLs are unreliable

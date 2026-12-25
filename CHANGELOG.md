@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **The app no longer watches Titan Network.** Titan's own guide opens its Android app only for China, and we found no evidence that it pays elsewhere ([sources](https://github.com/GeiserX/CashPilot/blob/main/docs/discontinued-services.md#titan-network-on-android)). After the update Titan is gone from every screen and from the reports to your server. Your other apps keep their settings.
+
 ## [1.3.2] - 2026-12-25
 
 ### Removed

@@ -60,11 +60,11 @@ class KnownAppsTest {
         when (BuildConfig.FLAVOR) {
             "play" -> {
                 assertEquals(emptySet<String>(), slugs intersect SIDELOAD_ONLY)
-                assertEquals(10, KnownApps.all.size)
+                assertEquals(9, KnownApps.all.size)
             }
             "sideload" -> {
                 assertEquals(SIDELOAD_ONLY, slugs intersect SIDELOAD_ONLY)
-                assertEquals(19, KnownApps.all.size)
+                assertEquals(18, KnownApps.all.size)
             }
             else -> fail("unknown flavour ${BuildConfig.FLAVOR}")
         }
@@ -73,6 +73,12 @@ class KnownAppsTest {
         assertFalse("repocket" in slugs)
         // Dropped in 1.3.2.
         assertFalse("noderr" in slugs)
+    }
+
+    @Test
+    fun `an app left out on purpose does not come back`() {
+        val back = LEFT_OUT.filter { KnownApps.byPackage.containsKey(it.packageName) || KnownApps.bySlug.containsKey(it.slug) }
+        assertTrue(back.isEmpty(), back.joinToString("\n") { "${it.slug} (${it.packageName}) is in KnownApps again. ${it.reason} Read ${it.record} before you add it." })
     }
 
     @Test
@@ -313,6 +319,18 @@ class KnownAppsTest {
         val SIDELOAD_ONLY = setOf(
             "honeygain", "earnapp", "earnfm", "packetstream", "bytebenefit",
             "traffmonetizer", "antgain", "proxybase-xyz", "uprock",
+        )
+
+        class LeftOut(val slug: String, val packageName: String, val reason: String, val record: String)
+
+        /** Live catalogue services whose Android app no build watches, on purpose. The record has the sources and says when to look again. */
+        val LEFT_OUT = listOf(
+            LeftOut(
+                slug = "titan",
+                packageName = "com.titan_network_vip.titan_app",
+                reason = "Titan's own guide opens its Android app only for China, and we found no evidence that it pays elsewhere.",
+                record = "https://github.com/GeiserX/CashPilot/blob/main/docs/discontinued-services.md#titan-network-on-android",
+            ),
         )
     }
 }
