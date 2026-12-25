@@ -12,7 +12,7 @@ says what the app reads on your phone, what it sends, and where it sends it.
 
 ## What the app reads on the phone
 
-The app watches a fixed list of 20 earning apps (10 in the Google Play build), listed in [Configuration](configuration.md#monitored-apps). When an update adds newly supported apps to that list, they start switched on for existing installs too; you can switch any app off at any time in **Settings → Apps to watch**. For each watched app it reads:
+The app watches a fixed list of 20 earning apps (10 in the Google Play build), listed in [Configuration](configuration.md#monitored-apps). When an update adds newly supported apps to that list, they start switched on for existing installs too; you can switch any app off at any time in **Settings → Apps to watch**. Traffmonetizer, which came back in 1.3.1, can stay off ([details](configuration.md#monitored-apps)). For each watched app it reads:
 
 | What | How | Used for |
 |---|---|---|

@@ -96,6 +96,6 @@ The app knows these apps. The slug is the name the CashPilotClub server uses for
 
 IPRoyal Pawns and Repocket (both ended bandwidth sharing) are no longer watched. Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilotClub catalog does not list them.
 
-An app added in an update starts switched on, also for people who saved settings before.
+An app added in an update starts switched on, also for people who saved settings before. Traffmonetizer, which came back in 1.3.1, is the exception. It stays off if you switched it off before, and it can be off if you first installed the app with 1.3.0. Switch it on in Settings > Apps to watch.
 
 Adding an app takes a new release: the list is in the code, and Android 11 and later only let the app see packages declared in its manifest.

@@ -124,7 +124,7 @@ When adding new apps:
 4. Update the README, `docs/configuration.md` and the store listing counts
 5. `KnownAppsTest` checks, with `CATALOG_DRIFT=1` (the Catalog drift workflow, weekly and on each push to main, never on a PR), that each referral link matches the catalogue and that each flavour watches exactly the live (`active` or `beta`) catalogue entries whose `platforms` list `android`. Run it locally with `CATALOG_DRIFT=1 ./gradlew testSideloadDebugUnitTest --tests '*KnownAppsTest*'`; check the report says 0 skipped
 
-An app added in a release starts switched on for existing users too: `SettingsStore` keeps the set of apps it knew (`seen_slugs`), and `Settings.enabledFrom` switches on every app not in it.
+An app added in a release starts switched on for existing users too: `SettingsStore` keeps the set of apps it knew (`seen_slugs`), and `Settings.enabledFrom` switches on every app not in it. An app that comes back, such as Traffmonetizer in 1.3.1, is already in that set, so it keeps its saved setting. The first save also adds the apps of 1.1.0 (`watchedIn110`), so one of those can be off on a phone first set up while it was missing.
 
 Dropped: IPRoyal Pawns and Repocket (ended bandwidth sharing in 2026), Peer2Profit and GagaNode (dead), PassiveApp, Acurast Lite, Money SMS, McMoney and SMS Profit (not in the CashPilot catalogue).
 
