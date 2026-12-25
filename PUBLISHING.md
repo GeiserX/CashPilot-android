@@ -10,7 +10,7 @@ reaches each one. The listed name is **CashPilotClub**. The package is
 | Channel | State | What ships there |
 |---|---|---|
 | GitHub Releases | **Live.** Every `vX.Y.Z` tag. | `app-release.apk` (the `sideload` flavour) and `app-release.aab` (the `play` flavour), signed with our release key |
-| F-Droid | **In review.** fdroiddata MR !56196 is open. Its recipe still builds 1.1.0 (10100), which is older than our latest release. | Our signed APK, after F-Droid's own build matches it byte for byte |
+| F-Droid | **In review.** fdroiddata MR !56196 is open. Its recipe builds 1.3.2 (10302). | Our signed APK, after F-Droid's own build matches it byte for byte |
 | IzzyOnDroid | **Not requested.** | Would be our signed APK from GitHub Releases |
 | Google Play | **Closed testing.** Package `club.cashpilot.android`, track "Prueba cerrada - Alpha". | The AAB, re-signed by Google (Play App Signing) |
 
@@ -95,24 +95,23 @@ The recipe is `fdroid/com.cashpilot.android.yml`. It is a copy of
   GitHub installs without uninstalling. If a build ever stops matching, we can
   drop both keys and let F-Droid sign. Users then lose that freedom to switch,
   and existing F-Droid users cannot get it back.
-- **Anti-feature.** `NonFreeAdd`: the install button of an app you do not have
-  opens its sign-up page. Every install link carries our referral code, and
-  those apps are not free software.
-- **Flavour.** From the first release with flavours, the build entry needs
-  `gradle: [sideload]`, so F-Droid runs `assembleSideloadRelease`, the same
-  task that makes our release APK. The 1.1.0 entry keeps `gradle: [yes]`,
-  because 1.1.0 has no flavours. `AutoName` becomes `CashPilotClub` with that
-  release.
+- **Anti-feature.** `NonFreeAdd`: each app you do not have has a Sign up
+  button that opens the provider's website with our referral code, and those
+  apps are not free software. The Play Store and Download buttons carry no code.
+- **Flavour.** The build entry has `gradle: [sideload]`, so F-Droid runs
+  `assembleSideloadRelease`, the same task that makes our release APK.
 - **Dependency info block.** Off in `app/build.gradle.kts`
   (`dependenciesInfo`), because F-Droid's scanner rejects it.
 
 To bump the MR to a new release before it is merged:
 
 1. In the fork's MR branch, set `versionName`, `versionCode`, the tag's full
-   commit sha in `commit:`, `CurrentVersion` and `CurrentVersionCode`. Keep one
-   build entry only. Reviewers ask for the latest version alone.
-2. Push. The MR pipeline runs `fdroid lint`, `checkupdates` and `fdroid build`,
-   and the build job fails if our APK and F-Droid's differ.
+   commit sha in `commit:`, `CurrentVersion` and `CurrentVersionCode`. Our tags
+   are annotated, so get the sha with `git rev-parse 'vX.Y.Z^{commit}'`. Keep
+   one build entry only. Reviewers ask for the latest version alone.
+2. Push. The MR pipeline runs `fdroid lint`, `rewritemeta`, `checkupdates`,
+   `fdroid build`, and scans of the source and the APK. The build job fails if
+   our APK and F-Droid's differ.
 3. Copy the file to `fdroid/com.cashpilot.android.yml` here.
 4. Answer reviewers within days. The first MR, !35850, closed for inactivity.
 
