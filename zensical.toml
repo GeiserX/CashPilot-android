@@ -3,10 +3,10 @@
 
 [project]
 site_name = "CashPilotClub Android"
-site_url = "https://geiserx.github.io/CashPilot-android/"
+site_url = "https://geiserx.github.io/CashPilotClub-android/"
 site_description = "Every earner, every box, one view. See which earning apps run on your Android phone, without root, and report them to your CashPilotClub fleet."
-repo_url = "https://github.com/GeiserX/CashPilot-android"
-repo_name = "GeiserX/CashPilot-android"
+repo_url = "https://github.com/GeiserX/CashPilotClub-android"
+repo_name = "GeiserX/CashPilotClub-android"
 edit_uri = "edit/main/docs/"
 strict = true
 extra_css = ["stylesheets/theme.css"]
@@ -79,11 +79,11 @@ toggle.name = "Switch to dark mode"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
-link = "https://github.com/GeiserX/CashPilot-android"
+link = "https://github.com/GeiserX/CashPilotClub-android"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/android"
-link = "https://github.com/GeiserX/CashPilot-android/releases/latest"
+link = "https://github.com/GeiserX/CashPilotClub-android/releases/latest"
 
 [project.plugins.search]
 

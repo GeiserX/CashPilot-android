@@ -1,7 +1,7 @@
-# CLAUDE.md — CashPilot Android
+# CLAUDE.md — CashPilotClub Android
 
 ## Overview
-Android monitoring agent for CashPilot that tracks passive income apps (19 in the sideload build, 10 in the play build; see Known Apps) without root, reporting their status to the CashPilot fleet dashboard via periodic heartbeats.
+Android monitoring agent for CashPilotClub that tracks passive income apps (19 in the sideload build, 10 in the play build; see Known Apps) without root, reporting their status to the CashPilotClub fleet dashboard via periodic heartbeats.
 
 ## Tech Stack
 - Kotlin 2.1+
@@ -80,7 +80,7 @@ com.cashpilot.android/
 
 ### Key Components
 
-- **HeartbeatWorker / Heartbeat**: WorkManager job every 15 minutes (plus one on app open and on server-detail changes) that POSTs app status to the CashPilot server with Ktor. `Heartbeat` keeps the last result on disk so the UI survives process death. No foreground service and no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`: Google Play restricts both for this kind of app, and `BackgroundPolicyTest` guards it.
+- **HeartbeatWorker / Heartbeat**: WorkManager job every 15 minutes (plus one on app open and on server-detail changes) that POSTs app status to the CashPilotClub server with Ktor. `Heartbeat` keeps the last result on disk so the UI survives process death. No foreground service and no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`: Google Play restricts both for this kind of app, and `BackgroundPolicyTest` guards it.
 - **AppNotificationListener**: NotificationListenerService that detects when monitored apps have active foreground notifications. Primary detection mechanism — instant callback.
 - **AppDetector**: Combines NotificationListener state with UsageStatsManager (last active time) and NetworkStatsManager (per-app bytes tx/rx) for complete app health picture.
 - **SettingsStore**: DataStore-backed persistence for server URL, fleet API key, heartbeat interval, and enabled app list.
@@ -98,7 +98,7 @@ Three complementary APIs, no root required:
 POST to `{serverUrl}/api/workers/heartbeat` with bearer auth (fleet API key via `CASHPILOT_API_KEY`). Payload matches the server's `WorkerHeartbeat` schema (`name`, `url`, `containers`, `system_info`). Android-specific app status is packed into `system_info.apps`.
 
 ## Key Rules
-- Never hardcode the CashPilot server URL or API key
+- Never hardcode the CashPilotClub server URL or API key
 - Uses Bearer auth for server communication
 - minSdk is 26 — guard any API 29+ calls with `Build.VERSION.SDK_INT` checks (lint enforces)
 - Use cancel-and-replace Job pattern for concurrent coroutine operations (see `refreshJob` in MainViewModel)
@@ -120,13 +120,13 @@ When adding new apps:
 1. **Verify exact package name** via `adb shell pm list packages | grep -i <name>`, or `aapt2 dump badging` on the provider's APK. Play Store URLs are unreliable
 2. On Play and not removed by Play Protect: add to `KnownApps.everywhere` and to `<queries>` in `src/main/AndroidManifest.xml`. Otherwise: add to `FlavourApps.extra` and `<queries>` in `src/sideload/`, and to `SIDELOAD_ONLY` in `KnownAppsTest`
    Set `installSource` to what the link really gives: `GOOGLE_PLAY` for a live Play listing, with no `downloadUrl`; `DIRECT_APK` for a `downloadUrl` that reaches an APK without signing up; `PROVIDER_SITE` for an app with neither, which shows only Sign up
-3. The slug must be the file name of the app's entry in the CashPilot catalogue (`services/<folder>/<slug>.yml`)
+3. The slug must be the file name of the app's entry in the CashPilotClub catalogue (`services/<folder>/<slug>.yml`)
 4. Update the README, `docs/configuration.md` and the store listing counts
 5. `KnownAppsTest` checks, with `CATALOG_DRIFT=1` (the Catalog drift workflow, weekly and on each push to main, never on a PR), that each referral link matches the catalogue and that each flavour watches exactly the live (`active` or `beta`) catalogue entries whose `platforms` list `android`. Run it locally with `CATALOG_DRIFT=1 ./gradlew testSideloadDebugUnitTest --tests '*KnownAppsTest*'`; check the report says 0 skipped
 
 An app added in a release starts switched on for existing users too: `SettingsStore` keeps the set of apps it knew (`seen_slugs`), and `Settings.enabledFrom` switches on every app not in it. An app that comes back, such as Traffmonetizer in 1.3.1, is already in that set, so it keeps its saved setting. The first save also adds the apps of 1.1.0 (`watchedIn110`), so one of those can be off on a phone first set up while it was missing.
 
-Dropped: IPRoyal Pawns and Repocket (ended bandwidth sharing in 2026), Peer2Profit and GagaNode (dead), Noderr (its app's code does things its site does not explain), PassiveApp, Acurast Lite, Money SMS, McMoney and SMS Profit (not in the CashPilot catalogue).
+Dropped: IPRoyal Pawns and Repocket (ended bandwidth sharing in 2026), Peer2Profit and GagaNode (dead), Noderr (its app's code does things its site does not explain), PassiveApp, Acurast Lite, Money SMS, McMoney and SMS Profit (not in the CashPilotClub catalogue).
 
 ## APK Installation via adb
 
@@ -134,7 +134,7 @@ Install `app-release.apk` signed with the release key. Android requires a
 matching signing key to update an installed app.
 
 Download the latest tagged APK from
-[GitHub Releases](https://github.com/GeiserX/CashPilot-android/releases/latest).
+[GitHub Releases](https://github.com/GeiserX/CashPilotClub-android/releases/latest).
 
 ```bash
 unset GITHUB_TOKEN GH_TOKEN
@@ -143,7 +143,7 @@ gh release download --pattern app-release.apk --dir "$APK_DIR"
 ```
 
 To test an unreleased build, find a successful run with an `app-release`
-artifact in [CI runs on `main`](https://github.com/GeiserX/CashPilot-android/actions/workflows/ci.yml?query=branch%3Amain).
+artifact in [CI runs on `main`](https://github.com/GeiserX/CashPilotClub-android/actions/workflows/ci.yml?query=branch%3Amain).
 Use that run's ID in place of `RUN_ID`. CI artifacts expire.
 
 ```bash

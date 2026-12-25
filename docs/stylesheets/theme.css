@@ -1,8 +1,8 @@
 /* docs/stylesheets/theme.css: the site takes its colours from the banner.
  *
- * banner.svg is CashPilot's banner family: a night sky from #000010 to
+ * banner.svg is CashPilotClub's banner family: a night sky from #000010 to
  * #0d0025, the name in the pink gradient #f43f5e -> #fb7185, and the tagline
- * and rules in cyan #06b6d4 -> #22d3ee. This file is CashPilot's
+ * and rules in cyan #06b6d4 -> #22d3ee. This file is CashPilotClub's
  * docs/stylesheets/theme.css with the class prefix changed to cpa- and the
  * rules this site does not use (FAQ entries, the desktop gallery) left out, so
  * the two sites read as one family. zensical.toml sets `primary = "custom"`
@@ -20,7 +20,7 @@
   --md-accent-fg-color--transparent: #22d3ee1a;
 }
 
-/* Dark scheme: the page body is CashPilot's own page colour, so header and
+/* Dark scheme: the page body is CashPilotClub's own page colour, so header and
    page read as one surface. */
 [data-md-color-scheme="slate"] {
   --md-default-bg-color: #06060f;
@@ -95,7 +95,7 @@
 
 /* The home page keeps an H1 for search, screen readers and the browser tab.
    The banner under it already shows the name, so the H1 is hidden visually.
-   Use it as: # CashPilot Android { .cpa-visually-hidden } */
+   Use it as: # CashPilotClub Android { .cpa-visually-hidden } */
 .md-typeset h1.cpa-visually-hidden {
   position: absolute;
   width: 1px;

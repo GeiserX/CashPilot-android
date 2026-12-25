@@ -11,7 +11,7 @@ Come lo sa:
 
 Tutto questo viene letto sul telefono. Senza server, l'elenco delle app è tutta l'app.
 
-Con un server CashPilotClub self-hosted (https://github.com/GeiserX/CashPilot), il telefono entra anche nella tua flotta. L'app invia lo stato delle app al tuo server ogni 15 minuti, senza notifica permanente, e mostra i tuoi guadagni dal server. Prova connessione invia un report e ti dice se il server ha risposto e ha accettato la tua chiave API. Il telefono invia lo stato delle app, mai il contenuto delle notifiche.
+Con un server CashPilotClub self-hosted (https://github.com/GeiserX/CashPilotClub), il telefono entra anche nella tua flotta. L'app invia lo stato delle app al tuo server ogni 15 minuti, senza notifica permanente, e mostra i tuoi guadagni dal server. Prova connessione invia un report e ti dice se il server ha risposto e ha accettato la tua chiave API. Il telefono invia lo stato delle app, mai il contenuto delle notifiche.
 
 La configurazione richiede tre passaggi e spiega ogni autorizzazione prima che Android la chieda. Puoi saltare le autorizzazioni o il server. L'app è in 20 lingue. Segue la lingua del telefono, e da Impostazioni > Lingua ne scegli un'altra. I temi chiaro e scuro seguono il sistema. Ogni controllo ha un'etichetta che TalkBack legge, e le schermate ci stanno ancora anche con il testo più grande.
 

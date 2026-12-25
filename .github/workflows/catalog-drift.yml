@@ -1,6 +1,6 @@
 name: Catalog drift
 
-# KnownApps copies its referral links by hand from the CashPilot web catalog.
+# KnownApps copies its referral links by hand from the CashPilotClub web catalog.
 # The test "every referral url matches the web catalog" (KnownAppsTest) reads
 # each app's catalog entry and fails when the phone's link differs. "the app
 # watches every live Android earner in the catalog" fails when the catalogue
@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   drift:
-    name: KnownApps referral links vs GeiserX/CashPilot
+    name: KnownApps referral links vs GeiserX/CashPilotClub
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -105,13 +105,13 @@ jobs:
           if [ -x ./scripts/catalog-drift-classes.sh ]; then
             ./scripts/catalog-drift-classes.sh "$RUNNER_TEMP/drift.log"
           else
-            printf 'fetch\t%s\n' 'Catalog drift: the check could not read the CashPilot web catalog'
+            printf 'fetch\t%s\n' 'Catalog drift: the check could not read the CashPilotClub web catalog'
           fi | while IFS=$'\t' read -r kind title; do
             {
               case "$kind" in
-                link) echo "A referral link in the app differs from the CashPilot web catalog. Copy each changed link from the web catalog into MonitoredApp.kt (or FlavourApps.kt) and open a PR." ;;
-                coverage) echo "The CashPilot web catalog lists a live Android earner the app does not watch, or the app watches one the catalog no longer lists. Add or drop the apps the test names in MonitoredApp.kt (or FlavourApps.kt, for an app that is not on Google Play) and open a PR." ;;
-                *) echo "The check could not read the CashPilot web catalog, or it failed before it compared anything. This is not drift: read the log, then re-run the job." ;;
+                link) echo "A referral link in the app differs from the CashPilotClub web catalog. Copy each changed link from the web catalog into MonitoredApp.kt (or FlavourApps.kt) and open a PR." ;;
+                coverage) echo "The CashPilotClub web catalog lists a live Android earner the app does not watch, or the app watches one the catalog no longer lists. Add or drop the apps the test names in MonitoredApp.kt (or FlavourApps.kt, for an app that is not on Google Play) and open a PR." ;;
+                *) echo "The check could not read the CashPilotClub web catalog, or it failed before it compared anything. This is not drift: read the log, then re-run the job." ;;
               esac
               echo
               echo "Run: $RUN_URL"

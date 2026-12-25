@@ -95,7 +95,7 @@ jobs:
 
       # Build provenance for the two files the release ships, signed keyless
       # with a certificate that names this workflow. A user checks a download
-      # with: gh attestation verify app-release.apk -R GeiserX/CashPilot-android
+      # with: gh attestation verify app-release.apk -R GeiserX/CashPilotClub-android
       - name: Attest the APK and the AAB
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
@@ -112,7 +112,7 @@ jobs:
           apk=dist/app-release.apk
           gh attestation verify "$apk" -R "$GITHUB_REPOSITORY" > /dev/null
           echo "gh: $apk carries a provenance attestation from $GITHUB_REPOSITORY"
-          if gh attestation verify "$apk" -R GeiserX/CashPilot > /dev/null 2>&1; then
+          if gh attestation verify "$apk" -R GeiserX/CashPilotClub > /dev/null 2>&1; then
             echo "::error::the attestation verified for a repository that did not build $apk, so the check above proves nothing"
             exit 1
           fi

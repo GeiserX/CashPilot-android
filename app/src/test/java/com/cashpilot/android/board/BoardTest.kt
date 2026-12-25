@@ -374,7 +374,7 @@ class BoardTest {
     }
 
     @Test
-    fun `only a CashPilot answer counts as accepted, not any 200`() {
+    fun `only a CashPilotClub answer counts as accepted, not any 200`() {
         assertTrue(Heartbeat.acceptedBy(WorkerHeartbeatResponse(status = "ok", workerId = 7)))
         assertFalse(Heartbeat.acceptedBy(WorkerHeartbeatResponse())) // a 200 whose JSON is something else
         assertFalse(Heartbeat.acceptedBy(WorkerHeartbeatResponse(status = "ok"))) // some other endpoint's ok: nothing registered

@@ -15,8 +15,8 @@ enum class InstallSource { GOOGLE_PLAY, DIRECT_APK, PROVIDER_SITE }
 enum class PayoutType { CASH, CASH_AND_CRYPTO, CRYPTO, TOKEN_SEASONS, POINTS_PRELAUNCH, TESTNET_POINTS }
 
 /**
- * A passive income app that CashPilot monitors on this device.
- * The slug matches the CashPilot service catalog (e.g. "honeygain", "earnapp").
+ * A passive income app that CashPilotClub monitors on this device.
+ * The slug matches the CashPilotClub service catalog (e.g. "honeygain", "earnapp").
  */
 @Serializable
 data class MonitoredApp(
@@ -45,7 +45,7 @@ data class MonitoredApp(
  * The earning apps this build watches: the ones every build watches, plus
  * [FlavourApps.extra] from the build's flavour (src/sideload or src/play).
  *
- * A slug matches the file name of the app's entry in the CashPilot catalogue
+ * A slug matches the file name of the app's entry in the CashPilotClub catalogue
  * (services/<folder>/<slug>.yml). KnownAppsTest checks the list against every
  * live catalogue entry that runs on Android, so a new Android earner there
  * fails the weekly drift run until it is added here or listed as left out.

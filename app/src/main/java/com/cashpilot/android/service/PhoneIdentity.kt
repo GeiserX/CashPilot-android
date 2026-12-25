@@ -18,10 +18,10 @@ import java.util.UUID
  * at the update, into [Settings.legacyName], and the phone sends it, and only
  * it, to that one server ([Settings.legacyServer]), so the server sees the
  * same worker it always did. With it goes the install id as `new_client_id`
- * ([moveTo]). A CashPilot server that moves the worker row to the install id
+ * ([moveTo]). A CashPilotClub server that moves the worker row to the install id
  * says so in its reply, and the phone then forgets the old name ([afterReply]):
  * one worker, with its history, and nothing from the Android ID sent again.
- * An older server, or the CashPilot Desktop hub, which keys phones on their
+ * An older server, or the CashPilotClub Desktop hub, which keys phones on their
  * name, ignores the field, and the phone keeps the old name there. The Android
  * ID itself is never read again, and the copy goes with the app's data. Every
  * other server gets the install id.

@@ -11,7 +11,7 @@ Skąd to wie:
 
 Wszystko to jest odczytywane na telefonie. Bez serwera lista aplikacji to cała aplikacja.
 
-Z samodzielnie hostowanym serwerem CashPilotClub (https://github.com/GeiserX/CashPilot) telefon dołącza też do twojej floty. Aplikacja co 15 minut wysyła stan aplikacji na twój serwer, bez stałego powiadomienia, i pokazuje twoje zarobki z serwera. Testuj połączenie wysyła jeden raport i mówi, czy serwer odpowiedział i zaakceptował twój klucz API. Telefon wysyła stan aplikacji, nigdy treść powiadomień.
+Z samodzielnie hostowanym serwerem CashPilotClub (https://github.com/GeiserX/CashPilotClub) telefon dołącza też do twojej floty. Aplikacja co 15 minut wysyła stan aplikacji na twój serwer, bez stałego powiadomienia, i pokazuje twoje zarobki z serwera. Testuj połączenie wysyła jeden raport i mówi, czy serwer odpowiedział i zaakceptował twój klucz API. Telefon wysyła stan aplikacji, nigdy treść powiadomień.
 
 Konfiguracja ma trzy kroki i wyjaśnia każde uprawnienie, zanim Android o nie poprosi. Możesz pominąć uprawnienia lub serwer. Aplikacja jest dostępna w 20 językach. Używa języka telefonu, a w Ustawienia > Język możesz wybrać inny. Jasny i ciemny motyw podążają za systemem. Każdy element sterujący ma etykietę, którą czyta TalkBack, a ekrany mieszczą się także przy większym tekście.
 

@@ -145,7 +145,7 @@ Give this to a person with a real phone. Use Android 13 or newer, and if you can
 
 ---
 
-You are trying the CashPilotClub Android app for the first time. Use only the README (https://github.com/GeiserX/CashPilot-android) and the docs site (https://geiserx.github.io/CashPilot-android/). Write down what you expected, what you saw (exact words) and how long each step took. Take a screenshot whenever something surprises you.
+You are trying the CashPilotClub Android app for the first time. Use only the README (https://github.com/GeiserX/CashPilotClub-android) and the docs site (https://geiserx.github.io/CashPilotClub-android/). Write down what you expected, what you saw (exact words) and how long each step took. Take a screenshot whenever something surprises you.
 
 1. **Install on the phone itself.** Open the latest release in the phone's browser, download `app-release.apk` and open it. Write down every question Android asks. If you can, check the file's SHA-256 against the digest on the release page, and say whether the docs helped.
 2. **First run.** Answer each step. When the app sends you to Android's settings, does it open CashPilotClub's own switch? Does one Back bring you back? Does Android block Notification access as a "restricted setting", and if so, could you get past it from the docs? Does Android ask to allow notifications?

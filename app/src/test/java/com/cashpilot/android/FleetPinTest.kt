@@ -54,7 +54,7 @@ class FleetPinTest {
 
     @Test
     fun `the chain the server's own code makes passes the pin`() {
-        // server_chain.pem is what CashPilot's app/fleet_tls.py (ensure_leaf)
+        // server_chain.pem is what CashPilotClub's app/fleet_tls.py (ensure_leaf)
         // wrote, unchanged: [leaf, identity certificate]. Public certificates
         // only; no key is committed.
         val chain = CertificateFactory.getInstance("X.509").generateCertificates(resource("server_chain.pem")).map { it.encoded }

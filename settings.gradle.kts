@@ -21,5 +21,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CashPilot-android"
+rootProject.name = "CashPilotClub-android"
 include(":app")

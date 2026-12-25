@@ -10,18 +10,18 @@ hide:
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeiserX/CashPilot-android/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/GeiserX/CashPilot-android/total?style=flat-square&logo=android"></a>
-  <a href="https://github.com/GeiserX/CashPilot-android/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/GeiserX/CashPilot-android?style=flat-square&logo=github"></a>
-  <a href="https://github.com/GeiserX/CashPilot-android/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/GeiserX/CashPilot-android?style=flat-square"></a>
-  <a href="https://github.com/GeiserX/CashPilot-android/blob/main/LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/github/license/GeiserX/CashPilot-android?style=flat-square"></a>
+  <a href="https://github.com/GeiserX/CashPilotClub-android/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/GeiserX/CashPilotClub-android/total?style=flat-square&logo=android"></a>
+  <a href="https://github.com/GeiserX/CashPilotClub-android/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/GeiserX/CashPilotClub-android?style=flat-square&logo=github"></a>
+  <a href="https://github.com/GeiserX/CashPilotClub-android/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/GeiserX/CashPilotClub-android?style=flat-square"></a>
+  <a href="https://github.com/GeiserX/CashPilotClub-android/blob/main/LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/github/license/GeiserX/CashPilotClub-android?style=flat-square"></a>
 </p>
 
 ---
 
 !!! note "CashPilot is now CashPilotClub"
-    Only the name changed. The app ID, the repository and your settings stay as they are, and updates install over your current app. Questions and ideas: [GitHub Discussions](https://github.com/GeiserX/CashPilot/discussions) or [Discord](https://discord.gg/UzsZYAh2yk).
+    The app ID and your settings stay as they are, and updates install over your current app. The repository is now `GeiserX/CashPilotClub-android`; old links to it redirect. Questions and ideas: [GitHub Discussions](https://github.com/GeiserX/CashPilotClub/discussions) or [Discord](https://discord.gg/UzsZYAh2yk).
 
-**Every earner, every box, one view.** **CashPilotClub Android** is the Android agent of CashPilotClub, the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It tells you which of your earning apps are actually running on your phone, without root. It watches 19 apps in the APK and 10 in the Google Play build (MystNodes, Grass, Trees App, Bytelixir and more) through three Android APIs. A bandwidth app that has stopped earns nothing and usually shows nothing on the phone; here it goes to the top of the list in red. Paired with a [CashPilotClub](https://geiserx.github.io/CashPilot/) server, the phone joins your fleet next to the Docker workers and shows what its platforms earned. Start with [Getting started](getting-started.md), then [Usage](usage.md).
+**Every earner, every box, one view.** **CashPilotClub Android** is the Android agent of CashPilotClub, the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It tells you which of your earning apps are actually running on your phone, without root. It watches 19 apps in the APK and 10 in the Google Play build (MystNodes, Grass, Trees App, Bytelixir and more) through three Android APIs. A bandwidth app that has stopped earns nothing and usually shows nothing on the phone; here it goes to the top of the list in red. Paired with a [CashPilotClub](https://geiserx.github.io/CashPilotClub/) server, the phone joins your fleet next to the Docker workers and shows what its platforms earned. Start with [Getting started](getting-started.md), then [Usage](usage.md).
 
 <div class="grid cards" markdown>
 
@@ -67,7 +67,7 @@ hide:
 - No always-running service and no permanent notification: Android's WorkManager runs the heartbeat, and keeps the schedule across restarts. No root, no ADB, no accessibility service.
 - Two special accesses, Notification Access and Usage Access. Turning battery optimization off for CashPilotClub is optional and keeps reports on time with the screen off.
 - One `POST /api/workers/heartbeat` to your server per interval, authenticated with this phone's own key after the first one. The settings are on [Configuration](configuration.md).
-- Installed from the APK on [GitHub releases](https://github.com/GeiserX/CashPilot-android/releases/latest); it is not on Google Play or F-Droid yet. The Google Play build below exists in the code but is not published.
+- Installed from the APK on [GitHub releases](https://github.com/GeiserX/CashPilotClub-android/releases/latest); it is not on Google Play or F-Droid yet. The Google Play build below exists in the code but is not published.
 
 ## What it does not do
 
@@ -88,8 +88,8 @@ For an app that is not installed, **Sign up** opens the provider's website throu
 
 ## Getting help
 
-- Something wrong: read [Troubleshooting](troubleshooting.md), then open an [issue](https://github.com/GeiserX/CashPilot-android/issues) with what its "Reporting a bug" section lists.
-- A security problem: follow the [security policy](https://github.com/GeiserX/CashPilot-android/blob/main/SECURITY.md), never a public issue.
+- Something wrong: read [Troubleshooting](troubleshooting.md), then open an [issue](https://github.com/GeiserX/CashPilotClub-android/issues) with what its "Reporting a bug" section lists.
+- A security problem: follow the [security policy](https://github.com/GeiserX/CashPilotClub-android/blob/main/SECURITY.md), never a public issue.
 - Building it or sending a fix: [Development](development.md). The server, the desktop app and the integrations: [Related projects](related.md).
 
 ## Useful tools & discounts
@@ -98,4 +98,4 @@ Looking for hardware to run earners, crypto tax and wallet tools, or uptime aler
 
 ## License
 
-CashPilotClub Android is released under the [GPL-3.0-or-later](https://github.com/GeiserX/CashPilot-android/blob/main/LICENSE) license.
+CashPilotClub Android is released under the [GPL-3.0-or-later](https://github.com/GeiserX/CashPilotClub-android/blob/main/LICENSE) license.

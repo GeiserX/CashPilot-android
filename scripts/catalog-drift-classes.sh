@@ -20,9 +20,9 @@ set -euo pipefail
 
 log="${1:?usage: catalog-drift-classes.sh <gradle log>}"
 
-LINK_TITLE='Catalog drift: a referral link no longer matches the CashPilot web catalog'
+LINK_TITLE='Catalog drift: a referral link no longer matches the CashPilotClub web catalog'
 COVERAGE_TITLE='Catalog drift: the app does not watch every live Android earner in the catalog'
-FETCH_TITLE='Catalog drift: the check could not read the CashPilot web catalog'
+FETCH_TITLE='Catalog drift: the check could not read the CashPilotClub web catalog'
 
 if [ "$log" = "--all" ]; then
   printf 'link\t%s\ncoverage\t%s\nfetch\t%s\n' "$LINK_TITLE" "$COVERAGE_TITLE" "$FETCH_TITLE"
