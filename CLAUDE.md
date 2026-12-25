@@ -1,7 +1,7 @@
 # CLAUDE.md — CashPilot Android
 
 ## Overview
-Android monitoring agent for CashPilot that tracks passive income apps (19 in the sideload build, 10 in the play build; see Known Apps) without root, reporting their status to the CashPilot fleet dashboard via periodic heartbeats.
+Android monitoring agent for CashPilot that tracks passive income apps (20 in the sideload build, 10 in the play build; see Known Apps) without root, reporting their status to the CashPilot fleet dashboard via periodic heartbeats.
 
 ## Tech Stack
 - Kotlin 2.1+
@@ -111,7 +111,7 @@ POST to `{serverUrl}/api/workers/heartbeat` with bearer auth (fleet API key via 
 
 Two product flavours (`app/build.gradle.kts`): sideload keeps applicationId `com.cashpilot.android`, play uses `club.cashpilot.android`:
 
-- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (10 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (9 apps: Honeygain, EarnApp, Earn.fm, PacketStream, ByteBenefit, AntGain, ProxyBase Markets, Uprock, Noderr — off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
+- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (10 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (10 apps: Honeygain, EarnApp, Earn.fm, PacketStream, ByteBenefit, Traffmonetizer, AntGain, ProxyBase Markets, Uprock, Noderr — off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
 - **play**: the AAB for Google Play. Watches `KnownApps.everywhere` only.
 
 The release APK is the sideload build, the AAB the play build; `release.yml` publishes them as `app-release.apk` and `app-release.aab`.
@@ -126,7 +126,7 @@ When adding new apps:
 
 An app added in a release starts switched on for existing users too: `SettingsStore` keeps the set of apps it knew (`seen_slugs`), and `Settings.enabledFrom` switches on every app not in it.
 
-Dropped: IPRoyal Pawns and Repocket (ended bandwidth sharing in 2026), Traffmonetizer (no official Android build), Peer2Profit and GagaNode (dead), PassiveApp, Acurast Lite, Money SMS, McMoney and SMS Profit (not in the CashPilot catalogue).
+Dropped: IPRoyal Pawns and Repocket (ended bandwidth sharing in 2026), Peer2Profit and GagaNode (dead), PassiveApp, Acurast Lite, Money SMS, McMoney and SMS Profit (not in the CashPilot catalogue).
 
 ## APK Installation via adb
 

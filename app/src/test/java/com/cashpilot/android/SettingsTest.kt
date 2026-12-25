@@ -99,4 +99,44 @@ class SettingsTest {
         assertTrue("a" in enabled)
         assertTrue(KnownApps.all.none { it.slug == "iproyal" })
     }
+
+    // Traffmonetizer: watched up to 1.2.0, missing from 1.3.0, back in 1.3.1.
+
+    private val in120 = KnownApps.watchedIn110.toList() - "iproyal"
+    private val in130 = in120 - "traffmonetizer"
+    private val in131 = in120
+
+    /** What a phone keeps between versions. Null means nothing was saved yet. */
+    private class Saved(val enabled: Set<String>? = null, val seen: Set<String>? = null)
+
+    /** Settings saved by a version that watches [known], as SettingsStore.update writes them. */
+    private fun Saved.savedBy(known: List<String>, switchOff: Set<String> = emptySet()) =
+        Saved(Settings.enabledFrom(enabled, seen, known) - switchOff, (seen ?: KnownApps.watchedIn110) + known)
+
+    private fun Saved.traffmonetizerOnIn131() = "traffmonetizer" in Settings.enabledFrom(enabled, seen, in131)
+
+    @Test
+    fun `Traffmonetizer is on again after an update from 1_2_0 or 1_3_0`() {
+        val on120 = Saved().savedBy(in120)
+        assertTrue(on120.traffmonetizerOnIn131(), "straight from 1.2.0")
+        assertTrue(on120.savedBy(in130).traffmonetizerOnIn131(), "through 1.3.0, which saved settings too")
+        assertTrue(Saved().traffmonetizerOnIn131(), "no settings saved yet")
+    }
+
+    @Test
+    fun `Traffmonetizer switched off in 1_2_0 stays off`() {
+        val off120 = Saved().savedBy(in120, switchOff = setOf("traffmonetizer"))
+        assertFalse(off120.traffmonetizerOnIn131(), "straight from 1.2.0")
+        assertFalse(off120.savedBy(in130).traffmonetizerOnIn131(), "through 1.3.0, which saved settings too")
+    }
+
+    /**
+     * A first save marks every app of 1.1.0 as seen, so a phone set up on 1.3.0
+     * looks the same as one where the user switched Traffmonetizer off. It stays
+     * off, and the release notes say where to switch it on.
+     */
+    @Test
+    fun `Traffmonetizer stays off on a phone first set up on 1_3_0`() {
+        assertFalse(Saved().savedBy(in130).traffmonetizerOnIn131())
+    }
 }

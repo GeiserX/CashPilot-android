@@ -10,6 +10,7 @@
         <package android:name="com.earn_fm.app" />
         <package android:name="io.packetstream.packeter" />
         <package android:name="io.bytebenefit.app" />
+        <package android:name="com.traffmonetizer.client" />
         <package android:name="com.antgain.mobile" />
         <package android:name="xyz.proxybase.desktop" />
         <package android:name="com.uprock.mining" />

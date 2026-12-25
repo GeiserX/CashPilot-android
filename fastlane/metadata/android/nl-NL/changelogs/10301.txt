@@ -1,0 +1,1 @@
+De app van GitHub volgt Traffmonetizer weer. Versie 1.3.0 haalde hem per ongeluk weg: de aanbieder heeft wel een Android-app, via het eigen dashboard. Stond hij aan in 1.2.0, dan staat hij na de update weer aan. Zie je hem niet, zet hem dan aan in Instellingen > Te volgen apps. Ondersteunde apps heeft er Aanmelden en Downloaden voor.

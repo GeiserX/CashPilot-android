@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-25
+
+### Fixed
+
+- **The APK watches Traffmonetizer again.** 1.3.0 removed it because we found no official Android app. That was wrong: the provider offers one from its own dashboard, but not on Google Play or on its public downloads page. **Supported apps** has **Sign up** and **Download** for it, and **Download** gets the APK from the provider's own server. The Google Play build does not watch it.
+- **After the update, Traffmonetizer has the setting that it had in 1.2.0.** If it was on, it is on again. If you switched it off, it stays off. If you installed the app for the first time with 1.3.0, it can be off: switch it on in Settings > Apps to watch.
+
 ## [1.3.0] - 2026-12-25
 
 ### Added

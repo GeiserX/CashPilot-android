@@ -1,0 +1,1 @@
+Aplikacja z GitHuba znów obserwuje Traffmonetizer. Wersja 1.3.0 usunęła go przez pomyłkę: dostawca ma aplikację na Androida, dostępną w swoim panelu. Jeśli był włączony w 1.2.0, po aktualizacji znów będzie włączony. Jeśli go nie widzisz, włącz go w Ustawienia > Obserwowane aplikacje. Obsługiwane aplikacje mają dla niego przyciski Zarejestruj się i Pobierz.
