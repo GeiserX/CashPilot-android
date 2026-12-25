@@ -22,16 +22,16 @@ reaches each one. The listed name is **CashPilotClub**. The package is
   application ID is `com.cashpilot.android`. It watches every Android earner in
   the catalogue.
 - **play** is the AAB for Google Play. Its application ID is
-  `club.cashpilot.android`. It leaves out Honeygain, Repocket,
-  PacketStream, Noderr, Uprock and AntGain, which Google Play does not carry or
-  Play Protect removes.
+  `club.cashpilot.android`. It leaves out Honeygain, EarnApp, Earn.fm,
+  PacketStream, ByteBenefit, AntGain, ProxyBase Markets, Uprock and Noderr,
+  which Google Play does not carry or Play Protect removes.
 
 `release.yml` builds `assembleSideloadRelease` and `bundlePlayRelease` and
 publishes them as `app-release.apk` and `app-release.aab`, the names every
 earlier release used. The F-Droid recipe builds the `sideload` flavour.
 
 `fastlane/metadata/android/` describes the sideload build. The Play listing
-must not name the six sideload-only apps.
+must not name the nine sideload-only apps.
 
 ## What a release does
 
@@ -52,7 +52,7 @@ must not name the six sideload-only apps.
 
 `fastlane/metadata/android/` is the one source for F-Droid and IzzyOnDroid, and
 it describes the sideload build. The Play listing takes its
-graphics from here and a copy of the text that leaves out the six
+graphics from here and a copy of the text that leaves out the nine
 sideload-only apps. Check the screenshots for their names too. `en-US/` holds the title, short and full descriptions, the 512x512
 icon, the 1024x500 feature graphic and five phone screenshots. Twenty locales,
 `en-US` included, have their own text and changelogs. The screenshots show sample data only.
@@ -189,8 +189,8 @@ Keep any keystore out of this repository.
   third parties use the device as a proxy. This app proxies nothing. It only
   watches other apps:
   https://support.google.com/googleplay/android-developer/answer/9888379
-- **Two of the ten watched apps are not on Play** (Traffmonetizer and
-  ByteBenefit). A reviewer may ask about links to apps outside Play.
+- **All ten apps that the play build watches are on Play.** The apps outside
+  Play are only in the sideload build.
 - **HTTPS and the phone ID.** Play's User Data policy asks for modern
   encryption for sensitive data. Pairing and every report go over HTTPS only,
   on every network, LAN and VPN included: the manifest and the network security

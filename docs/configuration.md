@@ -10,7 +10,7 @@ Everything the app stores, where you set it, and what it does. There are no conf
 | API key | Setup step 3, or Settings, Server | `api_key` | empty | The server's `CASHPILOT_API_KEY`. Used only until the phone has its own key (next section). |
 | Server key | Setup step 3, or Settings, Server | `ui_key` | empty | Optional. The server's endpoint id, the `CASHPILOT_UI_KEY` line on its Fleet page. With it, reports go only to a server that proves it holds that key ([next section](#the-server-key-pinning-the-fleet-port)). |
 | Per-worker key | Nothing to set: the server issues it | `worker_key` | empty | This phone's own key, received on its first heartbeat and used for every heartbeat after that. Saving a different API key or another server with **Test connection** drops it, so the next heartbeat enrolls again with the key you entered. The same server written with a trailing `/` or the host in capitals keeps it. |
-| Watched apps | Settings, Apps to watch, or an app's detail page | `enabled_slugs` | all on: 20 in the APK, 10 in the Google Play build | Which apps the home screen and the heartbeat include. A switched-off app leaves both. |
+| Watched apps | Settings, Apps to watch, or an app's detail page | `enabled_slugs` | all on: 19 in the APK, 10 in the Google Play build | Which apps the home screen and the heartbeat include. A switched-off app leaves both. |
 | Heartbeat interval | No control in the app | `heartbeat_interval` | 30 seconds | Stored but no longer used. Heartbeats run every 15 minutes, the shortest period Android's WorkManager allows. |
 | Setup completed | Finishing the three setup steps | `setup_completed` | false | Whether setup is shown at launch. An install that already had a URL and a key before this setting existed counts as set up. |
 
@@ -69,7 +69,7 @@ The server side of this is on CashPilotClub's [fleet page](https://geiserx.githu
 
 ## Monitored apps
 
-The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases watches all 20. The Google Play build watches the first 10 and leaves out the remaining 10, which Google Play does not carry or Play Protect removes.
+The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases watches all 19. The Google Play build watches the first 10 and leaves out the remaining 9, which Google Play does not carry or Play Protect removes.
 
 | App | Slug | Package | Builds |
 |---|---|---|---|
@@ -88,13 +88,12 @@ The app knows these apps. The slug is the name the CashPilotClub server uses for
 | Earn.fm | `earnfm` | `com.earn_fm.app` | APK only |
 | PacketStream | `packetstream` | `io.packetstream.packeter` | APK only |
 | ByteBenefit | `bytebenefit` | `io.bytebenefit.app` | APK only |
-| Repocket | `repocket` | `com.app.repocket` | APK only |
 | AntGain | `antgain` | `com.antgain.mobile` | APK only |
 | ProxyBase Markets | `proxybase-xyz` | `xyz.proxybase.desktop` | APK only |
 | Uprock | `uprock` | `com.uprock.mining` | APK only |
 | Noderr | `noderr` | `com.noderr.micronode` | APK only |
 
-IPRoyal Pawns (ended bandwidth sharing) and Traffmonetizer (no official Android build) are no longer watched. Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilotClub catalog does not list them.
+IPRoyal Pawns and Repocket (both ended bandwidth sharing) and Traffmonetizer (no official Android build) are no longer watched. Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilotClub catalog does not list them.
 
 An app added in an update starts switched on, also for people who saved settings before.
 

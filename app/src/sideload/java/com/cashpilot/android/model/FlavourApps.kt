@@ -6,8 +6,8 @@ import com.cashpilot.android.R
  * Apps only the sideload build (GitHub Releases, F-Droid) watches. None of
  * them can sit in a Google Play listing: they ship direct APKs outside Google
  * Play or are removed by Play Protect. EarnApp gives its APK only after
- * sign-up, and the Repocket and Uprock sites send Android to Google Play
- * listings that no longer exist, so those three have no download link.
+ * sign-up, and the Uprock site sends Android to a Google Play listing that
+ * no longer exists, so those two have no download link.
  *
  * The play flavour's FlavourApps has an empty list, and the package queries
  * for these apps live in src/sideload/AndroidManifest.xml.
@@ -69,16 +69,6 @@ object FlavourApps {
             installSource = InstallSource.DIRECT_APK,
             payoutType = PayoutType.CASH_AND_CRYPTO,
             logoRes = R.drawable.logo_bytebenefit,
-        ),
-        MonitoredApp(
-            slug = "repocket",
-            packageName = "com.app.repocket",
-            displayName = "Repocket",
-            referralUrl = "https://link.repocket.com/b1zM",
-            category = AppCategory.BANDWIDTH,
-            installSource = InstallSource.PROVIDER_SITE,
-            payoutType = PayoutType.CASH_AND_CRYPTO,
-            logoRes = R.drawable.logo_repocket,
         ),
         MonitoredApp(
             slug = "antgain",
