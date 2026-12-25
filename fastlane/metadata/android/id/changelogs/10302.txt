@@ -1,0 +1,1 @@
+Noderr tidak lagi dipantau, karena kode aplikasinya melakukan hal-hal yang tidak dijelaskan di situsnya. Setelah pembaruan, Noderr hilang dari aplikasi dan dari laporan ke server Anda. Pengaturan aplikasi Anda yang lain tetap sama.

@@ -10,7 +10,7 @@ reaches each one. The listed name is **CashPilotClub**. The package is
 | Channel | State | What ships there |
 |---|---|---|
 | GitHub Releases | **Live.** Every `vX.Y.Z` tag. | `app-release.apk` (the `sideload` flavour) and `app-release.aab` (the `play` flavour), signed with our release key |
-| F-Droid | **In review.** fdroiddata MR !56196, recipe at 1.1.0 (10100). | Our signed APK, after F-Droid's own build matches it byte for byte |
+| F-Droid | **In review.** fdroiddata MR !56196 is open. Its recipe still builds 1.1.0 (10100), which is older than our latest release. | Our signed APK, after F-Droid's own build matches it byte for byte |
 | IzzyOnDroid | **Not requested.** | Would be our signed APK from GitHub Releases |
 | Google Play | **Closed testing.** Package `club.cashpilot.android`, track "Prueba cerrada - Alpha". | The AAB, re-signed by Google (Play App Signing) |
 
@@ -23,15 +23,15 @@ reaches each one. The listed name is **CashPilotClub**. The package is
   the catalogue.
 - **play** is the AAB for Google Play. Its application ID is
   `club.cashpilot.android`. It leaves out Honeygain, EarnApp, Earn.fm,
-  PacketStream, ByteBenefit, Traffmonetizer, AntGain, ProxyBase Markets, Uprock
-  and Noderr, which Google Play does not carry or Play Protect removes.
+  PacketStream, ByteBenefit, Traffmonetizer, AntGain, ProxyBase Markets and
+  Uprock, which Google Play does not carry or Play Protect removes.
 
 `release.yml` builds `assembleSideloadRelease` and `bundlePlayRelease` and
 publishes them as `app-release.apk` and `app-release.aab`, the names every
 earlier release used. The F-Droid recipe builds the `sideload` flavour.
 
 `fastlane/metadata/android/` describes the sideload build. The Play listing
-must not name the ten sideload-only apps.
+must not name the nine sideload-only apps.
 
 ## What a release does
 
@@ -52,8 +52,10 @@ must not name the ten sideload-only apps.
 
 `fastlane/metadata/android/` is the one source for F-Droid and IzzyOnDroid, and
 it describes the sideload build. The Play listing takes its
-graphics from here and a copy of the text that leaves out the ten
-sideload-only apps. Check the screenshots for their names too. `en-US/` holds the title, short and full descriptions, the 512x512
+graphics from here and a copy of the text that leaves out the nine
+sideload-only apps. The screenshots are the same in
+both stores. `StoreScreenshots` fails if a scene names a sideload-only app or a
+dropped one, or says how many apps are supported. `en-US/` holds the title, short and full descriptions, the 512x512
 icon, the 1024x500 feature graphic and five phone screenshots. Twenty locales,
 `en-US` included, have their own text and changelogs. The screenshots show sample data only.
 
@@ -78,8 +80,8 @@ STORE_SCREENSHOTS=1 ./scripts/remote-gradle.sh testSideloadDebugUnitTest --tests
 ```
 
 The test that writes them, `board/StoreScreenshots.kt`, lists which screen
-goes in which file. Without `STORE_SCREENSHOTS=1` it is skipped, so CI never
-compares these pixels. Look at the five images before you commit them.
+goes in which file. Without `STORE_SCREENSHOTS=1` nothing is written, and CI
+never compares these pixels, so render them again when a screen changes. Look at the five images before you commit them.
 
 ## F-Droid
 

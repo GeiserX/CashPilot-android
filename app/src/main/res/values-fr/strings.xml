@@ -198,7 +198,7 @@
         <item quantity="other">%1$d applications que vous utilisez sont installées, mais Android n\'indiquera pas à CashPilotClub si elles sont en marche tant que vous n\'aurez pas autorisé deux choses. Chacune explique d\'abord ce qu\'elle lit.</item>
     </plurals>
     <string name="no_apps_title">Aucune application compatible sur ce téléphone pour l\'instant</string>
-    <string name="no_apps_body">CashPilotClub surveille les applications de revenus passifs que vous utilisez déjà, comme EarnApp ou Grass, et vous prévient quand l\'une d\'elles s\'arrête. Dès qu\'une application est installée, elle apparaît ici d\'elle-même.</string>
+    <string name="no_apps_body">CashPilotClub surveille les applications de revenus passifs que vous utilisez déjà, comme MystNodes ou Grass, et vous prévient quand l\'une d\'elles s\'arrête. Dès qu\'une application est installée, elle apparaît ici d\'elle-même.</string>
     <string name="no_apps_standalone_title">Fonctionne sans serveur</string>
     <string name="no_apps_standalone_body">Seul, CashPilotClub montre quelles applications sont en marche, lesquelles se sont arrêtées, et les ouvre pour vous. Un serveur CashPilotClub ajoute les montants des gains et affiche ce téléphone avec vos autres machines.</string>
     <string name="demo_start">Voir une démo avec des données d\'exemple</string>

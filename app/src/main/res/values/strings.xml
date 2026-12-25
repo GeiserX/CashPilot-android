@@ -247,7 +247,7 @@
 
     <!-- Home screen with no supported app installed -->
     <string name="no_apps_title">No supported app on this phone yet</string>
-    <string name="no_apps_body">CashPilotClub watches passive-income apps you already use, such as EarnApp or Grass, and tells you when one stops running. Once one is installed it appears here by itself.</string>
+    <string name="no_apps_body">CashPilotClub watches passive-income apps you already use, such as MystNodes or Grass, and tells you when one stops running. Once one is installed it appears here by itself.</string>
     <string name="no_apps_standalone_title">Works without a server</string>
     <string name="no_apps_standalone_body">On its own, CashPilotClub shows which apps run, which have stopped, and opens them for you. A CashPilotClub server adds earnings figures and lists this phone with your other machines.</string>
     <string name="demo_start">Show a demo with sample data</string>

@@ -246,7 +246,7 @@
         <item quantity="other">التطبيقات المثبّتة التي تستخدمها: %1$d. لكن Android لن يُظهر لـ CashPilotClub ما إذا كانت تعمل حتى تسمح بأمرين. يشرح كلٌّ منهما أولًا ما يقرؤه.</item>
     </plurals>
     <string name="no_apps_title">لا يوجد تطبيق مدعوم على هذا الهاتف بعد</string>
-    <string name="no_apps_body">يراقب CashPilotClub تطبيقات الدخل السلبي التي تستخدمها بالفعل، مثل EarnApp أو Grass، ويُعلمك عندما يتوقف أحدها. عند تثبيت أحدها يظهر هنا تلقائيًا.</string>
+    <string name="no_apps_body">يراقب CashPilotClub تطبيقات الدخل السلبي التي تستخدمها بالفعل، مثل MystNodes أو Grass، ويُعلمك عندما يتوقف أحدها. عند تثبيت أحدها يظهر هنا تلقائيًا.</string>
     <string name="no_apps_standalone_title">يعمل دون خادم</string>
     <string name="no_apps_standalone_body">وحده، يعرض CashPilotClub التطبيقات التي تعمل والتي توقفت، ويفتحها لك. ويضيف خادم CashPilotClub أرقام الأرباح ويُدرج هذا الهاتف مع أجهزتك الأخرى.</string>
     <string name="demo_start">عرض نسخة تجريبية ببيانات نموذجية</string>

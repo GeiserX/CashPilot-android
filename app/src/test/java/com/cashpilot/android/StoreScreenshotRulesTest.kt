@@ -22,7 +22,8 @@ import org.junit.jupiter.api.Test
  * The first set broke these: 822 x 1782 RGBA, so alpha and a 2.17 ratio.
  * Passing here does not prove Play takes a file; it rules out the failures we know.
  *
- * The images come from StoreScreenshots (see PUBLISHING.md).
+ * The images come from StoreScreenshots (see PUBLISHING.md), which also checks
+ * that no scene names an app the Google Play build does not watch.
  */
 class StoreScreenshotRulesTest {
 

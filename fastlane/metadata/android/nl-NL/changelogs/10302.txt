@@ -1,0 +1,1 @@
+Noderr wordt niet meer in de gaten gehouden, omdat de code van de app dingen doet die de website niet uitlegt. Na de update is Noderr weg uit de app en uit de rapporten aan je server. Je andere apps houden hun instellingen.

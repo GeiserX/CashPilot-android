@@ -6,12 +6,15 @@ import com.cashpilot.android.model.MonitoredApp
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable
+import org.w3c.dom.Element
+import java.io.File
 import java.io.IOException
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.time.Duration
+import javax.xml.parsers.DocumentBuilderFactory
 
 class KnownAppsTest {
 
@@ -61,18 +64,43 @@ class KnownAppsTest {
             }
             "sideload" -> {
                 assertEquals(SIDELOAD_ONLY, slugs intersect SIDELOAD_ONLY)
-                assertEquals(20, KnownApps.all.size)
+                assertEquals(19, KnownApps.all.size)
             }
             else -> fail("unknown flavour ${BuildConfig.FLAVOR}")
         }
         // IPRoyal Pawns and Repocket ended bandwidth sharing in 2026.
         assertFalse("iproyal" in slugs)
         assertFalse("repocket" in slugs)
+        // Dropped in 1.3.2.
+        assertFalse("noderr" in slugs)
     }
 
     @Test
     fun `the sideload-only apps are not in the list every build gets`() {
         assertEquals(emptySet<String>(), KnownApps.everywhere.map { it.slug }.toSet() intersect SIDELOAD_ONLY)
+    }
+
+    @Test
+    fun `the list of names kept off Google Play has every sideload-only app`() {
+        if (BuildConfig.FLAVOR != "sideload") return
+        assertEquals((KnownApps.all - KnownApps.everywhere.toSet()).map { it.displayName }.toSet(), OffPlayNames.SIDELOAD_ONLY)
+    }
+
+    @Test
+    fun `no text the Play build ships names an app it does not watch`() {
+        val files = listOf("src/main/res", "src/play/res").map(::File).filter { it.isDirectory }.flatMap { res ->
+            res.listFiles().orEmpty().filter { it.name.startsWith("values") }
+                .flatMap { dir -> dir.listFiles().orEmpty().filter { it.extension == "xml" } }
+        }
+        // The parser leaves the comments out, so they may name any app.
+        val texts = files.flatMap { file ->
+            val nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).documentElement.childNodes
+            (0 until nodes.length).map { nodes.item(it) }.filterIsInstance<Element>()
+                .map { "${file.parentFile.name}/${file.name} ${it.getAttribute("name")}" to it.textContent }
+        }
+        assertTrue(texts.count { it.first.endsWith(" no_apps_body") } == 20, "expected the text of 20 languages, so not everything was checked")
+        val bad = texts.filter { OffPlayNames.isIn(it.second) }
+        assertTrue(bad.isEmpty(), "text for every build that names an app Google Play leaves out:\n" + bad.joinToString("\n") { "${it.first}: ${it.second.trim()}" })
     }
 
     @Test
@@ -284,7 +312,7 @@ class KnownAppsTest {
          */
         val SIDELOAD_ONLY = setOf(
             "honeygain", "earnapp", "earnfm", "packetstream", "bytebenefit",
-            "traffmonetizer", "antgain", "proxybase-xyz", "uprock", "noderr",
+            "traffmonetizer", "antgain", "proxybase-xyz", "uprock",
         )
     }
 }

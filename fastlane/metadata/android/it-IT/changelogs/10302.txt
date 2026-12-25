@@ -1,0 +1,1 @@
+Noderr non è più controllato, perché il codice della sua app fa cose che il suo sito non spiega. Dopo l'aggiornamento, Noderr sparisce dall'app e dai rapporti al tuo server. Le altre app mantengono le loro impostazioni.

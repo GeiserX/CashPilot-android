@@ -197,7 +197,7 @@
     </plurals>
 
     <string name="no_apps_title">Bu telefonda henüz desteklenen uygulama yok</string>
-    <string name="no_apps_body">CashPilotClub, zaten kullandığınız EarnApp veya Grass gibi pasif gelir uygulamalarını izler ve biri çalışmayı bıraktığında size haber verir. Biri yüklendiğinde burada kendiliğinden görünür.</string>
+    <string name="no_apps_body">CashPilotClub, zaten kullandığınız MystNodes veya Grass gibi pasif gelir uygulamalarını izler ve biri çalışmayı bıraktığında size haber verir. Biri yüklendiğinde burada kendiliğinden görünür.</string>
     <string name="no_apps_standalone_title">Sunucu olmadan çalışır</string>
     <string name="no_apps_standalone_body">CashPilotClub tek başına hangi uygulamaların çalıştığını, hangilerinin durduğunu gösterir ve onları sizin için açar. Bir CashPilotClub sunucusu kazanç rakamlarını ekler ve bu telefonu diğer makinelerinizle birlikte listeler.</string>
     <string name="demo_start">Örnek verilerle demo göster</string>

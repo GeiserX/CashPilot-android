@@ -5,12 +5,17 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
+import com.cashpilot.android.OffPlayNames
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
@@ -28,7 +33,11 @@ const val STORE_PHONE = "w360dp-h640dp-xxhdpi"
  * figure), dark, at 1080 x 1920, as 8-bit RGB PNG with no alpha channel.
  * StoreScreenshotRulesTest checks that format, the count and the sizes.
  *
- * It runs only with STORE_SCREENSHOTS=1, so CI never compares these pixels:
+ * Both stores show the same five, so none may name an app that the Google Play
+ * build does not watch, or say how many apps are supported: that number differs
+ * between the builds. The second test checks this in every test run.
+ *
+ * Writing needs STORE_SCREENSHOTS=1, so CI never compares these pixels:
  *
  *   STORE_SCREENSHOTS=1 ./scripts/remote-gradle.sh testSideloadDebugUnitTest --tests com.cashpilot.android.board.StoreScreenshots
  */
@@ -45,7 +54,7 @@ class StoreScreenshots {
         1 to "home_healthy_dark", // every app running
         2 to "home_problems_dark", // problems to fix
         3 to "detail_healthy_dark", // one app's detail
-        4 to "onboard_2_permissions_healthy_dark", // the permissions step of setup
+        4 to "language_picked_dark", // the languages
         5 to "settings_healthy_dark", // settings
     )
 
@@ -70,10 +79,39 @@ class StoreScreenshots {
         }
     }
 
+    /** The text a scene shows inside the picture. What is scrolled out of it has no height left. */
+    private fun visibleText(): List<String> =
+        rule.onAllNodes(!isRoot(), useUnmergedTree = true).fetchSemanticsNodes()
+            .filter { it.boundsInRoot.height > 0 && it.boundsInRoot.width > 0 }
+            .flatMap { node ->
+                node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } +
+                    node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() +
+                    listOfNotNull(node.config.getOrNull(SemanticsProperties.EditableText)?.text)
+            }
+
+    @Test
+    fun noSceneNamesAnAppGooglePlayLeavesOutOrCountsTheApps() {
+        var shot by mutableStateOf(Screens.all.first { it.name == scenes.first().second })
+        rule.setContent { key(shot.name) { Themed(shot) } }
+        val bad = scenes.flatMap { (n, name) ->
+            shot = Screens.all.first { it.name == name }
+            rule.waitForIdle()
+            val texts = visibleText()
+            assertTrue("no text found in $name, so nothing was checked", texts.isNotEmpty())
+            texts.filter { t -> OffPlayNames.isIn(t) || COUNT.containsMatchIn(t) }
+                .map { "$n.png ($name): $it" }
+        }
+        assertTrue("The store screenshots also go on Google Play:\n" + bad.joinToString("\n"), bad.isEmpty())
+    }
+
     private fun overBlack(c: Int): Int {
         val a = c ushr 24
         if (a == 255) return c and 0xFFFFFF
         fun ch(shift: Int) = ((c shr shift and 0xFF) * a / 255) shl shift
         return ch(16) or ch(8) or ch(0)
+    }
+
+    private companion object {
+        val COUNT = Regex("""\d+ (other )?supported apps""")
     }
 }

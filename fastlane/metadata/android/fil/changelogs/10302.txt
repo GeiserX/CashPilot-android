@@ -1,0 +1,1 @@
+Hindi na binabantayan ang Noderr, dahil may mga ginagawa ang code ng app nito na hindi ipinapaliwanag ng site nito. Pagkatapos ng update, wala na ang Noderr sa app at sa mga ulat sa iyong server. Mananatili ang mga setting ng iba mong app.

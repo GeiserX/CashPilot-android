@@ -229,7 +229,7 @@
     </plurals>
 
     <string name="no_apps_title">Na tym telefonie nie ma jeszcze obsługiwanej aplikacji</string>
-    <string name="no_apps_body">CashPilotClub obserwuje aplikacje dochodu pasywnego, których już używasz, takie jak EarnApp czy Grass, i informuje, gdy któraś przestaje działać. Gdy któraś zostanie zainstalowana, sama pojawi się tutaj.</string>
+    <string name="no_apps_body">CashPilotClub obserwuje aplikacje dochodu pasywnego, których już używasz, takie jak MystNodes czy Grass, i informuje, gdy któraś przestaje działać. Gdy któraś zostanie zainstalowana, sama pojawi się tutaj.</string>
     <string name="no_apps_standalone_title">Działa bez serwera</string>
     <string name="no_apps_standalone_body">Sam CashPilotClub pokazuje, które aplikacje działają, a które się zatrzymały, i otwiera je za ciebie. Serwer CashPilotClub dodaje kwoty zarobków i pokazuje ten telefon razem z twoimi innymi maszynami.</string>
     <string name="demo_start">Pokaż demo z przykładowymi danymi</string>

@@ -139,8 +139,11 @@ object Situations {
     /** Nothing supported installed, but a server is set and the last report went through. */
     val emptyPaired = board(apps(emptyMap(), emptySet()), earnings = null)
 
-    /** Not installed, one of each offer: on Google Play, the provider's own download, sign-up only, and one with no referral link. */
-    val offers = empty.copy(apps = empty.apps.filter { it.slug in setOf("trees-app", "honeygain", "earnapp", "noderr") })
+    /** Not installed, one of each offer: on Google Play, the provider's own download, sign-up only, and one with no referral link. Every watched app has a link today, so PacketStream's is taken away here. */
+    val offers = empty.copy(
+        apps = empty.apps.filter { it.slug in setOf("trees-app", "honeygain", "earnapp", "packetstream") }
+            .map { if (it.slug == "packetstream") it.copy(referralUrl = null) else it },
+    )
 
     val four = linkedMapOf("healthy" to healthy, "problems" to problems, "standalone" to standalone, "blind" to blind)
 }

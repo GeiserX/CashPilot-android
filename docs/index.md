@@ -21,7 +21,7 @@ hide:
 !!! note "CashPilot is now CashPilotClub"
     Only the name changed. The app ID, the repository and your settings stay as they are, and updates install over your current app. Questions and ideas: [GitHub Discussions](https://github.com/GeiserX/CashPilot/discussions) or [Discord](https://discord.gg/UzsZYAh2yk).
 
-**Every earner, every box, one view.** **CashPilotClub Android** is the Android agent of CashPilotClub, the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It tells you which of your earning apps are actually running on your phone, without root. It watches 20 apps in the APK and 10 in the Google Play build (MystNodes, Grass, Trees App, Bytelixir and more) through three Android APIs. A bandwidth app that has stopped earns nothing and usually shows nothing on the phone; here it goes to the top of the list in red. Paired with a [CashPilotClub](https://geiserx.github.io/CashPilot/) server, the phone joins your fleet next to the Docker workers and shows what its platforms earned. Start with [Getting started](getting-started.md), then [Usage](usage.md).
+**Every earner, every box, one view.** **CashPilotClub Android** is the Android agent of CashPilotClub, the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It tells you which of your earning apps are actually running on your phone, without root. It watches 19 apps in the APK and 10 in the Google Play build (MystNodes, Grass, Trees App, Bytelixir and more) through three Android APIs. A bandwidth app that has stopped earns nothing and usually shows nothing on the phone; here it goes to the top of the list in red. Paired with a [CashPilotClub](https://geiserx.github.io/CashPilot/) server, the phone joins your fleet next to the Docker workers and shows what its platforms earned. Start with [Getting started](getting-started.md), then [Usage](usage.md).
 
 <div class="grid cards" markdown>
 
@@ -74,7 +74,7 @@ hide:
 - It does not start, stop or control the apps. It watches them; restarting a stopped one is up to you.
 - It does not read notification content, only whether a monitored app has an ongoing notification.
 - It does not collect earnings itself. The figures come from the CashPilotClub server, and without one the earnings card stays empty.
-- It watches the 20 apps it knows (10 in the Google Play build). A new app needs a new release.
+- It watches the 19 apps it knows (10 in the Google Play build). A new app needs a new release.
 
 ## Privacy
 

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-25
+
+### Removed
+
+- **The APK no longer watches Noderr.** Its app's code does things that its site does not explain. After the update Noderr is gone from every screen and from the reports to your server. Your other apps keep their settings. The Google Play build never watched it.
+
+### Changed
+
+- **The store listing has new screenshots.** They show the official logos and the current screens.
+
+### Fixed
+
+- **The empty home screen gives MystNodes as an example, not EarnApp.** The Google Play build does not watch EarnApp.
+
 ## [1.3.1] - 2026-12-25
 
 ### Fixed

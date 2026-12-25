@@ -115,16 +115,5 @@ object FlavourApps {
             payoutType = PayoutType.CRYPTO,
             logoRes = R.drawable.logo_uprock,
         ),
-        MonitoredApp(
-            slug = "noderr",
-            packageName = "com.noderr.micronode",
-            displayName = "Noderr",
-            referralUrl = null,
-            downloadUrl = "https://micronodes.noderr.xyz/",
-            category = AppCategory.DEPIN,
-            installSource = InstallSource.DIRECT_APK,
-            payoutType = PayoutType.TESTNET_POINTS,
-            logoRes = R.drawable.logo_noderr,
-        ),
     )
 }

@@ -1,0 +1,1 @@
+Noderr is no longer watched, because its app's code does things that its site does not explain. After the update, Noderr is gone from the app and from the reports to your server. Your other apps keep their settings.

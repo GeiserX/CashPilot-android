@@ -166,7 +166,7 @@
         <item quantity="other">사용하는 앱 %1$d개가 설치되어 있지만, 두 가지를 허용하기 전에는 Android가 CashPilotClub에 앱의 실행 여부를 보여 주지 않습니다. 각 항목은 무엇을 읽는지 먼저 설명합니다.</item>
     </plurals>
     <string name="no_apps_title">이 휴대전화에 아직 지원되는 앱이 없습니다</string>
-    <string name="no_apps_body">CashPilotClub은 EarnApp, Grass 등 이미 사용 중인 패시브 인컴 앱을 감시하고, 앱이 중지되면 알려 줍니다. 앱을 설치하면 여기에 자동으로 표시됩니다.</string>
+    <string name="no_apps_body">CashPilotClub은 MystNodes, Grass 등 이미 사용 중인 패시브 인컴 앱을 감시하고, 앱이 중지되면 알려 줍니다. 앱을 설치하면 여기에 자동으로 표시됩니다.</string>
     <string name="no_apps_standalone_title">서버 없이도 작동합니다</string>
     <string name="no_apps_standalone_body">CashPilotClub만으로도 어떤 앱이 실행 중이고 어떤 앱이 중지되었는지 보여 주고, 앱을 바로 열어 줍니다. CashPilotClub 서버를 추가하면 수익 수치가 더해지고 이 휴대전화가 다른 머신과 함께 표시됩니다.</string>
     <string name="demo_start">샘플 데이터로 데모 보기</string>

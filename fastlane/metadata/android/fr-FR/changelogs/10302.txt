@@ -1,0 +1,1 @@
+Noderr n'est plus surveillé, car le code de son app fait des choses que son site n'explique pas. Après la mise à jour, Noderr disparaît de l'app et des rapports envoyés à votre serveur. Vos autres apps gardent leurs réglages.
