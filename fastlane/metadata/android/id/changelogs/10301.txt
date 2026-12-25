@@ -1,0 +1,1 @@
+Aplikasi dari GitHub kembali memantau Traffmonetizer. Versi 1.3.0 menghapusnya karena keliru: penyedianya memang menawarkan aplikasi Android, dari dasbornya sendiri. Jika aktif di 1.2.0, aplikasi ini aktif lagi setelah pembaruan. Jika tidak terlihat, aktifkan di Setelan > Aplikasi yang dipantau. Aplikasi yang didukung menyediakan Daftar dan Unduh.

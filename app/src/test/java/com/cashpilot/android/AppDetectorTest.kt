@@ -238,6 +238,16 @@ class AppDetectorTest {
     }
 
     @Test
+    fun `Traffmonetizer saved by 1_2_0 is reported again, in the APK build only`() {
+        val pkg = "com.traffmonetizer.client"
+        val saved = KnownApps.watchedIn110
+        val sources = FakeSources(ongoing = setOf(pkg), uids = mapOf(pkg to 10_005))
+        val result = detector(sources).detectAll(Settings.enabledFrom(stored = saved, seen = saved))
+        val expected = if (BuildConfig.FLAVOR == "sideload") listOf("traffmonetizer" to true) else emptyList()
+        assertEquals(expected, result.map { it.slug to it.running })
+    }
+
+    @Test
     fun `nothing enabled and installed means no device scan at all`() {
         val sources = FakeSources(uids = emptyMap())
         assertEquals(emptyList<Any>(), detector(sources).detectAll(setOf(earnapp.slug)))

@@ -61,14 +61,13 @@ class KnownAppsTest {
             }
             "sideload" -> {
                 assertEquals(SIDELOAD_ONLY, slugs intersect SIDELOAD_ONLY)
-                assertEquals(19, KnownApps.all.size)
+                assertEquals(20, KnownApps.all.size)
             }
             else -> fail("unknown flavour ${BuildConfig.FLAVOR}")
         }
-        // IPRoyal Pawns and Repocket ended bandwidth sharing in 2026; Traffmonetizer is dead on Android.
+        // IPRoyal Pawns and Repocket ended bandwidth sharing in 2026.
         assertFalse("iproyal" in slugs)
         assertFalse("repocket" in slugs)
-        assertFalse("traffmonetizer" in slugs)
     }
 
     @Test
@@ -285,7 +284,7 @@ class KnownAppsTest {
          */
         val SIDELOAD_ONLY = setOf(
             "honeygain", "earnapp", "earnfm", "packetstream", "bytebenefit",
-            "antgain", "proxybase-xyz", "uprock", "noderr",
+            "traffmonetizer", "antgain", "proxybase-xyz", "uprock", "noderr",
         )
     }
 }

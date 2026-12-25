@@ -71,6 +71,19 @@ object FlavourApps {
             logoRes = R.drawable.logo_bytebenefit,
         ),
         MonitoredApp(
+            slug = "traffmonetizer",
+            packageName = "com.traffmonetizer.client",
+            displayName = "Traffmonetizer",
+            referralUrl = "https://traffmonetizer.io/?aff=2111758",
+            // The Android link on the provider's own dashboard, app.traffmonetizer.io.
+            // Its public downloads page lists only Windows and Docker.
+            downloadUrl = "https://data.traffmonetizer.io/downloads/android/app-production-release.apk",
+            category = AppCategory.BANDWIDTH,
+            installSource = InstallSource.DIRECT_APK,
+            payoutType = PayoutType.CASH_AND_CRYPTO,
+            logoRes = R.drawable.logo_traffmonetizer,
+        ),
+        MonitoredApp(
             slug = "antgain",
             packageName = "com.antgain.mobile",
             displayName = "AntGain",

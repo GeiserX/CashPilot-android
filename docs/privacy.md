@@ -12,11 +12,11 @@ says what the app reads on your phone, what it sends, and where it sends it.
 
 ## What the app reads on the phone
 
-The app watches a fixed list of 19 earning apps (10 in the Google Play build), listed in [Configuration](configuration.md#monitored-apps). When an update adds newly supported apps to that list, they start switched on for existing installs too; you can switch any app off at any time in **Settings → Apps to watch**. For each watched app it reads:
+The app watches a fixed list of 20 earning apps (10 in the Google Play build), listed in [Configuration](configuration.md#monitored-apps). When an update adds newly supported apps to that list, they start switched on for existing installs too; you can switch any app off at any time in **Settings → Apps to watch**. Traffmonetizer, which came back in 1.3.1, can stay off ([details](configuration.md#monitored-apps)). For each watched app it reads:
 
 | What | How | Used for |
 |---|---|---|
-| Is it installed? | `<queries>` for the package names of those 19 apps (10 in the Google Play build). EarnApp has two. Not `QUERY_ALL_PACKAGES`. | The app list |
+| Is it installed? | `<queries>` for the package names of those 20 apps (10 in the Google Play build). EarnApp has two. Not `QUERY_ALL_PACKAGES`. | The app list |
 | Is its ongoing notification up? | Notification access, if you grant it | Whether the app is alive. The app reads only the package name and the "ongoing" flag of a notification, never its title or text. |
 | When was it last in use? | Usage access, if you grant it | Whether the app is alive |
 | How many bytes did it move in the last 24 hours? | Network usage history, covered by usage access | Telling a quiet app from a working one |

@@ -1,7 +1,7 @@
 # CLAUDE.md — CashPilot Android
 
 ## Overview
-Android monitoring agent for CashPilot that tracks passive income apps (19 in the sideload build, 10 in the play build; see Known Apps) without root, reporting their status to the CashPilot fleet dashboard via periodic heartbeats.
+Android monitoring agent for CashPilot that tracks passive income apps (20 in the sideload build, 10 in the play build; see Known Apps) without root, reporting their status to the CashPilot fleet dashboard via periodic heartbeats.
 
 ## Tech Stack
 - Kotlin 2.1+
@@ -111,7 +111,7 @@ POST to `{serverUrl}/api/workers/heartbeat` with bearer auth (fleet API key via 
 
 Two product flavours (`app/build.gradle.kts`): sideload keeps applicationId `com.cashpilot.android`, play uses `club.cashpilot.android`:
 
-- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (10 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (9 apps: Honeygain, EarnApp, Earn.fm, PacketStream, ByteBenefit, AntGain, ProxyBase Markets, Uprock, Noderr — off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
+- **sideload**: the APK on GitHub Releases and F-Droid. Watches `KnownApps.everywhere` (10 apps, all on Google Play) plus `FlavourApps.extra` in `src/sideload/` (10 apps: Honeygain, EarnApp, Earn.fm, PacketStream, ByteBenefit, Traffmonetizer, AntGain, ProxyBase Markets, Uprock, Noderr — off Play, or removed by Play Protect). Their package queries are in `src/sideload/AndroidManifest.xml`.
 - **play**: the AAB for Google Play. Watches `KnownApps.everywhere` only.
 
 The release APK is the sideload build, the AAB the play build; `release.yml` publishes them as `app-release.apk` and `app-release.aab`.
@@ -124,9 +124,9 @@ When adding new apps:
 4. Update the README, `docs/configuration.md` and the store listing counts
 5. `KnownAppsTest` checks, with `CATALOG_DRIFT=1` (the Catalog drift workflow, weekly and on each push to main, never on a PR), that each referral link matches the catalogue and that each flavour watches exactly the live (`active` or `beta`) catalogue entries whose `platforms` list `android`. Run it locally with `CATALOG_DRIFT=1 ./gradlew testSideloadDebugUnitTest --tests '*KnownAppsTest*'`; check the report says 0 skipped
 
-An app added in a release starts switched on for existing users too: `SettingsStore` keeps the set of apps it knew (`seen_slugs`), and `Settings.enabledFrom` switches on every app not in it.
+An app added in a release starts switched on for existing users too: `SettingsStore` keeps the set of apps it knew (`seen_slugs`), and `Settings.enabledFrom` switches on every app not in it. An app that comes back, such as Traffmonetizer in 1.3.1, is already in that set, so it keeps its saved setting. The first save also adds the apps of 1.1.0 (`watchedIn110`), so one of those can be off on a phone first set up while it was missing.
 
-Dropped: IPRoyal Pawns and Repocket (ended bandwidth sharing in 2026), Traffmonetizer (no official Android build), Peer2Profit and GagaNode (dead), PassiveApp, Acurast Lite, Money SMS, McMoney and SMS Profit (not in the CashPilot catalogue).
+Dropped: IPRoyal Pawns and Repocket (ended bandwidth sharing in 2026), Peer2Profit and GagaNode (dead), PassiveApp, Acurast Lite, Money SMS, McMoney and SMS Profit (not in the CashPilot catalogue).
 
 ## APK Installation via adb
 

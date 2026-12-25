@@ -1,0 +1,1 @@
+Ứng dụng từ GitHub lại theo dõi Traffmonetizer. Phiên bản 1.3.0 đã gỡ nhầm: nhà cung cấp có ứng dụng Android, tải từ bảng điều khiển của họ. Nếu đã bật ở 1.2.0, nó sẽ bật lại sau khi cập nhật. Nếu không thấy, hãy bật trong Cài đặt > Ứng dụng cần theo dõi. Danh sách ứng dụng được hỗ trợ có nút Đăng ký và Tải xuống cho nó.

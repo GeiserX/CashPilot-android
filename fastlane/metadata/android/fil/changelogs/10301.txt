@@ -1,0 +1,1 @@
+Binabantayan muli ng app mula sa GitHub ang Traffmonetizer. Nagkamali ang bersyon 1.3.0 nang alisin ito: may Android app ang provider, mula sa sarili nitong dashboard. Kung naka-on ito sa 1.2.0, naka-on ulit ito pagkatapos ng update. Kung hindi mo ito nakikita, i-on ito sa Mga Setting > Mga app na babantayan. May Mag-sign up at I-download para dito sa Mga suportadong app.

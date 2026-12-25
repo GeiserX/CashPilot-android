@@ -433,9 +433,8 @@ class ModelEdgeCaseTest {
         assertTrue("trees-app" in slugs)
         assertTrue("wipter" in slugs)
         assertTrue("grass" in slugs)
-        // IPRoyal Pawns ended bandwidth sharing; Traffmonetizer is dead on Android.
+        // IPRoyal Pawns ended bandwidth sharing.
         assertFalse("iproyal" in slugs)
-        assertFalse("traffmonetizer" in slugs)
         assertTrue("titan" in slugs)
     }
 

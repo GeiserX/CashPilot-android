@@ -1,0 +1,1 @@
+L'app di GitHub controlla di nuovo Traffmonetizer. La versione 1.3.0 lo aveva tolto per errore: il fornitore offre un'app Android, dalla propria dashboard. Se era attivo nella 1.2.0, lo è di nuovo dopo l'aggiornamento. Se non lo vedi, attivalo in Impostazioni > App da monitorare. App supportate offre Registrati e Scarica.

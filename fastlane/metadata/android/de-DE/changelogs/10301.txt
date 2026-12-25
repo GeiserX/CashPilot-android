@@ -1,0 +1,1 @@
+Die App von GitHub überwacht wieder Traffmonetizer. Version 1.3.0 hat es irrtümlich entfernt: Der Anbieter hat doch eine Android-App, in seinem eigenen Dashboard. War es in 1.2.0 an, ist es nach dem Update wieder an. Fehlt es, schalte es unter Einstellungen > Zu überwachende Apps ein. „Unterstützte Apps“ bietet dafür Registrieren und Herunterladen.
