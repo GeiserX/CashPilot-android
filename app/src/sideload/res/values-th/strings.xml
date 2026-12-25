@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">หลังลงชื่อเข้าใช้ ให้เปิด Seller แล้วแตะ Start Seller มิฉะนั้นจะไม่สร้างรายได้</string>
+    <string name="setup_why_proxybase">ProxyBase Markets เปิดในโหมดผู้ซื้อหลังลงชื่อเข้าใช้ และจะยังไม่แชร์แบนด์วิดท์จนกว่าคุณจะเริ่มผู้ขาย</string>
+    <string name="setup_proxybase_step1_title">เปิด Seller แล้วแตะ Start Seller</string>
+    <string name="setup_proxybase_step1_detail">การลงชื่อเข้าใช้จะเปิดหน้าตลาดก่อน การขายจะปิดอยู่จนกว่าคุณจะกดเริ่ม</string>
+    <string name="setup_proxybase_step2_title">เปิด Include direct (sell own bandwidth) ไว้ และปิด Volunteer Mode</string>
+    <string name="setup_proxybase_step2_detail">Volunteer Mode บริจาคแบนด์วิดท์โดยไม่มีรายได้</string>
+    <string name="setup_disclosure_proxybase">การเริ่มผู้ขายจะส่งทราฟฟิกของผู้อื่นผ่านการเชื่อมต่อของคุณ ใช้ Wi-Fi เว้นแต่คุณต้องการใช้เน็ตมือถือ</string>
+</resources>

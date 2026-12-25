@@ -7,8 +7,10 @@ import android.provider.Settings.Secure
 import android.util.Log
 import com.cashpilot.android.BuildConfig
 import com.cashpilot.android.model.AppContainer
+import com.cashpilot.android.model.AppStatus
 import com.cashpilot.android.model.Earnings
 import com.cashpilot.android.model.HeartbeatJson
+import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.model.Settings
 import com.cashpilot.android.model.SystemInfo
 import com.cashpilot.android.model.WorkerHeartbeat
@@ -94,6 +96,19 @@ object Heartbeat {
 
     /** The outcome for an HTTP status that was not a success. */
     fun outcomeOf(status: Int): Outcome = if (status == 401 || status == 403) Outcome.KEY_REFUSED else Outcome.REJECTED
+
+    /**
+     * Adjusts detected app statuses before sending a heartbeat. An app with
+     * unconfirmed in-app setup steps is reported as `running = null`
+     * (`"unknown"` on the wire) so the fleet dashboard never claims it is
+     * earning before the user confirms those steps, without changing the wire
+     * format or sending extra fields.
+     */
+    fun appsForReport(detected: List<AppStatus>, settings: Settings): List<AppStatus> =
+        detected.map { app ->
+            val needsSetup = KnownApps.bySlug[app.slug]?.setupGuide != null && !settings.isSetupDone(app.slug)
+            if (needsSetup) app.copy(running = null) else app
+        }
 
     private const val TAG = "Heartbeat"
     /** SharedPreferences name. res/xml/data_extraction_rules.xml keeps it on this device. */
@@ -405,7 +420,7 @@ object Heartbeat {
         }
         val client = newServerHttpClient(pin)
         return try {
-            val apps = AppDetector(context).detectAll(settings.enabledSlugs)
+            val apps = appsForReport(AppDetector(context).detectAll(settings.enabledSlugs), settings)
 
             // Send apps in both formats for backward compatibility:
             // - `apps` (new): rich app data for servers that understand Android workers

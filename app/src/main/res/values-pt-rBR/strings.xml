@@ -325,4 +325,30 @@
     <string name="settings_about_coffee">Pague um café para o CashPilotClub</string>
     <string name="settings_demo">Modo de demonstração</string>
     <string name="settings_demo_body">Mostra as telas com dados de exemplo</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">Falta %1$d passo</item>
+        <item quantity="many">Faltam %1$d passos</item>
+        <item quantity="other">Faltam %1$d passos</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d de %2$d app precisa de configuração</item>
+        <item quantity="many">%1$d de %2$d apps precisam de configuração</item>
+        <item quantity="other">%1$d de %2$d apps precisam de configuração</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Conclua a configuração do %1$s</string>
+    <string name="verdict_setup_sub">Ative o compartilhamento dentro do app para começar a render. Toque para ver os passos.</string>
+    <string name="setup_card_title">Conclua a configuração para render</string>
+    <string name="setup_honest_note">O CashPilotClub não pode ler as configurações do %1$s. Toque em Concluído após terminar esses passos.</string>
+    <string name="setup_done_note">Você marcou a configuração como concluída. O CashPilotClub não pode ler as configurações do %1$s.</string>
+    <string name="setup_low_upload_hint">Quase nenhum dado enviado nas últimas 24 h. A rede pode estar calma, ou algum passo ainda está desativado.</string>
+    <string name="setup_show_again">Mostrar os passos novamente</string>
+    <string name="setup_hint_urnetwork">Depois de entrar, ative o Modo de fornecimento, senão não vai render.</string>
+    <string name="setup_why_urnetwork">O URnetwork começa como cliente VPN com Modo de fornecimento em Nunca, então instalar e entrar não compartilha nada.</string>
+    <string name="setup_urnetwork_step1_title">Abra Conta → Configurações → Modo de fornecimento → Sempre</string>
+    <string name="setup_urnetwork_step1_detail">Automático só compartilha publicamente enquanto sua VPN está conectada; Rede compartilha só com seus próprios dispositivos.</string>
+    <string name="setup_urnetwork_step2_title">Em Geral, ative Ignorar otimizações da bateria</string>
+    <string name="setup_urnetwork_step2_detail">Deixe Permitir fornecer na rede celular desativado, a menos que queira gastar dados móveis.</string>
+    <string name="setup_urnetwork_step3_title">Abra Ganhos e vincule uma carteira Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Necessário para receber os pagamentos.</string>
+    <string name="setup_disclosure_urnetwork">Ativar o Modo de fornecimento passa o tráfego de outras pessoas pela sua conexão. Deixe o fornecimento na rede celular desativado, a menos que queira gastar dados móveis.</string>
 </resources>

@@ -106,6 +106,10 @@
     <string name="state_stopped">Stopped</string>
     <!-- %1$s is an age, such as "3 h ago" -->
     <string name="state_stopped_last_opened">Stopped · last opened %1$s</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d step left</item>
+        <item quantity="other">%1$d steps left</item>
+    </plurals>
     <string name="state_unknown">Can\'t see it</string>
     <string name="state_disabled">Not watched</string>
     <string name="state_not_installed">Not installed</string>
@@ -137,6 +141,13 @@
         <item quantity="other">%1$d of %2$d apps stopped</item>
     </plurals>
     <string name="verdict_stopped_sub">Opening a stopped app usually starts it again.</string>
+    <string name="verdict_setup_one_title">Finish setup for %1$s</string>
+    <!-- %1$d needing setup of %2$d apps. The plural follows %2$d. -->
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d of %2$d app needs setup</item>
+        <item quantity="other">%1$d of %2$d apps need setup</item>
+    </plurals>
+    <string name="verdict_setup_sub">Turn on sharing inside the app so it can earn. Tap it for the steps.</string>
     <!-- %1$d running of %2$d apps. The plural follows %2$d. -->
     <plurals name="verdict_unknown_title">
         <item quantity="one">%1$d of %2$d app running</item>
@@ -237,6 +248,25 @@
     <string name="detail_data_moved">Data moved, last 24 h</string>
     <string name="detail_last_opened">Last opened</string>
     <string name="detail_watched">Watched by CashPilotClub</string>
+
+    <!-- Extra in-app setup steps (only for apps that do not earn after install and sign-in alone) -->
+    <string name="setup_card_title">Finish setup to earn</string>
+    <string name="setup_honest_note">CashPilotClub can\'t read %1$s\'s settings. Tap Done once you have finished these steps.</string>
+    <string name="setup_done_note">You marked setup as done. CashPilotClub can\'t read %1$s\'s settings.</string>
+    <string name="setup_low_upload_hint">Almost no data uploaded in the last 24 h. Quiet networks happen, or a setup step may still be off.</string>
+    <string name="setup_show_again">Show setup steps again</string>
+
+    <!-- URnetwork: keep its own UI labels (Account, Settings, Provide mode, Always, Auto, Network, General, Ignore battery optimizations, Allow providing on cellular network, Earnings) in the language URnetwork uses. -->
+    <string name="setup_hint_urnetwork">After you sign in, turn on Provide mode, or it will not earn.</string>
+    <string name="setup_why_urnetwork">URnetwork starts as a VPN client with Provide mode set to Never, so installing and signing in shares nothing.</string>
+    <string name="setup_urnetwork_step1_title">Open Account → Settings → Provide mode → Always</string>
+    <string name="setup_urnetwork_step1_detail">Auto shares publicly only while your own VPN is connected; Network shares only with your own devices.</string>
+    <string name="setup_urnetwork_step2_title">In General, turn on Ignore battery optimizations</string>
+    <string name="setup_urnetwork_step2_detail">Leave Allow providing on cellular network off unless you want to spend mobile data.</string>
+    <string name="setup_urnetwork_step3_title">Open Earnings and link a Bittensor wallet</string>
+    <string name="setup_urnetwork_step3_detail">Needed so payouts can be sent.</string>
+    <string name="setup_disclosure_urnetwork">Turning Provide mode on routes other people\'s traffic through your connection. Leave cellular providing off unless you want to spend mobile data.</string>
+
 
     <!-- Home screen with no access at all -->
     <string name="blind_title">CashPilotClub can\'t see your apps yet</string>

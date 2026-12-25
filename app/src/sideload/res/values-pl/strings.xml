@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Po zalogowaniu otwórz Sprzedawca i stuknij Uruchom sprzedawcę, inaczej nie będzie zarabiać.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets otwiera się po zalogowaniu w trybie kupującego i nie udostępnia pasma, dopóki nie uruchomisz sprzedawcy.</string>
+    <string name="setup_proxybase_step1_title">Otwórz Sprzedawca i stuknij Uruchom sprzedawcę</string>
+    <string name="setup_proxybase_step1_detail">Logowanie otwiera najpierw rynek; sprzedaż pozostaje wyłączona, dopóki jej nie uruchomisz.</string>
+    <string name="setup_proxybase_step2_title">Pozostaw Uwzględnij połączenie bezpośrednie (sprzedawaj własną przepustowość) włączone, a Tryb wolontariusza wyłączony</string>
+    <string name="setup_proxybase_step2_detail">Tryb wolontariusza przekazuje przepustowość bez wynagrodzenia.</string>
+    <string name="setup_disclosure_proxybase">Uruchomienie sprzedawcy kieruje ruch innych osób przez Twoje połączenie. Korzystaj z Wi-Fi, chyba że chcesz zużywać dane komórkowe.</string>
+</resources>

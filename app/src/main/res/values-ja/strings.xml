@@ -283,4 +283,26 @@
     <string name="settings_about_coffee">CashPilotClub にコーヒーをおごる</string>
     <string name="settings_demo">デモモード</string>
     <string name="settings_demo_body">サンプルデータで画面を表示します</string>
+    <plurals name="state_needs_setup">
+        <item quantity="other">残り %1$d ステップ</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="other">%2$d 個中 %1$d 個のアプリに設定が必要</item>
+    </plurals>
+    <string name="verdict_setup_one_title">%1$s の設定を完了してください</string>
+    <string name="verdict_setup_sub">収益を得るにはアプリ内で共有をオンにしてください。タップして手順を表示します。</string>
+    <string name="setup_card_title">収益を得るための設定を完了</string>
+    <string name="setup_honest_note">CashPilotClub は %1$s の設定を読み取れません。手順が終わったら「完了」をタップしてください。</string>
+    <string name="setup_done_note">設定完了としてマーク済みです。CashPilotClub は %1$s の設定を読み取れません。</string>
+    <string name="setup_low_upload_hint">過去 24 時間のアップロードがほとんどありません。ネットワークが静かなだけの場合もありますが、設定がオフのままの可能性もあります。</string>
+    <string name="setup_show_again">設定手順をもう一度表示</string>
+    <string name="setup_hint_urnetwork">サインイン後、提供モードをオンにしないと収益は発生しません。</string>
+    <string name="setup_why_urnetwork">URnetwork は提供モードが「決して」の VPN クライアントとして起動するため、インストールしてサインインするだけでは何も共有されません。</string>
+    <string name="setup_urnetwork_step1_title">アカウント → 設定 → 提供モード → 常に を開く</string>
+    <string name="setup_urnetwork_step1_detail">「自動」は自分の VPN が接続中のときのみ公開提供し、「ネットワーク」は自分のデバイスのみに提供します。</string>
+    <string name="setup_urnetwork_step2_title">一般 で バッテリー最適化を無視する をオンにする</string>
+    <string name="setup_urnetwork_step2_detail">モバイルデータを使いたい場合を除き、「携帯ネットワークでの提供を許可する」はオフのままにしてください。</string>
+    <string name="setup_urnetwork_step3_title">収益 を開いて Bittensor ウォレットを連携する</string>
+    <string name="setup_urnetwork_step3_detail">支払いの受け取りに必要です。</string>
+    <string name="setup_disclosure_urnetwork">提供モードをオンにすると、他の人のトラフィックがあなたの回線を経由します。モバイルデータを使いたい場合を除き、携帯ネットワークでの提供はオフのままにしてください。</string>
 </resources>

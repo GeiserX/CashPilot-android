@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">साइन इन के बाद Seller खोलें और Start Seller टैप करें, वरना कमाई नहीं होगी।</string>
+    <string name="setup_why_proxybase">ProxyBase Markets साइन इन के बाद खरीदार मोड में खुलता है और जब तक आप विक्रेता शुरू नहीं करते, बैंडविड्थ साझा नहीं करता।</string>
+    <string name="setup_proxybase_step1_title">Seller खोलें और Start Seller टैप करें</string>
+    <string name="setup_proxybase_step1_detail">साइन इन से पहले मार्केट खुलता है; बिक्री शुरू करने तक बंद रहती है।</string>
+    <string name="setup_proxybase_step2_title">Include direct (sell own bandwidth) चालू रखें और Volunteer Mode बंद रखें</string>
+    <string name="setup_proxybase_step2_detail">Volunteer Mode बिना कमाई के बैंडविड्थ दान करता है।</string>
+    <string name="setup_disclosure_proxybase">विक्रेता शुरू करने पर अन्य लोगों का ट्रैफ़िक आपके कनेक्शन से होकर जाता है। जब तक आप मोबाइल डेटा खर्च न करना चाहें, Wi-Fi का उपयोग करें।</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.cashpilot.android.model
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import com.cashpilot.android.R
 import kotlinx.serialization.Serializable
 
@@ -13,6 +14,30 @@ enum class InstallSource { GOOGLE_PLAY, DIRECT_APK, PROVIDER_SITE }
 
 @Serializable
 enum class PayoutType { CASH, CASH_AND_CRYPTO, CRYPTO, TOKEN_SEASONS, POINTS_PRELAUNCH, TESTNET_POINTS }
+
+/** One step the user must take inside another app before it earns. */
+@Serializable
+data class SetupStep(
+    @StringRes val titleRes: Int,
+    @StringRes val detailRes: Int? = null,
+)
+
+/**
+ * Verified extra setup an app requires after install and sign-in before it
+ * shares or earns. Stored as data on [MonitoredApp] so only apps with a
+ * verified extra step carry one.
+ */
+@Serializable
+data class AppSetupGuide(
+    /** Short line shown before install on the supported apps list. */
+    @StringRes val preInstallHintRes: Int,
+    /** One line explaining why installing and signing in is not enough. */
+    @StringRes val whyRes: Int,
+    /** Ordered steps using the other app's own labels. */
+    val steps: List<SetupStep>,
+    /** Plain disclosure of what turning sharing on means for the user's connection. */
+    @StringRes val disclosureRes: Int,
+)
 
 /**
  * A passive income app that CashPilot monitors on this device.
@@ -36,6 +61,8 @@ data class MonitoredApp(
     @DrawableRes val logoRes: Int = 0,
     /** Other packages that count as this same app, such as its Google Play edition. */
     val extraPackages: List<String> = emptyList(),
+    /** Verified extra setup steps required after install and sign-in, or null if none. */
+    val setupGuide: AppSetupGuide? = null,
 ) {
     /** Every package that counts as this app, [packageName] first. */
     val packages: List<String> get() = listOf(packageName) + extraPackages
@@ -102,6 +129,16 @@ object KnownApps {
             installSource = InstallSource.GOOGLE_PLAY,
             payoutType = PayoutType.CRYPTO,
             logoRes = R.drawable.logo_urnetwork,
+            setupGuide = AppSetupGuide(
+                preInstallHintRes = R.string.setup_hint_urnetwork,
+                whyRes = R.string.setup_why_urnetwork,
+                steps = listOf(
+                    SetupStep(R.string.setup_urnetwork_step1_title, R.string.setup_urnetwork_step1_detail),
+                    SetupStep(R.string.setup_urnetwork_step2_title, R.string.setup_urnetwork_step2_detail),
+                    SetupStep(R.string.setup_urnetwork_step3_title, R.string.setup_urnetwork_step3_detail),
+                ),
+                disclosureRes = R.string.setup_disclosure_urnetwork,
+            ),
         ),
         MonitoredApp(
             slug = "nodle",

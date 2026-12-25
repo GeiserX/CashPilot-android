@@ -30,13 +30,19 @@ object Situations {
         AppStatus(slug, running = false, netTx24h = 3 * MB, netRx24h = 1 * MB, lastActive = iso(agoMillis))
 
     /** The display list exactly as MainViewModel.doRefresh builds and sorts it. */
-    fun apps(statuses: Map<String, AppStatus?>, installed: Set<String>, disabled: Set<String> = emptySet()): List<AppDisplayInfo> =
+    fun apps(
+        statuses: Map<String, AppStatus?>,
+        installed: Set<String>,
+        disabled: Set<String> = emptySet(),
+        setupDone: Set<String> = emptySet(),
+    ): List<AppDisplayInfo> =
         AppPresentation.sortForDashboard(
             KnownApps.all.map { app ->
                 val status = statuses[app.slug]
+                val needsSetup = app.setupGuide != null && app.slug !in setupDone
                 AppDisplayInfo(
                     app,
-                    AppPresentation.resolveState(app.slug in installed, app.slug !in disabled, status?.running),
+                    AppPresentation.resolveState(app.slug in installed, app.slug !in disabled, status?.running, needsSetup),
                     status,
                 )
             },
@@ -143,6 +149,31 @@ object Situations {
     val offers = empty.copy(
         apps = empty.apps.filter { it.slug in setOf("trees-app", "honeygain", "earnapp", "packetstream") }
             .map { if (it.slug == "packetstream") it.copy(referralUrl = null) else it },
+    )
+
+    /** Paired, reporting, everything installed is running except URnetwork which still needs setup. */
+    val withSetupNeeded = board(
+        apps(
+            mapOf(
+                "trees-app" to running("trees-app", 412, 38),
+                "wipter" to running("wipter", 655, 41),
+                "urnetwork" to running("urnetwork", 12, 8),
+            ),
+            setOf("trees-app", "wipter", "urnetwork"),
+        ),
+    )
+
+    /** URnetwork marked Done 26 hours ago, running with almost no upload, to exercise Done + low-upload hint. */
+    val withSetupDone = board(
+        apps(
+            mapOf(
+                "trees-app" to running("trees-app", 412, 38),
+                "urnetwork" to AppStatus("urnetwork", running = true, notificationActive = true, netTx24h = 256L, netRx24h = 4096L, lastActive = iso(4 * MIN)),
+            ),
+            setOf("trees-app", "urnetwork"),
+            setupDone = setOf("urnetwork"),
+        ),
+        settings = paired.withSetupDone("urnetwork", NOW - 26 * HOUR),
     )
 
     val four = linkedMapOf("healthy" to healthy, "problems" to problems, "standalone" to standalone, "blind" to blind)

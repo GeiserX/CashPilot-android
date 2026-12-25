@@ -388,4 +388,36 @@
     <string name="settings_about_coffee">ادعُ CashPilotClub إلى فنجان قهوة</string>
     <string name="settings_demo">وضع العرض التجريبي</string>
     <string name="settings_demo_body">يعرض الشاشات ببيانات نموذجية</string>
+    <plurals name="state_needs_setup">
+        <item quantity="zero">متبقي %1$d خطوة</item>
+        <item quantity="one">متبقي خطوة واحدة</item>
+        <item quantity="two">متبقي خطوتان</item>
+        <item quantity="few">متبقي %1$d خطوات</item>
+        <item quantity="many">متبقي %1$d خطوة</item>
+        <item quantity="other">متبقي %1$d خطوة</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="zero">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="one">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="two">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="few">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="many">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="other">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+    </plurals>
+    <string name="verdict_setup_one_title">أكمل إعداد %1$s</string>
+    <string name="verdict_setup_sub">شغّل المشاركة داخل التطبيق ليبدأ بالكسب. اضغط عليه لعرض الخطوات.</string>
+    <string name="setup_card_title">أكمل الإعداد للبدء بالكسب</string>
+    <string name="setup_honest_note">لا يستطيع CashPilotClub قراءة إعدادات %1$s. اضغط على تم بعد إنهاء هذه الخطوات.</string>
+    <string name="setup_done_note">أشرت إلى أن الإعداد مكتمل. لا يستطيع CashPilotClub قراءة إعدادات %1$s.</string>
+    <string name="setup_low_upload_hint">لم يُرفع أي قدر يُذكر من البيانات خلال ٢٤ ساعة. قد يكون الشبكة هادئة، أو ربما ما زالت إحدى خطوات الإعداد متوقفة.</string>
+    <string name="setup_show_again">عرض خطوات الإعداد مرة أخرى</string>
+    <string name="setup_hint_urnetwork">بعد تسجيل الدخول، شغّل وضع التوفير، وإلا فلن يكسب.</string>
+    <string name="setup_why_urnetwork">يبدأ URnetwork كتطبيق VPN مع ضبط وضع التوفير على أبدًا، لذا فإن التثبيت وتسجيل الدخول لا يشاركان شيئًا.</string>
+    <string name="setup_urnetwork_step1_title">افتح الحساب ← الإعدادات ← وضع التوفير ← دائمًا</string>
+    <string name="setup_urnetwork_step1_detail">يشارك تلقائي للجميع فقط أثناء اتصال الـ VPN الخاص بك؛ ويشارك الشبكة مع أجهزتك فقط.</string>
+    <string name="setup_urnetwork_step2_title">في عام، فعّل تجاهل تحسينات البطارية</string>
+    <string name="setup_urnetwork_step2_detail">اترك السماح بالتوفير على شبكة الجوال متوقفًا إلا إذا أردت استهلاك بيانات الجوال.</string>
+    <string name="setup_urnetwork_step3_title">افتح الأرباح واربط محفظة Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">مطلوب لإرسال المدفوعات.</string>
+    <string name="setup_disclosure_urnetwork">تفعيل وضع التوفير يمرّر حركة مرور الآخرين عبر اتصالك. اترك التوفير على شبكة الجوال متوقفًا إلا إذا أردت استهلاك بيانات الجوال.</string>
 </resources>

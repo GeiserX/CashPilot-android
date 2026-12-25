@@ -283,4 +283,26 @@
     <string name="settings_about_coffee">Mời CashPilotClub một ly cà phê</string>
     <string name="settings_demo">Chế độ demo</string>
     <string name="settings_demo_body">Hiển thị các màn hình với dữ liệu mẫu</string>
+    <plurals name="state_needs_setup">
+        <item quantity="other">Còn %1$d bước</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="other">%1$d/%2$d ứng dụng cần thiết lập</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Hoàn tất thiết lập cho %1$s</string>
+    <string name="verdict_setup_sub">Bật chia sẻ bên trong ứng dụng để bắt đầu có thu nhập. Chạm để xem các bước.</string>
+    <string name="setup_card_title">Hoàn tất thiết lập để bắt đầu</string>
+    <string name="setup_honest_note">CashPilotClub không thể đọc cài đặt của %1$s. Chạm Xong khi bạn đã làm xong các bước này.</string>
+    <string name="setup_done_note">Bạn đã đánh dấu thiết lập là xong. CashPilotClub không thể đọc cài đặt của %1$s.</string>
+    <string name="setup_low_upload_hint">Gần như không có dữ liệu tải lên trong 24 giờ qua. Mạng có thể đang yên tĩnh, hoặc một bước thiết lập vẫn đang tắt.</string>
+    <string name="setup_show_again">Hiện lại các bước thiết lập</string>
+    <string name="setup_hint_urnetwork">Sau khi đăng nhập, hãy bật Chế độ cung cấp, nếu không sẽ không có thu nhập.</string>
+    <string name="setup_why_urnetwork">URnetwork khởi chạy như ứng dụng VPN với Chế độ cung cấp ở mức Không bao giờ, nên cài đặt và đăng nhập chưa chia sẻ gì.</string>
+    <string name="setup_urnetwork_step1_title">Mở Tài khoản → Cài đặt → Chế độ cung cấp → Luôn luôn</string>
+    <string name="setup_urnetwork_step1_detail">Tự động chỉ chia sẻ công khai khi VPN của bạn đang kết nối; Mạng chỉ chia sẻ với thiết bị của riêng bạn.</string>
+    <string name="setup_urnetwork_step2_title">Trong Chung, bật Bỏ qua tối ưu hóa pin</string>
+    <string name="setup_urnetwork_step2_detail">Giữ tắt Cho phép cung cấp trên mạng di động trừ khi bạn muốn dùng dữ liệu di động.</string>
+    <string name="setup_urnetwork_step3_title">Mở Thu nhập và liên kết ví Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Cần thiết để nhận thanh toán.</string>
+    <string name="setup_disclosure_urnetwork">Bật Chế độ cung cấp sẽ định tuyến lưu lượng của người khác qua kết nối của bạn. Giữ tắt cung cấp qua mạng di động trừ khi bạn muốn dùng dữ liệu di động.</string>
 </resources>

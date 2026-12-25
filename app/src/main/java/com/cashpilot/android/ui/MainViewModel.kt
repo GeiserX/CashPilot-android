@@ -52,7 +52,7 @@ import kotlin.coroutines.coroutineContext
  * permission. Collapsing them is what made a permission problem look like
  * eleven dead apps.
  */
-enum class AppState { STOPPED, UNKNOWN, RUNNING, NOT_INSTALLED, DISABLED }
+enum class AppState { STOPPED, NEEDS_SETUP, UNKNOWN, RUNNING, NOT_INSTALLED, DISABLED }
 
 data class AppDisplayInfo(
     val app: MonitoredApp,
@@ -82,6 +82,8 @@ data class FleetSummary(
      * the convention doing its job.
      */
     val unknown: Int = 0,
+    /** Apps installed and enabled that still have unconfirmed in-app setup steps. */
+    val needsSetup: Int = 0,
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -171,21 +173,60 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private suspend fun doRefresh(enabledOverride: Set<String>? = null) {
+    fun markSetupDone(slug: String) {
+        refreshJob?.cancel()
+        refreshJob = viewModelScope.launch {
+            var newDone = emptyMap<String, Long>()
+            val now = System.currentTimeMillis()
+            SettingsStore.update(getApplication()) { s ->
+                val updated = s.withSetupDone(slug, now)
+                newDone = updated.setupDoneAt
+                updated
+            }
+            doRefresh(setupDoneOverride = newDone)
+        }
+    }
+
+    fun resetSetupDone(slug: String) {
+        refreshJob?.cancel()
+        refreshJob = viewModelScope.launch {
+            var newDone = emptyMap<String, Long>()
+            SettingsStore.update(getApplication()) { s ->
+                val updated = s.withoutSetupDone(slug)
+                newDone = updated.setupDoneAt
+                updated
+            }
+            doRefresh(setupDoneOverride = newDone)
+        }
+    }
+
+    private suspend fun doRefresh(
+        enabledOverride: Set<String>? = null,
+        setupDoneOverride: Map<String, Long>? = null,
+    ) {
         _isRefreshing.value = true
         val result = withContext(Dispatchers.IO) {
-            val enabled = enabledOverride ?: settings.value.enabledSlugs
+            val currentSettings = settings.value
+            val enabled = enabledOverride ?: currentSettings.enabledSlugs
+            val rawDone = setupDoneOverride ?: currentSettings.setupDoneAt
+            val installedSlugs = KnownApps.all.filter { detector.isInstalled(it) }.mapTo(HashSet()) { it.slug }
+            val prunedSettings = currentSettings.copy(setupDoneAt = rawDone).pruneUninstalledSetup(installedSlugs)
+            if (prunedSettings.setupDoneAt != rawDone) {
+                SettingsStore.update(getApplication()) { it.pruneUninstalledSetup(installedSlugs) }
+            }
             val detected = detector.detectAll(enabled).associateBy { it.slug }
 
             val displayList = KnownApps.all.map { app ->
-                val installed = detector.isInstalled(app)
+                val installed = app.slug in installedSlugs
                 val isEnabled = app.slug in enabled
                 val status = detected[app.slug]
+                val needsSetup = app.setupGuide != null && !prunedSettings.isSetupDone(app.slug)
 
                 val state = AppPresentation.resolveState(
                     installed = installed,
                     enabled = isEnabled,
                     running = status?.running,
+                    needsSetup = needsSetup,
                 )
 
                 AppDisplayInfo(app = app, state = state, status = status)

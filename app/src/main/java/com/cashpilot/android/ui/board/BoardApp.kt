@@ -124,6 +124,8 @@ fun BoardApp(vm: MainViewModel) {
         },
         startDemo = { demo = true; stack.clear(); stack.add(HOME) },
         toggleApp = { if (!demo) vm.toggleApp(it) },
+        markSetupDone = { if (!demo) vm.markSetupDone(it) },
+        resetSetupDone = { if (!demo) vm.resetSetupDone(it) },
     )
     val settingsActions = SettingsActions(
         onUrl = { url = it; urlSynced = true; vm.clearPairResult() },

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Setelah masuk, buka Penjual dan ketuk Mulai Penjual, atau aplikasi tidak akan menghasilkan.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets terbuka di mode pembeli setelah masuk dan tidak membagikan bandwidth sampai Anda memulai penjual.</string>
+    <string name="setup_proxybase_step1_title">Buka Penjual dan ketuk Mulai Penjual</string>
+    <string name="setup_proxybase_step1_detail">Masuk membuka pasar terlebih dahulu; penjualan tetap mati sampai Anda memulainya.</string>
+    <string name="setup_proxybase_step2_title">Biarkan Sertakan langsung (jual bandwidth sendiri) aktif dan Mode sukarelawan mati</string>
+    <string name="setup_proxybase_step2_detail">Mode sukarelawan menyumbangkan bandwidth tanpa penghasilan.</string>
+    <string name="setup_disclosure_proxybase">Memulai penjual mengalirkan lalu lintas orang lain melalui koneksi Anda. Gunakan Wi-Fi kecuali Anda ingin memakai data seluler.</string>
+</resources>

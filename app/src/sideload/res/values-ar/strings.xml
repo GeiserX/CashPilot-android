@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">بعد تسجيل الدخول، افتح البائع واضغط بدء البائع، وإلا فلن يكسب.</string>
+    <string name="setup_why_proxybase">يفتح ProxyBase Markets في وضع الشراء بعد تسجيل الدخول ولا يشارك النطاق الترددي حتى تبدأ البائع.</string>
+    <string name="setup_proxybase_step1_title">افتح البائع واضغط بدء البائع</string>
+    <string name="setup_proxybase_step1_detail">يفتح تسجيل الدخول سوق الشراء أولًا؛ ويبقى البيع متوقفًا حتى تبدأه.</string>
+    <string name="setup_proxybase_step2_title">أبقِ تضمين الاتصال المباشر (بيع نطاقك الخاص) مفعّلًا ووضع التطوع متوقفًا</string>
+    <string name="setup_proxybase_step2_detail">يتبرع وضع التطوع بالنطاق الترددي دون أرباح.</string>
+    <string name="setup_disclosure_proxybase">بدء البائع يمرّر حركة مرور الآخرين عبر اتصالك. استخدم Wi-Fi إلا إذا أردت استهلاك بيانات الجوال.</string>
+</resources>

@@ -327,4 +327,28 @@
     <string name="settings_about_coffee">CashPilotClub\'a bir kahve ısmarlayın</string>
     <string name="settings_demo">Demo modu</string>
     <string name="settings_demo_body">Ekranları örnek verilerle gösterir</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d adım kaldı</item>
+        <item quantity="other">%1$d adım kaldı</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%2$d uygulamadan %1$d tanesi kurulum bekliyor</item>
+        <item quantity="other">%2$d uygulamadan %1$d tanesi kurulum bekliyor</item>
+    </plurals>
+    <string name="verdict_setup_one_title">%1$s kurulumunu tamamla</string>
+    <string name="verdict_setup_sub">Kazanması için uygulamanın içinden paylaşımı aç. Adımlar için dokun.</string>
+    <string name="setup_card_title">Kazanmak için kurulumu tamamla</string>
+    <string name="setup_honest_note">CashPilotClub, %1$s ayarlarını okuyamaz. Bu adımları bitirdiğinde Bitti\'ye dokun.</string>
+    <string name="setup_done_note">Kurulumu tamamlandı olarak işaretledin. CashPilotClub, %1$s ayarlarını okuyamaz.</string>
+    <string name="setup_low_upload_hint">Son 24 saatte neredeyse hiç veri yüklenmedi. Ağ sakin olabilir veya bir kurulum adımı hâlâ kapalı olabilir.</string>
+    <string name="setup_show_again">Kurulum adımlarını tekrar göster</string>
+    <string name="setup_hint_urnetwork">Giriş yaptıktan sonra Sağlama modunu aç, yoksa kazanç sağlamaz.</string>
+    <string name="setup_why_urnetwork">URnetwork, Sağlama modu Hiçbir zaman olarak bir VPN istemcisi gibi başlar; kurup giriş yapmak tek başına bir şey paylaşmaz.</string>
+    <string name="setup_urnetwork_step1_title">Hesap → Ayarlar → Sağlama modu → Her zaman yolunu aç</string>
+    <string name="setup_urnetwork_step1_detail">Otomatik yalnızca kendi VPN\'in bağlıyken herkese paylaşır; Ağ yalnızca kendi cihazlarınla paylaşır.</string>
+    <string name="setup_urnetwork_step2_title">Genel altında Pil optimizasyonlarını yoksay seçeneğini aç</string>
+    <string name="setup_urnetwork_step2_detail">Mobil veri harcamak istemiyorsan Hücresel ağda sağlamaya izin ver seçeneğini kapalı bırak.</string>
+    <string name="setup_urnetwork_step3_title">Kazançlar bölümünü aç ve bir Bittensor cüzdanı bağla</string>
+    <string name="setup_urnetwork_step3_detail">Ödemelerin gönderilebilmesi için gerekir.</string>
+    <string name="setup_disclosure_urnetwork">Sağlama modunu açmak başkalarının trafiğini senin bağlantından geçirir. Mobil veri harcamak istemiyorsan hücresel sağlamayı kapalı bırak.</string>
 </resources>

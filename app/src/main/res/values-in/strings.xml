@@ -283,4 +283,26 @@
     <string name="settings_about_coffee">Traktir CashPilotClub secangkir kopi</string>
     <string name="settings_demo">Mode demo</string>
     <string name="settings_demo_body">Menampilkan layar dengan data contoh</string>
+    <plurals name="state_needs_setup">
+        <item quantity="other">%1$d langkah tersisa</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="other">%1$d dari %2$d aplikasi perlu diatur</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Selesaikan pengaturan %1$s</string>
+    <string name="verdict_setup_sub">Aktifkan berbagi di dalam aplikasi agar mulai menghasilkan. Ketuk untuk melihat langkahnya.</string>
+    <string name="setup_card_title">Selesaikan pengaturan untuk mulai</string>
+    <string name="setup_honest_note">CashPilotClub tidak dapat membaca pengaturan %1$s. Ketuk Selesai setelah Anda menyelesaikan langkah ini.</string>
+    <string name="setup_done_note">Anda menandai pengaturan sebagai selesai. CashPilotClub tidak dapat membaca pengaturan %1$s.</string>
+    <string name="setup_low_upload_hint">Hampir tidak ada data yang diunggah dalam 24 jam terakhir. Jaringan mungkin sepi, atau salah satu langkah pengaturan masih mati.</string>
+    <string name="setup_show_again">Tampilkan langkah pengaturan lagi</string>
+    <string name="setup_hint_urnetwork">Setelah masuk, aktifkan Provide mode, atau aplikasi tidak akan menghasilkan.</string>
+    <string name="setup_why_urnetwork">URnetwork dimulai sebagai klien VPN dengan Provide mode diatur ke Never, jadi memasang dan masuk saja tidak membagikan apa pun.</string>
+    <string name="setup_urnetwork_step1_title">Buka Account → Settings → Provide mode → Always</string>
+    <string name="setup_urnetwork_step1_detail">Auto hanya berbagi secara publik saat VPN Anda terhubung; Network hanya berbagi dengan perangkat Anda sendiri.</string>
+    <string name="setup_urnetwork_step2_title">Di General, aktifkan Ignore battery optimizations</string>
+    <string name="setup_urnetwork_step2_detail">Biarkan Allow providing on cellular network mati kecuali Anda ingin memakai data seluler.</string>
+    <string name="setup_urnetwork_step3_title">Buka Earnings dan tautkan dompet Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Diperlukan agar pembayaran dapat dikirim.</string>
+    <string name="setup_disclosure_urnetwork">Mengaktifkan Provide mode mengalirkan lalu lintas orang lain melalui koneksi Anda. Biarkan berbagi lewat data seluler mati kecuali Anda ingin memakai kuota seluler.</string>
 </resources>
