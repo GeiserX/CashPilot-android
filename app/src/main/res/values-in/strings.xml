@@ -166,7 +166,7 @@
         <item quantity="other">%1$d aplikasi yang Anda gunakan sudah terpasang, tetapi Android tidak akan menunjukkan kepada CashPilotClub apakah aplikasi itu berjalan sampai Anda mengizinkan dua hal. Masing-masing menjelaskan dulu apa yang dibacanya.</item>
     </plurals>
     <string name="no_apps_title">Belum ada aplikasi yang didukung di ponsel ini</string>
-    <string name="no_apps_body">CashPilotClub memantau aplikasi penghasilan pasif yang sudah Anda gunakan, seperti EarnApp atau Grass, dan memberi tahu Anda saat salah satunya berhenti. Setelah terpasang, aplikasi akan muncul di sini dengan sendirinya.</string>
+    <string name="no_apps_body">CashPilotClub memantau aplikasi penghasilan pasif yang sudah Anda gunakan, seperti MystNodes atau Grass, dan memberi tahu Anda saat salah satunya berhenti. Setelah terpasang, aplikasi akan muncul di sini dengan sendirinya.</string>
     <string name="no_apps_standalone_title">Berfungsi tanpa server</string>
     <string name="no_apps_standalone_body">Tanpa server, CashPilotClub menunjukkan aplikasi mana yang berjalan, mana yang berhenti, dan membukakannya untuk Anda. Server CashPilotClub menambahkan angka penghasilan dan mencantumkan ponsel ini bersama mesin Anda yang lain.</string>
     <string name="demo_start">Tampilkan demo dengan data contoh</string>

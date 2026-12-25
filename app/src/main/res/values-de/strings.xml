@@ -197,7 +197,7 @@
     </plurals>
 
     <string name="no_apps_title">Noch keine unterstützte App auf diesem Smartphone</string>
-    <string name="no_apps_body">CashPilotClub überwacht Apps für passives Einkommen, die du schon nutzt, etwa EarnApp oder Grass, und sagt dir, wenn eine nicht mehr läuft. Sobald eine installiert ist, erscheint sie hier von selbst.</string>
+    <string name="no_apps_body">CashPilotClub überwacht Apps für passives Einkommen, die du schon nutzt, etwa MystNodes oder Grass, und sagt dir, wenn eine nicht mehr läuft. Sobald eine installiert ist, erscheint sie hier von selbst.</string>
     <string name="no_apps_standalone_title">Funktioniert ohne Server</string>
     <string name="no_apps_standalone_body">Allein zeigt CashPilotClub, welche Apps laufen und welche gestoppt sind, und öffnet sie für dich. Ein CashPilotClub-Server ergänzt Zahlen zu den Einnahmen und führt dieses Smartphone mit deinen anderen Rechnern auf.</string>
     <string name="demo_start">Demo mit Beispieldaten zeigen</string>

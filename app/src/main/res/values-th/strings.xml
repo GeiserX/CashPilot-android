@@ -166,7 +166,7 @@
         <item quantity="other">มีแอปที่ใช้อยู่ติดตั้งไว้ %1$d แอป แต่ Android จะไม่บอก CashPilotClub ว่าแอปทำงานอยู่หรือไม่จนกว่าจะอนุญาตสองอย่าง แต่ละอย่างจะอธิบายก่อนว่าอ่านอะไรบ้าง</item>
     </plurals>
     <string name="no_apps_title">ยังไม่มีแอปที่รองรับในโทรศัพท์เครื่องนี้</string>
-    <string name="no_apps_body">CashPilotClub ติดตามแอปรายได้แบบพาสซีฟที่ใช้อยู่แล้ว เช่น EarnApp หรือ Grass และแจ้งเมื่อแอปใดหยุดทำงาน เมื่อติดตั้งแอปแล้ว แอปจะปรากฏที่นี่เอง</string>
+    <string name="no_apps_body">CashPilotClub ติดตามแอปรายได้แบบพาสซีฟที่ใช้อยู่แล้ว เช่น MystNodes หรือ Grass และแจ้งเมื่อแอปใดหยุดทำงาน เมื่อติดตั้งแอปแล้ว แอปจะปรากฏที่นี่เอง</string>
     <string name="no_apps_standalone_title">ใช้ได้โดยไม่ต้องมีเซิร์ฟเวอร์</string>
     <string name="no_apps_standalone_body">เมื่อใช้งานเดี่ยว CashPilotClub จะแสดงว่าแอปใดทำงาน แอปใดหยุดแล้ว และเปิดแอปให้ได้ทันที เซิร์ฟเวอร์ CashPilotClub จะเพิ่มตัวเลขรายได้และแสดงโทรศัพท์เครื่องนี้รวมกับเครื่องอื่นๆ</string>
     <string name="demo_start">แสดงเดโมด้วยข้อมูลตัวอย่าง</string>

@@ -182,7 +182,7 @@
         <item quantity="other">Naka-install ang %1$d app na ginagamit mo, pero hindi ipapakita ng Android sa CashPilotClub kung tumatakbo ang mga ito hangga\'t hindi mo pinapayagan ang dalawang bagay. Ipinapaliwanag muna ng bawat isa kung ano ang binabasa nito.</item>
     </plurals>
     <string name="no_apps_title">Wala pang suportadong app sa phone na ito</string>
-    <string name="no_apps_body">Binabantayan ng CashPilotClub ang mga passive income app na ginagamit mo na, gaya ng EarnApp o Grass, at sinasabihan ka kapag huminto ang isa. Kapag may na-install na, kusa itong lalabas dito.</string>
+    <string name="no_apps_body">Binabantayan ng CashPilotClub ang mga passive income app na ginagamit mo na, gaya ng MystNodes o Grass, at sinasabihan ka kapag huminto ang isa. Kapag may na-install na, kusa itong lalabas dito.</string>
     <string name="no_apps_standalone_title">Gumagana kahit walang server</string>
     <string name="no_apps_standalone_body">Kahit mag-isa, ipinapakita ng CashPilotClub kung aling mga app ang tumatakbo, alin ang huminto, at binubuksan ang mga ito para sa iyo. Nagdadagdag ang CashPilotClub server ng mga numero ng kita at inililista ang phone na ito kasama ng iba mo pang makina.</string>
     <string name="demo_start">Magpakita ng demo gamit ang sample data</string>

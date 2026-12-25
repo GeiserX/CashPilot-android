@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **The store listing has new screenshots.** They show the official logos and the current screens.
 
+### Fixed
+
+- **The empty home screen gives MystNodes as an example, not EarnApp.** The Google Play build does not watch EarnApp.
+
 ## [1.3.1] - 2026-12-25
 
 ### Fixed

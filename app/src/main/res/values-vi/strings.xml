@@ -166,7 +166,7 @@
         <item quantity="other">Đã cài %1$d ứng dụng bạn dùng, nhưng Android sẽ không cho CashPilotClub biết chúng có đang chạy không cho đến khi bạn cho phép hai thứ. Mỗi thứ sẽ giải thích trước những gì nó đọc.</item>
     </plurals>
     <string name="no_apps_title">Chưa có ứng dụng được hỗ trợ nào trên điện thoại này</string>
-    <string name="no_apps_body">CashPilotClub theo dõi các ứng dụng thu nhập thụ động bạn đang dùng, như EarnApp hoặc Grass, và báo cho bạn khi một ứng dụng ngừng chạy. Khi một ứng dụng được cài, nó sẽ tự xuất hiện ở đây.</string>
+    <string name="no_apps_body">CashPilotClub theo dõi các ứng dụng thu nhập thụ động bạn đang dùng, như MystNodes hoặc Grass, và báo cho bạn khi một ứng dụng ngừng chạy. Khi một ứng dụng được cài, nó sẽ tự xuất hiện ở đây.</string>
     <string name="no_apps_standalone_title">Hoạt động không cần máy chủ</string>
     <string name="no_apps_standalone_body">Khi dùng riêng, CashPilotClub cho thấy ứng dụng nào đang chạy, ứng dụng nào đã dừng, và mở chúng giúp bạn. Máy chủ CashPilotClub bổ sung số liệu thu nhập và liệt kê điện thoại này cùng các máy khác của bạn.</string>
     <string name="demo_start">Xem bản demo với dữ liệu mẫu</string>

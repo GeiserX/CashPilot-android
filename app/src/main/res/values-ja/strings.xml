@@ -166,7 +166,7 @@
         <item quantity="other">ご利用のアプリが %1$d 個インストールされていますが、2 つの項目を許可するまで、Android はそれらが実行中かどうかを CashPilotClub に見せません。どちらも、読み取る内容を先に説明します。</item>
     </plurals>
     <string name="no_apps_title">このスマートフォンには対応アプリがまだありません</string>
-    <string name="no_apps_body">CashPilotClub は、EarnApp や Grass など、すでに使っている不労所得アプリを監視し、停止したときにお知らせします。インストールすると、ここに自動的に表示されます。</string>
+    <string name="no_apps_body">CashPilotClub は、MystNodes や Grass など、すでに使っている不労所得アプリを監視し、停止したときにお知らせします。インストールすると、ここに自動的に表示されます。</string>
     <string name="no_apps_standalone_title">サーバーなしでも使えます</string>
     <string name="no_apps_standalone_body">CashPilotClub 単体でも、どのアプリが実行中か、どれが停止したかを表示し、アプリを開くことができます。CashPilotClub サーバーを使うと、収益の数値が追加され、このスマートフォンがほかのマシンと一緒に一覧表示されます。</string>
     <string name="demo_start">サンプルデータでデモを表示</string>

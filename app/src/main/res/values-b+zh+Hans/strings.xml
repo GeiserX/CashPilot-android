@@ -166,7 +166,7 @@
         <item quantity="other">你使用的 %1$d 个应用已安装，但在你允许两项权限之前，Android 不会让 CashPilotClub 看到它们是否在运行。每一项都会先说明它读取什么。</item>
     </plurals>
     <string name="no_apps_title">这部手机上还没有支持的应用</string>
-    <string name="no_apps_body">CashPilotClub 会监视你已在使用的被动收入应用（例如 EarnApp 或 Grass），并在某个应用停止运行时告诉你。安装后，它会自动出现在这里。</string>
+    <string name="no_apps_body">CashPilotClub 会监视你已在使用的被动收入应用（例如 MystNodes 或 Grass），并在某个应用停止运行时告诉你。安装后，它会自动出现在这里。</string>
     <string name="no_apps_standalone_title">无需服务器也能使用</string>
     <string name="no_apps_standalone_body">单独使用时，CashPilotClub 会显示哪些应用在运行、哪些已停止，并为你打开它们。CashPilotClub 服务器会增加收益数据，并把这部手机与你的其他机器一起列出。</string>
     <string name="demo_start">使用示例数据查看演示</string>

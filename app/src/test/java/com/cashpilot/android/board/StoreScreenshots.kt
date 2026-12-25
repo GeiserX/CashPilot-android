@@ -11,12 +11,10 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
-import com.cashpilot.android.BuildConfig
-import com.cashpilot.android.model.KnownApps
+import com.cashpilot.android.OffPlayNames
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -93,10 +91,6 @@ class StoreScreenshots {
 
     @Test
     fun noSceneNamesAnAppGooglePlayLeavesOutOrCountsTheApps() {
-        if (BuildConfig.FLAVOR == "sideload") {
-            // A new sideload-only app must join the list, or this test would not look for it.
-            assertEquals((KnownApps.all - KnownApps.everywhere.toSet()).map { it.displayName }.toSet(), NOT_ON_PLAY)
-        }
         var shot by mutableStateOf(Screens.all.first { it.name == scenes.first().second })
         rule.setContent { key(shot.name) { Themed(shot) } }
         val bad = scenes.flatMap { (n, name) ->
@@ -104,7 +98,7 @@ class StoreScreenshots {
             rule.waitForIdle()
             val texts = visibleText()
             assertTrue("no text found in $name, so nothing was checked", texts.isNotEmpty())
-            texts.filter { t -> (NOT_ON_PLAY + DROPPED).any { t.contains(it, ignoreCase = true) } || COUNT.containsMatchIn(t) }
+            texts.filter { t -> OffPlayNames.isIn(t) || COUNT.containsMatchIn(t) }
                 .map { "$n.png ($name): $it" }
         }
         assertTrue("The store screenshots also go on Google Play:\n" + bad.joinToString("\n"), bad.isEmpty())
@@ -118,15 +112,6 @@ class StoreScreenshots {
     }
 
     private companion object {
-        /** The apps only the sideload build watches. */
-        val NOT_ON_PLAY = setOf(
-            "Honeygain", "EarnApp", "Earn.fm", "PacketStream", "ByteBenefit",
-            "Traffmonetizer", "AntGain", "ProxyBase Markets", "Uprock",
-        )
-
-        /** Apps no build watches any more. */
-        val DROPPED = setOf("Repocket", "Noderr")
-
         val COUNT = Regex("""\d+ (other )?supported apps""")
     }
 }

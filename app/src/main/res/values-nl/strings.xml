@@ -182,7 +182,7 @@
         <item quantity="other">%1$d apps die je gebruikt zijn geïnstalleerd, maar Android laat CashPilotClub pas zien of ze actief zijn als je twee dingen toestaat. Elk ervan legt eerst uit wat het leest.</item>
     </plurals>
     <string name="no_apps_title">Nog geen ondersteunde app op deze telefoon</string>
-    <string name="no_apps_body">CashPilotClub volgt de passief-inkomen-apps die je al gebruikt, zoals EarnApp of Grass, en laat je weten wanneer er een stopt. Zodra er een is geïnstalleerd, verschijnt hij hier vanzelf.</string>
+    <string name="no_apps_body">CashPilotClub volgt de passief-inkomen-apps die je al gebruikt, zoals MystNodes of Grass, en laat je weten wanneer er een stopt. Zodra er een is geïnstalleerd, verschijnt hij hier vanzelf.</string>
     <string name="no_apps_standalone_title">Werkt zonder server</string>
     <string name="no_apps_standalone_body">Op zichzelf laat CashPilotClub zien welke apps actief zijn en welke gestopt zijn, en opent ze voor je. Een CashPilotClub-server voegt bedragen van je inkomsten toe en zet deze telefoon bij je andere machines.</string>
     <string name="demo_start">Demo met voorbeelddata tonen</string>
