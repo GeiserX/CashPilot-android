@@ -8,7 +8,7 @@
 # (.github/workflows/catalog-drift.yml) keeps one standing issue per title, so
 # a run that fails the same way again comments on the same issue.
 #
-# The kinds, matched on the messages KnownAppsTest fails with:
+# The kinds, matched on the messages KnownAppsTest and WebCatalog fail with:
 #   link      a referral link differs from the web catalogue
 #   coverage  the app does not watch exactly the live Android earners
 #   fetch     the catalogue could not be read or parsed, or the check failed in
@@ -38,7 +38,6 @@ if grep -q 'should watch exactly the live Android earners in the catalog' "$log"
   printf 'coverage\t%s\n' "$COVERAGE_TITLE"
   found=1
 fi
-if grep -q -F -e 'Could not read' -e 'Could not list' -e 'cut the catalog tree listing short' \
-  -e 'catalog layout changed' "$log" || [ "$found" = 0 ]; then
+if grep -q -F -e 'Could not read' -e 'catalog layout changed' "$log" || [ "$found" = 0 ]; then
   printf 'fetch\t%s\n' "$FETCH_TITLE"
 fi

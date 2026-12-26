@@ -29,12 +29,9 @@ case_log "apps the catalogue lists and the app does not watch" coverage \
     org.opentest4j.AssertionFailedError: The sideload build should watch exactly the live Android earners in the catalog. Missing: [antgain, trees-app]. Not live on Android in the catalog: []. ==> expected: <[antgain]> but was: <[]>
 > Task :app:testSideloadDebugUnitTest FAILED'
 
-case_log "the catalogue listing could not be read" fetch \
+case_log "the catalogue could not be read" fetch \
 'KnownAppsTest > the app watches every live Android earner in the catalog() FAILED
-    org.opentest4j.AssertionFailedError: Could not list the catalog at https://api.github.com/repos/GeiserX/CashPilot/git/trees/main?recursive=1. A fetch failure, not drift. A 403 is GitHub'"'"'s anonymous rate limit: set GITHUB_TOKEN. ==> expected: <200> but was: <403>'
-
-case_log "a truncated catalogue listing" fetch \
-'    org.opentest4j.AssertionFailedError: GitHub cut the catalog tree listing short, so some services/ files are missing from it. A fetch limit, not drift. ==> expected: <false> but was: <true>'
+    org.opentest4j.AssertionFailedError: Could not read https://github.com/GeiserX/CashPilot/archive/refs/heads/main.zip. A fetch failure or a moved file, not drift. ==> expected: <200> but was: <503>'
 
 case_log "a changed catalogue layout" fetch \
 '    org.opentest4j.AssertionFailedError: Only 3 live Android entries found; the catalog layout changed, fix this test. ==> expected: <true> but was: <false>'
@@ -66,16 +63,16 @@ else
   failures=$((failures + 1))
 fi
 
-# The markers above are KnownAppsTest's own failure messages. If one is
-# reworded there, the classifier would quietly file it under "fetch".
-known_apps_test="$(dirname "$0")/../app/src/test/java/com/cashpilot/android/KnownAppsTest.kt"
+# The markers above are the tests' own failure messages. If one is reworded
+# there, the classifier would quietly file it under "fetch".
+tests="$(dirname "$0")/../app/src/test/java/com/cashpilot/android"
 for marker in 'Referral links differ from the web catalog' \
   'should watch exactly the live Android earners in the catalog' \
-  'Could not read' 'Could not list' 'cut the catalog tree listing short' 'catalog layout changed'; do
-  if grep -qF "$marker" "$known_apps_test" && grep -qF "$marker" "$classify"; then
+  'Could not read' 'catalog layout changed'; do
+  if cat "$tests/KnownAppsTest.kt" "$tests/WebCatalog.kt" | grep -F "$marker" >/dev/null && grep -qF "$marker" "$classify"; then
     echo "ok marker: $marker"
   else
-    echo "FAIL marker missing from KnownAppsTest.kt or the classifier: $marker" >&2
+    echo "FAIL marker missing from the tests or the classifier: $marker" >&2
     failures=$((failures + 1))
   fi
 done

@@ -8,12 +8,6 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable
 import org.w3c.dom.Element
 import java.io.File
-import java.io.IOException
-import java.net.URI
-import java.net.http.HttpClient
-import java.net.http.HttpRequest
-import java.net.http.HttpResponse
-import java.time.Duration
 import javax.xml.parsers.DocumentBuilderFactory
 
 class KnownAppsTest {
@@ -188,18 +182,10 @@ class KnownAppsTest {
     @Test
     @EnabledIfEnvironmentVariable(named = "CATALOG_DRIFT", matches = "1")
     fun `every referral url matches the web catalog`() {
-        val http = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(20))
-            .followRedirects(HttpClient.Redirect.NORMAL)
-            .build()
-        val paths = catalogPaths(http)
         val drift = KnownApps.all.mapNotNull { app ->
-            val path = paths[app.slug]
+            val entry = catalog[app.slug]
                 ?: return@mapNotNull "${app.slug}: no services/<folder>/${app.slug}.yml in the catalog. A slug must match the catalog's file name."
-            val url = "$CATALOG/$path"
-            val response = fetch(http, url)
-            assertEquals(200, response.statusCode(), "Could not read $url. A fetch failure or a moved file, not drift.")
-            val block = response.body().lines()
+            val block = entry.lines()
                 .dropWhile { !it.startsWith("referral:") }
                 .drop(1)
                 .takeWhile { it.isBlank() || it.startsWith(" ") }
@@ -207,7 +193,7 @@ class KnownAppsTest {
                 Regex("""^  $key:\s*"?([^"\s]+)""").find(it)?.groupValues?.get(1)
             }
             val signupUrl = field("signup_url")
-            assertNotNull(signupUrl, "$url has no referral.signup_url. The catalog layout changed; fix this test.")
+            assertNotNull(signupUrl, "${app.slug} has no referral.signup_url. The catalog layout changed; fix this test.")
             val expected = if (field("code") != null) signupUrl else null
             if (app.referralUrl == expected) null else "${app.slug}: the phone opens ${app.referralUrl}, the catalog says $expected"
         }
@@ -228,14 +214,8 @@ class KnownAppsTest {
     @Test
     @EnabledIfEnvironmentVariable(named = "CATALOG_DRIFT", matches = "1")
     fun `the app watches every live Android earner in the catalog`() {
-        val http = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(20))
-            .followRedirects(HttpClient.Redirect.NORMAL)
-            .build()
-        val live = catalogPaths(http).filter { (_, path) ->
-            val response = fetch(http, "$CATALOG/$path")
-            assertEquals(200, response.statusCode(), "Could not read $CATALOG/$path. A fetch failure, not drift.")
-            val top = response.body().lines()
+        val live = catalog.filter { (_, entry) ->
+            val top = entry.lines()
             val status = top.firstNotNullOfOrNull { Regex("""^status:\s*"?(\w+)""").find(it)?.groupValues?.get(1) }
             val platforms = top.firstNotNullOfOrNull { Regex("""^platforms:\s*\[([^\]]*)]""").find(it)?.groupValues?.get(1) }
                 ?.split(",")?.map { it.trim() }.orEmpty()
@@ -250,46 +230,6 @@ class KnownAppsTest {
             "The ${BuildConfig.FLAVOR} build should watch exactly the live Android earners in the catalog. " +
                 "Missing: ${expected - watched}. Not live on Android in the catalog: ${watched - expected}.",
         )
-    }
-
-    /**
-     * slug -> path under services/ (for example "honeygain" -> "bandwidth/honeygain.yml"),
-     * from one read of the catalogue repository's file tree. GITHUB_TOKEN, when
-     * set, lifts the anonymous rate limit.
-     */
-    private fun catalogPaths(http: HttpClient): Map<String, String> {
-        val builder = HttpRequest.newBuilder(URI(TREE)).timeout(Duration.ofSeconds(30))
-            .header("Accept", "application/vnd.github+json")
-        System.getenv("GITHUB_TOKEN")?.takeIf { it.isNotBlank() }?.let { builder.header("Authorization", "Bearer $it") }
-        val response = http.send(builder.build(), HttpResponse.BodyHandlers.ofString())
-        assertEquals(200, response.statusCode(), "Could not list the catalog at $TREE. A fetch failure, not drift. A 403 is GitHub's anonymous rate limit: set GITHUB_TOKEN.")
-        assertFalse(Regex(""""truncated"\s*:\s*true""").containsMatchIn(response.body()), "GitHub cut the catalog tree listing short, so some services/ files are missing from it. A fetch limit, not drift.")
-        return Regex(""""path"\s*:\s*"services/([a-z0-9_-]+/([a-z0-9_-]+)\.yml)"""")
-            .findAll(response.body())
-            .associate { it.groupValues[2] to it.groupValues[1] }
-    }
-
-    /**
-     * Reads [url] and tries again, up to [FETCH_TRIES] times, after a dropped
-     * connection, a rate limit (429) or a server error (5xx), so one network
-     * blip does not turn a PR red. Any other answer, a 404 included, comes back
-     * at once. The last failure still fails the test.
-     */
-    private fun fetch(http: HttpClient, url: String): HttpResponse<String> {
-        val request = HttpRequest.newBuilder(URI(url)).timeout(Duration.ofSeconds(30)).build()
-        for (attempt in 1..FETCH_TRIES) {
-            try {
-                val response = http.send(request, HttpResponse.BodyHandlers.ofString())
-                val transient = response.statusCode() == 429 || response.statusCode() >= 500
-                if (!transient || attempt == FETCH_TRIES) return response
-            } catch (e: IOException) {
-                if (attempt == FETCH_TRIES) {
-                    throw AssertionError("Could not read $url after $FETCH_TRIES tries. This is a fetch failure, not drift.", e)
-                }
-            }
-            Thread.sleep(attempt * 3_000L)
-        }
-        error("unreachable")
     }
 
     @Test
@@ -307,9 +247,8 @@ class KnownAppsTest {
     }
 
     private companion object {
-        const val CATALOG = "https://raw.githubusercontent.com/GeiserX/CashPilot/main/services"
-        const val TREE = "https://api.github.com/repos/GeiserX/CashPilot/git/trees/main?recursive=1"
-        const val FETCH_TRIES = 3
+        /** Read once for both drift checks. */
+        val catalog by lazy { WebCatalog().read() }
 
         /**
          * The catalogue's live Android earners the play build leaves out because
