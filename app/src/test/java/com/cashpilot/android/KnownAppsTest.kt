@@ -323,7 +323,7 @@ class KnownAppsTest {
 
         class LeftOut(val slug: String, val packageName: String, val reason: String, val record: String)
 
-        /** Live catalogue services whose Android app no build watches, on purpose. The record has the sources and says when to look again. */
+        /** Services whose Android app no build watches, on purpose. The record has the reasons and the sources. */
         val LEFT_OUT = listOf(
             LeftOut(
                 slug = "titan",
@@ -334,8 +334,8 @@ class KnownAppsTest {
             LeftOut(
                 slug = "nodepay",
                 packageName = "ai.nodepay.mobileapp",
-                reason = "Nodepay's Android app only shows a notice that sends you to the website.",
-                record = "https://github.com/GeiserX/CashPilot/blob/main/docs/discontinued-services.md#nodepay-on-android",
+                reason = "The catalogue dropped Nodepay, and its Android app only sends you to the website.",
+                record = "https://github.com/GeiserX/CashPilot/blob/main/docs/guides/nodepay.md",
             ),
         )
     }
