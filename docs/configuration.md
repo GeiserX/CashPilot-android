@@ -91,7 +91,7 @@ The app knows these apps. The slug is the name the CashPilotClub server uses for
 | ProxyBase Markets | `proxybase-xyz` | `xyz.proxybase.desktop` | APK only |
 | Uprock | `uprock` | `com.uprock.mining` | APK only |
 
-IPRoyal Pawns and Repocket (both ended bandwidth sharing) are no longer watched. Neither is Noderr: its app's code does things its site does not explain. Neither is Titan Network: Titan's own guide opens its Android app only for China ([sources](https://github.com/GeiserX/CashPilot/blob/main/docs/discontinued-services.md#titan-network-on-android)). Neither is Nodepay: CashPilotClub no longer offers it, and its Android app only sends you to the website ([sources](https://github.com/GeiserX/CashPilot/blob/main/docs/guides/nodepay.md)). Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilotClub catalog does not list them.
+IPRoyal Pawns and Repocket (both ended bandwidth sharing) are no longer watched. Neither is Noderr: its app's code does things its site does not explain. Neither is Titan Network: Titan's own guide opens its Android app only for China ([Titan's guide](https://titannet.gitbook.io/titan-network-en/galileo-testnet/titan-agent-installation-guide/android/install-titan-agent-on-android-phone)). Neither is Nodepay: its Android app no longer earns on the phone and only sends you to the website. Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilotClub catalog does not list them.
 
 An app added in an update starts switched on, also for people who saved settings before. Traffmonetizer, which came back in 1.3.1, is the exception. It stays off if you switched it off before, and it can be off if you first installed the app with 1.3.0. Switch it on in Settings > Apps to watch.
 

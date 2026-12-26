@@ -273,7 +273,7 @@ class KnownAppsTest {
             LeftOut(
                 slug = "nodepay",
                 packageName = "ai.nodepay.mobileapp",
-                reason = "The catalogue dropped Nodepay, and its Android app only sends you to the website.",
+                reason = "The Nodepay Android app no longer earns on the phone: it only sends you to the website.",
                 record = "https://github.com/GeiserX/CashPilot/blob/main/docs/guides/nodepay.md",
             ),
         )
