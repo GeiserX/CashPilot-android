@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Dopo l\'accesso, apri Venditore e tocca Avvia venditore, altrimenti non frutterà nulla.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets si apre in modalità acquirente dopo l\'accesso e non condivide banda finché non avvii il venditore.</string>
+    <string name="setup_proxybase_step1_title">Apri Venditore e tocca Avvia venditore</string>
+    <string name="setup_proxybase_step1_detail">L\'accesso apre prima il mercato; la vendita resta spenta finché non la avvii.</string>
+    <string name="setup_proxybase_step2_title">Tieni attivo Includi diretto (vendi la tua banda) e disattiva Modalità volontario</string>
+    <string name="setup_proxybase_step2_detail">Modalità volontario dona la banda senza guadagni.</string>
+    <string name="setup_disclosure_proxybase">Avviare il venditore fa passare il traffico di altre persone dalla tua connessione. Usa il Wi-Fi a meno che tu voglia consumare dati mobili.</string>
+</resources>

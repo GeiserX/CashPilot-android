@@ -104,6 +104,15 @@ object FlavourApps {
             installSource = InstallSource.DIRECT_APK,
             payoutType = PayoutType.CRYPTO,
             logoRes = R.drawable.logo_proxybase_xyz,
+            setupGuide = AppSetupGuide(
+                preInstallHintRes = R.string.setup_hint_proxybase,
+                whyRes = R.string.setup_why_proxybase,
+                steps = listOf(
+                    SetupStep(R.string.setup_proxybase_step1_title, R.string.setup_proxybase_step1_detail),
+                    SetupStep(R.string.setup_proxybase_step2_title, R.string.setup_proxybase_step2_detail),
+                ),
+                disclosureRes = R.string.setup_disclosure_proxybase,
+            ),
         ),
         MonitoredApp(
             slug = "uprock",

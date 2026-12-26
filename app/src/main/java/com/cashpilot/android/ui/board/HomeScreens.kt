@@ -63,6 +63,8 @@ data class BoardActions(
     val checkServer: () -> Unit = {},
     val startDemo: () -> Unit = {},
     val toggleApp: (String) -> Unit = {},
+    val markSetupDone: (String) -> Unit = {},
+    val resetSetupDone: (String) -> Unit = {},
 )
 
 /**
@@ -247,7 +249,11 @@ private fun BoardRow(a: AppRow, money: RowMoney?, now: Long, actions: BoardActio
                 Text(
                     line,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (a.state == AppState.STOPPED) c.bad else c.text2,
+                    color = when (a.state) {
+                        AppState.STOPPED -> c.bad
+                        AppState.NEEDS_SETUP -> c.info
+                        else -> c.text2
+                    },
                     // TalkBack hears name, state, then the figure: the answer
                     // first, the money after, and "Nothing read yet" for a "—".
                     modifier = if (money == null) {
@@ -324,11 +330,21 @@ fun AppDetailScreen(a: AppRow, b: Board, actions: BoardActions, onBack: () -> Un
                         AppState.UNKNOWN -> stringResource(R.string.detail_unknown)
                         else -> a.stateWord(s, b.now)
                     },
-                    color = if (a.state == AppState.STOPPED) c.bad else c.text2,
+                    color = when (a.state) {
+                        AppState.STOPPED -> c.bad
+                        AppState.NEEDS_SETUP -> c.info
+                        else -> c.text2
+                    },
                 )
             }
             Gap(20)
-            if (a.state != AppState.NOT_INSTALLED) {
+            val guide = a.setupGuide
+            val needsSetup = guide != null &&
+                a.state != AppState.NOT_INSTALLED &&
+                (a.state == AppState.NEEDS_SETUP || a.setupDoneAt == null)
+            if (needsSetup) {
+                SetupChecklistPanel(a, guide, actions)
+            } else if (a.state != AppState.NOT_INSTALLED) {
                 Primary(stringResource(R.string.action_open_app, a.name), { actions.openApp(a) }, Modifier.fillMaxWidth())
                 Gap(8)
                 Text(
@@ -357,12 +373,129 @@ fun AppDetailScreen(a: AppRow, b: Board, actions: BoardActions, onBack: () -> Un
                     Switch(checked = a.state != AppState.DISABLED, onCheckedChange = null)
                 }
             }
+            if (guide != null && !needsSetup && a.setupDoneAt != null && a.state != AppState.NOT_INSTALLED) {
+                Gap(16)
+                SetupDonePanel(a, showLowUploadHint = b.showsLowUploadHint(a), actions = actions)
+            }
             if (b.paired && a.shared && a.usd != null) {
                 Gap(10)
                 Text(stringResource(R.string.shared_footnote), style = MaterialTheme.typography.bodySmall, color = c.muted)
             }
             Gap(24)
         }
+    }
+}
+
+@Composable
+private fun SetupChecklistPanel(
+    a: AppRow,
+    guide: com.cashpilot.android.model.AppSetupGuide,
+    actions: BoardActions,
+) {
+    val c = LocalPalette.current
+    Panel(border = c.info, fill = c.card) {
+        Text(
+            stringResource(R.string.setup_card_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Gap(4)
+        Text(
+            stringResource(guide.whyRes),
+            style = MaterialTheme.typography.bodyMedium,
+            color = c.text2,
+        )
+        Gap(14)
+        guide.steps.forEachIndexed { i, step ->
+            if (i > 0) Gap(10)
+            Row(
+                Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+                verticalAlignment = Alignment.Top,
+            ) {
+                Box(
+                    Modifier.size(24.dp).clip(CircleShape).background(c.infoSoft),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        String.format(LocalConfiguration.current.locales[0], "%d", i + 1),
+                        style = MaterialTheme.typography.labelMedium.merge(Tnum),
+                        fontWeight = FontWeight.Bold,
+                        color = c.info,
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stringResource(step.titleRes),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    if (step.detailRes != null) {
+                        Gap(2)
+                        Text(
+                            stringResource(step.detailRes),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = c.text2,
+                        )
+                    }
+                }
+            }
+        }
+        Gap(14)
+        Text(
+            stringResource(guide.disclosureRes),
+            style = MaterialTheme.typography.bodySmall,
+            color = c.text2,
+        )
+        Gap(8)
+        Text(
+            stringResource(R.string.setup_honest_note, a.name),
+            style = MaterialTheme.typography.bodySmall,
+            color = c.muted,
+        )
+        Gap(16)
+        SideBySideOrStacked {
+            SmallAction(
+                stringResource(R.string.action_open_app, a.name),
+                { actions.openApp(a) },
+                filled = true,
+            )
+            SmallAction(
+                stringResource(R.string.done),
+                { actions.markSetupDone(a.slug) },
+                color = c.text,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SetupDonePanel(
+    a: AppRow,
+    showLowUploadHint: Boolean,
+    actions: BoardActions,
+) {
+    val c = LocalPalette.current
+    Panel(border = if (showLowUploadHint) c.warn else c.line, fill = c.card) {
+        Text(
+            stringResource(R.string.setup_done_note, a.name),
+            style = MaterialTheme.typography.bodySmall,
+            color = c.text2,
+        )
+        if (showLowUploadHint) {
+            Gap(8)
+            Text(
+                stringResource(R.string.setup_low_upload_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = c.warn,
+            )
+        }
+        Gap(12)
+        SmallAction(
+            stringResource(R.string.setup_show_again),
+            { actions.resetSetupDone(a.slug) },
+            color = c.text,
+        )
     }
 }
 
@@ -543,6 +676,14 @@ fun SupportedAppsScreen(b: Board, actions: BoardActions, all: Boolean = false, o
                                             color = c.text2,
                                         )
                                     }
+                                }
+                                if (a.setupGuide != null) {
+                                    Gap(8)
+                                    Text(
+                                        stringResource(a.setupGuide.preInstallHintRes),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = c.info,
+                                    )
                                 }
                                 Gap(10)
                                 OfferButtons(a, actions)

@@ -283,4 +283,26 @@
     <string name="settings_about_coffee">请 CashPilotClub 喝杯咖啡</string>
     <string name="settings_demo">演示模式</string>
     <string name="settings_demo_body">使用示例数据展示各个界面</string>
+    <plurals name="state_needs_setup">
+        <item quantity="other">还差 %1$d 步</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="other">%1$d/%2$d 个应用需要完成设置</item>
+    </plurals>
+    <string name="verdict_setup_one_title">完成 %1$s 的设置</string>
+    <string name="verdict_setup_sub">在应用内开启共享后才会开始产生收益。点按查看步骤。</string>
+    <string name="setup_card_title">完成设置以开始收益</string>
+    <string name="setup_honest_note">CashPilotClub 无法读取 %1$s 的设置。完成这些步骤后请点按“完成”。</string>
+    <string name="setup_done_note">你已将设置标记为完成。CashPilotClub 无法读取 %1$s 的设置。</string>
+    <string name="setup_low_upload_hint">过去 24 小时几乎没有上传数据。网络可能较空闲，或者某项设置仍未开启。</string>
+    <string name="setup_show_again">再次显示设置步骤</string>
+    <string name="setup_hint_urnetwork">登录后请开启提供模式，否则不会产生收益。</string>
+    <string name="setup_why_urnetwork">URnetwork 默认以 VPN 客户端启动，提供模式为“从不”，仅安装和登录不会共享任何流量。</string>
+    <string name="setup_urnetwork_step1_title">打开 账户 → 设置 → 提供模式 → 始终</string>
+    <string name="setup_urnetwork_step1_detail">“自动”仅在你自己的 VPN 已连接时公开提供；“网络”仅向你自己的设备提供。</string>
+    <string name="setup_urnetwork_step2_title">在 常规 中开启 忽略电池优化</string>
+    <string name="setup_urnetwork_step2_detail">除非你愿意消耗移动流量，否则请保持“允许在蜂窝网络上提供”处于关闭状态。</string>
+    <string name="setup_urnetwork_step3_title">打开 收益 并关联 Bittensor 钱包</string>
+    <string name="setup_urnetwork_step3_detail">用于接收付款。</string>
+    <string name="setup_disclosure_urnetwork">开启提供模式会通过你的网络连接转发他人的流量。除非你愿意消耗移动流量，否则请保持蜂窝网络提供关闭。</string>
 </resources>

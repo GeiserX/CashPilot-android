@@ -35,9 +35,38 @@ data class Settings(
      * holds this key ([com.cashpilot.android.util.FleetPin]).
      */
     val uiKey: String = "",
+    /**
+     * Slugs whose extra in-app setup steps the user has marked Done, mapped to
+     * the epoch millis when they tapped Done. Kept LAST so positional
+     * destructuring in tests stays unchanged.
+     */
+    val setupDoneAt: Map<String, Long> = emptyMap(),
 ) {
     /** The key to authenticate heartbeats with: our own once enrolled, else the shared bootstrap key. */
     val activeKey: String get() = workerKey.ifBlank { apiKey }
+
+    fun isSetupDone(slug: String): Boolean = slug in setupDoneAt
+
+    fun withSetupDone(slug: String, atMillis: Long): Settings =
+        copy(setupDoneAt = setupDoneAt + (slug to atMillis))
+
+    fun withoutSetupDone(slug: String): Settings =
+        copy(setupDoneAt = setupDoneAt - slug)
+
+    /**
+     * Drops any Done mark for an app that is no longer installed or was
+     * reinstalled after the mark was recorded, so a reinstall shows the setup
+     * steps again (the other app's settings reset on uninstall).
+     */
+    fun pruneUninstalledSetup(
+        installedSlugs: Set<String>,
+        firstInstallTimes: Map<String, Long> = emptyMap(),
+    ): Settings {
+        val kept = setupDoneAt.filter { (slug, doneAt) ->
+            slug in installedSlugs && (firstInstallTimes[slug]?.let { it <= doneAt } ?: true)
+        }
+        return if (kept.size == setupDoneAt.size) this else copy(setupDoneAt = kept)
+    }
 
     /**
      * The settings with a new server address. A different address drops this
@@ -80,5 +109,23 @@ data class Settings(
             known: List<String> = KnownApps.all.map { it.slug },
         ): Set<String> =
             if (stored == null) known.toSet() else stored + (known.toSet() - (seen ?: KnownApps.watchedIn110))
+
+        /** Encodes [setupDoneAt] for DataStore string-set persistence. */
+        fun encodeSetupDone(doneAt: Map<String, Long>): Set<String> =
+            doneAt.entries.mapTo(HashSet()) { (slug, ts) -> "$slug:$ts" }
+
+        /** Decodes [setupDoneAt] from DataStore; absent (e.g. upgrade from 1.3.2) means empty. */
+        fun decodeSetupDone(raw: Set<String>?): Map<String, Long> {
+            if (raw.isNullOrEmpty()) return emptyMap()
+            val out = LinkedHashMap<String, Long>()
+            for (entry in raw) {
+                val sep = entry.lastIndexOf(':')
+                if (sep <= 0) continue
+                val slug = entry.substring(0, sep)
+                val ts = entry.substring(sep + 1).toLongOrNull() ?: continue
+                if (ts > 0L) out[slug] = ts
+            }
+            return out
+        }
     }
 }

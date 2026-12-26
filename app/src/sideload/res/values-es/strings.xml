@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Después de iniciar sesión, abre Vendedor y toca Iniciar vendedor o no generará ingresos.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets abre en modo comprador tras iniciar sesión y no comparte ancho de banda hasta que inicias el vendedor.</string>
+    <string name="setup_proxybase_step1_title">Abre Vendedor y toca Iniciar vendedor</string>
+    <string name="setup_proxybase_step1_detail">Al iniciar sesión se abre primero el mercado; la venta sigue apagada hasta que la inicias.</string>
+    <string name="setup_proxybase_step2_title">Deja activado Incluir conexión directa (vender tu propio ancho de banda) y desactivado Modo voluntario</string>
+    <string name="setup_proxybase_step2_detail">Modo voluntario dona ancho de banda sin ganancias.</string>
+    <string name="setup_disclosure_proxybase">Iniciar el vendedor hace pasar el tráfico de otras personas por tu conexión. Usa Wi-Fi salvo que quieras gastar datos móviles.</string>
+</resources>

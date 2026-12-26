@@ -369,4 +369,32 @@
     <string name="settings_about_coffee">Postaw kawę CashPilotClub</string>
     <string name="settings_demo">Tryb demo</string>
     <string name="settings_demo_body">Pokazuje ekrany z przykładowymi danymi</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">Został %1$d krok</item>
+        <item quantity="few">Zostały %1$d kroki</item>
+        <item quantity="many">Zostało %1$d kroków</item>
+        <item quantity="other">Zostało %1$d kroków</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d z %2$d aplikacji wymaga konfiguracji</item>
+        <item quantity="few">%1$d z %2$d aplikacji wymaga konfiguracji</item>
+        <item quantity="many">%1$d z %2$d aplikacji wymaga konfiguracji</item>
+        <item quantity="other">%1$d z %2$d aplikacji wymaga konfiguracji</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Dokończ konfigurację %1$s</string>
+    <string name="verdict_setup_sub">Włącz udostępnianie w aplikacji, aby zaczęła zarabiać. Stuknij, aby zobaczyć kroki.</string>
+    <string name="setup_card_title">Dokończ konfigurację, aby zarabiać</string>
+    <string name="setup_honest_note">CashPilotClub nie może odczytać ustawień aplikacji %1$s. Stuknij Gotowe, gdy wykonasz te kroki.</string>
+    <string name="setup_done_note">Oznaczono konfigurację jako gotową. CashPilotClub nie może odczytać ustawień aplikacji %1$s.</string>
+    <string name="setup_low_upload_hint">Prawie brak wysłanych danych w ostatnich 24 godz. Sieć może być spokojna albo któryś krok nadal jest wyłączony.</string>
+    <string name="setup_show_again">Pokaż kroki konfiguracji ponownie</string>
+    <string name="setup_hint_urnetwork">Po zalogowaniu włącz Tryb udostępniania, inaczej nie będzie zarabiać.</string>
+    <string name="setup_why_urnetwork">URnetwork uruchamia się jako klient VPN z opcją Tryb udostępniania ustawioną na Nigdy, więc samo zainstalowanie i zalogowanie nic nie udostępnia.</string>
+    <string name="setup_urnetwork_step1_title">Otwórz Konto → Ustawienia → Tryb udostępniania → Zawsze</string>
+    <string name="setup_urnetwork_step1_detail">Automatycznie udostępnia publicznie tylko gdy Twój własny VPN jest połączony; Sieć udostępnia tylko Twoim urządzeniom.</string>
+    <string name="setup_urnetwork_step2_title">W sekcji Ogólne włącz Ignoruj optymalizacje baterii</string>
+    <string name="setup_urnetwork_step2_detail">Pozostaw Zezwól na udostępnianie w sieci komórkowej wyłączone, chyba że chcesz zużywać dane komórkowe.</string>
+    <string name="setup_urnetwork_step3_title">Otwórz Zarobki i połącz portfel Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Wymagane do odbierania wypłat.</string>
+    <string name="setup_disclosure_urnetwork">Włączenie opcji Tryb udostępniania kieruje ruch innych osób przez Twoje połączenie. Pozostaw udostępnianie komórkowe wyłączone, chyba że chcesz zużywać dane komórkowe.</string>
 </resources>

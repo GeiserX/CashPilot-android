@@ -42,9 +42,11 @@ data class Palette(
     val ok: Color,
     val warn: Color,
     val bad: Color,
+    val info: Color,
     val okSoft: Color,
     val warnSoft: Color,
     val badSoft: Color,
+    val infoSoft: Color,
     val accentSoft: Color,
     val dark: Boolean,
 )
@@ -54,8 +56,8 @@ val ClassicNight = Palette(
     line = Color(0xFF25233A), lineStrong = Color(0xFF4B4670),
     text = Color(0xFFE8E6F0), text2 = Color(0xFFBDB6CF), muted = Color(0xFFA59CB5),
     accent = Color(0xFFF472B6), onAccent = Color(0xFF0B0B14),
-    ok = Color(0xFF46B37F), warn = Color(0xFFE0A53C), bad = Color(0xFFF06A5F),
-    okSoft = Color(0x1F46B37F), warnSoft = Color(0x1FE0A53C), badSoft = Color(0x1FF06A5F),
+    ok = Color(0xFF46B37F), warn = Color(0xFFE0A53C), bad = Color(0xFFF06A5F), info = Color(0xFF6BA8F8),
+    okSoft = Color(0x1F46B37F), warnSoft = Color(0x1FE0A53C), badSoft = Color(0x1FF06A5F), infoSoft = Color(0x1F6BA8F8),
     accentSoft = Color(0x1AF472B6), dark = true,
 )
 
@@ -66,8 +68,8 @@ val Light = Palette(
     // The web's light theme uses near-black actions; the phone keeps the brand
     // pink, darkened until it passes AA as text on white.
     accent = Color(0xFFBE185D), onAccent = Color.White,
-    ok = Color(0xFF1A7046), warn = Color(0xFF875500), bad = Color(0xFFB42318),
-    okSoft = Color(0x1A1A7046), warnSoft = Color(0x1F875500), badSoft = Color(0x17B42318),
+    ok = Color(0xFF1A7046), warn = Color(0xFF875500), bad = Color(0xFFB42318), info = Color(0xFF1E56A0),
+    okSoft = Color(0x1A1A7046), warnSoft = Color(0x1F875500), badSoft = Color(0x17B42318), infoSoft = Color(0x1A1E56A0),
     accentSoft = Color(0x14BE185D), dark = false,
 )
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Après la connexion, ouvrez Vendeur et appuyez sur Démarrer le vendeur, sinon l\'app ne rapportera rien.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets s\'ouvre en mode acheteur après la connexion et ne partage pas la bande passante tant que le vendeur n\'est pas démarré.</string>
+    <string name="setup_proxybase_step1_title">Ouvrez Vendeur et appuyez sur Démarrer le vendeur</string>
+    <string name="setup_proxybase_step1_detail">La connexion ouvre d\'abord le marché ; la vente reste arrêtée tant que vous ne la démarrez pas.</string>
+    <string name="setup_proxybase_step2_title">Gardez Inclure la connexion directe (vendre votre propre bande passante) activé et Mode bénévole désactivé</string>
+    <string name="setup_proxybase_step2_detail">Mode bénévole donne de la bande passante sans gains.</string>
+    <string name="setup_disclosure_proxybase">Démarrer le vendeur fait transiter le trafic d\'autres personnes par votre connexion. Utilisez le Wi-Fi sauf si vous voulez dépenser vos données mobiles.</string>
+</resources>

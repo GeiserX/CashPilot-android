@@ -283,4 +283,26 @@
     <string name="settings_about_coffee">CashPilotClub에 커피 한 잔 후원하기</string>
     <string name="settings_demo">데모 모드</string>
     <string name="settings_demo_body">샘플 데이터로 화면을 보여 줍니다</string>
+    <plurals name="state_needs_setup">
+        <item quantity="other">%1$d단계 남음</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="other">%2$d개 중 %1$d개 앱 설정 필요</item>
+    </plurals>
+    <string name="verdict_setup_one_title">%1$s 설정 완료하기</string>
+    <string name="verdict_setup_sub">수익을 얻으려면 앱 안에서 공유를 켜야 합니다. 탭하여 단계를 확인하세요.</string>
+    <string name="setup_card_title">수익을 위한 설정 완료</string>
+    <string name="setup_honest_note">CashPilotClub은 %1$s의 설정을 읽을 수 없습니다. 단계를 마치면 완료를 탭하세요.</string>
+    <string name="setup_done_note">설정을 완료로 표시했습니다. CashPilotClub은 %1$s의 설정을 읽을 수 없습니다.</string>
+    <string name="setup_low_upload_hint">지난 24시간 동안 업로드된 데이터가 거의 없습니다. 네트워크가 한산할 수도 있고, 설정 단계가 아직 꺼져 있을 수도 있습니다.</string>
+    <string name="setup_show_again">설정 단계 다시 보기</string>
+    <string name="setup_hint_urnetwork">로그인 후 제공 모드를 켜야 수익이 발생합니다.</string>
+    <string name="setup_why_urnetwork">URnetwork는 제공 모드가 절대로 설정된 VPN 클라이언트로 시작하므로, 설치하고 로그인만 해서는 아무것도 공유하지 않습니다.</string>
+    <string name="setup_urnetwork_step1_title">계정 → 설정 → 제공 모드 → 항상 열기</string>
+    <string name="setup_urnetwork_step1_detail">자동은 내 VPN이 연결되어 있을 때만 공개 공유하며, 네트워크는 내 기기에만 공유합니다.</string>
+    <string name="setup_urnetwork_step2_title">일반에서 배터리 최적화 무시 켜기</string>
+    <string name="setup_urnetwork_step2_detail">모바일 데이터를 사용할 계획이 없다면 셀룰러 네트워크에서 제공 허용은 꺼 두세요.</string>
+    <string name="setup_urnetwork_step3_title">수익을 열고 Bittensor 지갑 연결</string>
+    <string name="setup_urnetwork_step3_detail">정산금을 받기 위해 필요합니다.</string>
+    <string name="setup_disclosure_urnetwork">제공 모드를 켜면 다른 사람의 트래픽이 내 인터넷 연결을 통해 나갑니다. 모바일 데이터를 사용할 계획이 없다면 셀룰러 제공은 꺼 두세요.</string>
 </resources>

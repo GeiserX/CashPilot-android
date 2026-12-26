@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Öffne nach der Anmeldung Verkäufer und tippe auf Verkäufer starten, sonst verdient die App nichts.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets öffnet nach der Anmeldung im Käufermodus und teilt erst Bandbreite, wenn du den Verkäufer startest.</string>
+    <string name="setup_proxybase_step1_title">Öffne Verkäufer und tippe auf Verkäufer starten</string>
+    <string name="setup_proxybase_step1_detail">Nach der Anmeldung öffnet sich zuerst der Markt; der Verkauf bleibt aus, bis du ihn startest.</string>
+    <string name="setup_proxybase_step2_title">Lass Direkt einbeziehen (eigene Bandbreite verkaufen) an und Freiwilligen-Modus aus</string>
+    <string name="setup_proxybase_step2_detail">Der Freiwilligen-Modus spendet Bandbreite ohne Vergütung.</string>
+    <string name="setup_disclosure_proxybase">Das Starten des Verkäufers leitet Datenverkehr anderer Personen über deine Verbindung. Nutze WLAN, wenn du kein mobiles Datenvolumen verbrauchen willst.</string>
+</resources>

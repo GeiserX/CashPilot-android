@@ -1,5 +1,6 @@
 package com.cashpilot.android.board
 
+import com.cashpilot.android.BuildConfig
 import com.cashpilot.android.R
 import com.cashpilot.android.ui.board.Strings
 import java.io.File
@@ -16,15 +17,22 @@ import org.w3c.dom.Element
 object English : Strings {
     override val locale: Locale = Locale.US
 
-    private val file = File("src/main/res/values/strings.xml")
-
-    private val doc by lazy {
-        DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).documentElement
+    private val files: List<File> = buildList {
+        add(File("src/main/res/values/strings.xml"))
+        if (BuildConfig.FLAVOR == "sideload") {
+            val side = File("src/sideload/res/values/strings.xml")
+            if (side.isFile) add(side)
+        }
     }
 
-    private fun elements(tag: String): List<Element> {
+    private val docs by lazy {
+        val builder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+        files.map { builder.parse(it).documentElement }
+    }
+
+    private fun elements(tag: String): List<Element> = docs.flatMap { doc ->
         val list = doc.getElementsByTagName(tag)
-        return (0 until list.length).map { list.item(it) as Element }
+        (0 until list.length).map { list.item(it) as Element }
     }
 
     /** Name -> text of every `<string>`. */

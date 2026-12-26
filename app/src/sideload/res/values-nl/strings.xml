@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Open na het inloggen Seller en tik op Start Seller, anders verdient de app niets.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets opent na inloggen in kopersmodus en deelt pas bandbreedte nadat je de verkoper start.</string>
+    <string name="setup_proxybase_step1_title">Open Seller en tik op Start Seller</string>
+    <string name="setup_proxybase_step1_detail">Inloggen opent eerst de markt; verkopen blijft uit tot je het start.</string>
+    <string name="setup_proxybase_step2_title">Laat Include direct (sell own bandwidth) aan en Volunteer Mode uit</string>
+    <string name="setup_proxybase_step2_detail">Volunteer Mode doneert bandbreedte zonder opbrengst.</string>
+    <string name="setup_disclosure_proxybase">De verkoper starten stuurt verkeer van anderen via jouw verbinding. Gebruik wifi tenzij je mobiele data wilt verbruiken.</string>
+</resources>

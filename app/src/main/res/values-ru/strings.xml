@@ -369,4 +369,32 @@
     <string name="settings_about_coffee">Угостить CashPilotClub кофе</string>
     <string name="settings_demo">Демо-режим</string>
     <string name="settings_demo_body">Показывает экраны с тестовыми данными</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">Остался %1$d шаг</item>
+        <item quantity="few">Осталось %1$d шага</item>
+        <item quantity="many">Осталось %1$d шагов</item>
+        <item quantity="other">Осталось %1$d шагов</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d из %2$d приложения требует настройки</item>
+        <item quantity="few">%1$d из %2$d приложений требуют настройки</item>
+        <item quantity="many">%1$d из %2$d приложений требуют настройки</item>
+        <item quantity="other">%1$d из %2$d приложений требуют настройки</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Завершите настройку %1$s</string>
+    <string name="verdict_setup_sub">Включите раздачу внутри приложения, чтобы оно зарабатывало. Нажмите, чтобы открыть шаги.</string>
+    <string name="setup_card_title">Завершите настройку для заработка</string>
+    <string name="setup_honest_note">CashPilotClub не может читать настройки %1$s. Нажмите «Готово», когда выполните эти шаги.</string>
+    <string name="setup_done_note">Вы отметили настройку как выполненную. CashPilotClub не может читать настройки %1$s.</string>
+    <string name="setup_low_upload_hint">За последние 24 ч почти ничего не отправлено. В сети может быть затишье, либо один из шагов всё ещё выключен.</string>
+    <string name="setup_show_again">Показать шаги настройки снова</string>
+    <string name="setup_hint_urnetwork">После входа включите Режим предоставления, иначе дохода не будет.</string>
+    <string name="setup_why_urnetwork">URnetwork запускается как VPN-клиент с Режимом предоставления «Никогда», поэтому установка и вход сами по себе ничего не раздают.</string>
+    <string name="setup_urnetwork_step1_title">Откройте Аккаунт → Настройки → Режим предоставления → Всегда</string>
+    <string name="setup_urnetwork_step1_detail">«Автоматически» раздаёт всем только при включённом вашем VPN; «Сеть» — только вашим устройствам.</string>
+    <string name="setup_urnetwork_step2_title">В разделе Общие включите Игнорировать оптимизацию батареи</string>
+    <string name="setup_urnetwork_step2_detail">Оставьте «Разрешить предоставление в сотовой сети» выключенным, если не хотите тратить мобильный трафик.</string>
+    <string name="setup_urnetwork_step3_title">Откройте Заработок и привяжите кошелёк Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Нужно для получения выплат.</string>
+    <string name="setup_disclosure_urnetwork">Включение Режима предоставления пропускает трафик других людей через ваше подключение. Оставьте раздачу в сотовой сети выключенной, если не хотите тратить мобильный трафик.</string>
 </resources>

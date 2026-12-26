@@ -327,4 +327,28 @@
     <string name="settings_about_coffee">CashPilotClub einen Kaffee spendieren</string>
     <string name="settings_demo">Demo-Modus</string>
     <string name="settings_demo_body">Zeigt die Bildschirme mit Beispieldaten</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d Schritt offen</item>
+        <item quantity="other">%1$d Schritte offen</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d von %2$d App braucht Einrichtung</item>
+        <item quantity="other">%1$d von %2$d Apps brauchen Einrichtung</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Einrichtung für %1$s abschließen</string>
+    <string name="verdict_setup_sub">Aktiviere das Teilen in der App, damit sie verdient. Tippe sie für die Schritte an.</string>
+    <string name="setup_card_title">Einrichtung zum Verdienen abschließen</string>
+    <string name="setup_honest_note">CashPilotClub kann die Einstellungen von %1$s nicht lesen. Tippe auf Fertig, sobald du diese Schritte erledigt hast.</string>
+    <string name="setup_done_note">Du hast die Einrichtung als erledigt markiert. CashPilotClub kann die Einstellungen von %1$s nicht lesen.</string>
+    <string name="setup_low_upload_hint">In den letzten 24 Std. wurden kaum Daten hochgeladen. Ruhige Netze kommen vor, oder ein Einrichtungsschritt ist noch aus.</string>
+    <string name="setup_show_again">Einrichtungsschritte erneut anzeigen</string>
+    <string name="setup_hint_urnetwork">Aktiviere nach der Anmeldung den Bereitstellungsmodus, sonst verdient die App nichts.</string>
+    <string name="setup_why_urnetwork">URnetwork startet als VPN-Client mit Bereitstellungsmodus auf Nie; Installieren und Anmelden allein teilt nichts.</string>
+    <string name="setup_urnetwork_step1_title">Öffne Konto → Einstellungen → Bereitstellungsmodus → Immer</string>
+    <string name="setup_urnetwork_step1_detail">Automatisch teilt öffentlich nur, solange dein eigenes VPN verbunden ist; Netzwerk teilt nur mit deinen eigenen Geräten.</string>
+    <string name="setup_urnetwork_step2_title">Aktiviere unter Allgemein Akku-Optimierungen ignorieren</string>
+    <string name="setup_urnetwork_step2_detail">Lass Bereitstellung über das Mobilfunknetz erlauben aus, wenn du kein mobiles Datenvolumen verbrauchen willst.</string>
+    <string name="setup_urnetwork_step3_title">Öffne Einnahmen und verknüpfe eine Bittensor-Wallet</string>
+    <string name="setup_urnetwork_step3_detail">Erforderlich für Auszahlungen.</string>
+    <string name="setup_disclosure_urnetwork">Der Bereitstellungsmodus leitet Datenverkehr anderer Personen über deine Verbindung. Lass die Mobilfunk-Bereitstellung aus, wenn du kein mobiles Datenvolumen verbrauchen willst.</string>
 </resources>

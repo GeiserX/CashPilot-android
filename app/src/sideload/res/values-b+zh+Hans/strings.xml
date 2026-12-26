@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">登录后请打开 Seller 并点按 Start Seller，否则不会产生收益。</string>
+    <string name="setup_why_proxybase">ProxyBase Markets 登录后默认进入买家市场，在启动卖家之前不会共享带宽。</string>
+    <string name="setup_proxybase_step1_title">打开 Seller 并点按 Start Seller</string>
+    <string name="setup_proxybase_step1_detail">登录后先进入买家市场，需手动启动后才开始出售带宽。</string>
+    <string name="setup_proxybase_step2_title">保持 Include direct (sell own bandwidth) 开启，Volunteer Mode 关闭</string>
+    <string name="setup_proxybase_step2_detail">Volunteer Mode 会无偿捐赠带宽，不产生收益。</string>
+    <string name="setup_disclosure_proxybase">启动卖家会通过你的网络连接转发他人的流量。除非你愿意消耗移动流量，否则请使用 Wi-Fi。</string>
+</resources>
