@@ -62,6 +62,8 @@ internal class WebCatalog(
         /** Seconds between the tries, 50 in all. */
         val WAITS = listOf(5L, 15L, 30L)
         const val MAX_WAIT = 60L
-        val SERVICE = Regex("""^[^/]+/services/[a-z0-9][a-z0-9-]*/([a-z0-9_-]+)\.yml$""")
+
+        /** Every folder but those that start with "_", such as the translations in _i18n. */
+        val SERVICE = Regex("""^[^/]+/services/[a-z0-9][a-z0-9_-]*/([a-z0-9_-]+)\.yml$""")
     }
 }

@@ -38,7 +38,7 @@ class WebCatalogTest {
 
     private val zip = ByteArrayOutputStream().also { out ->
         ZipOutputStream(out).use { zip ->
-            mapOf("services/bandwidth/honeygain.yml" to "name: Honeygain", "services/_i18n/es.yml" to "x", "README.md" to "x").forEach { (name, text) ->
+            mapOf("services/bandwidth/honeygain.yml" to "name: Honeygain", "services/new_kind/other-app.yml" to "name: Other", "services/_i18n/es.yml" to "x", "README.md" to "x").forEach { (name, text) ->
                 zip.putNextEntry(ZipEntry("CashPilot-main/$name"))
                 zip.write(text.toByteArray())
             }
@@ -53,12 +53,17 @@ class WebCatalogTest {
     private fun failure(vararg given: Answer): String =
         assertThrows(AssertionError::class.java) { read(*given) }.message!!.also { assertTrue("Could not read http://" in it && "not drift" in it, it) }
 
+    @Test
+    fun `every service folder is read, and the translations are not`() {
+        assertEquals(setOf("honeygain", "other-app"), read(Answer(200)).keys)
+    }
+
     @AfterEach
     fun stop() = server.stop(0)
 
     @Test
     fun `an outage that ends within the tries passes`() {
-        assertEquals(mapOf("honeygain" to "name: Honeygain"), read(Answer(503), Answer(429), Answer(500), Answer(200)))
+        assertEquals("name: Honeygain", read(Answer(503), Answer(429), Answer(500), Answer(200))["honeygain"])
         assertEquals(4, requests)
         assertEquals(listOf(5L, 15L, 30L), waits)
     }
