@@ -3,6 +3,7 @@ package com.cashpilot.android.ui.board
 import androidx.annotation.DrawableRes
 import com.cashpilot.android.R
 import com.cashpilot.android.model.AppCategory
+import com.cashpilot.android.model.AppSetupGuide
 import com.cashpilot.android.model.Earnings
 import com.cashpilot.android.model.InstallSource
 import com.cashpilot.android.model.KnownApps
@@ -32,7 +33,7 @@ import java.net.URI
  */
 
 /** How a line should be coloured. The theme turns this into a colour. */
-enum class Tone { OK, WARN, BAD, MUTED }
+enum class Tone { OK, WARN, BAD, INFO, MUTED }
 
 enum class ServerState {
     /** No server, or no key. A supported way to use the app, not an error. */
@@ -51,6 +52,12 @@ enum class ServerState {
 
 /** Four missed 15-minute periods: past what Android's normal deferral explains. */
 const val LATE_AFTER_MS = 60 * 60 * 1000L
+
+/** Wait a full 24h after the user marks setup Done before offering a low-upload hint. */
+const val LOW_UPLOAD_HINT_AFTER_MS = 24 * 60 * 60 * 1000L
+
+/** Less than 1 KB uploaded in 24 h counts as almost nothing uploaded. */
+const val LOW_UPLOAD_THRESHOLD_BYTES = 1024L
 
 data class AppRow(
     val slug: String,
@@ -74,7 +81,15 @@ data class AppRow(
     @DrawableRes val logoRes: Int = 0,
     /** Every package that counts as this app, in the order Open tries them. */
     val packages: List<String> = listOf(packageName),
-)
+    /** Bytes uploaded in the last 24 hours, for the optional post-setup low-upload hint. */
+    val tx24h: Long = 0L,
+    /** Verified extra in-app setup guide, or null if none is needed. */
+    val setupGuide: AppSetupGuide? = null,
+    /** Epoch millis when the user tapped Done on [setupGuide], or null if not marked done. */
+    val setupDoneAt: Long? = null,
+) {
+    val setupStepCount: Int get() = setupGuide?.steps?.size ?: 1
+}
 
 data class Board(
     val apps: List<AppRow>,
@@ -97,12 +112,22 @@ data class Board(
     val watched get() = apps.filter { it.state != AppState.NOT_INSTALLED && it.state != AppState.DISABLED }
     val running get() = watched.filter { it.state == AppState.RUNNING }
     val stopped get() = watched.filter { it.state == AppState.STOPPED }
+    val needsSetup get() = watched.filter { it.state == AppState.NEEDS_SETUP }
     val unknown get() = watched.filter { it.state == AppState.UNKNOWN }
     val notInstalled get() = apps.filter { it.state == AppState.NOT_INSTALLED }
     val installed get() = apps.filter { it.state != AppState.NOT_INSTALLED }
 
-    /** Neither permission: every app reads unknown, so the home screen has nothing true to show. */
-    val blind get() = !notif && !usage
+    /** Settings, Apps to watch: by name only, so a switch never moves the rows under the user's finger. */
+    val switches get() = installed.sortedBy { it.name.lowercase() }
+
+    /**
+     * Neither permission, so the home screen has nothing true to show. A
+     * force-stopped app is the exception: Android tells that without either.
+     */
+    val blind get() = !notif && !usage && stopped.isEmpty()
+
+    /** Both accesses: an app that still reads unknown gave no clear sign, and no access will change that. */
+    val seesAll get() = notif && usage
     val paired get() = server != ServerState.NONE
     val anyShared get() = watched.any { it.shared && it.usd != null }
     val withoutReading get() = watched.filter { it.usd == null }
@@ -142,6 +167,9 @@ data class Board(
                         payoutType = info.app.payoutType,
                         logoRes = info.app.logoRes,
                         packages = info.app.packages,
+                        tx24h = info.status?.netTx24h ?: 0L,
+                        setupGuide = info.app.setupGuide,
+                        setupDoneAt = settings.setupDoneAt[info.app.slug],
                     )
                 },
                 server = when {
@@ -257,6 +285,7 @@ fun Board.ago(s: Strings, millis: Long?) = Words.ago(s, millis, now)
 fun AppRow.stateWord(s: Strings, now: Long): String = when (state) {
     AppState.RUNNING -> s.get(R.string.state_running)
     AppState.STOPPED -> lastActive?.let { s.get(R.string.state_stopped_last_opened, Words.ago(s, it, now)) } ?: s.get(R.string.state_stopped)
+    AppState.NEEDS_SETUP -> s.plural(R.plurals.state_needs_setup, setupStepCount, setupStepCount)
     AppState.UNKNOWN -> s.get(R.string.state_unknown)
     AppState.DISABLED -> s.get(R.string.state_disabled)
     AppState.NOT_INSTALLED -> s.get(R.string.state_not_installed)
@@ -269,9 +298,26 @@ fun AppRow.rowLine(s: Strings, now: Long): String =
 fun AppState.tone(): Tone = when (this) {
     AppState.RUNNING -> Tone.OK
     AppState.STOPPED -> Tone.BAD
+    AppState.NEEDS_SETUP -> Tone.INFO
     AppState.UNKNOWN -> Tone.WARN
     AppState.DISABLED, AppState.NOT_INSTALLED -> Tone.MUTED
 }
+
+/**
+ * Calm hint shown on the detail screen when the user marked setup Done at least
+ * 24 hours ago, usage access is on, the app appears running, and almost nothing
+ * (< 1 KB) was uploaded in the last 24 hours. Worded purely as a hint: quiet
+ * networks can also carry little traffic, and VPN use can create traffic even
+ * when providing is off.
+ */
+fun Board.showsLowUploadHint(a: AppRow): Boolean =
+    a.setupGuide != null &&
+        a.setupDoneAt != null &&
+        a.state == AppState.RUNNING &&
+        a.measured &&
+        usage &&
+        now - a.setupDoneAt >= LOW_UPLOAD_HINT_AFTER_MS &&
+        a.tx24h < LOW_UPLOAD_THRESHOLD_BYTES
 
 data class Line(val tone: Tone, val text: String)
 
@@ -304,9 +350,19 @@ fun Board.verdict(s: Strings): Verdict {
             Tone.BAD, stopped.size, s.plural(R.plurals.verdict_stopped_title, n, stopped.size, n),
             s.get(R.string.verdict_stopped_sub),
         )
+        needsSetup.isNotEmpty() -> Verdict(
+            Tone.INFO,
+            needsSetup.size,
+            if (needsSetup.size == 1) {
+                s.get(R.string.verdict_setup_one_title, needsSetup.first().name)
+            } else {
+                s.plural(R.plurals.verdict_setup_title, n, needsSetup.size, n)
+            },
+            s.get(R.string.verdict_setup_sub),
+        )
         unknown.isNotEmpty() -> Verdict(
             Tone.WARN, null, s.plural(R.plurals.verdict_unknown_title, n, running.size, n),
-            s.plural(R.plurals.verdict_unknown_sub, unknown.size, unknown.size),
+            s.plural(if (seesAll) R.plurals.verdict_unsure_sub else R.plurals.verdict_unknown_sub, unknown.size, unknown.size),
         )
         server == ServerState.FAILING || server == ServerState.NEEDS_HTTPS ->
             Verdict(Tone.WARN, null, all, s.get(R.string.verdict_server_sub))
@@ -323,7 +379,8 @@ data class Task(val kind: TaskKind, val tone: Tone, val title: String, val body:
 /**
  * Everything that needs the user, most urgent first: stopped apps (by name:
  * Android tells us when an app was last opened, never when it stopped), then
- * the server, then missing access, then battery.
+ * the server, then missing access, then battery. Battery optimisation only
+ * delays reports, so without a server there is nothing to warn about.
  *
  * Both accesses missing is the blind screen, not a pair of tasks.
  */
@@ -365,7 +422,7 @@ fun Board.tasks(s: Strings): List<Task> {
     if (!blind && !usage) {
         out += Task(TaskKind.USAGE, Tone.WARN, s.get(R.string.task_usage_title), s.get(R.string.task_usage_body), s.get(R.string.action_turn_on))
     }
-    if (!battery) {
+    if (paired && !battery) {
         out += Task(
             TaskKind.BATTERY, Tone.WARN, s.get(R.string.task_battery_title),
             s.get(R.string.task_battery_body),

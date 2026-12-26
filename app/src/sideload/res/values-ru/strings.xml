@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">После входа откройте Продавец и нажмите Запустить продавца, иначе дохода не будет.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets после входа открывается в режиме покупателя и не раздаёт трафик, пока вы не запустите продавца.</string>
+    <string name="setup_proxybase_step1_title">Откройте Продавец и нажмите Запустить продавца</string>
+    <string name="setup_proxybase_step1_detail">После входа открывается рынок; продажа выключена, пока вы её не запустите.</string>
+    <string name="setup_proxybase_step2_title">Оставьте «Включить прямое подключение (продавать собственную полосу)» включённым, а Режим волонтёра выключенным</string>
+    <string name="setup_proxybase_step2_detail">Режим волонтёра отдаёт канал без заработка.</string>
+    <string name="setup_disclosure_proxybase">Запуск продавца пропускает трафик других людей через ваше подключение. Используйте Wi-Fi, если не хотите тратить мобильный трафик.</string>
+</resources>

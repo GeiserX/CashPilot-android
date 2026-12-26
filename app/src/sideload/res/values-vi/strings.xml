@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Sau khi đăng nhập, mở Người bán và chạm Bắt đầu người bán, nếu không sẽ không có thu nhập.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets mở ở chế độ người mua sau khi đăng nhập và chưa chia sẻ băng thông cho đến khi bạn bắt đầu người bán.</string>
+    <string name="setup_proxybase_step1_title">Mở Người bán và chạm Bắt đầu người bán</string>
+    <string name="setup_proxybase_step1_detail">Đăng nhập mở chợ trước; việc bán vẫn tắt cho đến khi bạn bắt đầu.</string>
+    <string name="setup_proxybase_step2_title">Giữ bật Bao gồm trực tiếp (bán băng thông của bạn) và tắt Chế độ tình nguyện</string>
+    <string name="setup_proxybase_step2_detail">Chế độ tình nguyện quyên góp băng thông mà không có thu nhập.</string>
+    <string name="setup_disclosure_proxybase">Bắt đầu người bán sẽ định tuyến lưu lượng của người khác qua kết nối của bạn. Dùng Wi-Fi trừ khi bạn muốn tiêu tốn dữ liệu di động.</string>
+</resources>

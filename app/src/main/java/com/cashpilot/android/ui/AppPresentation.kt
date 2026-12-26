@@ -38,9 +38,11 @@ object AppPresentation {
         installed: Boolean,
         enabled: Boolean,
         running: Boolean?,
+        needsSetup: Boolean = false,
     ): AppState = when {
         !installed -> AppState.NOT_INSTALLED
         !enabled -> AppState.DISABLED
+        needsSetup -> AppState.NEEDS_SETUP
         running == true -> AppState.RUNNING
         running == false -> AppState.STOPPED
         else -> AppState.UNKNOWN
@@ -72,12 +74,15 @@ object AppPresentation {
      */
     fun attentionRank(state: AppState): Int = when (state) {
         AppState.STOPPED -> 0
-        // Second, not first. An unknown app MIGHT be fine, while a stopped one
-        // is definitely not -- so a real problem still outranks a blind spot.
-        AppState.UNKNOWN -> 1
-        AppState.RUNNING -> 2
-        AppState.DISABLED -> 3
-        AppState.NOT_INSTALLED -> 4
+        // Second: an app whose extra earning switch has not been marked done
+        // will not earn even if Android sees it open or carrying VPN traffic.
+        AppState.NEEDS_SETUP -> 1
+        // Third: an unknown app MIGHT be fine, while a stopped or unconfigured
+        // one needs the user's attention first.
+        AppState.UNKNOWN -> 2
+        AppState.RUNNING -> 3
+        AppState.DISABLED -> 4
+        AppState.NOT_INSTALLED -> 5
     }
 
     /**
@@ -119,5 +124,6 @@ object AppPresentation {
         totalTx = apps.mapNotNull { it.status?.netTx24h }.sum(),
         totalRx = apps.mapNotNull { it.status?.netRx24h }.sum(),
         unknown = apps.count { it.state == AppState.UNKNOWN },
+        needsSetup = apps.count { it.state == AppState.NEEDS_SETUP },
     )
 }

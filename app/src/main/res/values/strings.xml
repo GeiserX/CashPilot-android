@@ -106,6 +106,10 @@
     <string name="state_stopped">Stopped</string>
     <!-- %1$s is an age, such as "3 h ago" -->
     <string name="state_stopped_last_opened">Stopped · last opened %1$s</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d step left</item>
+        <item quantity="other">%1$d steps left</item>
+    </plurals>
     <string name="state_unknown">Can\'t see it</string>
     <string name="state_disabled">Not watched</string>
     <string name="state_not_installed">Not installed</string>
@@ -137,6 +141,13 @@
         <item quantity="other">%1$d of %2$d apps stopped</item>
     </plurals>
     <string name="verdict_stopped_sub">Opening a stopped app usually starts it again.</string>
+    <string name="verdict_setup_one_title">Finish setup for %1$s</string>
+    <!-- %1$d needing setup of %2$d apps. The plural follows %2$d. -->
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d of %2$d app needs setup</item>
+        <item quantity="other">%1$d of %2$d apps need setup</item>
+    </plurals>
+    <string name="verdict_setup_sub">Turn on sharing inside the app so it can earn. Tap it for the steps.</string>
     <!-- %1$d running of %2$d apps. The plural follows %2$d. -->
     <plurals name="verdict_unknown_title">
         <item quantity="one">%1$d of %2$d app running</item>
@@ -145,6 +156,11 @@
     <plurals name="verdict_unknown_sub">
         <item quantity="one">CashPilotClub can\'t see the other %1$d until its access is back on.</item>
         <item quantity="other">CashPilotClub can\'t see the other %1$d until its access is back on.</item>
+    </plurals>
+    <!-- Both accesses are on, but what Android reports does not settle it. %1$d apps. -->
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d app gives no clear sign. Open it to be sure.</item>
+        <item quantity="other">%1$d apps give no clear sign. Open them to be sure.</item>
     </plurals>
     <string name="verdict_server_sub">But your server isn\'t getting this phone\'s reports.</string>
     <!-- %1$s is "for 25 min", "since yesterday"... -->
@@ -229,6 +245,7 @@
     <!-- %1$s is an age, such as "3 h ago" -->
     <string name="detail_stopped">Stopped. Last opened %1$s.</string>
     <string name="detail_unknown">CashPilotClub can\'t see whether it runs.</string>
+    <string name="detail_unsure">No clear sign whether it is running. Open it to be sure.</string>
     <string name="detail_hint">These apps often stop when Android clears them from memory. Opening the app usually starts it again.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Server reports, last %1$d day</item>
@@ -237,6 +254,25 @@
     <string name="detail_data_moved">Data moved, last 24 h</string>
     <string name="detail_last_opened">Last opened</string>
     <string name="detail_watched">Watched by CashPilotClub</string>
+
+    <!-- Extra in-app setup steps (only for apps that do not earn after install and sign-in alone) -->
+    <string name="setup_card_title">Finish setup to earn</string>
+    <string name="setup_honest_note">CashPilotClub can\'t read %1$s\'s settings. Tap Done once you have finished these steps.</string>
+    <string name="setup_done_note">You marked setup as done. CashPilotClub can\'t read %1$s\'s settings.</string>
+    <string name="setup_low_upload_hint">Almost no data uploaded in the last 24 h. Quiet networks happen, or a setup step may still be off.</string>
+    <string name="setup_show_again">Show setup steps again</string>
+
+    <!-- URnetwork: keep its own UI labels (Account, Settings, Provide mode, Always, Auto, Network, General, Ignore battery optimizations, Allow providing on cellular network, Earnings) in the language URnetwork uses. -->
+    <string name="setup_hint_urnetwork">After you sign in, turn on Provide mode, or it will not earn.</string>
+    <string name="setup_why_urnetwork">URnetwork starts as a VPN client with Provide mode set to Never, so installing and signing in shares nothing.</string>
+    <string name="setup_urnetwork_step1_title">Open Account → Settings → Provide mode → Always</string>
+    <string name="setup_urnetwork_step1_detail">Auto shares publicly only while your own VPN is connected; Network shares only with your own devices.</string>
+    <string name="setup_urnetwork_step2_title">In General, turn on Ignore battery optimizations</string>
+    <string name="setup_urnetwork_step2_detail">Leave Allow providing on cellular network off unless you want to spend mobile data.</string>
+    <string name="setup_urnetwork_step3_title">Open Earnings and link a Bittensor wallet</string>
+    <string name="setup_urnetwork_step3_detail">Needed so payouts can be sent.</string>
+    <string name="setup_disclosure_urnetwork">Turning Provide mode on routes other people\'s traffic through your connection. Leave cellular providing off unless you want to spend mobile data.</string>
+
 
     <!-- Home screen with no access at all -->
     <string name="blind_title">CashPilotClub can\'t see your apps yet</string>
@@ -335,8 +371,8 @@
     <string name="disclose_never">It never reads</string>
     <!-- %1$d is the number of supported apps, listed below this text -->
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Only whether one of the %1$d apps below is showing an ongoing notification right now. That notification is how those apps show they are running.</item>
-        <item quantity="other">Only whether one of the %1$d apps below is showing an ongoing notification right now. That notification is how those apps show they are running.</item>
+        <item quantity="one">Only whether one of the %1$d apps below is showing an ongoing notification right now. That notification is how those apps show they are running. If it goes away, CashPilotClub also sees whether you dismissed it.</item>
+        <item quantity="other">Only whether one of the %1$d apps below is showing an ongoing notification right now. That notification is how those apps show they are running. If it goes away, CashPilotClub also sees whether you dismissed it.</item>
     </plurals>
     <string name="disclose_notif_never">The text of any notification, and anything from any other app. What it reads stays on this phone, unless you add your own server.</string>
     <plurals name="disclose_usage_reads">

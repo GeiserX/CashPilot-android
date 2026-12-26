@@ -325,18 +325,21 @@ class ModelEdgeCaseTest {
     // --- AppState enum ---
 
     @Test
-    fun `AppState has exactly 5 values`() {
+    fun `AppState has exactly 6 values`() {
         // UNKNOWN was added because "cannot see it" is not "it is stopped" --
         // with the permissions denied every signal degrades to false, and the
         // app was reporting every earning app as dead.
-        assertEquals(5, AppState.entries.size)
+        // NEEDS_SETUP was added for apps that require verified extra in-app
+        // steps after install and sign-in before they earn.
+        assertEquals(6, AppState.entries.size)
     }
 
     @Test
-    fun `AppState values include UNKNOWN alongside the original four`() {
+    fun `AppState values include NEEDS_SETUP and UNKNOWN alongside the original four`() {
         val names = AppState.entries.map { it.name }
         assertTrue("RUNNING" in names)
         assertTrue("STOPPED" in names)
+        assertTrue("NEEDS_SETUP" in names)
         assertTrue("UNKNOWN" in names)
         assertTrue("NOT_INSTALLED" in names)
         assertTrue("DISABLED" in names)
@@ -346,6 +349,7 @@ class ModelEdgeCaseTest {
     fun `AppState valueOf works`() {
         assertEquals(AppState.RUNNING, AppState.valueOf("RUNNING"))
         assertEquals(AppState.STOPPED, AppState.valueOf("STOPPED"))
+        assertEquals(AppState.NEEDS_SETUP, AppState.valueOf("NEEDS_SETUP"))
         assertEquals(AppState.NOT_INSTALLED, AppState.valueOf("NOT_INSTALLED"))
         assertEquals(AppState.DISABLED, AppState.valueOf("DISABLED"))
     }

@@ -115,6 +115,11 @@
         <item quantity="many">CashPilotClub ne peut pas voir les %1$d autres tant que son accès n\'est pas rétabli.</item>
         <item quantity="other">CashPilotClub ne peut pas voir les %1$d autres tant que son accès n\'est pas rétabli.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d application ne donne aucun signe clair. Ouvrez-la pour en être sûr.</item>
+        <item quantity="many">%1$d d\'applications ne donnent aucun signe clair. Ouvrez-les pour en être sûr.</item>
+        <item quantity="other">%1$d applications ne donnent aucun signe clair. Ouvrez-les pour en être sûr.</item>
+    </plurals>
     <string name="verdict_server_sub">Mais votre serveur ne reçoit pas les rapports de ce téléphone.</string>
     <string name="verdict_late_sub">Mais aucun rapport n\'est parti %1$s.</string>
     <string name="verdict_ok_sub">Rien ne demande votre attention pour le moment.</string>
@@ -182,6 +187,7 @@
     </plurals>
     <string name="detail_stopped">Arrêtée. Ouverte pour la dernière fois %1$s.</string>
     <string name="detail_unknown">CashPilotClub ne peut pas voir si elle est en marche.</string>
+    <string name="detail_unsure">Aucun signe clair pour savoir si elle est en marche. Ouvrez-la pour en être sûr.</string>
     <string name="detail_hint">Ces applications s\'arrêtent souvent quand Android les retire de la mémoire. Ouvrir l\'application suffit souvent à la relancer.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Rapports du serveur, dernier %1$d jour</item>
@@ -273,9 +279,9 @@
     <string name="disclose_reads">Ce que CashPilotClub lit</string>
     <string name="disclose_never">Ce qu\'il ne lit jamais</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Seulement si l\'application ci-dessous (%1$d) affiche ou non en ce moment une notification permanente. Cette notification est la façon dont elle montre qu\'elle est en marche.</item>
-        <item quantity="many">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche.</item>
-        <item quantity="other">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche.</item>
+        <item quantity="one">Seulement si l\'application ci-dessous (%1$d) affiche ou non en ce moment une notification permanente. Cette notification est la façon dont elle montre qu\'elle est en marche. Si elle disparaît, CashPilotClub voit aussi si c\'est vous qui l\'avez fermée.</item>
+        <item quantity="many">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche. Si elle disparaît, CashPilotClub voit aussi si c\'est vous qui l\'avez fermée.</item>
+        <item quantity="other">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche. Si elle disparaît, CashPilotClub voit aussi si c\'est vous qui l\'avez fermée.</item>
     </plurals>
     <string name="disclose_notif_never">Le texte des notifications, ni quoi que ce soit d\'une autre application. Ce qu\'il lit reste sur ce téléphone, sauf si vous ajoutez votre propre serveur.</string>
     <plurals name="disclose_usage_reads">
@@ -325,4 +331,30 @@
     <string name="settings_about_coffee">Offrir un café à CashPilotClub</string>
     <string name="settings_demo">Mode démo</string>
     <string name="settings_demo_body">Affiche les écrans avec des données d\'exemple</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d étape restante</item>
+        <item quantity="many">%1$d étapes restantes</item>
+        <item quantity="other">%1$d étapes restantes</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d app sur %2$d à configurer</item>
+        <item quantity="many">%1$d apps sur %2$d à configurer</item>
+        <item quantity="other">%1$d apps sur %2$d à configurer</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Terminez la configuration de %1$s</string>
+    <string name="verdict_setup_sub">Activez le partage dans l\'app pour qu\'elle rapporte. Appuyez dessus pour voir les étapes.</string>
+    <string name="setup_card_title">Terminez la configuration</string>
+    <string name="setup_honest_note">CashPilotClub ne peut pas lire les paramètres de %1$s. Appuyez sur OK une fois ces étapes effectuées.</string>
+    <string name="setup_done_note">Vous avez indiqué que la configuration est terminée. CashPilotClub ne peut pas lire les paramètres de %1$s.</string>
+    <string name="setup_low_upload_hint">Presque aucune donnée envoyée ces dernières 24 h. Le réseau peut être calme, ou une étape est peut-être encore désactivée.</string>
+    <string name="setup_show_again">Afficher les étapes à nouveau</string>
+    <string name="setup_hint_urnetwork">Après la connexion, activez Mode de fourniture, sinon l\'app ne rapportera rien.</string>
+    <string name="setup_why_urnetwork">URnetwork démarre comme un client VPN avec Mode de fourniture sur Jamais : installer et se connecter ne partage rien.</string>
+    <string name="setup_urnetwork_step1_title">Ouvrez Compte → Paramètres → Mode de fourniture → Toujours</string>
+    <string name="setup_urnetwork_step1_detail">Automatique ne partage publiquement que lorsque votre VPN est connecté ; Réseau ne partage qu\'avec vos propres appareils.</string>
+    <string name="setup_urnetwork_step2_title">Dans Général, activez Ignorer les optimisations de la batterie</string>
+    <string name="setup_urnetwork_step2_detail">Laissez Autoriser la fourniture sur le réseau cellulaire désactivé sauf si vous voulez utiliser vos données mobiles.</string>
+    <string name="setup_urnetwork_step3_title">Ouvrez Gains et associez un portefeuille Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Nécessaire pour recevoir les paiements.</string>
+    <string name="setup_disclosure_urnetwork">Activer Mode de fourniture fait transiter le trafic d\'autres personnes par votre connexion. Laissez le partage cellulaire désactivé sauf si vous voulez utiliser vos données mobiles.</string>
 </resources>

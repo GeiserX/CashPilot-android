@@ -5,8 +5,10 @@ CashPilotClub Android detects which passive income apps are installed and runnin
 | API | Signal | Latency |
 |-----|--------|---------|
 | **NotificationListenerService** | The app has an ongoing (non-dismissable) notification showing | Instant |
-| **NetworkStatsManager** | The app sent or received more than 1 KB in the last 2 hours | Up to 2 h |
+| **NetworkStatsManager** | The app sent or received more than 1 KB in the last 2 hours | Up to about 4 h |
 | **UsageStatsManager** | The app was in the foreground in the last 15 minutes | Up to 15 min |
+
+The latency is how long the signal can stay on after the app dies. Android counts traffic in blocks of two hours and hands out part of a block in proportion, so the last 2 hours can include bytes that are almost 4 hours old.
 
 It sends periodic heartbeats to your CashPilotClub server, so the fleet view shows phones next to the Docker workers.
 
@@ -24,13 +26,25 @@ CashPilotClub Android
 
 ## Running, stopped or can't tell
 
-One signal is enough to call an app running, because each one is proof of life. Calling it stopped needs every signal to have been available and silent. Anything in between is "can't tell", never a guess:
+One signal is enough to call an app running. Calling it stopped needs every signal to have been available and silent. Anything in between is "can't tell", never a guess:
 
 | Signals the phone can see | Any of them positive | Answer |
 |---|---|---|
 | any | yes | running |
 | all (both accesses granted) | no | stopped |
 | some or none | no | can't tell |
+
+Two things outweigh traffic, because traffic only shows that the app was alive at some point in the last hours:
+
+- **Android marks the app as force-stopped.** Such an app cannot run until someone opens it, so it is stopped at once. Android gives this mark without either access, and keeps it after a restart of the phone.
+- **The app's ongoing notification ended.** The traffic can be from before or after that moment, so traffic alone is "can't tell" for the next 4.5 hours. After that, all the traffic in the window is from after the notification ended, and it proves the app is running again. If there is no traffic, the app is stopped. A notification that you swipe away does not count, because the app still runs.
+
+An app that never shows a notification keeps its running state on traffic alone. Some deaths leave no sign, and then old traffic can keep an app at running for up to about 4 hours:
+
+- the phone killed an app that showed no notification;
+- Notification Access is off, so CashPilotClub did not see the notification end;
+- CashPilotClub was not running when the notification ended;
+- the phone restarted and the app did not start again.
 
 Usage Access covers two of the three signals (foreground time and traffic), so without it most bandwidth apps, which run in the background without a visible notification, cannot be judged. The heartbeat sends the same three answers as `running`, `stopped` and `unknown`, so the fleet page does not report a stopped app the phone never saw.
 

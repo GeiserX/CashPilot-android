@@ -32,6 +32,7 @@ object SettingsStore {
     private val LEGACY_NAME = stringPreferencesKey("legacy_name")
     private val LEGACY_SERVER = stringPreferencesKey("legacy_server")
     private val UI_KEY = stringPreferencesKey("ui_key")
+    private val SETUP_DONE_AT = stringSetPreferencesKey("setup_done_at")
 
     fun settings(context: Context): Flow<Settings> =
         context.dataStore.data.map { prefs ->
@@ -48,6 +49,7 @@ object SettingsStore {
                 legacyName = prefs[LEGACY_NAME] ?: "",
                 legacyServer = prefs[LEGACY_SERVER] ?: "",
                 uiKey = prefs[UI_KEY] ?: "",
+                setupDoneAt = Settings.decodeSetupDone(prefs[SETUP_DONE_AT]),
             )
         }
 
@@ -65,6 +67,7 @@ object SettingsStore {
                 legacyName = prefs[LEGACY_NAME] ?: "",
                 legacyServer = prefs[LEGACY_SERVER] ?: "",
                 uiKey = prefs[UI_KEY] ?: "",
+                setupDoneAt = Settings.decodeSetupDone(prefs[SETUP_DONE_AT]),
             )
             val updated = transform(current)
             prefs[SERVER_URL] = updated.serverUrl
@@ -78,6 +81,7 @@ object SettingsStore {
             prefs[LEGACY_NAME] = updated.legacyName
             prefs[LEGACY_SERVER] = updated.legacyServer
             prefs[UI_KEY] = updated.uiKey
+            prefs[SETUP_DONE_AT] = Settings.encodeSetupDone(updated.setupDoneAt)
         }
     }
 }

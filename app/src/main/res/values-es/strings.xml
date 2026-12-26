@@ -115,6 +115,11 @@
         <item quantity="many">CashPilotClub no puede ver las otras %1$d hasta que vuelva a tener acceso.</item>
         <item quantity="other">CashPilotClub no puede ver las otras %1$d hasta que vuelva a tener acceso.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d app no da una señal clara. Ábrela para asegurarte.</item>
+        <item quantity="many">%1$d de apps no dan una señal clara. Ábrelas para asegurarte.</item>
+        <item quantity="other">%1$d apps no dan una señal clara. Ábrelas para asegurarte.</item>
+    </plurals>
     <string name="verdict_server_sub">Pero tu servidor no está recibiendo los informes de este teléfono.</string>
     <string name="verdict_late_sub">Pero no ha salido ningún informe %1$s.</string>
     <string name="verdict_ok_sub">Ahora mismo no tienes que hacer nada.</string>
@@ -182,6 +187,7 @@
     </plurals>
     <string name="detail_stopped">Detenida. Abierta por última vez %1$s.</string>
     <string name="detail_unknown">CashPilotClub no puede ver si está funcionando.</string>
+    <string name="detail_unsure">No hay una señal clara de si está funcionando. Ábrela para asegurarte.</string>
     <string name="detail_hint">Estas apps suelen detenerse cuando Android las quita de la memoria. Abrir la app suele volver a ponerla en marcha.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Informes del servidor, último %1$d día</item>
@@ -273,9 +279,9 @@
     <string name="disclose_reads">Lo que lee CashPilotClub</string>
     <string name="disclose_never">Lo que nunca lee</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Solo si la %1$d app de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que la app indica que está funcionando.</item>
-        <item quantity="many">Solo si alguna de las %1$d apps de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que esas apps indican que están funcionando.</item>
-        <item quantity="other">Solo si alguna de las %1$d apps de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que esas apps indican que están funcionando.</item>
+        <item quantity="one">Solo si la %1$d app de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que la app indica que está funcionando. Si desaparece, CashPilotClub también ve si la descartaste tú.</item>
+        <item quantity="many">Solo si alguna de las %1$d apps de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que esas apps indican que están funcionando. Si desaparece, CashPilotClub también ve si la descartaste tú.</item>
+        <item quantity="other">Solo si alguna de las %1$d apps de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que esas apps indican que están funcionando. Si desaparece, CashPilotClub también ve si la descartaste tú.</item>
     </plurals>
     <string name="disclose_notif_never">El texto de cualquier notificación y cualquier cosa de otras apps. Lo que lee se queda en este teléfono, salvo que añadas tu propio servidor.</string>
     <plurals name="disclose_usage_reads">
@@ -325,4 +331,30 @@
     <string name="settings_about_coffee">Invita a CashPilotClub a un café</string>
     <string name="settings_demo">Modo demo</string>
     <string name="settings_demo_body">Muestra las pantallas con datos de ejemplo</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">Falta %1$d paso</item>
+        <item quantity="many">Faltan %1$d pasos</item>
+        <item quantity="other">Faltan %1$d pasos</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d de %2$d app necesita configuración</item>
+        <item quantity="many">%1$d de %2$d apps necesitan configuración</item>
+        <item quantity="other">%1$d de %2$d apps necesitan configuración</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Termina de configurar %1$s</string>
+    <string name="verdict_setup_sub">Activa el uso compartido dentro de la app para que genere ingresos. Tócala para ver los pasos.</string>
+    <string name="setup_card_title">Termina la configuración para empezar</string>
+    <string name="setup_honest_note">CashPilotClub no puede leer los ajustes de %1$s. Toca Hecho cuando hayas completado estos pasos.</string>
+    <string name="setup_done_note">Marcaste la configuración como lista. CashPilotClub no puede leer los ajustes de %1$s.</string>
+    <string name="setup_low_upload_hint">Casi no se han subido datos en las últimas 24 h. Puede ser una red tranquila o que falte activar algún paso.</string>
+    <string name="setup_show_again">Mostrar los pasos de nuevo</string>
+    <string name="setup_hint_urnetwork">Después de iniciar sesión, activa Modo de provisión o no generará ingresos.</string>
+    <string name="setup_why_urnetwork">URnetwork empieza como cliente VPN con Modo de provisión en Nunca, así que instalar e iniciar sesión no comparte nada.</string>
+    <string name="setup_urnetwork_step1_title">Abre Cuenta → Ajustes → Modo de provisión → Siempre</string>
+    <string name="setup_urnetwork_step1_detail">Automático solo comparte públicamente mientras tu VPN está conectado; Red solo comparte con tus propios dispositivos.</string>
+    <string name="setup_urnetwork_step2_title">En General, activa Ignorar optimizaciones de batería</string>
+    <string name="setup_urnetwork_step2_detail">Deja desactivado Permitir proporcionar en la red celular salvo que quieras gastar datos móviles.</string>
+    <string name="setup_urnetwork_step3_title">Abre Ganancias y vincula una cartera Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Necesario para recibir los pagos.</string>
+    <string name="setup_disclosure_urnetwork">Activar Modo de provisión hace pasar el tráfico de otras personas por tu conexión. Deja desactivada la provisión por datos móviles salvo que quieras gastarlos.</string>
 </resources>

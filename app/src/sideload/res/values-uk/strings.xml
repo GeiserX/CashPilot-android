@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Після входу відкрийте Продавець і натисніть Запустити продавця, інакше доходу не буде.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets після входу відкривається в режимі покупця й не ділиться трафіком, поки ви не запустите продавця.</string>
+    <string name="setup_proxybase_step1_title">Відкрийте Продавець і натисніть Запустити продавця</string>
+    <string name="setup_proxybase_step1_detail">Вхід спершу відкриває ринок; продаж вимкнений, доки ви його не запустите.</string>
+    <string name="setup_proxybase_step2_title">Залиште «Включити пряме підключення (продавати власну пропускну здатність)» увімкненим, а Режим волонтера вимкненим</string>
+    <string name="setup_proxybase_step2_detail">Режим волонтера віддає канал без заробітку.</string>
+    <string name="setup_disclosure_proxybase">Запуск продавця пропускає трафік інших людей через ваше з\'єднання. Використовуйте Wi-Fi, якщо не хочете витрачати мобільний трафік.</string>
+</resources>

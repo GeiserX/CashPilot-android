@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">로그인 후 판매자를 열고 판매자 시작을 탭해야 수익이 발생합니다.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets는 로그인 후 구매자 모드로 열리며, 판매자를 시작할 때까지 대역폭을 공유하지 않습니다.</string>
+    <string name="setup_proxybase_step1_title">판매자를 열고 판매자 시작 탭</string>
+    <string name="setup_proxybase_step1_detail">로그인하면 먼저 마켓이 열리며, 시작하기 전까지 판매는 꺼져 있습니다.</string>
+    <string name="setup_proxybase_step2_title">직접 연결 포함(자체 대역폭 판매)을 켜고 자원봉사 모드는 끄기</string>
+    <string name="setup_proxybase_step2_detail">자원봉사 모드는 수익 없이 대역폭을 기부합니다.</string>
+    <string name="setup_disclosure_proxybase">판매자를 시작하면 다른 사람의 트래픽이 내 인터넷 연결을 통해 나갑니다. 모바일 데이터를 쓸 계획이 없다면 Wi-Fi를 사용하세요.</string>
+</resources>

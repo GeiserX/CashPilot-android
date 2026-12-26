@@ -131,6 +131,11 @@ object Screens {
         addAll(both("home_demo") { DemoFrame({}) { HomeScreen(Demo.board(NOW), none) } })
         addAll(both("language_system") { LanguageScreen("", {}) {} })
         addAll(both("language_picked") { LanguageScreen("es", {}) {} })
+        addAll(both("home_setup") { HomeScreen(Situations.withSetupNeeded, none) })
+        addAll(both("detail_setup") { AppDetailScreen(Situations.withSetupNeeded.watched.first { it.slug == "urnetwork" }, Situations.withSetupNeeded, none) {} })
+        addAll(both("detail_setup_done") { AppDetailScreen(Situations.withSetupDone.watched.first { it.slug == "urnetwork" }, Situations.withSetupDone, none) {} })
+        add(Shot("detail_setup_ar_dark", true, locale = "ar") { AppDetailScreen(Situations.withSetupNeeded.watched.first { it.slug == "urnetwork" }, Situations.withSetupNeeded, none) {} })
+        add(Shot("font130_detail_setup_dark", true, 1.3f) { AppDetailScreen(Situations.withSetupNeeded.watched.first { it.slug == "urnetwork" }, Situations.withSetupNeeded, none) {} })
         // Each language in use: Arabic for right to left, German for long
         // words, Japanese for text with no spaces, Spanish as the plan's sample.
         for (tag in LOCALE_SHOTS) {

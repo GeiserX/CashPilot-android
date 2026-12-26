@@ -104,6 +104,10 @@
         <item quantity="one">ऐक्सेस फिर से चालू होने तक CashPilotClub बाकी %1$d ऐप नहीं देख सकता।</item>
         <item quantity="other">ऐक्सेस फिर से चालू होने तक CashPilotClub बाकी %1$d ऐप नहीं देख सकता।</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d ऐप से कोई साफ़ संकेत नहीं मिल रहा। पक्का करने के लिए इसे खोलें।</item>
+        <item quantity="other">%1$d ऐप से कोई साफ़ संकेत नहीं मिल रहा। पक्का करने के लिए इन्हें खोलें।</item>
+    </plurals>
     <string name="verdict_server_sub">लेकिन आपके सर्वर को इस फ़ोन की रिपोर्ट नहीं मिल रही हैं।</string>
     <string name="verdict_late_sub">लेकिन %1$s कोई रिपोर्ट नहीं भेजी गई।</string>
     <string name="verdict_ok_sub">अभी आपको कुछ करने की ज़रूरत नहीं है।</string>
@@ -168,6 +172,7 @@
     </plurals>
     <string name="detail_stopped">रुका हुआ। आख़िरी बार %1$s खोला गया।</string>
     <string name="detail_unknown">CashPilotClub नहीं देख सकता कि यह चल रहा है या नहीं।</string>
+    <string name="detail_unsure">साफ़ संकेत नहीं है कि यह चल रहा है या नहीं। पक्का करने के लिए इसे खोलें।</string>
     <string name="detail_hint">जब Android इन ऐप को मेमोरी से हटा देता है, तो ये अक्सर रुक जाते हैं। ऐप खोलने से यह आम तौर पर फिर से चालू हो जाता है।</string>
     <plurals name="detail_server_reports">
         <item quantity="one">सर्वर की रिपोर्ट, पिछला %1$d दिन</item>
@@ -255,8 +260,8 @@
     <string name="disclose_reads">CashPilotClub क्या पढ़ता है</string>
     <string name="disclose_never">यह क्या कभी नहीं पढ़ता</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं।</item>
-        <item quantity="other">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं।</item>
+        <item quantity="one">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं। अगर वह हट जाए, तो CashPilotClub यह भी देखता है कि उसे आपने हटाया या नहीं।</item>
+        <item quantity="other">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं। अगर वह हट जाए, तो CashPilotClub यह भी देखता है कि उसे आपने हटाया या नहीं।</item>
     </plurals>
     <string name="disclose_notif_never">किसी भी सूचना का टेक्स्ट, और किसी दूसरे ऐप की कोई भी चीज़। यह जो पढ़ता है वह इसी फ़ोन पर रहता है, जब तक आप अपना सर्वर नहीं जोड़ते।</string>
     <plurals name="disclose_usage_reads">
@@ -304,4 +309,28 @@
     <string name="settings_about_coffee">CashPilotClub को एक कॉफ़ी पिलाएँ</string>
     <string name="settings_demo">डेमो मोड</string>
     <string name="settings_demo_body">सैंपल डेटा के साथ स्क्रीन दिखाता है</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d चरण बाकी</item>
+        <item quantity="other">%1$d चरण बाकी</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%2$d में से %1$d ऐप का सेटअप बाकी</item>
+        <item quantity="other">%2$d में से %1$d ऐप का सेटअप बाकी</item>
+    </plurals>
+    <string name="verdict_setup_one_title">%1$s का सेटअप पूरा करें</string>
+    <string name="verdict_setup_sub">कमाई शुरू करने के लिए ऐप के अंदर शेयरिंग चालू करें। चरण देखने के लिए टैप करें।</string>
+    <string name="setup_card_title">कमाई के लिए सेटअप पूरा करें</string>
+    <string name="setup_honest_note">CashPilotClub %1$s की सेटिंग नहीं पढ़ सकता। ये चरण पूरे करने के बाद हो गया पर टैप करें।</string>
+    <string name="setup_done_note">आपने सेटअप पूरा चिह्नित किया है। CashPilotClub %1$s की सेटिंग नहीं पढ़ सकता।</string>
+    <string name="setup_low_upload_hint">पिछले 24 घंटों में लगभग कोई डेटा अपलोड नहीं हुआ। नेटवर्क शांत हो सकता है, या कोई सेटअप चरण अभी बंद हो सकता है।</string>
+    <string name="setup_show_again">सेटअप चरण फिर से दिखाएं</string>
+    <string name="setup_hint_urnetwork">साइन इन के बाद प्रदान मोड चालू करें, वरना कमाई नहीं होगी।</string>
+    <string name="setup_why_urnetwork">URnetwork एक VPN क्लाइंट के रूप में शुरू होता है जहाँ प्रदान मोड कभी नहीं पर होता है, इसलिए इंस्टॉल और साइन इन करने से कुछ साझा नहीं होता।</string>
+    <string name="setup_urnetwork_step1_title">खाता → सेटिंग → प्रदान मोड → हमेशा खोलें</string>
+    <string name="setup_urnetwork_step1_detail">स्वचालित केवल तभी सार्वजनिक रूप से साझा करता है जब आपका VPN जुड़ा हो; नेटवर्क केवल आपके अपने डिवाइस के साथ साझा करता है।</string>
+    <string name="setup_urnetwork_step2_title">सामान्य में बैटरी ऑप्टिमाइज़ेशन को अनदेखा करें चालू करें</string>
+    <string name="setup_urnetwork_step2_detail">जब तक आप मोबाइल डेटा खर्च न करना चाहें, सेलुलर नेटवर्क पर प्रदान करने की अनुमति दें बंद रखें।</string>
+    <string name="setup_urnetwork_step3_title">आय खोलें और Bittensor वॉलेट लिंक करें</string>
+    <string name="setup_urnetwork_step3_detail">भुगतान प्राप्त करने के लिए आवश्यक।</string>
+    <string name="setup_disclosure_urnetwork">प्रदान मोड चालू करने पर अन्य लोगों का ट्रैफ़िक आपके कनेक्शन से होकर जाता है। जब तक आप मोबाइल डेटा खर्च न करना चाहें, सेलुलर शेयरिंग बंद रखें।</string>
 </resources>

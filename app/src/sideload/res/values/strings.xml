@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">After you sign in, open Seller and tap Start Seller, or it will not earn.</string>
+    <string name="setup_why_proxybase">ProxyBase Markets opens in buyer mode after sign-in and does not share bandwidth until you start the seller.</string>
+    <string name="setup_proxybase_step1_title">Open Seller and tap Start Seller</string>
+    <string name="setup_proxybase_step1_detail">Signing in opens the buyer market first; selling stays off until you start it.</string>
+    <string name="setup_proxybase_step2_title">Keep Include direct (sell own bandwidth) on and Volunteer Mode off</string>
+    <string name="setup_proxybase_step2_detail">Volunteer Mode donates bandwidth without earnings.</string>
+    <string name="setup_disclosure_proxybase">Starting the seller routes other people\'s traffic through your connection. Use Wi-Fi unless you want to spend mobile data.</string>
+</resources>

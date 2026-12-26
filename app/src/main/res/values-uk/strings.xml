@@ -133,6 +133,12 @@
         <item quantity="many">CashPilotClub не бачить ще %1$d застосунків, доки доступ знову не ввімкнено.</item>
         <item quantity="other">CashPilotClub не бачить ще %1$d застосунку, доки доступ знову не ввімкнено.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d застосунок не подає чітких ознак роботи. Відкрийте його, щоб переконатися.</item>
+        <item quantity="few">%1$d застосунки не подають чітких ознак роботи. Відкрийте їх, щоб переконатися.</item>
+        <item quantity="many">%1$d застосунків не подають чітких ознак роботи. Відкрийте їх, щоб переконатися.</item>
+        <item quantity="other">%1$d застосунку не подають чітких ознак роботи. Відкрийте їх, щоб переконатися.</item>
+    </plurals>
     <string name="verdict_server_sub">Але ваш сервер не отримує звітів із цього телефона.</string>
     <string name="verdict_late_sub">Але звіти не надсилалися %1$s.</string>
     <string name="verdict_ok_sub">Зараз від вас нічого не потрібно.</string>
@@ -209,6 +215,7 @@
 
     <string name="detail_stopped">Зупинено. Востаннє відкривали %1$s.</string>
     <string name="detail_unknown">CashPilotClub не бачить, чи він працює.</string>
+    <string name="detail_unsure">Немає чіткої ознаки, чи він працює. Відкрийте його, щоб переконатися.</string>
     <string name="detail_hint">Ці застосунки часто зупиняються, коли Android вивантажує їх із пам\'яті. Відкриття застосунку зазвичай запускає його знову.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Звіти сервера за останній %1$d день</item>
@@ -313,10 +320,10 @@
     <string name="disclose_reads">CashPilotClub читає</string>
     <string name="disclose_never">Ніколи не читає</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Лише те, чи показує зараз котрийсь із %1$d застосунку нижче постійне сповіщення. Цим сповіщенням такі застосунки показують, що працюють.</item>
-        <item quantity="few">Лише те, чи показує зараз котрийсь із %1$d застосунків нижче постійне сповіщення. Цим сповіщенням такі застосунки показують, що працюють.</item>
-        <item quantity="many">Лише те, чи показує зараз котрийсь із %1$d застосунків нижче постійне сповіщення. Цим сповіщенням такі застосунки показують, що працюють.</item>
-        <item quantity="other">Лише те, чи показує зараз котрийсь із %1$d застосунку нижче постійне сповіщення. Цим сповіщенням такі застосунки показують, що працюють.</item>
+        <item quantity="one">Лише те, чи показує зараз котрийсь із %1$d застосунку нижче постійне сповіщення. Цим сповіщенням такі застосунки показують, що працюють. Якщо воно зникне, CashPilotClub також бачить, чи закрили його ви.</item>
+        <item quantity="few">Лише те, чи показує зараз котрийсь із %1$d застосунків нижче постійне сповіщення. Цим сповіщенням такі застосунки показують, що працюють. Якщо воно зникне, CashPilotClub також бачить, чи закрили його ви.</item>
+        <item quantity="many">Лише те, чи показує зараз котрийсь із %1$d застосунків нижче постійне сповіщення. Цим сповіщенням такі застосунки показують, що працюють. Якщо воно зникне, CashPilotClub також бачить, чи закрили його ви.</item>
+        <item quantity="other">Лише те, чи показує зараз котрийсь із %1$d застосунку нижче постійне сповіщення. Цим сповіщенням такі застосунки показують, що працюють. Якщо воно зникне, CashPilotClub також бачить, чи закрили його ви.</item>
     </plurals>
     <string name="disclose_notif_never">Текст будь-яких сповіщень і будь-що з інших застосунків. Прочитане залишається на цьому телефоні, якщо ви не додасте власний сервер.</string>
     <plurals name="disclose_usage_reads">
@@ -369,4 +376,32 @@
     <string name="settings_about_coffee">Пригостити CashPilotClub кавою</string>
     <string name="settings_demo">Демо-режим</string>
     <string name="settings_demo_body">Показує екрани з тестовими даними</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">Залишився %1$d крок</item>
+        <item quantity="few">Залишилося %1$d кроки</item>
+        <item quantity="many">Залишилося %1$d кроків</item>
+        <item quantity="other">Залишилося %1$d кроків</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d із %2$d застосунку потребує налаштування</item>
+        <item quantity="few">%1$d із %2$d застосунків потребують налаштування</item>
+        <item quantity="many">%1$d із %2$d застосунків потребують налаштування</item>
+        <item quantity="other">%1$d із %2$d застосунків потребують налаштування</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Завершіть налаштування %1$s</string>
+    <string name="verdict_setup_sub">Увімкніть роздачу всередині застосунку, щоб він заробляв. Торкніться, щоб побачити кроки.</string>
+    <string name="setup_card_title">Завершіть налаштування для заробітку</string>
+    <string name="setup_honest_note">CashPilotClub не може читати налаштування %1$s. Натисніть «Готово», коли виконаєте ці кроки.</string>
+    <string name="setup_done_note">Ви позначили налаштування як завершене. CashPilotClub не може читати налаштування %1$s.</string>
+    <string name="setup_low_upload_hint">За останні 24 год майже нічого не передано. У мережі може бути затишшя, або один із кроків досі вимкнений.</string>
+    <string name="setup_show_again">Показати кроки налаштування знову</string>
+    <string name="setup_hint_urnetwork">Після входу увімкніть Provide mode, інакше доходу не буде.</string>
+    <string name="setup_why_urnetwork">URnetwork запускається як VPN-клієнт із Provide mode у положенні Never, тому встановлення й вхід самі по собі нічого не роздають.</string>
+    <string name="setup_urnetwork_step1_title">Відкрийте Account → Settings → Provide mode → Always</string>
+    <string name="setup_urnetwork_step1_detail">Auto ділиться публічно лише поки підключено ваш VPN; Network ділиться лише з вашими пристроями.</string>
+    <string name="setup_urnetwork_step2_title">У розділі General увімкніть Ignore battery optimizations</string>
+    <string name="setup_urnetwork_step2_detail">Залиште Allow providing on cellular network вимкненим, якщо не хочете витрачати мобільний трафік.</string>
+    <string name="setup_urnetwork_step3_title">Відкрийте Earnings і прив\'яжіть гаманець Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Потрібно для отримання виплат.</string>
+    <string name="setup_disclosure_urnetwork">Увімкнення Provide mode пропускає трафік інших людей через ваше з\'єднання. Залиште мобільну роздачу вимкненою, якщо не хочете витрачати мобільний трафік.</string>
 </resources>

@@ -72,7 +72,7 @@ hide:
 ## What it does not do
 
 - It does not start, stop or control the apps. It watches them; restarting a stopped one is up to you.
-- It does not read notification content, only whether a monitored app has an ongoing notification.
+- It does not read notification content, only whether a monitored app has an ongoing notification and, when that goes away, whether you dismissed it.
 - It does not collect earnings itself. The figures come from the CashPilotClub server, and without one the earnings card stays empty.
 - It watches the 17 apps it knows (8 in the Google Play build). A new app needs a new release.
 

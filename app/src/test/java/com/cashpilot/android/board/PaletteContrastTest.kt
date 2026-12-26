@@ -31,9 +31,9 @@ class PaletteContrastTest {
     )
 
     private fun failures(p: Palette): List<String> {
-        val texts = mapOf("text" to p.text, "text2" to p.text2, "muted" to p.muted, "accent" to p.accent, "ok" to p.ok, "warn" to p.warn, "bad" to p.bad)
+        val texts = mapOf("text" to p.text, "text2" to p.text2, "muted" to p.muted, "accent" to p.accent, "ok" to p.ok, "warn" to p.warn, "bad" to p.bad, "info" to p.info)
         val surfaces = mutableMapOf("bg" to p.bg, "card" to p.card, "raised" to p.raised)
-        listOf("okSoft" to p.okSoft, "warnSoft" to p.warnSoft, "badSoft" to p.badSoft, "accentSoft" to p.accentSoft).forEach { (n, s) ->
+        listOf("okSoft" to p.okSoft, "warnSoft" to p.warnSoft, "badSoft" to p.badSoft, "infoSoft" to p.infoSoft, "accentSoft" to p.accentSoft).forEach { (n, s) ->
             surfaces["$n/bg"] = over(s, p.bg)
             surfaces["$n/card"] = over(s, p.card)
         }

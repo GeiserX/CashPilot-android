@@ -115,6 +115,11 @@
         <item quantity="many">CashPilotClub non può vedere le altre %1$d finché il suo accesso non viene riattivato.</item>
         <item quantity="other">CashPilotClub non può vedere le altre %1$d finché il suo accesso non viene riattivato.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d app non dà un segnale chiaro. Aprila per esserne certo.</item>
+        <item quantity="many">%1$d di app non danno un segnale chiaro. Aprile per esserne certo.</item>
+        <item quantity="other">%1$d app non danno un segnale chiaro. Aprile per esserne certo.</item>
+    </plurals>
     <string name="verdict_server_sub">Ma il tuo server non riceve i report di questo telefono.</string>
     <string name="verdict_late_sub">Ma nessun report è stato inviato %1$s.</string>
     <string name="verdict_ok_sub">Al momento non devi fare nulla.</string>
@@ -182,6 +187,7 @@
     </plurals>
     <string name="detail_stopped">Ferma. Aperta l\'ultima volta %1$s.</string>
     <string name="detail_unknown">CashPilotClub non riesce a vedere se è in esecuzione.</string>
+    <string name="detail_unsure">Nessun segnale chiaro per capire se è in esecuzione. Aprila per esserne certo.</string>
     <string name="detail_hint">Queste app spesso si fermano quando Android le toglie dalla memoria. Di solito basta aprire l\'app per farla ripartire.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Report del server, ultimo %1$d giorno</item>
@@ -273,9 +279,9 @@
     <string name="disclose_reads">Cosa legge CashPilotClub</string>
     <string name="disclose_never">Cosa non legge mai</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Solo se l\'app qui sotto (%1$d) mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui l\'app mostra che è in esecuzione.</item>
-        <item quantity="many">Solo se una delle %1$d app qui sotto mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui queste app mostrano che sono in esecuzione.</item>
-        <item quantity="other">Solo se una delle %1$d app qui sotto mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui queste app mostrano che sono in esecuzione.</item>
+        <item quantity="one">Solo se l\'app qui sotto (%1$d) mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui l\'app mostra che è in esecuzione. Se scompare, CashPilotClub vede anche se l\'hai chiusa tu.</item>
+        <item quantity="many">Solo se una delle %1$d app qui sotto mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui queste app mostrano che sono in esecuzione. Se scompare, CashPilotClub vede anche se l\'hai chiusa tu.</item>
+        <item quantity="other">Solo se una delle %1$d app qui sotto mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui queste app mostrano che sono in esecuzione. Se scompare, CashPilotClub vede anche se l\'hai chiusa tu.</item>
     </plurals>
     <string name="disclose_notif_never">Il testo delle notifiche, né nulla delle altre app. Ciò che legge resta su questo telefono, a meno che tu non aggiunga il tuo server.</string>
     <plurals name="disclose_usage_reads">
@@ -325,4 +331,30 @@
     <string name="settings_about_coffee">Offri un caffè a CashPilotClub</string>
     <string name="settings_demo">Modalità demo</string>
     <string name="settings_demo_body">Mostra le schermate con dati di esempio</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d passaggio rimasto</item>
+        <item quantity="many">%1$d passaggi rimasti</item>
+        <item quantity="other">%1$d passaggi rimasti</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d app su %2$d da configurare</item>
+        <item quantity="many">%1$d app su %2$d da configurare</item>
+        <item quantity="other">%1$d app su %2$d da configurare</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Completa la configurazione di %1$s</string>
+    <string name="verdict_setup_sub">Attiva la condivisione nell\'app perché inizi a fruttare. Toccala per i passaggi.</string>
+    <string name="setup_card_title">Completa la configurazione</string>
+    <string name="setup_honest_note">CashPilotClub non può leggere le impostazioni di %1$s. Tocca Fatto quando hai completato questi passaggi.</string>
+    <string name="setup_done_note">Hai segnato la configurazione come completata. CashPilotClub non può leggere le impostazioni di %1$s.</string>
+    <string name="setup_low_upload_hint">Quasi nessun dato caricato nelle ultime 24 h. La rete potrebbe essere poco attiva, oppure un passaggio è ancora disattivo.</string>
+    <string name="setup_show_again">Mostra di nuovo i passaggi</string>
+    <string name="setup_hint_urnetwork">Dopo l\'accesso, attiva Provide mode, altrimenti non frutterà nulla.</string>
+    <string name="setup_why_urnetwork">URnetwork parte come client VPN con Provide mode su Never, quindi installare e accedere non condivide nulla.</string>
+    <string name="setup_urnetwork_step1_title">Apri Account → Settings → Provide mode → Always</string>
+    <string name="setup_urnetwork_step1_detail">Auto condivide pubblicamente solo mentre la tua VPN è connessa; Network condivide solo con i tuoi dispositivi.</string>
+    <string name="setup_urnetwork_step2_title">In General, attiva Ignore battery optimizations</string>
+    <string name="setup_urnetwork_step2_detail">Lascia disattivo Allow providing on cellular network a meno che tu voglia usare i dati mobili.</string>
+    <string name="setup_urnetwork_step3_title">Apri Earnings e collega un wallet Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Necessario per ricevere i pagamenti.</string>
+    <string name="setup_disclosure_urnetwork">Attivare Provide mode fa passare il traffico di altre persone dalla tua connessione. Lascia disattiva la condivisione su rete mobile a meno che tu voglia consumare dati mobili.</string>
 </resources>

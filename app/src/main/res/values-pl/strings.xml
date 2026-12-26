@@ -133,6 +133,12 @@
         <item quantity="many">CashPilotClub nie widzi %1$d pozostałych aplikacji, dopóki dostęp nie zostanie ponownie włączony.</item>
         <item quantity="other">CashPilotClub nie widzi %1$d pozostałych aplikacji, dopóki dostęp nie zostanie ponownie włączony.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d aplikacja nie daje wyraźnego znaku. Otwórz ją, aby mieć pewność.</item>
+        <item quantity="few">%1$d aplikacje nie dają wyraźnego znaku. Otwórz je, aby mieć pewność.</item>
+        <item quantity="many">%1$d aplikacji nie daje wyraźnego znaku. Otwórz je, aby mieć pewność.</item>
+        <item quantity="other">%1$d aplikacji nie daje wyraźnego znaku. Otwórz je, aby mieć pewność.</item>
+    </plurals>
     <string name="verdict_server_sub">Ale twój serwer nie dostaje raportów z tego telefonu.</string>
     <string name="verdict_late_sub">Ale żaden raport nie wyszedł %1$s.</string>
     <string name="verdict_ok_sub">Teraz nic nie wymaga twojej uwagi.</string>
@@ -209,6 +215,7 @@
 
     <string name="detail_stopped">Zatrzymana. Ostatnio otwarta %1$s.</string>
     <string name="detail_unknown">CashPilotClub nie widzi, czy działa.</string>
+    <string name="detail_unsure">Brak wyraźnego znaku, czy działa. Otwórz ją, aby mieć pewność.</string>
     <string name="detail_hint">Te aplikacje często się zatrzymują, gdy Android usuwa je z pamięci. Otwarcie aplikacji zwykle uruchamia ją ponownie.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Raporty serwera, ostatni %1$d dzień</item>
@@ -313,10 +320,10 @@
     <string name="disclose_reads">CashPilotClub odczytuje</string>
     <string name="disclose_never">Nigdy nie odczytuje</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Tylko to, czy %1$d aplikacja poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem aplikacja pokazuje, że działa.</item>
-        <item quantity="few">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają.</item>
-        <item quantity="many">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają.</item>
-        <item quantity="other">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają.</item>
+        <item quantity="one">Tylko to, czy %1$d aplikacja poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem aplikacja pokazuje, że działa. Jeśli zniknie, CashPilotClub widzi też, czy zamknął je użytkownik.</item>
+        <item quantity="few">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają. Jeśli zniknie, CashPilotClub widzi też, czy zamknął je użytkownik.</item>
+        <item quantity="many">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają. Jeśli zniknie, CashPilotClub widzi też, czy zamknął je użytkownik.</item>
+        <item quantity="other">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają. Jeśli zniknie, CashPilotClub widzi też, czy zamknął je użytkownik.</item>
     </plurals>
     <string name="disclose_notif_never">Treści żadnego powiadomienia ani niczego z innych aplikacji. To, co odczytuje, zostaje na tym telefonie, chyba że dodasz własny serwer.</string>
     <plurals name="disclose_usage_reads">
@@ -369,4 +376,32 @@
     <string name="settings_about_coffee">Postaw kawę CashPilotClub</string>
     <string name="settings_demo">Tryb demo</string>
     <string name="settings_demo_body">Pokazuje ekrany z przykładowymi danymi</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">Został %1$d krok</item>
+        <item quantity="few">Zostały %1$d kroki</item>
+        <item quantity="many">Zostało %1$d kroków</item>
+        <item quantity="other">Zostało %1$d kroków</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d z %2$d aplikacji wymaga konfiguracji</item>
+        <item quantity="few">%1$d z %2$d aplikacji wymaga konfiguracji</item>
+        <item quantity="many">%1$d z %2$d aplikacji wymaga konfiguracji</item>
+        <item quantity="other">%1$d z %2$d aplikacji wymaga konfiguracji</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Dokończ konfigurację %1$s</string>
+    <string name="verdict_setup_sub">Włącz udostępnianie w aplikacji, aby zaczęła zarabiać. Stuknij, aby zobaczyć kroki.</string>
+    <string name="setup_card_title">Dokończ konfigurację, aby zarabiać</string>
+    <string name="setup_honest_note">CashPilotClub nie może odczytać ustawień aplikacji %1$s. Stuknij Gotowe, gdy wykonasz te kroki.</string>
+    <string name="setup_done_note">Oznaczono konfigurację jako gotową. CashPilotClub nie może odczytać ustawień aplikacji %1$s.</string>
+    <string name="setup_low_upload_hint">Prawie brak wysłanych danych w ostatnich 24 godz. Sieć może być spokojna albo któryś krok nadal jest wyłączony.</string>
+    <string name="setup_show_again">Pokaż kroki konfiguracji ponownie</string>
+    <string name="setup_hint_urnetwork">Po zalogowaniu włącz Tryb udostępniania, inaczej nie będzie zarabiać.</string>
+    <string name="setup_why_urnetwork">URnetwork uruchamia się jako klient VPN z opcją Tryb udostępniania ustawioną na Nigdy, więc samo zainstalowanie i zalogowanie nic nie udostępnia.</string>
+    <string name="setup_urnetwork_step1_title">Otwórz Konto → Ustawienia → Tryb udostępniania → Zawsze</string>
+    <string name="setup_urnetwork_step1_detail">Automatycznie udostępnia publicznie tylko gdy Twój własny VPN jest połączony; Sieć udostępnia tylko Twoim urządzeniom.</string>
+    <string name="setup_urnetwork_step2_title">W sekcji Ogólne włącz Ignoruj optymalizacje baterii</string>
+    <string name="setup_urnetwork_step2_detail">Pozostaw Zezwól na udostępnianie w sieci komórkowej wyłączone, chyba że chcesz zużywać dane komórkowe.</string>
+    <string name="setup_urnetwork_step3_title">Otwórz Zarobki i połącz portfel Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Wymagane do odbierania wypłat.</string>
+    <string name="setup_disclosure_urnetwork">Włączenie opcji Tryb udostępniania kieruje ruch innych osób przez Twoje połączenie. Pozostaw udostępnianie komórkowe wyłączone, chyba że chcesz zużywać dane komórkowe.</string>
 </resources>

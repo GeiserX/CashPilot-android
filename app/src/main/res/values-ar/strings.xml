@@ -148,6 +148,14 @@
         <item quantity="many">لا يستطيع CashPilotClub رؤية التطبيقات الـ%1$d الأخرى حتى يُعاد تفعيل الوصول.</item>
         <item quantity="other">لا يستطيع CashPilotClub رؤية التطبيقات الـ%1$d الأخرى حتى يُعاد تفعيل الوصول.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="zero">لا تعطي %1$d تطبيقات علامة واضحة. افتحها للتأكد.</item>
+        <item quantity="one">لا يعطي تطبيق واحد (%1$d) علامة واضحة. افتحه للتأكد.</item>
+        <item quantity="two">لا يعطي تطبيقان (%1$d) علامة واضحة. افتحهما للتأكد.</item>
+        <item quantity="few">لا تعطي %1$d تطبيقات علامة واضحة. افتحها للتأكد.</item>
+        <item quantity="many">لا يعطي %1$d تطبيقًا علامة واضحة. افتحها للتأكد.</item>
+        <item quantity="other">لا يعطي %1$d تطبيق علامة واضحة. افتحها للتأكد.</item>
+    </plurals>
     <string name="verdict_server_sub">لكن خادمك لا يتلقى تقارير هذا الهاتف.</string>
     <string name="verdict_late_sub">لكن لم يُرسَل أي تقرير %1$s.</string>
     <string name="verdict_ok_sub">لا شيء يحتاج إليك الآن.</string>
@@ -224,6 +232,7 @@
     </plurals>
     <string name="detail_stopped">متوقف. آخر فتح %1$s.</string>
     <string name="detail_unknown">لا يستطيع CashPilotClub معرفة ما إذا كان يعمل.</string>
+    <string name="detail_unsure">لا توجد علامة واضحة على أنه يعمل. افتحه للتأكد.</string>
     <string name="detail_hint">غالبًا ما تتوقف هذه التطبيقات عندما يزيلها Android من الذاكرة. فتح التطبيق يعيد تشغيله عادةً.</string>
     <plurals name="detail_server_reports">
         <item quantity="zero">تقارير الخادم، آخر %1$d يوم</item>
@@ -327,12 +336,12 @@
     <string name="disclose_reads">ما يقرؤه CashPilotClub</string>
     <string name="disclose_never">ما لا يقرؤه أبدًا</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="zero">فقط ما إذا كان أحد التطبيقات أدناه (%1$d) يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل.</item>
-        <item quantity="one">فقط ما إذا كان التطبيق أدناه (%1$d) يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل.</item>
-        <item quantity="two">فقط ما إذا كان أحد التطبيقين أدناه (%1$d) يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل.</item>
-        <item quantity="few">فقط ما إذا كان أحد التطبيقات الـ%1$d أدناه يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل.</item>
-        <item quantity="many">فقط ما إذا كان أحد التطبيقات الـ%1$d أدناه يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل.</item>
-        <item quantity="other">فقط ما إذا كان أحد التطبيقات الـ%1$d أدناه يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل.</item>
+        <item quantity="zero">فقط ما إذا كان أحد التطبيقات أدناه (%1$d) يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل. إذا اختفى الإشعار، يرى CashPilotClub أيضًا ما إذا كنت أنت من أغلقه.</item>
+        <item quantity="one">فقط ما إذا كان التطبيق أدناه (%1$d) يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل. إذا اختفى الإشعار، يرى CashPilotClub أيضًا ما إذا كنت أنت من أغلقه.</item>
+        <item quantity="two">فقط ما إذا كان أحد التطبيقين أدناه (%1$d) يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل. إذا اختفى الإشعار، يرى CashPilotClub أيضًا ما إذا كنت أنت من أغلقه.</item>
+        <item quantity="few">فقط ما إذا كان أحد التطبيقات الـ%1$d أدناه يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل. إذا اختفى الإشعار، يرى CashPilotClub أيضًا ما إذا كنت أنت من أغلقه.</item>
+        <item quantity="many">فقط ما إذا كان أحد التطبيقات الـ%1$d أدناه يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل. إذا اختفى الإشعار، يرى CashPilotClub أيضًا ما إذا كنت أنت من أغلقه.</item>
+        <item quantity="other">فقط ما إذا كان أحد التطبيقات الـ%1$d أدناه يعرض الآن إشعارًا مستمرًا. بهذا الإشعار تُظهر هذه التطبيقات أنها تعمل. إذا اختفى الإشعار، يرى CashPilotClub أيضًا ما إذا كنت أنت من أغلقه.</item>
     </plurals>
     <string name="disclose_notif_never">نص أي إشعار، وأي شيء من أي تطبيق آخر. يبقى ما يقرؤه على هذا الهاتف، ما لم تُضف خادمك الخاص.</string>
     <plurals name="disclose_usage_reads">
@@ -388,4 +397,36 @@
     <string name="settings_about_coffee">ادعُ CashPilotClub إلى فنجان قهوة</string>
     <string name="settings_demo">وضع العرض التجريبي</string>
     <string name="settings_demo_body">يعرض الشاشات ببيانات نموذجية</string>
+    <plurals name="state_needs_setup">
+        <item quantity="zero">متبقي %1$d خطوة</item>
+        <item quantity="one">متبقي خطوة واحدة</item>
+        <item quantity="two">متبقي خطوتان</item>
+        <item quantity="few">متبقي %1$d خطوات</item>
+        <item quantity="many">متبقي %1$d خطوة</item>
+        <item quantity="other">متبقي %1$d خطوة</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="zero">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="one">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="two">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="few">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="many">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+        <item quantity="other">تطبيقات تحتاج إلى إعداد: %1$d من %2$d</item>
+    </plurals>
+    <string name="verdict_setup_one_title">أكمل إعداد %1$s</string>
+    <string name="verdict_setup_sub">شغّل المشاركة داخل التطبيق ليبدأ بالكسب. اضغط عليه لعرض الخطوات.</string>
+    <string name="setup_card_title">أكمل الإعداد للبدء بالكسب</string>
+    <string name="setup_honest_note">لا يستطيع CashPilotClub قراءة إعدادات %1$s. اضغط على تم بعد إنهاء هذه الخطوات.</string>
+    <string name="setup_done_note">أشرت إلى أن الإعداد مكتمل. لا يستطيع CashPilotClub قراءة إعدادات %1$s.</string>
+    <string name="setup_low_upload_hint">لم يُرفع أي قدر يُذكر من البيانات خلال ٢٤ ساعة. قد يكون الشبكة هادئة، أو ربما ما زالت إحدى خطوات الإعداد متوقفة.</string>
+    <string name="setup_show_again">عرض خطوات الإعداد مرة أخرى</string>
+    <string name="setup_hint_urnetwork">بعد تسجيل الدخول، شغّل وضع التوفير، وإلا فلن يكسب.</string>
+    <string name="setup_why_urnetwork">يبدأ URnetwork كتطبيق VPN مع ضبط وضع التوفير على أبدًا، لذا فإن التثبيت وتسجيل الدخول لا يشاركان شيئًا.</string>
+    <string name="setup_urnetwork_step1_title">افتح الحساب ← الإعدادات ← وضع التوفير ← دائمًا</string>
+    <string name="setup_urnetwork_step1_detail">يشارك تلقائي للجميع فقط أثناء اتصال الـ VPN الخاص بك؛ ويشارك الشبكة مع أجهزتك فقط.</string>
+    <string name="setup_urnetwork_step2_title">في عام، فعّل تجاهل تحسينات البطارية</string>
+    <string name="setup_urnetwork_step2_detail">اترك السماح بالتوفير على شبكة الجوال متوقفًا إلا إذا أردت استهلاك بيانات الجوال.</string>
+    <string name="setup_urnetwork_step3_title">افتح الأرباح واربط محفظة Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">مطلوب لإرسال المدفوعات.</string>
+    <string name="setup_disclosure_urnetwork">تفعيل وضع التوفير يمرّر حركة مرور الآخرين عبر اتصالك. اترك التوفير على شبكة الجوال متوقفًا إلا إذا أردت استهلاك بيانات الجوال.</string>
 </resources>

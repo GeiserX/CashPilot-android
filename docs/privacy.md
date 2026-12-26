@@ -16,8 +16,8 @@ The app watches a fixed list of 17 earning apps (8 in the Google Play build), li
 
 | What | How | Used for |
 |---|---|---|
-| Is it installed? | `<queries>` for the package names of those 17 apps (8 in the Google Play build). EarnApp has two. Not `QUERY_ALL_PACKAGES`. | The app list |
-| Is its ongoing notification up? | Notification access, if you grant it | Whether the app is alive. The app reads only the package name and the "ongoing" flag of a notification, never its title or text. |
+| Is it installed, and is it force-stopped? | `<queries>` for the package names of those 17 apps (8 in the Google Play build). EarnApp has two. Not `QUERY_ALL_PACKAGES`. | The app list, and showing a force-stopped app as stopped |
+| Is its ongoing notification up? | Notification access, if you grant it | Whether the app is alive. The app reads only the package name and the "ongoing" flag of a notification, and, when one goes away, Android's reason (for example, you dismissed it). It never reads the title or text. |
 | When was it last in use? | Usage access, if you grant it | Whether the app is alive |
 | How many bytes did it move in the last 24 hours? | Network usage history, covered by usage access | Telling a quiet app from a working one |
 

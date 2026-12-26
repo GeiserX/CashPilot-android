@@ -56,6 +56,7 @@ fun toneColor(tone: Tone): Color {
         Tone.OK -> c.ok
         Tone.WARN -> c.warn
         Tone.BAD -> c.bad
+        Tone.INFO -> c.info
         Tone.MUTED -> c.muted
     }
 }
@@ -67,6 +68,7 @@ fun toneSoft(tone: Tone): Color {
         Tone.OK -> c.okSoft
         Tone.WARN -> c.warnSoft
         Tone.BAD -> c.badSoft
+        Tone.INFO -> c.infoSoft
         Tone.MUTED -> c.raised
     }
 }

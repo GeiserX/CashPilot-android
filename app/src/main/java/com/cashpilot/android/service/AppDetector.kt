@@ -66,8 +66,15 @@ class AppDetector internal constructor(
             // 1. It has an active foreground notification, OR
             // 2. It was in foreground within the last 15 minutes, OR
             // 3. It has network activity in the last 2h (bandwidth apps run as background services)
+            // A force stop overrides all three, and an ended notification overrides 3: see Detection.
             val recentlyActive = lastActive?.let { (now - it) < 15 * 60 * 1000 } ?: false
             val hasRecentNetworkActivity = (tx2h + rx2h) > 1024 // >1KB in last 2h
+            val forceStopped = app.packages.filter { sources.uidOf(it) != null }.all(sources::isForceStopped)
+            // Only the traffic of the package whose notification ended is in doubt.
+            val endedUids = app.packages
+                .filter { pkg -> sources.notificationEndedAt(pkg)?.let { now - it < TRAFFIC_SETTLES } == true }
+                .mapNotNullTo(HashSet(), sources::uidOf)
+            val (txSure, rxSure) = traffic2h.of(appUids - endedUids)
 
             AppStatus(
                 slug = app.slug,
@@ -79,6 +86,8 @@ class AppDetector internal constructor(
                     notificationActive = notificationActive,
                     recentlyActive = recentlyActive,
                     hasRecentNetworkActivity = hasRecentNetworkActivity,
+                    forceStopped = forceStopped,
+                    notificationEnded = endedUids.isNotEmpty() && (txSure + rxSure) <= 1024,
                 ),
                 notificationActive = notificationActive,
                 netTx24h = tx24h,
@@ -158,6 +167,14 @@ class AppDetector internal constructor(
 
     private companion object {
         const val HOUR = 60 * 60 * 1000L
+
+        /**
+         * How long the 2h traffic window can still hold bytes from before a
+         * given moment. Android counts per-app traffic in 2h blocks and hands
+         * out a part of a block in proportion, and it reads the counters every
+         * 30 minutes: 2h window + 2h block + 30 min.
+         */
+        const val TRAFFIC_SETTLES = 4 * HOUR + HOUR / 2
         val NO_TRAFFIC = 0L to 0L
     }
 }

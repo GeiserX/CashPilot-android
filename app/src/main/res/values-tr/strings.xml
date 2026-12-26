@@ -111,6 +111,10 @@
         <item quantity="one">CashPilotClub, erişimi yeniden açılana kadar diğer %1$d uygulamayı göremez.</item>
         <item quantity="other">CashPilotClub, erişimi yeniden açılana kadar diğer %1$d uygulamayı göremez.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d uygulama net bir işaret vermiyor. Emin olmak için açın.</item>
+        <item quantity="other">%1$d uygulama net bir işaret vermiyor. Emin olmak için açın.</item>
+    </plurals>
     <string name="verdict_server_sub">Ancak sunucunuz bu telefonun raporlarını almıyor.</string>
     <string name="verdict_late_sub">Ancak %1$s hiç rapor gönderilmedi.</string>
     <string name="verdict_ok_sub">Şu anda yapmanız gereken bir şey yok.</string>
@@ -181,6 +185,7 @@
 
     <string name="detail_stopped">Durdu. Son açılış %1$s.</string>
     <string name="detail_unknown">CashPilotClub çalışıp çalışmadığını göremiyor.</string>
+    <string name="detail_unsure">Çalışıp çalışmadığına dair net bir işaret yok. Emin olmak için açın.</string>
     <string name="detail_hint">Bu uygulamalar, Android onları bellekten temizlediğinde sık sık durur. Uygulamayı açmak genellikle onu yeniden başlatır.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Sunucu raporları, son %1$d gün</item>
@@ -277,8 +282,8 @@
     <string name="disclose_reads">CashPilotClub şunları okur</string>
     <string name="disclose_never">Asla okumadıkları</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir.</item>
-        <item quantity="other">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir.</item>
+        <item quantity="one">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir. Bildirim kaybolursa CashPilotClub onu sizin kapatıp kapatmadığınızı da görür.</item>
+        <item quantity="other">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir. Bildirim kaybolursa CashPilotClub onu sizin kapatıp kapatmadığınızı da görür.</item>
     </plurals>
     <string name="disclose_notif_never">Herhangi bir bildirimin metni ve başka herhangi bir uygulamadan gelen herhangi bir şey. Kendi sunucunuzu eklemediğiniz sürece okudukları bu telefonda kalır.</string>
     <plurals name="disclose_usage_reads">
@@ -327,4 +332,28 @@
     <string name="settings_about_coffee">CashPilotClub\'a bir kahve ısmarlayın</string>
     <string name="settings_demo">Demo modu</string>
     <string name="settings_demo_body">Ekranları örnek verilerle gösterir</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d adım kaldı</item>
+        <item quantity="other">%1$d adım kaldı</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%2$d uygulamadan %1$d tanesi kurulum bekliyor</item>
+        <item quantity="other">%2$d uygulamadan %1$d tanesi kurulum bekliyor</item>
+    </plurals>
+    <string name="verdict_setup_one_title">%1$s kurulumunu tamamla</string>
+    <string name="verdict_setup_sub">Kazanması için uygulamanın içinden paylaşımı aç. Adımlar için dokun.</string>
+    <string name="setup_card_title">Kazanmak için kurulumu tamamla</string>
+    <string name="setup_honest_note">CashPilotClub, %1$s ayarlarını okuyamaz. Bu adımları bitirdiğinde Tamam\'a dokun.</string>
+    <string name="setup_done_note">Kurulumu tamamlandı olarak işaretledin. CashPilotClub, %1$s ayarlarını okuyamaz.</string>
+    <string name="setup_low_upload_hint">Son 24 saatte neredeyse hiç veri yüklenmedi. Ağ sakin olabilir veya bir kurulum adımı hâlâ kapalı olabilir.</string>
+    <string name="setup_show_again">Kurulum adımlarını tekrar göster</string>
+    <string name="setup_hint_urnetwork">Giriş yaptıktan sonra Sağlama modunu aç, yoksa kazanç sağlamaz.</string>
+    <string name="setup_why_urnetwork">URnetwork, Sağlama modu Hiçbir zaman olarak bir VPN istemcisi gibi başlar; kurup giriş yapmak tek başına bir şey paylaşmaz.</string>
+    <string name="setup_urnetwork_step1_title">Hesap → Ayarlar → Sağlama modu → Her zaman yolunu aç</string>
+    <string name="setup_urnetwork_step1_detail">Otomatik yalnızca kendi VPN\'in bağlıyken herkese paylaşır; Ağ yalnızca kendi cihazlarınla paylaşır.</string>
+    <string name="setup_urnetwork_step2_title">Genel altında Pil optimizasyonlarını yoksay seçeneğini aç</string>
+    <string name="setup_urnetwork_step2_detail">Mobil veri harcamak istemiyorsan Hücresel ağda sağlamaya izin ver seçeneğini kapalı bırak.</string>
+    <string name="setup_urnetwork_step3_title">Kazançlar bölümünü aç ve bir Bittensor cüzdanı bağla</string>
+    <string name="setup_urnetwork_step3_detail">Ödemelerin gönderilebilmesi için gerekir.</string>
+    <string name="setup_disclosure_urnetwork">Sağlama modunu açmak başkalarının trafiğini senin bağlantından geçirir. Mobil veri harcamak istemiyorsan hücresel sağlamayı kapalı bırak.</string>
 </resources>

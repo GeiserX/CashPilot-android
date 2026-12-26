@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">サインイン後、販売者を開いて「販売者を開始」をタップしないと収益は発生しません。</string>
+    <string name="setup_why_proxybase">ProxyBase Markets はサインイン後に購入者モードで開くため、販売者を開始するまで帯域幅は共有されません。</string>
+    <string name="setup_proxybase_step1_title">販売者 を開いて 販売者を開始 をタップ</string>
+    <string name="setup_proxybase_step1_detail">サインインするとまずマーケットが開き、開始するまで販売はオフのままです。</string>
+    <string name="setup_proxybase_step2_title">直接接続を含める（自分の帯域幅を販売）をオン、ボランティアモードをオフのままにする</string>
+    <string name="setup_proxybase_step2_detail">ボランティアモードは報酬なしで帯域幅を提供します。</string>
+    <string name="setup_disclosure_proxybase">販売者を開始すると、他の人のトラフィックがあなたの回線を経由します。モバイルデータを使いたい場合を除き、Wi-Fi を使用してください。</string>
+</resources>

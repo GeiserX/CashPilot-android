@@ -115,6 +115,11 @@
         <item quantity="many">O CashPilotClub não consegue ver os outros %1$d até que o acesso seja reativado.</item>
         <item quantity="other">O CashPilotClub não consegue ver os outros %1$d até que o acesso seja reativado.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d app não dá um sinal claro. Abra-o para ter certeza.</item>
+        <item quantity="many">%1$d de apps não dão um sinal claro. Abra-os para ter certeza.</item>
+        <item quantity="other">%1$d apps não dão um sinal claro. Abra-os para ter certeza.</item>
+    </plurals>
     <string name="verdict_server_sub">Mas seu servidor não está recebendo os relatórios deste celular.</string>
     <string name="verdict_late_sub">Mas nenhum relatório foi enviado %1$s.</string>
     <string name="verdict_ok_sub">Nada precisa de você agora.</string>
@@ -182,6 +187,7 @@
     </plurals>
     <string name="detail_stopped">Parado. Aberto pela última vez %1$s.</string>
     <string name="detail_unknown">O CashPilotClub não consegue ver se ele está em execução.</string>
+    <string name="detail_unsure">Não há sinal claro de que ele está em execução. Abra-o para ter certeza.</string>
     <string name="detail_hint">Esses apps costumam parar quando o Android os remove da memória. Abrir o app costuma fazê-lo voltar a funcionar.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Relatórios do servidor, último %1$d dia</item>
@@ -273,9 +279,9 @@
     <string name="disclose_reads">O CashPilotClub lê</string>
     <string name="disclose_never">Ele nunca lê</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Só se o %1$d app abaixo está ou não mostrando uma notificação contínua agora. Essa notificação é como esse app mostra que está em execução.</item>
-        <item quantity="many">Só se um dos %1$d apps abaixo está ou não mostrando uma notificação contínua agora. Essa notificação é como esses apps mostram que estão em execução.</item>
-        <item quantity="other">Só se um dos %1$d apps abaixo está ou não mostrando uma notificação contínua agora. Essa notificação é como esses apps mostram que estão em execução.</item>
+        <item quantity="one">Só se o %1$d app abaixo está ou não mostrando uma notificação contínua agora. Essa notificação é como esse app mostra que está em execução. Se ela sumir, o CashPilotClub também vê se foi você que a dispensou.</item>
+        <item quantity="many">Só se um dos %1$d apps abaixo está ou não mostrando uma notificação contínua agora. Essa notificação é como esses apps mostram que estão em execução. Se ela sumir, o CashPilotClub também vê se foi você que a dispensou.</item>
+        <item quantity="other">Só se um dos %1$d apps abaixo está ou não mostrando uma notificação contínua agora. Essa notificação é como esses apps mostram que estão em execução. Se ela sumir, o CashPilotClub também vê se foi você que a dispensou.</item>
     </plurals>
     <string name="disclose_notif_never">O texto de qualquer notificação e qualquer coisa de outro app. O que ele lê fica neste celular, a menos que você adicione seu próprio servidor.</string>
     <plurals name="disclose_usage_reads">
@@ -325,4 +331,30 @@
     <string name="settings_about_coffee">Pague um café para o CashPilotClub</string>
     <string name="settings_demo">Modo de demonstração</string>
     <string name="settings_demo_body">Mostra as telas com dados de exemplo</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">Falta %1$d passo</item>
+        <item quantity="many">Faltam %1$d passos</item>
+        <item quantity="other">Faltam %1$d passos</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d de %2$d app precisa de configuração</item>
+        <item quantity="many">%1$d de %2$d apps precisam de configuração</item>
+        <item quantity="other">%1$d de %2$d apps precisam de configuração</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Conclua a configuração do %1$s</string>
+    <string name="verdict_setup_sub">Ative o compartilhamento dentro do app para começar a render. Toque para ver os passos.</string>
+    <string name="setup_card_title">Conclua a configuração para render</string>
+    <string name="setup_honest_note">O CashPilotClub não pode ler as configurações do %1$s. Toque em Concluído após terminar esses passos.</string>
+    <string name="setup_done_note">Você marcou a configuração como concluída. O CashPilotClub não pode ler as configurações do %1$s.</string>
+    <string name="setup_low_upload_hint">Quase nenhum dado enviado nas últimas 24 h. A rede pode estar calma, ou algum passo ainda está desativado.</string>
+    <string name="setup_show_again">Mostrar os passos novamente</string>
+    <string name="setup_hint_urnetwork">Depois de entrar, ative o Modo de fornecimento, senão não vai render.</string>
+    <string name="setup_why_urnetwork">O URnetwork começa como cliente VPN com Modo de fornecimento em Nunca, então instalar e entrar não compartilha nada.</string>
+    <string name="setup_urnetwork_step1_title">Abra Conta → Configurações → Modo de fornecimento → Sempre</string>
+    <string name="setup_urnetwork_step1_detail">Automático só compartilha publicamente enquanto sua VPN está conectada; Rede compartilha só com seus próprios dispositivos.</string>
+    <string name="setup_urnetwork_step2_title">Em Geral, ative Ignorar otimizações da bateria</string>
+    <string name="setup_urnetwork_step2_detail">Deixe Permitir fornecer na rede celular desativado, a menos que queira gastar dados móveis.</string>
+    <string name="setup_urnetwork_step3_title">Abra Ganhos e vincule uma carteira Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">Necessário para receber os pagamentos.</string>
+    <string name="setup_disclosure_urnetwork">Ativar o Modo de fornecimento passa o tráfego de outras pessoas pela sua conexão. Deixe o fornecimento na rede celular desativado, a menos que queira gastar dados móveis.</string>
 </resources>

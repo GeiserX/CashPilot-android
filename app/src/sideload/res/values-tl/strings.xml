@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_hint_proxybase">Pagkatapos mag-sign in, buksan ang Seller at i-tap ang Start Seller, kundi hindi ito kikita.</string>
+    <string name="setup_why_proxybase">Nagbubukas ang ProxyBase Markets sa buyer mode pagkatapos mag-sign in at hindi nag-share ng bandwidth hangga\'t hindi mo sinisimulan ang seller.</string>
+    <string name="setup_proxybase_step1_title">Buksan ang Seller at i-tap ang Start Seller</string>
+    <string name="setup_proxybase_step1_detail">Unang bumubukas ang buyer market pagkatapos mag-sign in; naka-off ang pagbebenta hangga\'t hindi mo ito sinisimulan.</string>
+    <string name="setup_proxybase_step2_title">Panatilihing naka-on ang Include direct (sell own bandwidth) at naka-off ang Volunteer Mode</string>
+    <string name="setup_proxybase_step2_detail">Nagdo-donate ng bandwidth ang Volunteer Mode nang walang kita.</string>
+    <string name="setup_disclosure_proxybase">Kapag sinimulan ang seller, dumadaan sa koneksyon mo ang traffic ng ibang tao. Gumamit ng Wi-Fi maliban kung gusto mong gumamit ng mobile data.</string>
+</resources>

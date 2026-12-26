@@ -111,6 +111,10 @@
         <item quantity="one">CashPilotClub sieht %1$d weitere App erst wieder, wenn der Zugriff wieder an ist.</item>
         <item quantity="other">CashPilotClub sieht %1$d weitere Apps erst wieder, wenn der Zugriff wieder an ist.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d App gibt kein klares Zeichen. Öffne sie, um sicher zu sein.</item>
+        <item quantity="other">%1$d Apps geben kein klares Zeichen. Öffne sie, um sicher zu sein.</item>
+    </plurals>
     <string name="verdict_server_sub">Aber dein Server bekommt die Berichte dieses Smartphones nicht.</string>
     <string name="verdict_late_sub">Aber %1$s wurde kein Bericht gesendet.</string>
     <string name="verdict_ok_sub">Gerade ist nichts zu tun.</string>
@@ -181,6 +185,7 @@
 
     <string name="detail_stopped">Gestoppt. Zuletzt geöffnet %1$s.</string>
     <string name="detail_unknown">CashPilotClub sieht nicht, ob sie läuft.</string>
+    <string name="detail_unsure">Kein klares Zeichen, ob sie läuft. Öffne sie, um sicher zu sein.</string>
     <string name="detail_hint">Diese Apps stoppen oft, wenn Android sie aus dem Speicher entfernt. Öffnen startet die App meist wieder.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Server-Berichte, letzter %1$d Tag</item>
@@ -277,8 +282,8 @@
     <string name="disclose_reads">CashPilotClub liest</string>
     <string name="disclose_never">Es liest nie</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Nur, ob die %1$d App unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigt die App, dass sie läuft.</item>
-        <item quantity="other">Nur, ob eine der %1$d Apps unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigen diese Apps, dass sie laufen.</item>
+        <item quantity="one">Nur, ob die %1$d App unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigt die App, dass sie läuft. Verschwindet sie, sieht CashPilotClub auch, ob du sie geschlossen hast.</item>
+        <item quantity="other">Nur, ob eine der %1$d Apps unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigen diese Apps, dass sie laufen. Verschwindet sie, sieht CashPilotClub auch, ob du sie geschlossen hast.</item>
     </plurals>
     <string name="disclose_notif_never">Den Text einer Benachrichtigung und alles von anderen Apps. Was es liest, bleibt auf diesem Smartphone, außer du fügst deinen eigenen Server hinzu.</string>
     <plurals name="disclose_usage_reads">
@@ -327,4 +332,28 @@
     <string name="settings_about_coffee">CashPilotClub einen Kaffee spendieren</string>
     <string name="settings_demo">Demo-Modus</string>
     <string name="settings_demo_body">Zeigt die Bildschirme mit Beispieldaten</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d Schritt offen</item>
+        <item quantity="other">%1$d Schritte offen</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d von %2$d App braucht Einrichtung</item>
+        <item quantity="other">%1$d von %2$d Apps brauchen Einrichtung</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Einrichtung für %1$s abschließen</string>
+    <string name="verdict_setup_sub">Aktiviere das Teilen in der App, damit sie verdient. Tippe sie für die Schritte an.</string>
+    <string name="setup_card_title">Einrichtung zum Verdienen abschließen</string>
+    <string name="setup_honest_note">CashPilotClub kann die Einstellungen von %1$s nicht lesen. Tippe auf Fertig, sobald du diese Schritte erledigt hast.</string>
+    <string name="setup_done_note">Du hast die Einrichtung als erledigt markiert. CashPilotClub kann die Einstellungen von %1$s nicht lesen.</string>
+    <string name="setup_low_upload_hint">In den letzten 24 Std. wurden kaum Daten hochgeladen. Ruhige Netze kommen vor, oder ein Einrichtungsschritt ist noch aus.</string>
+    <string name="setup_show_again">Einrichtungsschritte erneut anzeigen</string>
+    <string name="setup_hint_urnetwork">Aktiviere nach der Anmeldung den Bereitstellungsmodus, sonst verdient die App nichts.</string>
+    <string name="setup_why_urnetwork">URnetwork startet als VPN-Client mit Bereitstellungsmodus auf Nie; Installieren und Anmelden allein teilt nichts.</string>
+    <string name="setup_urnetwork_step1_title">Öffne Konto → Einstellungen → Bereitstellungsmodus → Immer</string>
+    <string name="setup_urnetwork_step1_detail">Automatisch teilt öffentlich nur, solange dein eigenes VPN verbunden ist; Netzwerk teilt nur mit deinen eigenen Geräten.</string>
+    <string name="setup_urnetwork_step2_title">Aktiviere unter Allgemein Akku-Optimierungen ignorieren</string>
+    <string name="setup_urnetwork_step2_detail">Lass Bereitstellung über das Mobilfunknetz erlauben aus, wenn du kein mobiles Datenvolumen verbrauchen willst.</string>
+    <string name="setup_urnetwork_step3_title">Öffne Einnahmen und verknüpfe eine Bittensor-Wallet</string>
+    <string name="setup_urnetwork_step3_detail">Erforderlich für Auszahlungen.</string>
+    <string name="setup_disclosure_urnetwork">Der Bereitstellungsmodus leitet Datenverkehr anderer Personen über deine Verbindung. Lass die Mobilfunk-Bereitstellung aus, wenn du kein mobiles Datenvolumen verbrauchen willst.</string>
 </resources>

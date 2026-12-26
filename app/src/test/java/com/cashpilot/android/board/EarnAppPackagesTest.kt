@@ -84,7 +84,9 @@ class EarnAppPackagesTest {
         override fun notificationAccess() = true
         override fun usageAccess() = true
         override fun ongoingNotifications() = ongoing
+        override fun notificationEndedAt(packageName: String): Long? = null
         override fun uidOf(packageName: String) = uids[packageName]
+        override fun isForceStopped(packageName: String) = false
         override fun queryUsage(intervalType: Int, start: Long, end: Long) = used
         override fun openTraffic(networkType: Int, start: Long, end: Long): TrafficCursor {
             @Suppress("DEPRECATION")

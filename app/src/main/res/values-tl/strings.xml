@@ -104,6 +104,10 @@
         <item quantity="one">Hindi makita ng CashPilotClub ang iba pang %1$d hangga\'t hindi naka-on ulit ang access nito.</item>
         <item quantity="other">Hindi makita ng CashPilotClub ang iba pang %1$d hangga\'t hindi naka-on ulit ang access nito.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d app ang walang malinaw na senyales. Buksan para makasiguro.</item>
+        <item quantity="other">%1$d na app ang walang malinaw na senyales. Buksan para makasiguro.</item>
+    </plurals>
     <string name="verdict_server_sub">Pero hindi natatanggap ng server mo ang mga report ng phone na ito.</string>
     <string name="verdict_late_sub">Pero walang report na naipadala %1$s.</string>
     <string name="verdict_ok_sub">Walang kailangang gawin sa ngayon.</string>
@@ -168,6 +172,7 @@
     </plurals>
     <string name="detail_stopped">Huminto. Huling binuksan %1$s.</string>
     <string name="detail_unknown">Hindi makita ng CashPilotClub kung tumatakbo ito.</string>
+    <string name="detail_unsure">Walang malinaw na senyales kung tumatakbo ito. Buksan ito para makasiguro.</string>
     <string name="detail_hint">Madalas huminto ang mga app na ito kapag inalis sila ng Android sa memory. Kadalasang umaandar ulit ang app kapag binuksan mo ito.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Report ng server, huling %1$d araw</item>
@@ -255,8 +260,8 @@
     <string name="disclose_reads">Binabasa ng CashPilotClub</string>
     <string name="disclose_never">Hindi nito kailanman binabasa</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Tanging kung nagpapakita ngayon ng tuloy-tuloy na notification ang alinman sa %1$d app sa ibaba. Ang notification na iyon ang paraan ng mga app na ito para ipakitang tumatakbo sila.</item>
-        <item quantity="other">Tanging kung nagpapakita ngayon ng tuloy-tuloy na notification ang alinman sa %1$d app sa ibaba. Ang notification na iyon ang paraan ng mga app na ito para ipakitang tumatakbo sila.</item>
+        <item quantity="one">Tanging kung nagpapakita ngayon ng tuloy-tuloy na notification ang alinman sa %1$d app sa ibaba. Ang notification na iyon ang paraan ng mga app na ito para ipakitang tumatakbo sila. Kapag nawala ito, nakikita rin ng CashPilotClub kung ikaw ang nag-dismiss nito.</item>
+        <item quantity="other">Tanging kung nagpapakita ngayon ng tuloy-tuloy na notification ang alinman sa %1$d app sa ibaba. Ang notification na iyon ang paraan ng mga app na ito para ipakitang tumatakbo sila. Kapag nawala ito, nakikita rin ng CashPilotClub kung ikaw ang nag-dismiss nito.</item>
     </plurals>
     <string name="disclose_notif_never">Ang text ng anumang notification, at anumang bagay mula sa ibang app. Nananatili sa phone na ito ang binabasa nito, maliban kung magdadagdag ka ng sarili mong server.</string>
     <plurals name="disclose_usage_reads">
@@ -304,4 +309,28 @@
     <string name="settings_about_coffee">Ilibre ng kape ang CashPilotClub</string>
     <string name="settings_demo">Demo mode</string>
     <string name="settings_demo_body">Ipinapakita ang mga screen gamit ang sample data</string>
+    <plurals name="state_needs_setup">
+        <item quantity="one">%1$d hakbang pa</item>
+        <item quantity="other">%1$d hakbang pa</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="one">%1$d sa %2$d app ang kailangang i-set up</item>
+        <item quantity="other">%1$d sa %2$d app ang kailangang i-set up</item>
+    </plurals>
+    <string name="verdict_setup_one_title">Tapusin ang setup ng %1$s</string>
+    <string name="verdict_setup_sub">I-on ang pag-share sa loob ng app para kumita ito. I-tap para makita ang mga hakbang.</string>
+    <string name="setup_card_title">Tapusin ang setup para kumita</string>
+    <string name="setup_honest_note">Hindi mababasa ng CashPilotClub ang settings ng %1$s. I-tap ang Tapos na kapag nagawa mo na ang mga hakbang na ito.</string>
+    <string name="setup_done_note">Minarkahan mong tapos na ang setup. Hindi mababasa ng CashPilotClub ang settings ng %1$s.</string>
+    <string name="setup_low_upload_hint">Halos walang na-upload na data sa nakalipas na 24 oras. Maaaring tahimik lang ang network, o may hakbang pang naka-off.</string>
+    <string name="setup_show_again">Ipakita ulit ang mga hakbang sa setup</string>
+    <string name="setup_hint_urnetwork">Pagkatapos mag-sign in, i-on ang Provide mode, kundi hindi ito kikita.</string>
+    <string name="setup_why_urnetwork">Nagsisimula ang URnetwork bilang VPN client na naka-Never ang Provide mode, kaya walang naibabahagi sa pag-install at pag-sign in lang.</string>
+    <string name="setup_urnetwork_step1_title">Buksan ang Account → Settings → Provide mode → Always</string>
+    <string name="setup_urnetwork_step1_detail">Nag-share lang sa publiko ang Auto habang nakakonekta ang sarili mong VPN; sa sarili mo lang mga device ang Network.</string>
+    <string name="setup_urnetwork_step2_title">Sa General, i-on ang Ignore battery optimizations</string>
+    <string name="setup_urnetwork_step2_detail">Hayaang naka-off ang Allow providing on cellular network maliban kung gusto mong gumamit ng mobile data.</string>
+    <string name="setup_urnetwork_step3_title">Buksan ang Earnings at mag-link ng Bittensor wallet</string>
+    <string name="setup_urnetwork_step3_detail">Kailangan para maipadala ang mga payout.</string>
+    <string name="setup_disclosure_urnetwork">Kapag naka-on ang Provide mode, dumadaan sa koneksyon mo ang traffic ng ibang tao. Hayaang naka-off ang cellular providing maliban kung gusto mong gumamit ng mobile data.</string>
 </resources>

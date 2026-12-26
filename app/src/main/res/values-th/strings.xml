@@ -93,6 +93,9 @@
     <plurals name="verdict_unknown_sub">
         <item quantity="other">CashPilotClub มองไม่เห็นอีก %1$d แอปจนกว่าจะเปิดสิทธิ์เข้าถึงอีกครั้ง</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="other">%1$d แอปไม่มีสัญญาณชัดเจน เปิดแอปเพื่อให้แน่ใจ</item>
+    </plurals>
     <string name="verdict_server_sub">แต่เซิร์ฟเวอร์ไม่ได้รับรายงานจากโทรศัพท์เครื่องนี้</string>
     <string name="verdict_late_sub">แต่ไม่มีรายงานส่งออกไป %1$s</string>
     <string name="verdict_ok_sub">ตอนนี้ไม่มีอะไรต้องจัดการ</string>
@@ -154,6 +157,7 @@
     </plurals>
     <string name="detail_stopped">หยุดแล้ว เปิดล่าสุด %1$s</string>
     <string name="detail_unknown">CashPilotClub มองไม่เห็นว่าแอปนี้ทำงานอยู่หรือไม่</string>
+    <string name="detail_unsure">ไม่มีสัญญาณชัดเจนว่าแอปนี้ทำงานอยู่หรือไม่ เปิดแอปเพื่อให้แน่ใจ</string>
     <string name="detail_hint">แอปเหล่านี้มักหยุดเมื่อ Android ล้างแอปออกจากหน่วยความจำ การเปิดแอปมักจะทำให้แอปเริ่มทำงานอีกครั้ง</string>
     <plurals name="detail_server_reports">
         <item quantity="other">รายงานจากเซิร์ฟเวอร์ %1$d วันที่ผ่านมา</item>
@@ -237,7 +241,7 @@
     <string name="disclose_reads">สิ่งที่ CashPilotClub อ่าน</string>
     <string name="disclose_never">สิ่งที่ไม่อ่านเลย</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="other">อ่านเพียงว่าแอปใดใน %1$d แอปด้านล่างกำลังแสดงการแจ้งเตือนต่อเนื่องอยู่ในขณะนี้หรือไม่ การแจ้งเตือนนั้นคือวิธีที่แอปเหล่านี้แสดงว่ากำลังทำงาน</item>
+        <item quantity="other">อ่านเพียงว่าแอปใดใน %1$d แอปด้านล่างกำลังแสดงการแจ้งเตือนต่อเนื่องอยู่ในขณะนี้หรือไม่ การแจ้งเตือนนั้นคือวิธีที่แอปเหล่านี้แสดงว่ากำลังทำงาน หากการแจ้งเตือนหายไป CashPilotClub จะเห็นด้วยว่าคุณเป็นคนปิดหรือไม่</item>
     </plurals>
     <string name="disclose_notif_never">ข้อความของการแจ้งเตือนใดๆ และข้อมูลใดๆ จากแอปอื่น สิ่งที่อ่านจะอยู่ในโทรศัพท์เครื่องนี้ เว้นแต่จะเพิ่มเซิร์ฟเวอร์ของคุณเอง</string>
     <plurals name="disclose_usage_reads">
@@ -283,4 +287,26 @@
     <string name="settings_about_coffee">เลี้ยงกาแฟ CashPilotClub</string>
     <string name="settings_demo">โหมดเดโม</string>
     <string name="settings_demo_body">แสดงหน้าจอด้วยข้อมูลตัวอย่าง</string>
+    <plurals name="state_needs_setup">
+        <item quantity="other">เหลืออีก %1$d ขั้นตอน</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="other">%1$d จาก %2$d แอปต้องตั้งค่าเพิ่ม</item>
+    </plurals>
+    <string name="verdict_setup_one_title">ตั้งค่า %1$s ให้เสร็จ</string>
+    <string name="verdict_setup_sub">เปิดการแชร์ภายในแอปเพื่อให้เริ่มสร้างรายได้ แตะเพื่อดูขั้นตอน</string>
+    <string name="setup_card_title">ตั้งค่าให้เสร็จเพื่อเริ่มสร้างรายได้</string>
+    <string name="setup_honest_note">CashPilotClub ไม่สามารถอ่านการตั้งค่าของ %1$s ได้ แตะเสร็จสิ้นเมื่อทำตามขั้นตอนเหล่านี้แล้ว</string>
+    <string name="setup_done_note">คุณทำเครื่องหมายว่าตั้งค่าเสร็จแล้ว CashPilotClub ไม่สามารถอ่านการตั้งค่าของ %1$s ได้</string>
+    <string name="setup_low_upload_hint">แทบไม่มีการอัปโหลดข้อมูลใน 24 ชม. ที่ผ่านมา เครือข่ายอาจเงียบ หรืออาจยังมีขั้นตอนที่ปิดอยู่</string>
+    <string name="setup_show_again">แสดงขั้นตอนการตั้งค่าอีกครั้ง</string>
+    <string name="setup_hint_urnetwork">หลังลงชื่อเข้าใช้ ให้เปิดโหมดการให้บริการ มิฉะนั้นจะไม่สร้างรายได้</string>
+    <string name="setup_why_urnetwork">URnetwork เริ่มต้นเป็นแอป VPN โดยตั้งโหมดการให้บริการเป็นไม่เลย การติดตั้งและลงชื่อเข้าใช้จึงยังไม่แชร์อะไร</string>
+    <string name="setup_urnetwork_step1_title">เปิด บัญชี → การตั้งค่า → โหมดการให้บริการ → ตลอดเวลา</string>
+    <string name="setup_urnetwork_step1_detail">อัตโนมัติจะแชร์สาธารณะเฉพาะตอนที่ VPN ของคุณเชื่อมต่ออยู่ ส่วนเครือข่ายจะแชร์เฉพาะกับอุปกรณ์ของคุณเอง</string>
+    <string name="setup_urnetwork_step2_title">ใน ทั่วไป ให้เปิด ไม่สนใจการเพิ่มประสิทธิภาพแบตเตอรี่</string>
+    <string name="setup_urnetwork_step2_detail">ปิด อนุญาตให้ให้บริการบนเครือข่ายมือถือ ไว้ เว้นแต่คุณต้องการใช้เน็ตมือถือ</string>
+    <string name="setup_urnetwork_step3_title">เปิด การสร้างรายได้ แล้วเชื่อมกระเป๋า Bittensor</string>
+    <string name="setup_urnetwork_step3_detail">จำเป็นสำหรับการรับการจ่ายเงิน</string>
+    <string name="setup_disclosure_urnetwork">การเปิดโหมดการให้บริการจะส่งทราฟฟิกของผู้อื่นผ่านการเชื่อมต่อของคุณ ปิดการให้บริการผ่านเน็ตมือถือไว้ เว้นแต่คุณต้องการใช้เน็ตมือถือ</string>
 </resources>

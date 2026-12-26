@@ -36,8 +36,11 @@ class AppNotificationListener : NotificationListenerService() {
         }
     }
 
-    override fun onNotificationRemoved(sbn: StatusBarNotification) {
-        if (sbn.packageName in KnownApps.byPackage) refreshNotifications(sbn.packageName)
+    override fun onNotificationRemoved(sbn: StatusBarNotification, rankingMap: RankingMap?, reason: Int) {
+        val pkg = sbn.packageName
+        if (pkg !in KnownApps.byPackage) return
+        refreshNotifications(pkg)
+        if (sbn.isOngoing && reason in ENDED_BY_APP) recordEnded(pkg)
     }
 
     override fun onListenerConnected() = refreshNotifications()
@@ -52,6 +55,19 @@ class AppNotificationListener : NotificationListenerService() {
         /** Package name → timestamp when ongoing notification was last seen. */
         val activeNotifications_ = ConcurrentHashMap<String, Long>()
 
+        /**
+         * Package name → when the app's last ongoing notification ended. Kept
+         * while the listener is disconnected; a notification that is back clears it.
+         */
+        private val endedAt = ConcurrentHashMap<String, Long>()
+
+        /**
+         * The app cancelled the notification, or its process or package went
+         * away (Android cancels it in the app's name). Any other reason, such as
+         * the user swiping it away, says nothing about the app.
+         */
+        private val ENDED_BY_APP = setOf(REASON_APP_CANCEL, REASON_APP_CANCEL_ALL, REASON_PACKAGE_CHANGED)
+
         private val connected = AtomicBoolean(false)
 
         @Synchronized
@@ -63,7 +79,16 @@ class AppNotificationListener : NotificationListenerService() {
         @Synchronized
         private fun recordOngoing(pkg: String) {
             activeNotifications_[pkg] = System.currentTimeMillis()
+            endedAt.remove(pkg)
         }
+
+        /** Only with a scan that shows no other ongoing notification of [pkg]. */
+        @Synchronized
+        internal fun recordEnded(pkg: String, at: Long = System.currentTimeMillis()) {
+            if (connected.get() && !activeNotifications_.containsKey(pkg)) endedAt[pkg] = at
+        }
+
+        internal fun endedAt(packageName: String): Long? = endedAt[packageName]
 
         @Synchronized
         fun isAppNotificationActive(packageName: String): Boolean {
@@ -101,9 +126,8 @@ class AppNotificationListener : NotificationListenerService() {
                     if (target in ongoing) recordOngoing(target) else activeNotifications_.remove(target)
                     return
                 }
-                val now = System.currentTimeMillis()
                 ongoing.forEach { pkg ->
-                    if (pkg in KnownApps.byPackage) activeNotifications_[pkg] = now
+                    if (pkg in KnownApps.byPackage) recordOngoing(pkg)
                 }
                 connected.set(true)
             }

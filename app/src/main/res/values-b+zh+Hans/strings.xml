@@ -93,6 +93,9 @@
     <plurals name="verdict_unknown_sub">
         <item quantity="other">在重新开启访问权限之前，CashPilotClub 无法查看其余 %1$d 个。</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="other">有 %1$d 个应用没有明确迹象。打开即可确认。</item>
+    </plurals>
     <string name="verdict_server_sub">但你的服务器没有收到这部手机的报告。</string>
     <string name="verdict_late_sub">但%1$s没有发出任何报告。</string>
     <string name="verdict_ok_sub">目前无需你处理任何事。</string>
@@ -154,6 +157,7 @@
     </plurals>
     <string name="detail_stopped">已停止。上次打开于 %1$s。</string>
     <string name="detail_unknown">CashPilotClub 无法查看它是否在运行。</string>
+    <string name="detail_unsure">没有明确迹象表明它是否在运行。打开它即可确认。</string>
     <string name="detail_hint">Android 从内存中清除这些应用时，它们常常会停止。打开应用通常就能让它重新运行。</string>
     <plurals name="detail_server_reports">
         <item quantity="other">服务器报告，最近 %1$d 天</item>
@@ -237,7 +241,7 @@
     <string name="disclose_reads">CashPilotClub 读取</string>
     <string name="disclose_never">它从不读取</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="other">只读取下方 %1$d 个应用中是否有应用此刻正在显示常驻通知。这些应用正是通过这条通知表明自己正在运行。</item>
+        <item quantity="other">只读取下方 %1$d 个应用中是否有应用此刻正在显示常驻通知。这些应用正是通过这条通知表明自己正在运行。如果通知消失，CashPilotClub 还会看到是不是你关闭的。</item>
     </plurals>
     <string name="disclose_notif_never">任何通知的文字，以及其他任何应用的任何内容。它读取的内容会留在这部手机上，除非你添加了自己的服务器。</string>
     <plurals name="disclose_usage_reads">
@@ -283,4 +287,26 @@
     <string name="settings_about_coffee">请 CashPilotClub 喝杯咖啡</string>
     <string name="settings_demo">演示模式</string>
     <string name="settings_demo_body">使用示例数据展示各个界面</string>
+    <plurals name="state_needs_setup">
+        <item quantity="other">还差 %1$d 步</item>
+    </plurals>
+    <plurals name="verdict_setup_title">
+        <item quantity="other">%1$d/%2$d 个应用需要完成设置</item>
+    </plurals>
+    <string name="verdict_setup_one_title">完成 %1$s 的设置</string>
+    <string name="verdict_setup_sub">在应用内开启共享后才会开始产生收益。点按查看步骤。</string>
+    <string name="setup_card_title">完成设置以开始收益</string>
+    <string name="setup_honest_note">CashPilotClub 无法读取 %1$s 的设置。完成这些步骤后请点按“完成”。</string>
+    <string name="setup_done_note">你已将设置标记为完成。CashPilotClub 无法读取 %1$s 的设置。</string>
+    <string name="setup_low_upload_hint">过去 24 小时几乎没有上传数据。网络可能较空闲，或者某项设置仍未开启。</string>
+    <string name="setup_show_again">再次显示设置步骤</string>
+    <string name="setup_hint_urnetwork">登录后请开启提供模式，否则不会产生收益。</string>
+    <string name="setup_why_urnetwork">URnetwork 默认以 VPN 客户端启动，提供模式为“从不”，仅安装和登录不会共享任何流量。</string>
+    <string name="setup_urnetwork_step1_title">打开 账户 → 设置 → 提供模式 → 始终</string>
+    <string name="setup_urnetwork_step1_detail">“自动”仅在你自己的 VPN 已连接时公开提供；“网络”仅向你自己的设备提供。</string>
+    <string name="setup_urnetwork_step2_title">在 常规 中开启 忽略电池优化</string>
+    <string name="setup_urnetwork_step2_detail">除非你愿意消耗移动流量，否则请保持“允许在蜂窝网络上提供”处于关闭状态。</string>
+    <string name="setup_urnetwork_step3_title">打开 收益 并关联 Bittensor 钱包</string>
+    <string name="setup_urnetwork_step3_detail">用于接收付款。</string>
+    <string name="setup_disclosure_urnetwork">开启提供模式会通过你的网络连接转发他人的流量。除非你愿意消耗移动流量，否则请保持蜂窝网络提供关闭。</string>
 </resources>
