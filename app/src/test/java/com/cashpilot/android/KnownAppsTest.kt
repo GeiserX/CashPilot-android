@@ -60,11 +60,11 @@ class KnownAppsTest {
         when (BuildConfig.FLAVOR) {
             "play" -> {
                 assertEquals(emptySet<String>(), slugs intersect SIDELOAD_ONLY)
-                assertEquals(9, KnownApps.all.size)
+                assertEquals(8, KnownApps.all.size)
             }
             "sideload" -> {
                 assertEquals(SIDELOAD_ONLY, slugs intersect SIDELOAD_ONLY)
-                assertEquals(18, KnownApps.all.size)
+                assertEquals(17, KnownApps.all.size)
             }
             else -> fail("unknown flavour ${BuildConfig.FLAVOR}")
         }
@@ -330,6 +330,12 @@ class KnownAppsTest {
                 packageName = "com.titan_network_vip.titan_app",
                 reason = "Titan's own guide opens its Android app only for China, and we found no evidence that it pays elsewhere.",
                 record = "https://github.com/GeiserX/CashPilot/blob/main/docs/discontinued-services.md#titan-network-on-android",
+            ),
+            LeftOut(
+                slug = "nodepay",
+                packageName = "ai.nodepay.mobileapp",
+                reason = "Nodepay's Android app only shows a notice that sends you to the website.",
+                record = "https://github.com/GeiserX/CashPilot/blob/main/docs/discontinued-services.md#nodepay-on-android",
             ),
         )
     }

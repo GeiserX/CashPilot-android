@@ -124,16 +124,6 @@ object KnownApps {
             logoRes = R.drawable.logo_grass,
         ),
         MonitoredApp(
-            slug = "nodepay",
-            packageName = "ai.nodepay.mobileapp",
-            displayName = "Nodepay",
-            referralUrl = "https://nodepay.ai/ref/0wzzyznen64j9zx",
-            category = AppCategory.DEPIN,
-            installSource = InstallSource.GOOGLE_PLAY,
-            payoutType = PayoutType.TOKEN_SEASONS,
-            logoRes = R.drawable.logo_nodepay,
-        ),
-        MonitoredApp(
             slug = "teneo",
             packageName = "teneo.node",
             displayName = "Teneo",
