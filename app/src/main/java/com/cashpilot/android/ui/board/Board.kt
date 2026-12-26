@@ -120,8 +120,11 @@ data class Board(
     /** Settings, Apps to watch: by name only, so a switch never moves the rows under the user's finger. */
     val switches get() = installed.sortedBy { it.name.lowercase() }
 
-    /** Neither permission: every app reads unknown, so the home screen has nothing true to show. */
-    val blind get() = !notif && !usage
+    /**
+     * Neither permission, so the home screen has nothing true to show. A
+     * force-stopped app is the exception: Android tells that without either.
+     */
+    val blind get() = !notif && !usage && stopped.isEmpty()
 
     /** Both accesses: an app that still reads unknown gave no clear sign, and no access will change that. */
     val seesAll get() = notif && usage

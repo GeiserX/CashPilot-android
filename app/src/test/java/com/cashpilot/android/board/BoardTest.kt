@@ -215,6 +215,18 @@ class BoardTest {
     }
 
     @Test
+    fun `a force-stopped app is shown without either access, next to the two access tasks`() {
+        val apps = Situations.apps(
+            mapOf("trees-app" to AppStatus("trees-app", running = false), "grass" to AppStatus("grass", running = null)),
+            setOf("trees-app", "grass"),
+        )
+        val b = Situations.board(apps, notif = false, usage = false)
+        assertFalse(b.blind)
+        assertEquals("1 of 2 apps stopped", b.verdict(English).title)
+        assertEquals(listOf(TaskKind.STOPPED_APP, TaskKind.NOTIFICATIONS, TaskKind.USAGE), b.tasks(English).map { it.kind })
+    }
+
+    @Test
     fun `both accesses missing is the blind screen, not two tasks`() {
         assertTrue(Situations.blind.blind)
         assertTrue(Situations.blind.tasks(English).none { it.kind == TaskKind.NOTIFICATIONS || it.kind == TaskKind.USAGE })

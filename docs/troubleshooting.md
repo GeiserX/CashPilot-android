@@ -12,7 +12,7 @@ Symptom, cause, fix. The texts in bold are what the app shows.
 
 **Cause:** the app gave no clear sign. Usually its ongoing notification ended a short time ago. The app moved data in the last hours, but Android does not tell if that was before or after the notification ended. CashPilotClub can also need a moment to connect to Android's notifications after it starts.
 
-**Fix:** open the app. If its notification comes back, it shows Running again. If you do nothing, the state usually becomes Running or Stopped by itself in 4.5 hours or less.
+**Fix:** open the app. If its notification comes back, it shows Running again. If you do not want to open it, wait 4.5 hours, then pull the home screen down to check again: it usually shows Running or Stopped then.
 
 ## An app shows Running but I stopped it
 

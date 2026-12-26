@@ -70,7 +70,11 @@ class AppDetector internal constructor(
             val recentlyActive = lastActive?.let { (now - it) < 15 * 60 * 1000 } ?: false
             val hasRecentNetworkActivity = (tx2h + rx2h) > 1024 // >1KB in last 2h
             val forceStopped = app.packages.filter { sources.uidOf(it) != null }.all(sources::isForceStopped)
-            val endedAt = app.packages.mapNotNull(sources::notificationEndedAt).maxOrNull()
+            // Only the traffic of the package whose notification ended is in doubt.
+            val endedUids = app.packages
+                .filter { pkg -> sources.notificationEndedAt(pkg)?.let { now - it < TRAFFIC_SETTLES } == true }
+                .mapNotNullTo(HashSet(), sources::uidOf)
+            val (txSure, rxSure) = traffic2h.of(appUids - endedUids)
 
             AppStatus(
                 slug = app.slug,
@@ -83,7 +87,7 @@ class AppDetector internal constructor(
                     recentlyActive = recentlyActive,
                     hasRecentNetworkActivity = hasRecentNetworkActivity,
                     forceStopped = forceStopped,
-                    notificationEnded = endedAt != null && now - endedAt < TRAFFIC_SETTLES,
+                    notificationEnded = endedUids.isNotEmpty() && (txSure + rxSure) <= 1024,
                 ),
                 notificationActive = notificationActive,
                 netTx24h = tx24h,

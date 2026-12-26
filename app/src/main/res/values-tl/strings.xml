@@ -105,8 +105,8 @@
         <item quantity="other">Hindi makita ng CashPilotClub ang iba pang %1$d hangga\'t hindi naka-on ulit ang access nito.</item>
     </plurals>
     <plurals name="verdict_unsure_sub">
-        <item quantity="one">%1$d app ang walang malinaw na senyales. Buksan ito para makasiguro.</item>
-        <item quantity="other">%1$d na app ang walang malinaw na senyales. Buksan ang mga ito para makasiguro.</item>
+        <item quantity="one">%1$d app ang walang malinaw na senyales. Buksan para makasiguro.</item>
+        <item quantity="other">%1$d na app ang walang malinaw na senyales. Buksan para makasiguro.</item>
     </plurals>
     <string name="verdict_server_sub">Pero hindi natatanggap ng server mo ang mga report ng phone na ito.</string>
     <string name="verdict_late_sub">Pero walang report na naipadala %1$s.</string>

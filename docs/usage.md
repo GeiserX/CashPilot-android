@@ -31,7 +31,7 @@ Tap a row to see the app's state, an **Open** button, the server's figure for it
 
 ## When the app cannot see
 
-- **Neither access granted:** the home screen is replaced by **CashPilotClub can't see your apps yet**, with **Allow notification access** and **Allow usage access**. Nothing is shown as stopped, because nothing is known.
+- **Neither access granted:** unless an app is force-stopped, which Android tells without them, the home screen is replaced by **CashPilotClub can't see your apps yet**, with **Allow notification access** and **Allow usage access**. Nothing is shown as stopped, because nothing is known.
 - **One access missing:** it appears in the list of what needs you, with **Turn on**.
 
 Each **Allow** or **Turn on** first shows what CashPilotClub reads and what it never reads, then opens Android's settings. **Not now** goes back without opening them.

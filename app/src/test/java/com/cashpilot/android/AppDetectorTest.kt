@@ -155,6 +155,22 @@ class AppDetectorTest {
     }
 
     @Test
+    fun `an ended notification puts only its own package's traffic in doubt`() {
+        val two = KnownApps.all.firstOrNull { it.packages.size > 1 } ?: return
+        val (a, b) = two.packages
+        fun state(trafficUid: Int, uidOfB: Int = 10_051) = detector(
+            FakeSources(
+                uids = mapOf(a to 10_050, b to uidOfB),
+                ended = mapOf(a to now - 30 * 60_000),
+                traffic = mapOf((ConnectivityManager.TYPE_WIFI to now - 2 * hour) to listOf(TrafficBucket(trafficUid, 4096, 0))),
+            ),
+        ).detectAll(setOf(two.slug)).single().running
+        assertEquals(true, state(trafficUid = 10_051))
+        assertNull(state(trafficUid = 10_050))
+        assertNull(state(trafficUid = 10_050, uidOfB = 10_050), "one uid: the bytes can be from either package")
+    }
+
+    @Test
     fun `an ended notification and no traffic is stopped`() {
         assertEquals(false, quiet(ended = mapOf(earnapp.packageName to now - 30 * 60_000), bytes = 0))
     }
