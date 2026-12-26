@@ -174,15 +174,30 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    private var refreshGeneration = 0L
+
     fun markSetupDone(slug: String) {
         refreshJob?.cancel()
         refreshJob = viewModelScope.launch {
+            val appCtx = getApplication<Application>()
             var newDone = emptyMap<String, Long>()
-            val now = System.currentTimeMillis()
-            SettingsStore.update(getApplication()) { s ->
-                val updated = s.withSetupDone(slug, now)
-                newDone = updated.setupDoneAt
-                updated
+            val installedAt = withContext(Dispatchers.IO) {
+                firstInstallTimesFor(appCtx, setOf(slug))[slug] ?: 0L
+            }
+            // Clamp against firstInstallTime so a device clock stepped backward
+            // after install never leaves the Done mark older than the install.
+            val now = maxOf(System.currentTimeMillis(), installedAt)
+            try {
+                SettingsStore.update(appCtx) { s ->
+                    val updated = s.withSetupDone(slug, now)
+                    newDone = updated.setupDoneAt
+                    updated
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("MainViewModel", "Could not persist setup completion: ${e.javaClass.simpleName}")
+                return@launch
             }
             doRefresh(setupDoneOverride = newDone)
         }
@@ -191,11 +206,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun resetSetupDone(slug: String) {
         refreshJob?.cancel()
         refreshJob = viewModelScope.launch {
+            val appCtx = getApplication<Application>()
             var newDone = emptyMap<String, Long>()
-            SettingsStore.update(getApplication()) { s ->
-                val updated = s.withoutSetupDone(slug)
-                newDone = updated.setupDoneAt
-                updated
+            try {
+                SettingsStore.update(appCtx) { s ->
+                    val updated = s.withoutSetupDone(slug)
+                    newDone = updated.setupDoneAt
+                    updated
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("MainViewModel", "Could not clear setup completion: ${e.javaClass.simpleName}")
+                return@launch
             }
             doRefresh(setupDoneOverride = newDone)
         }
@@ -205,6 +228,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         enabledOverride: Set<String>? = null,
         setupDoneOverride: Map<String, Long>? = null,
     ) {
+        val gen = ++refreshGeneration
         _isRefreshing.value = true
         try {
             val result = withContext(Dispatchers.IO) {
@@ -259,7 +283,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             checkPermissions()
             _lastScanDay.value = LocalDate.now().toEpochDay()
         } finally {
-            _isRefreshing.value = false
+            if (refreshGeneration == gen) _isRefreshing.value = false
         }
     }
 
