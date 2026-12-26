@@ -76,10 +76,10 @@ class SettingsTest {
     fun `an upgrade from 1_1_0 keeps the apps the user turned off and turns new apps on`() {
         val v110 = KnownApps.watchedIn110
         val stored = v110 - "earnapp"
-        val known = (v110 - "iproyal").toList() + "nodepay"
+        val known = (v110 - "iproyal").toList() + "teneo"
         val enabled = Settings.enabledFrom(stored, null, known)
         assertFalse("earnapp" in enabled)
-        assertTrue("nodepay" in enabled)
+        assertTrue("teneo" in enabled)
         assertTrue("mysterium" in enabled)
     }
 

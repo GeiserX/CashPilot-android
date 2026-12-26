@@ -439,7 +439,6 @@ class ModelEdgeCaseTest {
         assertTrue("grass" in slugs)
         // IPRoyal Pawns ended bandwidth sharing.
         assertFalse("iproyal" in slugs)
-        assertTrue("titan" in slugs)
     }
 
     // --- Container building pattern (from Heartbeat.send) ---

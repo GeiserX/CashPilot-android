@@ -289,6 +289,7 @@
     <string name="settings_usage_off">Naka-off · walang oras ng huling paggamit</string>
     <string name="settings_battery_off">Naka-off para sa CashPilotClub</string>
     <string name="settings_battery_on">Naka-on · baka mahuli ang mga report</string>
+    <string name="settings_battery_on_no_server">Naka-on para sa CashPilotClub</string>
     <string name="language">Wika</string>
     <string name="language_system">Default ng system</string>
     <string name="language_system_body">Sumusunod sa wika ng phone mo</string>

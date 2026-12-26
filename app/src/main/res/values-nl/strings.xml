@@ -289,6 +289,7 @@
     <string name="settings_usage_off">Uit · geen laatst-gezien-tijden</string>
     <string name="settings_battery_off">Uit voor CashPilotClub</string>
     <string name="settings_battery_on">Aan · rapporten kunnen te laat komen</string>
+    <string name="settings_battery_on_no_server">Aan voor CashPilotClub</string>
     <string name="language">Taal</string>
     <string name="language_system">Systeemstandaard</string>
     <string name="language_system_body">Volgt de taal van je telefoon</string>

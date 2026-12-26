@@ -1,8 +1,8 @@
 name: Catalog drift
 
 # KnownApps copies its referral links by hand from the CashPilot web catalog.
-# The test "every referral url matches the web catalog" (KnownAppsTest) reads
-# each app's catalog entry and fails when the phone's link differs. "the app
+# The test "every referral url matches the web catalog" (KnownAppsTest) compares
+# them with one download of the catalog and fails when a link differs. "the app
 # watches every live Android earner in the catalog" fails when the catalogue
 # adds, drops or kills an Android earner and the app has not followed.
 #
@@ -53,9 +53,6 @@ jobs:
         id: compare
         env:
           CATALOG_DRIFT: '1'
-          # Lifts the anonymous API limit for the one catalogue listing the
-          # coverage check reads. Read-only, this repository's own token.
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
           # Both flavours: each must watch exactly its share of the live
@@ -118,7 +115,7 @@ jobs:
               if [ -s "$RUNNER_TEMP/drift.log" ]; then
                 echo
                 echo '```'
-                { grep -E 'differ|the phone opens|Could not read|Could not list|cut the catalog|layout changed|Missing:|FAILED|BUILD|^e: ' "$RUNNER_TEMP/drift.log" || true; } | tail -n 40
+                { grep -E 'differ|the phone opens|Could not read|layout changed|Missing:|FAILED|BUILD|^e: ' "$RUNNER_TEMP/drift.log" || true; } | tail -n 40
                 echo '```'
               fi
             } > "$RUNNER_TEMP/issue-$kind.md"

@@ -354,6 +354,7 @@
     <string name="settings_usage_off">Wyłączony · brak czasów ostatniej aktywności</string>
     <string name="settings_battery_off">Wyłączona dla CashPilotClub</string>
     <string name="settings_battery_on">Włączona · raporty mogą się spóźniać</string>
+    <string name="settings_battery_on_no_server">Włączona dla CashPilotClub</string>
     <string name="language">Język</string>
     <string name="language_system">Domyślny systemu</string>
     <string name="language_system_body">Zgodnie z językiem telefonu</string>

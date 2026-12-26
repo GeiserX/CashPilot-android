@@ -354,6 +354,7 @@
     <string name="settings_usage_off">Выкл. · нет времени последней активности</string>
     <string name="settings_battery_off">Выкл. для CashPilotClub</string>
     <string name="settings_battery_on">Вкл. · отчёты могут опаздывать</string>
+    <string name="settings_battery_on_no_server">Вкл. для CashPilotClub</string>
     <string name="language">Язык</string>
     <string name="language_system">Как в системе</string>
     <string name="language_system_body">Используется язык телефона</string>

@@ -268,6 +268,7 @@
     <string name="settings_usage_off">オフ · 最終使用時刻なし</string>
     <string name="settings_battery_off">CashPilotClub ではオフ</string>
     <string name="settings_battery_on">オン · レポートが遅れる可能性があります</string>
+    <string name="settings_battery_on_no_server">CashPilotClub ではオン</string>
     <string name="language">言語</string>
     <string name="language_system">システムのデフォルト</string>
     <string name="language_system_body">スマートフォンの言語に合わせます</string>

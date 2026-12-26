@@ -145,8 +145,19 @@ fun SettingsScreen(
                 Divider()
                 SettingRow(
                     stringResource(R.string.battery_optimisation),
-                    stringResource(if (b.battery) R.string.settings_battery_off else R.string.settings_battery_on),
-                    if (b.battery) c.ok else c.warn,
+                    // Battery optimisation only delays reports, and only a server gets reports.
+                    stringResource(
+                        when {
+                            b.battery -> R.string.settings_battery_off
+                            b.paired -> R.string.settings_battery_on
+                            else -> R.string.settings_battery_on_no_server
+                        },
+                    ),
+                    when {
+                        b.battery -> c.ok
+                        b.paired -> c.warn
+                        else -> c.text2
+                    },
                     actions.openBattery,
                 )
                 Divider()

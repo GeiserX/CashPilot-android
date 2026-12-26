@@ -268,6 +268,7 @@
     <string name="settings_usage_off">Tắt · không có thời điểm hoạt động gần nhất</string>
     <string name="settings_battery_off">Tắt cho CashPilotClub</string>
     <string name="settings_battery_on">Bật · báo cáo có thể đến trễ</string>
+    <string name="settings_battery_on_no_server">Bật cho CashPilotClub</string>
     <string name="language">Ngôn ngữ</string>
     <string name="language_system">Mặc định của hệ thống</string>
     <string name="language_system_body">Theo ngôn ngữ của điện thoại</string>

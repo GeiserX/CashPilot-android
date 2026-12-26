@@ -405,6 +405,7 @@
     <string name="settings_usage_off">Off · no last-seen times</string>
     <string name="settings_battery_off">Off for CashPilotClub</string>
     <string name="settings_battery_on">On · reports may arrive late</string>
+    <string name="settings_battery_on_no_server">On for CashPilotClub</string>
     <string name="language">Language</string>
     <string name="language_system">System default</string>
     <string name="language_system_body">Follows your phone\'s language</string>

@@ -193,7 +193,7 @@ Keep any keystore out of this repository.
   third parties use the device as a proxy. This app proxies nothing. It only
   watches other apps:
   https://support.google.com/googleplay/android-developer/answer/9888379
-- **All ten apps that the play build watches are on Play.** The apps outside
+- **All eight apps that the play build watches are on Play.** The apps outside
   Play are only in the sideload build.
 - **HTTPS and the phone ID.** Play's User Data policy asks for modern
   encryption for sensitive data. Pairing and every report go over HTTPS only,

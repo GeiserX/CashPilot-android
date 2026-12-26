@@ -268,6 +268,7 @@
     <string name="settings_usage_off">ปิด · ไม่มีเวลาที่เห็นล่าสุด</string>
     <string name="settings_battery_off">ปิดสำหรับ CashPilotClub</string>
     <string name="settings_battery_on">เปิด · รายงานอาจมาถึงช้า</string>
+    <string name="settings_battery_on_no_server">เปิดสำหรับ CashPilotClub</string>
     <string name="language">ภาษา</string>
     <string name="language_system">ค่าเริ่มต้นของระบบ</string>
     <string name="language_system_body">ใช้ภาษาเดียวกับโทรศัพท์</string>

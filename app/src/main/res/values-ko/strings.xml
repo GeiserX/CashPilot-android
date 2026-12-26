@@ -268,6 +268,7 @@
     <string name="settings_usage_off">꺼짐 · 마지막 사용 시간 없음</string>
     <string name="settings_battery_off">CashPilotClub에 꺼져 있음</string>
     <string name="settings_battery_on">켜짐 · 보고가 늦게 도착할 수 있음</string>
+    <string name="settings_battery_on_no_server">CashPilotClub에 켜져 있음</string>
     <string name="language">언어</string>
     <string name="language_system">시스템 기본값</string>
     <string name="language_system_body">휴대전화의 언어를 따름</string>

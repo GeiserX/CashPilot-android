@@ -12,11 +12,11 @@ says what the app reads on your phone, what it sends, and where it sends it.
 
 ## What the app reads on the phone
 
-The app watches a fixed list of 19 earning apps (10 in the Google Play build), listed in [Configuration](configuration.md#monitored-apps). When an update adds newly supported apps to that list, they start switched on for existing installs too; you can switch any app off at any time in **Settings → Apps to watch**. Traffmonetizer, which came back in 1.3.1, can stay off ([details](configuration.md#monitored-apps)). For each watched app it reads:
+The app watches a fixed list of 17 earning apps (8 in the Google Play build), listed in [Configuration](configuration.md#monitored-apps). When an update adds newly supported apps to that list, they start switched on for existing installs too; you can switch any app off at any time in **Settings → Apps to watch**. Traffmonetizer, which came back in 1.3.1, can stay off ([details](configuration.md#monitored-apps)). For each watched app it reads:
 
 | What | How | Used for |
 |---|---|---|
-| Is it installed, and is it force-stopped? | `<queries>` for the package names of those 19 apps (10 in the Google Play build). EarnApp has two. Not `QUERY_ALL_PACKAGES`. | The app list, and showing a force-stopped app as stopped |
+| Is it installed, and is it force-stopped? | `<queries>` for the package names of those 17 apps (8 in the Google Play build). EarnApp has two. Not `QUERY_ALL_PACKAGES`. | The app list, and showing a force-stopped app as stopped |
 | Is its ongoing notification up? | Notification access, if you grant it | Whether the app is alive. The app reads only the package name and the "ongoing" flag of a notification, and, when one goes away, Android's reason (for example, you dismissed it). It never reads the title or text. |
 | When was it last in use? | Usage access, if you grant it | Whether the app is alive |
 | How many bytes did it move in the last 24 hours? | Network usage history, covered by usage access | Telling a quiet app from a working one |

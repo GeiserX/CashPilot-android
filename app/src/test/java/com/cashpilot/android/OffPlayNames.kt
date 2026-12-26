@@ -9,7 +9,7 @@ object OffPlayNames {
     )
 
     /** Apps no build watches any more. */
-    val DROPPED = setOf("IPRoyal", "Repocket", "Noderr")
+    val DROPPED = setOf("IPRoyal", "Repocket", "Noderr", "Titan", "Nodepay")
 
     fun isIn(text: String): Boolean = (SIDELOAD_ONLY + DROPPED).any { text.contains(it, ignoreCase = true) }
 }

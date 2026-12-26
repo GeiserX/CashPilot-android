@@ -268,6 +268,7 @@
     <string name="settings_usage_off">关闭 · 无上次活动时间</string>
     <string name="settings_battery_off">已为 CashPilotClub 关闭</string>
     <string name="settings_battery_on">开启 · 报告可能延迟送达</string>
+    <string name="settings_battery_on_no_server">已为 CashPilotClub 开启</string>
     <string name="language">语言</string>
     <string name="language_system">系统默认</string>
     <string name="language_system_body">跟随手机的语言</string>

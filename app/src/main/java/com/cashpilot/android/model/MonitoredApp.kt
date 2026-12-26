@@ -161,16 +161,6 @@ object KnownApps {
             logoRes = R.drawable.logo_grass,
         ),
         MonitoredApp(
-            slug = "nodepay",
-            packageName = "ai.nodepay.mobileapp",
-            displayName = "Nodepay",
-            referralUrl = "https://nodepay.ai/ref/0wzzyznen64j9zx",
-            category = AppCategory.DEPIN,
-            installSource = InstallSource.GOOGLE_PLAY,
-            payoutType = PayoutType.TOKEN_SEASONS,
-            logoRes = R.drawable.logo_nodepay,
-        ),
-        MonitoredApp(
             slug = "teneo",
             packageName = "teneo.node",
             displayName = "Teneo",
@@ -179,16 +169,6 @@ object KnownApps {
             installSource = InstallSource.GOOGLE_PLAY,
             payoutType = PayoutType.POINTS_PRELAUNCH,
             logoRes = R.drawable.logo_teneo,
-        ),
-        MonitoredApp(
-            slug = "titan",
-            packageName = "com.titan_network_vip.titan_app",
-            displayName = "Titan Network",
-            referralUrl = "https://edge.titannet.info/signup?inviteCode=2GKKJ495",
-            category = AppCategory.DEPIN,
-            installSource = InstallSource.GOOGLE_PLAY,
-            payoutType = PayoutType.POINTS_PRELAUNCH,
-            logoRes = R.drawable.logo_titan,
         ),
     )
 

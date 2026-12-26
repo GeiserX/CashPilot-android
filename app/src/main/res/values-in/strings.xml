@@ -268,6 +268,7 @@
     <string name="settings_usage_off">Nonaktif · tanpa waktu terakhir terlihat</string>
     <string name="settings_battery_off">Nonaktif untuk CashPilotClub</string>
     <string name="settings_battery_on">Aktif · laporan mungkin terlambat</string>
+    <string name="settings_battery_on_no_server">Aktif untuk CashPilotClub</string>
     <string name="language">Bahasa</string>
     <string name="language_system">Default sistem</string>
     <string name="language_system_body">Mengikuti bahasa ponsel Anda</string>

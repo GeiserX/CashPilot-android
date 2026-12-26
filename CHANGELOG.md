@@ -7,12 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **The app no longer watches Titan Network.** Titan's own guide opens its Android app only for China, and we found no evidence that it pays elsewhere ([Titan's guide](https://titannet.gitbook.io/titan-network-en/galileo-testnet/titan-agent-installation-guide/android/install-titan-agent-on-android-phone)). After the update Titan is gone from every screen and from the reports to your server. Your other apps keep their settings.
+- **The app no longer watches Nodepay.** Its Android app no longer earns on the phone: it only sends you to the website. After the update Nodepay is gone from every screen and from the reports to your server. Your other apps keep their settings.
+
 ### Fixed
 
 - **A force-stopped app shows Stopped at the next check.** Before, its older traffic kept it at Running for hours, and the home screen said that all apps were running.
 - **When an app's notification ends, its older traffic no longer counts as proof that it runs.** The app shows **Can't see it**, and asks you to open the app to be sure. A notification that you swipe away does not count (the notification access page now says that the app sees this), and an app that never shows one is judged as before.
 - **Without a server, the home screen no longer warns that reports may arrive late.** The warning returns when you add a server.
 - **Settings > Apps to watch keeps its order while you tap.** The list is in order of name. Before, an app that you switched off moved to the end, and a second tap switched off a different app.
+- **Without a server, the battery row in Settings no longer mentions late reports.** The text returns when you add a server.
 
 ## [1.3.2] - 2026-12-25
 
