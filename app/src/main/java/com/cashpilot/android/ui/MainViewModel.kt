@@ -33,6 +33,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -205,46 +206,75 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         setupDoneOverride: Map<String, Long>? = null,
     ) {
         _isRefreshing.value = true
-        val result = withContext(Dispatchers.IO) {
-            val currentSettings = settings.value
-            val enabled = enabledOverride ?: currentSettings.enabledSlugs
-            val rawDone = setupDoneOverride ?: currentSettings.setupDoneAt
-            val installedSlugs = KnownApps.all.filter { detector.isInstalled(it) }.mapTo(HashSet()) { it.slug }
-            val prunedSettings = currentSettings.copy(setupDoneAt = rawDone).pruneUninstalledSetup(installedSlugs)
-            if (prunedSettings.setupDoneAt != rawDone) {
-                SettingsStore.update(getApplication()) { it.pruneUninstalledSetup(installedSlugs) }
+        try {
+            val result = withContext(Dispatchers.IO) {
+                val appCtx = getApplication<Application>()
+                // Read persisted settings rather than settings.value so the first
+                // scan on resume never sees the default empty Settings() before
+                // DataStore finishes its initial emission.
+                val currentSettings = runCatching { SettingsStore.settings(appCtx).first() }.getOrDefault(settings.value)
+                val enabled = enabledOverride ?: currentSettings.enabledSlugs
+                val rawDone = setupDoneOverride ?: currentSettings.setupDoneAt
+                val installedSlugs = KnownApps.all.filter { detector.isInstalled(it) }.mapTo(HashSet()) { it.slug }
+                val firstInstallTimes = firstInstallTimesFor(appCtx, installedSlugs)
+                val prunedSettings = currentSettings.copy(setupDoneAt = rawDone)
+                    .pruneUninstalledSetup(installedSlugs, firstInstallTimes)
+                if (prunedSettings.setupDoneAt != rawDone) {
+                    try {
+                        SettingsStore.update(appCtx) { it.pruneUninstalledSetup(installedSlugs, firstInstallTimes) }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.w("MainViewModel", "Could not persist pruned setup marks: ${e.javaClass.simpleName}")
+                    }
+                }
+                val detected = detector.detectAll(enabled).associateBy { it.slug }
+
+                val displayList = KnownApps.all.map { app ->
+                    val installed = app.slug in installedSlugs
+                    val isEnabled = app.slug in enabled
+                    val status = detected[app.slug]
+                    val needsSetup = app.setupGuide != null && !prunedSettings.isSetupDone(app.slug)
+
+                    val state = AppPresentation.resolveState(
+                        installed = installed,
+                        enabled = isEnabled,
+                        running = status?.running,
+                        needsSetup = needsSetup,
+                    )
+
+                    AppDisplayInfo(app = app, state = state, status = status)
+                }
+
+                // Problems first. This used to sort by AppState.ordinal, which is
+                // the enum's declaration order -- RUNNING first -- so the apps that
+                // were fine took the top of the screen and anything STOPPED was
+                // pushed below them.
+                AppPresentation.sortForDashboard(displayList)
             }
-            val detected = detector.detectAll(enabled).associateBy { it.slug }
-
-            val displayList = KnownApps.all.map { app ->
-                val installed = app.slug in installedSlugs
-                val isEnabled = app.slug in enabled
-                val status = detected[app.slug]
-                val needsSetup = app.setupGuide != null && !prunedSettings.isSetupDone(app.slug)
-
-                val state = AppPresentation.resolveState(
-                    installed = installed,
-                    enabled = isEnabled,
-                    running = status?.running,
-                    needsSetup = needsSetup,
-                )
-
-                AppDisplayInfo(app = app, state = state, status = status)
-            }
-
-            // Problems first. This used to sort by AppState.ordinal, which is
-            // the enum's declaration order -- RUNNING first -- so the apps that
-            // were fine took the top of the screen and anything STOPPED was
-            // pushed below them.
-            AppPresentation.sortForDashboard(displayList)
+            // If this job was cancelled while IO work ran, don't write stale results
+            coroutineContext.ensureActive()
+            _apps.value = result
+            _summary.value = AppPresentation.summarise(result)
+            checkPermissions()
+            _lastScanDay.value = LocalDate.now().toEpochDay()
+        } finally {
+            _isRefreshing.value = false
         }
-        // If this job was cancelled while IO work ran, don't write stale results
-        coroutineContext.ensureActive()
-        _apps.value = result
-        _summary.value = AppPresentation.summarise(result)
-        checkPermissions()
-        _lastScanDay.value = LocalDate.now().toEpochDay()
-        _isRefreshing.value = false
+    }
+
+    private fun firstInstallTimesFor(ctx: Context, installedSlugs: Set<String>): Map<String, Long> {
+        val pm = ctx.packageManager
+        val out = HashMap<String, Long>()
+        for (slug in installedSlugs) {
+            val app = KnownApps.bySlug[slug] ?: continue
+            if (app.setupGuide == null) continue
+            val ts = app.packages.mapNotNull { pkg ->
+                runCatching { pm.getPackageInfo(pkg, 0).firstInstallTime }.getOrNull()
+            }.maxOrNull()
+            if (ts != null && ts > 0L) out[slug] = ts
+        }
+        return out
     }
 
     fun updateSettings(transform: (Settings) -> Settings) {

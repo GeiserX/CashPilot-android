@@ -338,7 +338,7 @@
     <string name="verdict_setup_one_title">%1$s kurulumunu tamamla</string>
     <string name="verdict_setup_sub">Kazanması için uygulamanın içinden paylaşımı aç. Adımlar için dokun.</string>
     <string name="setup_card_title">Kazanmak için kurulumu tamamla</string>
-    <string name="setup_honest_note">CashPilotClub, %1$s ayarlarını okuyamaz. Bu adımları bitirdiğinde Bitti\'ye dokun.</string>
+    <string name="setup_honest_note">CashPilotClub, %1$s ayarlarını okuyamaz. Bu adımları bitirdiğinde Tamam\'a dokun.</string>
     <string name="setup_done_note">Kurulumu tamamlandı olarak işaretledin. CashPilotClub, %1$s ayarlarını okuyamaz.</string>
     <string name="setup_low_upload_hint">Son 24 saatte neredeyse hiç veri yüklenmedi. Ağ sakin olabilir veya bir kurulum adımı hâlâ kapalı olabilir.</string>
     <string name="setup_show_again">Kurulum adımlarını tekrar göster</string>

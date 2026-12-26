@@ -104,11 +104,17 @@ object Heartbeat {
      * earning before the user confirms those steps, without changing the wire
      * format or sending extra fields.
      */
-    fun appsForReport(detected: List<AppStatus>, settings: Settings): List<AppStatus> =
-        detected.map { app ->
-            val needsSetup = KnownApps.bySlug[app.slug]?.setupGuide != null && !settings.isSetupDone(app.slug)
+    fun appsForReport(
+        detected: List<AppStatus>,
+        settings: Settings,
+        firstInstallTimes: Map<String, Long> = emptyMap(),
+    ): List<AppStatus> {
+        val effective = settings.pruneUninstalledSetup(detected.mapTo(HashSet()) { it.slug }, firstInstallTimes)
+        return detected.map { app ->
+            val needsSetup = KnownApps.bySlug[app.slug]?.setupGuide != null && !effective.isSetupDone(app.slug)
             if (needsSetup) app.copy(running = null) else app
         }
+    }
 
     private const val TAG = "Heartbeat"
     /** SharedPreferences name. res/xml/data_extraction_rules.xml keeps it on this device. */
@@ -420,7 +426,18 @@ object Heartbeat {
         }
         val client = newServerHttpClient(pin)
         return try {
-            val apps = appsForReport(AppDetector(context).detectAll(settings.enabledSlugs), settings)
+            val detected = AppDetector(context).detectAll(settings.enabledSlugs)
+            val pm = context.packageManager
+            val firstInstallTimes = HashMap<String, Long>()
+            for (appStatus in detected) {
+                val known = KnownApps.bySlug[appStatus.slug] ?: continue
+                if (known.setupGuide == null) continue
+                val ts = known.packages.mapNotNull { pkg ->
+                    runCatching { pm.getPackageInfo(pkg, 0).firstInstallTime }.getOrNull()
+                }.maxOrNull()
+                if (ts != null && ts > 0L) firstInstallTimes[appStatus.slug] = ts
+            }
+            val apps = appsForReport(detected, settings, firstInstallTimes)
 
             // Send apps in both formats for backward compatibility:
             // - `apps` (new): rich app data for servers that understand Android workers

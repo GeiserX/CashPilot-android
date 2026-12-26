@@ -338,7 +338,7 @@
     <string name="verdict_setup_one_title">Terminez la configuration de %1$s</string>
     <string name="verdict_setup_sub">Activez le partage dans l\'app pour qu\'elle rapporte. Appuyez dessus pour voir les étapes.</string>
     <string name="setup_card_title">Terminez la configuration</string>
-    <string name="setup_honest_note">CashPilotClub ne peut pas lire les paramètres de %1$s. Appuyez sur Terminé une fois ces étapes effectuées.</string>
+    <string name="setup_honest_note">CashPilotClub ne peut pas lire les paramètres de %1$s. Appuyez sur OK une fois ces étapes effectuées.</string>
     <string name="setup_done_note">Vous avez indiqué que la configuration est terminée. CashPilotClub ne peut pas lire les paramètres de %1$s.</string>
     <string name="setup_low_upload_hint">Presque aucune donnée envoyée ces dernières 24 h. Le réseau peut être calme, ou une étape est peut-être encore désactivée.</string>
     <string name="setup_show_again">Afficher les étapes à nouveau</string>

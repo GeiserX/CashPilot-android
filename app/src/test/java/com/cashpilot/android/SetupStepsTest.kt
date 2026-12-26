@@ -112,6 +112,13 @@ class SetupStepsTest {
             AppState.NEEDS_SETUP,
             AppPresentation.resolveState(true, true, running = true, needsSetup = !afterUninstall.isSetupDone("urnetwork")),
         )
+
+        // Uninstall + reinstall with no refresh in between: firstInstallTime > doneAt still clears the mark.
+        val afterReinstallWithoutScan = afterDone.pruneUninstalledSetup(
+            installedSlugs = setOf("trees-app", "urnetwork"),
+            firstInstallTimes = mapOf("urnetwork" to NOW + 60_000L),
+        )
+        assertFalse(afterReinstallWithoutScan.isSetupDone("urnetwork"))
     }
 
     @Test

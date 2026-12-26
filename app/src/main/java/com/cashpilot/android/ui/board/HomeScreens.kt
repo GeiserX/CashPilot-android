@@ -339,7 +339,7 @@ fun AppDetailScreen(a: AppRow, b: Board, actions: BoardActions, onBack: () -> Un
             }
             Gap(20)
             val guide = a.setupGuide
-            if (guide != null && a.state == AppState.NEEDS_SETUP) {
+            if (guide != null && a.setupDoneAt == null && a.state != AppState.NOT_INSTALLED) {
                 SetupChecklistPanel(a, guide, actions)
             } else if (a.state != AppState.NOT_INSTALLED) {
                 Primary(stringResource(R.string.action_open_app, a.name), { actions.openApp(a) }, Modifier.fillMaxWidth())

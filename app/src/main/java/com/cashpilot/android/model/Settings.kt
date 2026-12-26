@@ -54,12 +54,19 @@ data class Settings(
         copy(setupDoneAt = setupDoneAt - slug)
 
     /**
-     * Drops any Done mark for an app that is no longer installed, so a later
-     * reinstall shows the setup steps again (the other app's settings reset on
-     * uninstall).
+     * Drops any Done mark for an app that is no longer installed or was
+     * reinstalled after the mark was recorded, so a reinstall shows the setup
+     * steps again (the other app's settings reset on uninstall).
      */
-    fun pruneUninstalledSetup(installedSlugs: Set<String>): Settings =
-        if (setupDoneAt.keys.all { it in installedSlugs }) this else copy(setupDoneAt = setupDoneAt.filterKeys { it in installedSlugs })
+    fun pruneUninstalledSetup(
+        installedSlugs: Set<String>,
+        firstInstallTimes: Map<String, Long> = emptyMap(),
+    ): Settings {
+        val kept = setupDoneAt.filter { (slug, doneAt) ->
+            slug in installedSlugs && (firstInstallTimes[slug]?.let { it <= doneAt } ?: true)
+        }
+        return if (kept.size == setupDoneAt.size) this else copy(setupDoneAt = kept)
+    }
 
     /**
      * The settings with a new server address. A different address drops this
