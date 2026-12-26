@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **The app no longer watches Titan Network.** Titan's own guide opens its Android app only for China, and we found no evidence that it pays elsewhere ([sources](https://github.com/GeiserX/CashPilot/blob/main/docs/discontinued-services.md#titan-network-on-android)). After the update Titan is gone from every screen and from the reports to your server. Your other apps keep their settings.
-- **The app no longer watches Nodepay.** CashPilotClub no longer offers Nodepay on any platform, and its Android app only sends you to the website ([sources](https://github.com/GeiserX/CashPilot/blob/main/docs/guides/nodepay.md)). After the update Nodepay is gone from every screen and from the reports to your server. Your other apps keep their settings.
+- **The app no longer watches Titan Network.** Titan's own guide opens its Android app only for China, and we found no evidence that it pays elsewhere ([Titan's guide](https://titannet.gitbook.io/titan-network-en/galileo-testnet/titan-agent-installation-guide/android/install-titan-agent-on-android-phone)). After the update Titan is gone from every screen and from the reports to your server. Your other apps keep their settings.
+- **The app no longer watches Nodepay.** Its Android app no longer earns on the phone: it only sends you to the website. After the update Nodepay is gone from every screen and from the reports to your server. Your other apps keep their settings.
 
 ### Fixed
 
