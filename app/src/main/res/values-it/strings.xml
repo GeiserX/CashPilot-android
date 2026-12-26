@@ -115,6 +115,11 @@
         <item quantity="many">CashPilotClub non può vedere le altre %1$d finché il suo accesso non viene riattivato.</item>
         <item quantity="other">CashPilotClub non può vedere le altre %1$d finché il suo accesso non viene riattivato.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d app non dà un segnale chiaro. Aprila per esserne certo.</item>
+        <item quantity="many">%1$d di app non danno un segnale chiaro. Aprile per esserne certo.</item>
+        <item quantity="other">%1$d app non danno un segnale chiaro. Aprile per esserne certo.</item>
+    </plurals>
     <string name="verdict_server_sub">Ma il tuo server non riceve i report di questo telefono.</string>
     <string name="verdict_late_sub">Ma nessun report è stato inviato %1$s.</string>
     <string name="verdict_ok_sub">Al momento non devi fare nulla.</string>
@@ -182,6 +187,7 @@
     </plurals>
     <string name="detail_stopped">Ferma. Aperta l\'ultima volta %1$s.</string>
     <string name="detail_unknown">CashPilotClub non riesce a vedere se è in esecuzione.</string>
+    <string name="detail_unsure">Nessun segnale chiaro per capire se è in esecuzione. Aprila per esserne certo.</string>
     <string name="detail_hint">Queste app spesso si fermano quando Android le toglie dalla memoria. Di solito basta aprire l\'app per farla ripartire.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Report del server, ultimo %1$d giorno</item>
@@ -273,9 +279,9 @@
     <string name="disclose_reads">Cosa legge CashPilotClub</string>
     <string name="disclose_never">Cosa non legge mai</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Solo se l\'app qui sotto (%1$d) mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui l\'app mostra che è in esecuzione.</item>
-        <item quantity="many">Solo se una delle %1$d app qui sotto mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui queste app mostrano che sono in esecuzione.</item>
-        <item quantity="other">Solo se una delle %1$d app qui sotto mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui queste app mostrano che sono in esecuzione.</item>
+        <item quantity="one">Solo se l\'app qui sotto (%1$d) mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui l\'app mostra che è in esecuzione. Se scompare, CashPilotClub vede anche se l\'hai chiusa tu.</item>
+        <item quantity="many">Solo se una delle %1$d app qui sotto mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui queste app mostrano che sono in esecuzione. Se scompare, CashPilotClub vede anche se l\'hai chiusa tu.</item>
+        <item quantity="other">Solo se una delle %1$d app qui sotto mostra o no in questo momento una notifica permanente. Quella notifica è il modo in cui queste app mostrano che sono in esecuzione. Se scompare, CashPilotClub vede anche se l\'hai chiusa tu.</item>
     </plurals>
     <string name="disclose_notif_never">Il testo delle notifiche, né nulla delle altre app. Ciò che legge resta su questo telefono, a meno che tu non aggiunga il tuo server.</string>
     <plurals name="disclose_usage_reads">

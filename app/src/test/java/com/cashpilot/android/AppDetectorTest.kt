@@ -41,6 +41,8 @@ class AppDetectorTest {
         val traffic: Map<Pair<Int, Long>, List<TrafficBucket>> = emptyMap(),
         /** Network types whose cursor throws after its first bucket. */
         val failingTypes: Set<Int> = emptySet(),
+        val ended: Map<String, Long> = emptyMap(),
+        val forceStopped: Set<String> = emptySet(),
     ) : DetectionSources {
         val usageQueries = mutableListOf<Triple<Int, Long, Long>>()
         val trafficQueries = mutableListOf<Triple<Int, Long, Long>>()
@@ -53,7 +55,9 @@ class AppDetectorTest {
             notificationScans++
             return ongoing
         }
+        override fun notificationEndedAt(packageName: String) = ended[packageName]
         override fun uidOf(packageName: String) = uids[packageName]
+        override fun isForceStopped(packageName: String) = packageName in forceStopped
 
         override fun queryUsage(intervalType: Int, start: Long, end: Long): List<UsageRecord>? {
             usageQueries += Triple(intervalType, start, end)
@@ -91,6 +95,95 @@ class AppDetectorTest {
         mysterium.packageName to 10_002,
         traffmonetizer.packageName to 10_003,
     )
+
+    // ------------------------------------------------- a killed app, and its older traffic
+
+    /** The app moved 13 KB in the last 2 hours, and nothing else shows life. */
+    private fun quiet(
+        ongoing: Set<String>? = emptySet(),
+        ended: Map<String, Long> = emptyMap(),
+        forceStopped: Set<String> = emptySet(),
+        notificationAccess: Boolean = true,
+        usageAccess: Boolean = true,
+        bytes: Long = 13 * 1024,
+    ): Boolean? {
+        val uid = allInstalled.getValue(earnapp.packageName)
+        val sources = FakeSources(
+            notificationAccess, usageAccess, ongoing, allInstalled, ended = ended, forceStopped = forceStopped,
+            traffic = if (!usageAccess) emptyMap() else mapOf(
+                (ConnectivityManager.TYPE_WIFI to now - 2 * hour) to listOf(TrafficBucket(uid, bytes, 0)),
+            ),
+        )
+        return detector(sources).detectAll(setOf(earnapp.slug)).single().running
+    }
+
+    @Test
+    fun `a force-stopped app is stopped at once, whatever it moved before`() {
+        assertEquals(false, quiet(forceStopped = setOf(earnapp.packageName)))
+    }
+
+    @Test
+    fun `a force stop is seen with only one access, or none`() {
+        val stopped = setOf(earnapp.packageName)
+        assertEquals(false, quiet(ongoing = null, notificationAccess = false, forceStopped = stopped))
+        assertEquals(false, quiet(usageAccess = false, forceStopped = stopped))
+        assertEquals(false, quiet(ongoing = null, notificationAccess = false, usageAccess = false, forceStopped = stopped))
+    }
+
+    @Test
+    fun `an app with two packages is stopped only when every installed one is`() {
+        val two = KnownApps.all.firstOrNull { it.packages.size > 1 } ?: return
+        val (a, b) = two.packages
+        fun state(installed: List<String>, stopped: Set<String>) = detector(
+            FakeSources(
+                uids = installed.associateWith { 10_050 + installed.indexOf(it) },
+                forceStopped = stopped,
+                traffic = mapOf((ConnectivityManager.TYPE_WIFI to now - 2 * hour) to listOf(TrafficBucket(10_050, 4096, 0))),
+            ),
+        ).detectAll(setOf(two.slug)).single().running
+        assertEquals(true, state(listOf(a, b), setOf(b)))
+        assertEquals(false, state(listOf(a, b), setOf(a, b)))
+        assertEquals(false, state(listOf(a), setOf(a)))
+    }
+
+    @Test
+    fun `traffic does not prove life once the app's notification has ended`() {
+        // It may be from before the app died, or the app may work on without a
+        // notification. Neither running nor stopped is a fact.
+        assertNull(quiet(ended = mapOf(earnapp.packageName to now - 30 * 60_000)))
+        assertNull(quiet(ended = mapOf(earnapp.packageName to now - 4 * hour)))
+    }
+
+    @Test
+    fun `an ended notification puts only its own package's traffic in doubt`() {
+        val two = KnownApps.all.firstOrNull { it.packages.size > 1 } ?: return
+        val (a, b) = two.packages
+        fun state(trafficUid: Int, uidOfB: Int = 10_051) = detector(
+            FakeSources(
+                uids = mapOf(a to 10_050, b to uidOfB),
+                ended = mapOf(a to now - 30 * 60_000),
+                traffic = mapOf((ConnectivityManager.TYPE_WIFI to now - 2 * hour) to listOf(TrafficBucket(trafficUid, 4096, 0))),
+            ),
+        ).detectAll(setOf(two.slug)).single().running
+        assertEquals(true, state(trafficUid = 10_051))
+        assertNull(state(trafficUid = 10_050))
+        assertNull(state(trafficUid = 10_050, uidOfB = 10_050), "one uid: the bytes can be from either package")
+    }
+
+    @Test
+    fun `an ended notification and no traffic is stopped`() {
+        assertEquals(false, quiet(ended = mapOf(earnapp.packageName to now - 30 * 60_000), bytes = 0))
+    }
+
+    @Test
+    fun `traffic proves life again once all of it is from after the notification ended`() {
+        assertEquals(true, quiet(ended = mapOf(earnapp.packageName to now - 5 * hour)))
+    }
+
+    @Test
+    fun `an app that never showed a notification stays running on traffic alone`() {
+        assertEquals(true, quiet())
+    }
 
     // ------------------------------------------------- notification listener
 

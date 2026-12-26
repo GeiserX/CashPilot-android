@@ -327,7 +327,7 @@ fun AppDetailScreen(a: AppRow, b: Board, actions: BoardActions, onBack: () -> Un
                 Text(
                     when (a.state) {
                         AppState.STOPPED -> stringResource(R.string.detail_stopped, b.ago(s, a.lastActive))
-                        AppState.UNKNOWN -> stringResource(R.string.detail_unknown)
+                        AppState.UNKNOWN -> stringResource(if (b.seesAll) R.string.detail_unsure else R.string.detail_unknown)
                         else -> a.stateWord(s, b.now)
                     },
                     color = when (a.state) {

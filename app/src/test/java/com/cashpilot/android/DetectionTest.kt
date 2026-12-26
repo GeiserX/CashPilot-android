@@ -50,6 +50,32 @@ class DetectionTest {
         )
     }
 
+    // ------------------------------------------- what outweighs old traffic
+
+    private fun resolve(forceStopped: Boolean = false, notificationEnded: Boolean = false, notification: Boolean = false, opened: Boolean = false, traffic: Boolean = true) =
+        Detection.resolveRunning(
+            canSeeNotifications = true,
+            canSeeUsage = true,
+            notificationActive = notification,
+            recentlyActive = opened,
+            hasRecentNetworkActivity = traffic,
+            forceStopped = forceStopped,
+            notificationEnded = notificationEnded,
+        )
+
+    @Test
+    fun `a force stop outweighs every sign of life`() {
+        assertEquals(false, resolve(forceStopped = true, notification = true, opened = true))
+    }
+
+    @Test
+    fun `an ended notification outweighs traffic but not a newer sign of life`() {
+        assertNull(resolve(notificationEnded = true))
+        assertEquals(true, resolve(notificationEnded = true, opened = true))
+        assertEquals(true, resolve(notificationEnded = true, notification = true))
+        assertEquals(false, resolve(notificationEnded = true, traffic = false))
+    }
+
     // ------------------------------------------- negatives need full sight
 
     @Test

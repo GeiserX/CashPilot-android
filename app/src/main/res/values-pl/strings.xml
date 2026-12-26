@@ -133,6 +133,12 @@
         <item quantity="many">CashPilotClub nie widzi %1$d pozostałych aplikacji, dopóki dostęp nie zostanie ponownie włączony.</item>
         <item quantity="other">CashPilotClub nie widzi %1$d pozostałych aplikacji, dopóki dostęp nie zostanie ponownie włączony.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d aplikacja nie daje wyraźnego znaku. Otwórz ją, aby mieć pewność.</item>
+        <item quantity="few">%1$d aplikacje nie dają wyraźnego znaku. Otwórz je, aby mieć pewność.</item>
+        <item quantity="many">%1$d aplikacji nie daje wyraźnego znaku. Otwórz je, aby mieć pewność.</item>
+        <item quantity="other">%1$d aplikacji nie daje wyraźnego znaku. Otwórz je, aby mieć pewność.</item>
+    </plurals>
     <string name="verdict_server_sub">Ale twój serwer nie dostaje raportów z tego telefonu.</string>
     <string name="verdict_late_sub">Ale żaden raport nie wyszedł %1$s.</string>
     <string name="verdict_ok_sub">Teraz nic nie wymaga twojej uwagi.</string>
@@ -209,6 +215,7 @@
 
     <string name="detail_stopped">Zatrzymana. Ostatnio otwarta %1$s.</string>
     <string name="detail_unknown">CashPilotClub nie widzi, czy działa.</string>
+    <string name="detail_unsure">Brak wyraźnego znaku, czy działa. Otwórz ją, aby mieć pewność.</string>
     <string name="detail_hint">Te aplikacje często się zatrzymują, gdy Android usuwa je z pamięci. Otwarcie aplikacji zwykle uruchamia ją ponownie.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Raporty serwera, ostatni %1$d dzień</item>
@@ -313,10 +320,10 @@
     <string name="disclose_reads">CashPilotClub odczytuje</string>
     <string name="disclose_never">Nigdy nie odczytuje</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Tylko to, czy %1$d aplikacja poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem aplikacja pokazuje, że działa.</item>
-        <item quantity="few">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają.</item>
-        <item quantity="many">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają.</item>
-        <item quantity="other">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają.</item>
+        <item quantity="one">Tylko to, czy %1$d aplikacja poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem aplikacja pokazuje, że działa. Jeśli zniknie, CashPilotClub widzi też, czy zamknął je użytkownik.</item>
+        <item quantity="few">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają. Jeśli zniknie, CashPilotClub widzi też, czy zamknął je użytkownik.</item>
+        <item quantity="many">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają. Jeśli zniknie, CashPilotClub widzi też, czy zamknął je użytkownik.</item>
+        <item quantity="other">Tylko to, czy któraś z %1$d aplikacji poniżej pokazuje teraz stałe powiadomienie. Tym powiadomieniem te aplikacje pokazują, że działają. Jeśli zniknie, CashPilotClub widzi też, czy zamknął je użytkownik.</item>
     </plurals>
     <string name="disclose_notif_never">Treści żadnego powiadomienia ani niczego z innych aplikacji. To, co odczytuje, zostaje na tym telefonie, chyba że dodasz własny serwer.</string>
     <plurals name="disclose_usage_reads">

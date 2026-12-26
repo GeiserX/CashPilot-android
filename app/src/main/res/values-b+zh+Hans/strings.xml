@@ -93,6 +93,9 @@
     <plurals name="verdict_unknown_sub">
         <item quantity="other">在重新开启访问权限之前，CashPilotClub 无法查看其余 %1$d 个。</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="other">有 %1$d 个应用没有明确迹象。打开即可确认。</item>
+    </plurals>
     <string name="verdict_server_sub">但你的服务器没有收到这部手机的报告。</string>
     <string name="verdict_late_sub">但%1$s没有发出任何报告。</string>
     <string name="verdict_ok_sub">目前无需你处理任何事。</string>
@@ -154,6 +157,7 @@
     </plurals>
     <string name="detail_stopped">已停止。上次打开于 %1$s。</string>
     <string name="detail_unknown">CashPilotClub 无法查看它是否在运行。</string>
+    <string name="detail_unsure">没有明确迹象表明它是否在运行。打开它即可确认。</string>
     <string name="detail_hint">Android 从内存中清除这些应用时，它们常常会停止。打开应用通常就能让它重新运行。</string>
     <plurals name="detail_server_reports">
         <item quantity="other">服务器报告，最近 %1$d 天</item>
@@ -237,7 +241,7 @@
     <string name="disclose_reads">CashPilotClub 读取</string>
     <string name="disclose_never">它从不读取</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="other">只读取下方 %1$d 个应用中是否有应用此刻正在显示常驻通知。这些应用正是通过这条通知表明自己正在运行。</item>
+        <item quantity="other">只读取下方 %1$d 个应用中是否有应用此刻正在显示常驻通知。这些应用正是通过这条通知表明自己正在运行。如果通知消失，CashPilotClub 还会看到是不是你关闭的。</item>
     </plurals>
     <string name="disclose_notif_never">任何通知的文字，以及其他任何应用的任何内容。它读取的内容会留在这部手机上，除非你添加了自己的服务器。</string>
     <plurals name="disclose_usage_reads">

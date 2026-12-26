@@ -93,6 +93,9 @@
     <plurals name="verdict_unknown_sub">
         <item quantity="other">アクセスがオンに戻るまで、CashPilotClub は残りの %1$d 個を確認できません。</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="other">%1$d 個のアプリにはっきりした兆候がありません。開いて確かめてください。</item>
+    </plurals>
     <string name="verdict_server_sub">ただし、サーバーにこのスマートフォンのレポートが届いていません。</string>
     <string name="verdict_late_sub">ただし、%1$sレポートが送信されていません。</string>
     <string name="verdict_ok_sub">今のところ対応が必要なことはありません。</string>
@@ -154,6 +157,7 @@
     </plurals>
     <string name="detail_stopped">停止しています。最終起動は %1$s です。</string>
     <string name="detail_unknown">CashPilotClub は、このアプリが実行中かどうかを確認できません。</string>
+    <string name="detail_unsure">実行中かどうかを示すはっきりした兆候がありません。開いて確かめてください。</string>
     <string name="detail_hint">これらのアプリは、Android がメモリから消去すると停止することがよくあります。アプリを開くと、通常は再び起動します。</string>
     <plurals name="detail_server_reports">
         <item quantity="other">サーバーのレポート（過去 %1$d 日間）</item>
@@ -237,7 +241,7 @@
     <string name="disclose_reads">CashPilotClub が読み取るもの</string>
     <string name="disclose_never">読み取らないもの</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="other">下の %1$d 個のアプリが、今、常駐通知を表示しているかどうかだけです。これらのアプリは、この通知で実行中であることを示します。</item>
+        <item quantity="other">下の %1$d 個のアプリが、今、常駐通知を表示しているかどうかだけです。これらのアプリは、この通知で実行中であることを示します。通知が消えたときは、あなたが消したかどうかも CashPilotClub が確認します。</item>
     </plurals>
     <string name="disclose_notif_never">通知の本文や、ほかのアプリの情報は一切読み取りません。読み取った情報は、ご自身のサーバーを追加しない限り、このスマートフォン内にとどまります。</string>
     <plurals name="disclose_usage_reads">

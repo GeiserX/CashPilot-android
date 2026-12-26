@@ -93,6 +93,9 @@
     <plurals name="verdict_unknown_sub">
         <item quantity="other">CashPilotClub tidak bisa melihat %1$d lainnya sampai aksesnya aktif lagi.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="other">%1$d aplikasi tidak memberi tanda jelas. Buka untuk memastikan.</item>
+    </plurals>
     <string name="verdict_server_sub">Namun server Anda tidak menerima laporan dari ponsel ini.</string>
     <string name="verdict_late_sub">Namun tidak ada laporan yang terkirim %1$s.</string>
     <string name="verdict_ok_sub">Tidak ada yang perlu Anda lakukan saat ini.</string>
@@ -154,6 +157,7 @@
     </plurals>
     <string name="detail_stopped">Berhenti. Terakhir dibuka %1$s.</string>
     <string name="detail_unknown">CashPilotClub tidak bisa melihat apakah aplikasi ini berjalan.</string>
+    <string name="detail_unsure">Tidak ada tanda jelas apakah aplikasi ini berjalan. Buka untuk memastikan.</string>
     <string name="detail_hint">Aplikasi seperti ini sering berhenti saat Android menghapusnya dari memori. Membuka aplikasi biasanya akan menjalankannya lagi.</string>
     <plurals name="detail_server_reports">
         <item quantity="other">Laporan server, %1$d hari terakhir</item>
@@ -237,7 +241,7 @@
     <string name="disclose_reads">Yang dibaca CashPilotClub</string>
     <string name="disclose_never">Yang tidak pernah dibacanya</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="other">Hanya apakah salah satu dari %1$d aplikasi di bawah sedang menampilkan notifikasi berkelanjutan saat ini. Dengan notifikasi itulah aplikasi tersebut menunjukkan bahwa ia berjalan.</item>
+        <item quantity="other">Hanya apakah salah satu dari %1$d aplikasi di bawah sedang menampilkan notifikasi berkelanjutan saat ini. Dengan notifikasi itulah aplikasi tersebut menunjukkan bahwa ia berjalan. Jika notifikasi itu hilang, CashPilotClub juga melihat apakah Anda yang menutupnya.</item>
     </plurals>
     <string name="disclose_notif_never">Teks notifikasi apa pun, dan apa pun dari aplikasi lain. Yang dibacanya tetap di ponsel ini, kecuali Anda menambahkan server sendiri.</string>
     <plurals name="disclose_usage_reads">

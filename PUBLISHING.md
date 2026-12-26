@@ -95,9 +95,12 @@ The recipe is `fdroid/com.cashpilot.android.yml`. It is a copy of
   GitHub installs without uninstalling. If a build ever stops matching, we can
   drop both keys and let F-Droid sign. Users then lose that freedom to switch,
   and existing F-Droid users cannot get it back.
-- **Anti-feature.** `NonFreeAdd`: each app you do not have has a Sign up
-  button that opens the provider's website with our referral code, and those
-  apps are not free software. The Play Store and Download buttons carry no code.
+- **Anti-feature.** `NonFreeAdd`: the app promotes apps that are not free
+  software. Each app you do not have has a Sign up button that opens the
+  provider's website with our referral code. Most also have a Play Store or
+  Download button, without a code. Download opens the provider's APK or
+  download page, outside any app store. The recipe text names all three
+  buttons, so change it when they change.
 - **Flavour.** The build entry has `gradle: [sideload]`, so F-Droid runs
   `assembleSideloadRelease`, the same task that makes our release APK.
 - **Dependency info block.** Off in `app/build.gradle.kts`

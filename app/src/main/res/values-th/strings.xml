@@ -93,6 +93,9 @@
     <plurals name="verdict_unknown_sub">
         <item quantity="other">CashPilotClub มองไม่เห็นอีก %1$d แอปจนกว่าจะเปิดสิทธิ์เข้าถึงอีกครั้ง</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="other">%1$d แอปไม่มีสัญญาณชัดเจน เปิดแอปเพื่อให้แน่ใจ</item>
+    </plurals>
     <string name="verdict_server_sub">แต่เซิร์ฟเวอร์ไม่ได้รับรายงานจากโทรศัพท์เครื่องนี้</string>
     <string name="verdict_late_sub">แต่ไม่มีรายงานส่งออกไป %1$s</string>
     <string name="verdict_ok_sub">ตอนนี้ไม่มีอะไรต้องจัดการ</string>
@@ -154,6 +157,7 @@
     </plurals>
     <string name="detail_stopped">หยุดแล้ว เปิดล่าสุด %1$s</string>
     <string name="detail_unknown">CashPilotClub มองไม่เห็นว่าแอปนี้ทำงานอยู่หรือไม่</string>
+    <string name="detail_unsure">ไม่มีสัญญาณชัดเจนว่าแอปนี้ทำงานอยู่หรือไม่ เปิดแอปเพื่อให้แน่ใจ</string>
     <string name="detail_hint">แอปเหล่านี้มักหยุดเมื่อ Android ล้างแอปออกจากหน่วยความจำ การเปิดแอปมักจะทำให้แอปเริ่มทำงานอีกครั้ง</string>
     <plurals name="detail_server_reports">
         <item quantity="other">รายงานจากเซิร์ฟเวอร์ %1$d วันที่ผ่านมา</item>
@@ -237,7 +241,7 @@
     <string name="disclose_reads">สิ่งที่ CashPilotClub อ่าน</string>
     <string name="disclose_never">สิ่งที่ไม่อ่านเลย</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="other">อ่านเพียงว่าแอปใดใน %1$d แอปด้านล่างกำลังแสดงการแจ้งเตือนต่อเนื่องอยู่ในขณะนี้หรือไม่ การแจ้งเตือนนั้นคือวิธีที่แอปเหล่านี้แสดงว่ากำลังทำงาน</item>
+        <item quantity="other">อ่านเพียงว่าแอปใดใน %1$d แอปด้านล่างกำลังแสดงการแจ้งเตือนต่อเนื่องอยู่ในขณะนี้หรือไม่ การแจ้งเตือนนั้นคือวิธีที่แอปเหล่านี้แสดงว่ากำลังทำงาน หากการแจ้งเตือนหายไป CashPilotClub จะเห็นด้วยว่าคุณเป็นคนปิดหรือไม่</item>
     </plurals>
     <string name="disclose_notif_never">ข้อความของการแจ้งเตือนใดๆ และข้อมูลใดๆ จากแอปอื่น สิ่งที่อ่านจะอยู่ในโทรศัพท์เครื่องนี้ เว้นแต่จะเพิ่มเซิร์ฟเวอร์ของคุณเอง</string>
     <plurals name="disclose_usage_reads">

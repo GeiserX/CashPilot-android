@@ -115,6 +115,11 @@
         <item quantity="many">CashPilotClub no puede ver las otras %1$d hasta que vuelva a tener acceso.</item>
         <item quantity="other">CashPilotClub no puede ver las otras %1$d hasta que vuelva a tener acceso.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d app no da una señal clara. Ábrela para asegurarte.</item>
+        <item quantity="many">%1$d de apps no dan una señal clara. Ábrelas para asegurarte.</item>
+        <item quantity="other">%1$d apps no dan una señal clara. Ábrelas para asegurarte.</item>
+    </plurals>
     <string name="verdict_server_sub">Pero tu servidor no está recibiendo los informes de este teléfono.</string>
     <string name="verdict_late_sub">Pero no ha salido ningún informe %1$s.</string>
     <string name="verdict_ok_sub">Ahora mismo no tienes que hacer nada.</string>
@@ -182,6 +187,7 @@
     </plurals>
     <string name="detail_stopped">Detenida. Abierta por última vez %1$s.</string>
     <string name="detail_unknown">CashPilotClub no puede ver si está funcionando.</string>
+    <string name="detail_unsure">No hay una señal clara de si está funcionando. Ábrela para asegurarte.</string>
     <string name="detail_hint">Estas apps suelen detenerse cuando Android las quita de la memoria. Abrir la app suele volver a ponerla en marcha.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Informes del servidor, último %1$d día</item>
@@ -273,9 +279,9 @@
     <string name="disclose_reads">Lo que lee CashPilotClub</string>
     <string name="disclose_never">Lo que nunca lee</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Solo si la %1$d app de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que la app indica que está funcionando.</item>
-        <item quantity="many">Solo si alguna de las %1$d apps de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que esas apps indican que están funcionando.</item>
-        <item quantity="other">Solo si alguna de las %1$d apps de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que esas apps indican que están funcionando.</item>
+        <item quantity="one">Solo si la %1$d app de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que la app indica que está funcionando. Si desaparece, CashPilotClub también ve si la descartaste tú.</item>
+        <item quantity="many">Solo si alguna de las %1$d apps de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que esas apps indican que están funcionando. Si desaparece, CashPilotClub también ve si la descartaste tú.</item>
+        <item quantity="other">Solo si alguna de las %1$d apps de abajo muestra o no ahora mismo una notificación permanente. Esa notificación es la forma en que esas apps indican que están funcionando. Si desaparece, CashPilotClub también ve si la descartaste tú.</item>
     </plurals>
     <string name="disclose_notif_never">El texto de cualquier notificación y cualquier cosa de otras apps. Lo que lee se queda en este teléfono, salvo que añadas tu propio servidor.</string>
     <plurals name="disclose_usage_reads">

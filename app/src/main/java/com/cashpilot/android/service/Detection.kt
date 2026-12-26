@@ -34,6 +34,20 @@ package com.cashpilot.android.service
  * That middle row is what STOPPED means, and it is worth acting on. The last row
  * is a different problem with a different fix: grant the permission, do not
  * restart the app.
+ *
+ * ## Two things outweigh old traffic
+ *
+ * Traffic only proves that an app was alive at some point in the last hours, so
+ * an app that was killed kept reading as running until its bytes aged out:
+ *
+ * - **Android marks the app as force-stopped.** It cannot run any code until
+ *   someone opens it, so it is stopped, whatever else was seen.
+ * - **The app's ongoing notification ended.** Bytes from before and after that
+ *   moment look the same in the counters, so traffic alone is `null`: the app
+ *   may be dead, or may work on without a notification.
+ *
+ * An app that never showed a notification has nothing to lose, so its traffic
+ * keeps proving it alive.
  */
 object Detection {
 
@@ -44,6 +58,9 @@ object Detection {
      * @param canSeeUsage usage access is granted — this gates BOTH the
      *   foreground-time lookup and the per-app network counters, which is why
      *   one flag covers two of the three signals
+     * @param forceStopped Android holds the app in its force-stopped state
+     * @param notificationEnded the app's ongoing notification went away, not
+     *   by the user's hand, too recently for the traffic to be from after it
      */
     fun resolveRunning(
         canSeeNotifications: Boolean,
@@ -51,11 +68,19 @@ object Detection {
         notificationActive: Boolean,
         recentlyActive: Boolean,
         hasRecentNetworkActivity: Boolean,
+        forceStopped: Boolean = false,
+        notificationEnded: Boolean = false,
     ): Boolean? {
+        if (forceStopped) return false
+
         // Any positive signal is proof of life regardless of what else is
         // missing. A running app does not become less running because another
         // permission was denied.
-        if (notificationActive || recentlyActive || hasRecentNetworkActivity) return true
+        if (notificationActive || recentlyActive) return true
+
+        // Traffic is proof too, unless it may all be from before the app's
+        // notification ended. Then it proves neither running nor stopped.
+        if (hasRecentNetworkActivity) return if (notificationEnded) null else true
 
         // Nothing positive. That is only meaningful if we could actually look
         // everywhere -- most bandwidth apps run with no visible notification and

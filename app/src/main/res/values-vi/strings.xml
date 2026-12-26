@@ -93,6 +93,9 @@
     <plurals name="verdict_unknown_sub">
         <item quantity="other">CashPilotClub không thấy được %1$d ứng dụng còn lại cho đến khi quyền truy cập được bật lại.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="other">%1$d ứng dụng không có dấu hiệu rõ ràng. Mở ứng dụng để biết chắc.</item>
+    </plurals>
     <string name="verdict_server_sub">Nhưng máy chủ của bạn không nhận được báo cáo từ điện thoại này.</string>
     <string name="verdict_late_sub">Nhưng không có báo cáo nào được gửi đi %1$s.</string>
     <string name="verdict_ok_sub">Hiện không có gì cần bạn xử lý.</string>
@@ -154,6 +157,7 @@
     </plurals>
     <string name="detail_stopped">Đã dừng. Mở lần cuối %1$s.</string>
     <string name="detail_unknown">CashPilotClub không thấy được ứng dụng này có đang chạy không.</string>
+    <string name="detail_unsure">Không có dấu hiệu rõ ràng là ứng dụng có đang chạy không. Mở ứng dụng để biết chắc.</string>
     <string name="detail_hint">Những ứng dụng này thường dừng khi Android xóa chúng khỏi bộ nhớ. Mở ứng dụng thường sẽ khởi động lại nó.</string>
     <plurals name="detail_server_reports">
         <item quantity="other">Máy chủ báo cáo, %1$d ngày qua</item>
@@ -237,7 +241,7 @@
     <string name="disclose_reads">CashPilotClub đọc</string>
     <string name="disclose_never">Không bao giờ đọc</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="other">Chỉ việc một trong %1$d ứng dụng dưới đây có đang hiện thông báo liên tục ngay lúc này hay không. Thông báo đó là cách các ứng dụng này cho biết chúng đang chạy.</item>
+        <item quantity="other">Chỉ việc một trong %1$d ứng dụng dưới đây có đang hiện thông báo liên tục ngay lúc này hay không. Thông báo đó là cách các ứng dụng này cho biết chúng đang chạy. Nếu thông báo biến mất, CashPilotClub cũng thấy được có phải bạn đã đóng nó không.</item>
     </plurals>
     <string name="disclose_notif_never">Nội dung của bất kỳ thông báo nào, và mọi thứ từ bất kỳ ứng dụng nào khác. Những gì nó đọc ở lại trên điện thoại này, trừ khi bạn thêm máy chủ của riêng mình.</string>
     <plurals name="disclose_usage_reads">
