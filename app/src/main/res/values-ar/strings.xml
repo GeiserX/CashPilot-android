@@ -373,6 +373,7 @@
     <string name="settings_usage_off">متوقف، لا أوقات لآخر ظهور</string>
     <string name="settings_battery_off">متوقف لـ CashPilotClub</string>
     <string name="settings_battery_on">مفعّل، قد تتأخر التقارير</string>
+    <string name="settings_battery_on_no_server">مفعّل لـ CashPilotClub</string>
     <string name="language">اللغة</string>
     <string name="language_system">الإعداد التلقائي للنظام</string>
     <string name="language_system_body">يتبع لغة هاتفك</string>

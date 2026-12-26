@@ -312,6 +312,7 @@
     <string name="settings_usage_off">Kapalı · son görülme zamanı yok</string>
     <string name="settings_battery_off">CashPilotClub için kapalı</string>
     <string name="settings_battery_on">Açık · raporlar gecikebilir</string>
+    <string name="settings_battery_on_no_server">CashPilotClub için açık</string>
     <string name="language">Dil</string>
     <string name="language_system">Sistem varsayılanı</string>
     <string name="language_system_body">Telefonunuzun dilini kullanır</string>

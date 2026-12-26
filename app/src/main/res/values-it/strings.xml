@@ -310,6 +310,7 @@
     <string name="settings_usage_off">Disattivato · niente orari di ultimo utilizzo</string>
     <string name="settings_battery_off">Disattivata per CashPilotClub</string>
     <string name="settings_battery_on">Attiva · i report potrebbero arrivare in ritardo</string>
+    <string name="settings_battery_on_no_server">Attiva per CashPilotClub</string>
     <string name="language">Lingua</string>
     <string name="language_system">Predefinita di sistema</string>
     <string name="language_system_body">Segue la lingua del telefono</string>

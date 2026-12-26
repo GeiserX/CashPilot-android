@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **When an app's notification ends, its older traffic no longer counts as proof that it runs.** The app shows **Can't see it**, and asks you to open the app to be sure. A notification that you swipe away does not count (the notification access page now says that the app sees this), and an app that never shows one is judged as before.
 - **Without a server, the home screen no longer warns that reports may arrive late.** The warning returns when you add a server.
 - **Settings > Apps to watch keeps its order while you tap.** The list is in order of name. Before, an app that you switched off moved to the end, and a second tap switched off a different app.
+- **Without a server, the battery row in Settings no longer mentions late reports.** The text returns when you add a server.
 
 ## [1.3.2] - 2026-12-25
 

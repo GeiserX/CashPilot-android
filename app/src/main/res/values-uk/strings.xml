@@ -354,6 +354,7 @@
     <string name="settings_usage_off">Вимк. · немає часу останньої активності</string>
     <string name="settings_battery_off">Вимк. для CashPilotClub</string>
     <string name="settings_battery_on">Увімк. · звіти можуть запізнюватися</string>
+    <string name="settings_battery_on_no_server">Увімк. для CashPilotClub</string>
     <string name="language">Мова</string>
     <string name="language_system">Як у системі</string>
     <string name="language_system_body">Використовується мова телефона</string>
