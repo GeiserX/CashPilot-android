@@ -111,6 +111,10 @@
         <item quantity="one">CashPilotClub sieht %1$d weitere App erst wieder, wenn der Zugriff wieder an ist.</item>
         <item quantity="other">CashPilotClub sieht %1$d weitere Apps erst wieder, wenn der Zugriff wieder an ist.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d App gibt kein klares Zeichen. Öffne sie, um sicher zu sein.</item>
+        <item quantity="other">%1$d Apps geben kein klares Zeichen. Öffne sie, um sicher zu sein.</item>
+    </plurals>
     <string name="verdict_server_sub">Aber dein Server bekommt die Berichte dieses Smartphones nicht.</string>
     <string name="verdict_late_sub">Aber %1$s wurde kein Bericht gesendet.</string>
     <string name="verdict_ok_sub">Gerade ist nichts zu tun.</string>
@@ -181,6 +185,7 @@
 
     <string name="detail_stopped">Gestoppt. Zuletzt geöffnet %1$s.</string>
     <string name="detail_unknown">CashPilotClub sieht nicht, ob sie läuft.</string>
+    <string name="detail_unsure">Kein klares Zeichen, ob sie läuft. Öffne sie, um sicher zu sein.</string>
     <string name="detail_hint">Diese Apps stoppen oft, wenn Android sie aus dem Speicher entfernt. Öffnen startet die App meist wieder.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Server-Berichte, letzter %1$d Tag</item>
@@ -277,8 +282,8 @@
     <string name="disclose_reads">CashPilotClub liest</string>
     <string name="disclose_never">Es liest nie</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Nur, ob die %1$d App unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigt die App, dass sie läuft.</item>
-        <item quantity="other">Nur, ob eine der %1$d Apps unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigen diese Apps, dass sie laufen.</item>
+        <item quantity="one">Nur, ob die %1$d App unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigt die App, dass sie läuft. Verschwindet sie, sieht CashPilotClub auch, ob du sie geschlossen hast.</item>
+        <item quantity="other">Nur, ob eine der %1$d Apps unten gerade eine laufende Benachrichtigung zeigt. Mit dieser Benachrichtigung zeigen diese Apps, dass sie laufen. Verschwindet sie, sieht CashPilotClub auch, ob du sie geschlossen hast.</item>
     </plurals>
     <string name="disclose_notif_never">Den Text einer Benachrichtigung und alles von anderen Apps. Was es liest, bleibt auf diesem Smartphone, außer du fügst deinen eigenen Server hinzu.</string>
     <plurals name="disclose_usage_reads">

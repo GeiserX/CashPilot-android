@@ -111,6 +111,10 @@
         <item quantity="one">CashPilotClub, erişimi yeniden açılana kadar diğer %1$d uygulamayı göremez.</item>
         <item quantity="other">CashPilotClub, erişimi yeniden açılana kadar diğer %1$d uygulamayı göremez.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d uygulama net bir işaret vermiyor. Emin olmak için açın.</item>
+        <item quantity="other">%1$d uygulama net bir işaret vermiyor. Emin olmak için açın.</item>
+    </plurals>
     <string name="verdict_server_sub">Ancak sunucunuz bu telefonun raporlarını almıyor.</string>
     <string name="verdict_late_sub">Ancak %1$s hiç rapor gönderilmedi.</string>
     <string name="verdict_ok_sub">Şu anda yapmanız gereken bir şey yok.</string>
@@ -181,6 +185,7 @@
 
     <string name="detail_stopped">Durdu. Son açılış %1$s.</string>
     <string name="detail_unknown">CashPilotClub çalışıp çalışmadığını göremiyor.</string>
+    <string name="detail_unsure">Çalışıp çalışmadığına dair net bir işaret yok. Emin olmak için açın.</string>
     <string name="detail_hint">Bu uygulamalar, Android onları bellekten temizlediğinde sık sık durur. Uygulamayı açmak genellikle onu yeniden başlatır.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Sunucu raporları, son %1$d gün</item>
@@ -277,8 +282,8 @@
     <string name="disclose_reads">CashPilotClub şunları okur</string>
     <string name="disclose_never">Asla okumadıkları</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir.</item>
-        <item quantity="other">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir.</item>
+        <item quantity="one">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir. Bildirim kaybolursa CashPilotClub onu sizin kapatıp kapatmadığınızı da görür.</item>
+        <item quantity="other">Yalnızca aşağıdaki %1$d uygulamadan birinin şu anda sürekli bir bildirim gösterip göstermediği. Bu uygulamalar çalıştıklarını bu bildirimle gösterir. Bildirim kaybolursa CashPilotClub onu sizin kapatıp kapatmadığınızı da görür.</item>
     </plurals>
     <string name="disclose_notif_never">Herhangi bir bildirimin metni ve başka herhangi bir uygulamadan gelen herhangi bir şey. Kendi sunucunuzu eklemediğiniz sürece okudukları bu telefonda kalır.</string>
     <plurals name="disclose_usage_reads">

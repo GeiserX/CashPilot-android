@@ -157,6 +157,11 @@
         <item quantity="one">CashPilotClub can\'t see the other %1$d until its access is back on.</item>
         <item quantity="other">CashPilotClub can\'t see the other %1$d until its access is back on.</item>
     </plurals>
+    <!-- Both accesses are on, but what Android reports does not settle it. %1$d apps. -->
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d app gives no clear sign. Open it to be sure.</item>
+        <item quantity="other">%1$d apps give no clear sign. Open them to be sure.</item>
+    </plurals>
     <string name="verdict_server_sub">But your server isn\'t getting this phone\'s reports.</string>
     <!-- %1$s is "for 25 min", "since yesterday"... -->
     <string name="verdict_late_sub">But no report has gone out %1$s.</string>
@@ -240,6 +245,7 @@
     <!-- %1$s is an age, such as "3 h ago" -->
     <string name="detail_stopped">Stopped. Last opened %1$s.</string>
     <string name="detail_unknown">CashPilotClub can\'t see whether it runs.</string>
+    <string name="detail_unsure">No clear sign whether it is running. Open it to be sure.</string>
     <string name="detail_hint">These apps often stop when Android clears them from memory. Opening the app usually starts it again.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Server reports, last %1$d day</item>
@@ -365,8 +371,8 @@
     <string name="disclose_never">It never reads</string>
     <!-- %1$d is the number of supported apps, listed below this text -->
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Only whether one of the %1$d apps below is showing an ongoing notification right now. That notification is how those apps show they are running.</item>
-        <item quantity="other">Only whether one of the %1$d apps below is showing an ongoing notification right now. That notification is how those apps show they are running.</item>
+        <item quantity="one">Only whether one of the %1$d apps below is showing an ongoing notification right now. That notification is how those apps show they are running. If it goes away, CashPilotClub also sees whether you dismissed it.</item>
+        <item quantity="other">Only whether one of the %1$d apps below is showing an ongoing notification right now. That notification is how those apps show they are running. If it goes away, CashPilotClub also sees whether you dismissed it.</item>
     </plurals>
     <string name="disclose_notif_never">The text of any notification, and anything from any other app. What it reads stays on this phone, unless you add your own server.</string>
     <plurals name="disclose_usage_reads">

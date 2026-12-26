@@ -66,8 +66,11 @@ class AppDetector internal constructor(
             // 1. It has an active foreground notification, OR
             // 2. It was in foreground within the last 15 minutes, OR
             // 3. It has network activity in the last 2h (bandwidth apps run as background services)
+            // A force stop overrides all three, and an ended notification overrides 3: see Detection.
             val recentlyActive = lastActive?.let { (now - it) < 15 * 60 * 1000 } ?: false
             val hasRecentNetworkActivity = (tx2h + rx2h) > 1024 // >1KB in last 2h
+            val forceStopped = app.packages.filter { sources.uidOf(it) != null }.all(sources::isForceStopped)
+            val endedAt = app.packages.mapNotNull(sources::notificationEndedAt).maxOrNull()
 
             AppStatus(
                 slug = app.slug,
@@ -79,6 +82,8 @@ class AppDetector internal constructor(
                     notificationActive = notificationActive,
                     recentlyActive = recentlyActive,
                     hasRecentNetworkActivity = hasRecentNetworkActivity,
+                    forceStopped = forceStopped,
+                    notificationEnded = endedAt != null && now - endedAt < TRAFFIC_SETTLES,
                 ),
                 notificationActive = notificationActive,
                 netTx24h = tx24h,
@@ -158,6 +163,14 @@ class AppDetector internal constructor(
 
     private companion object {
         const val HOUR = 60 * 60 * 1000L
+
+        /**
+         * How long the 2h traffic window can still hold bytes from before a
+         * given moment. Android counts per-app traffic in 2h blocks and hands
+         * out a part of a block in proportion, and it reads the counters every
+         * 30 minutes: 2h window + 2h block + 30 min.
+         */
+        const val TRAFFIC_SETTLES = 4 * HOUR + HOUR / 2
         val NO_TRAFFIC = 0L to 0L
     }
 }

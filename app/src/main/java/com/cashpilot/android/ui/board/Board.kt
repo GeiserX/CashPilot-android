@@ -117,8 +117,14 @@ data class Board(
     val notInstalled get() = apps.filter { it.state == AppState.NOT_INSTALLED }
     val installed get() = apps.filter { it.state != AppState.NOT_INSTALLED }
 
+    /** Settings, Apps to watch: by name only, so a switch never moves the rows under the user's finger. */
+    val switches get() = installed.sortedBy { it.name.lowercase() }
+
     /** Neither permission: every app reads unknown, so the home screen has nothing true to show. */
     val blind get() = !notif && !usage
+
+    /** Both accesses: an app that still reads unknown gave no clear sign, and no access will change that. */
+    val seesAll get() = notif && usage
     val paired get() = server != ServerState.NONE
     val anyShared get() = watched.any { it.shared && it.usd != null }
     val withoutReading get() = watched.filter { it.usd == null }
@@ -353,7 +359,7 @@ fun Board.verdict(s: Strings): Verdict {
         )
         unknown.isNotEmpty() -> Verdict(
             Tone.WARN, null, s.plural(R.plurals.verdict_unknown_title, n, running.size, n),
-            s.plural(R.plurals.verdict_unknown_sub, unknown.size, unknown.size),
+            s.plural(if (seesAll) R.plurals.verdict_unsure_sub else R.plurals.verdict_unknown_sub, unknown.size, unknown.size),
         )
         server == ServerState.FAILING || server == ServerState.NEEDS_HTTPS ->
             Verdict(Tone.WARN, null, all, s.get(R.string.verdict_server_sub))
@@ -370,7 +376,8 @@ data class Task(val kind: TaskKind, val tone: Tone, val title: String, val body:
 /**
  * Everything that needs the user, most urgent first: stopped apps (by name:
  * Android tells us when an app was last opened, never when it stopped), then
- * the server, then missing access, then battery.
+ * the server, then missing access, then battery. Battery optimisation only
+ * delays reports, so without a server there is nothing to warn about.
  *
  * Both accesses missing is the blind screen, not a pair of tasks.
  */
@@ -412,7 +419,7 @@ fun Board.tasks(s: Strings): List<Task> {
     if (!blind && !usage) {
         out += Task(TaskKind.USAGE, Tone.WARN, s.get(R.string.task_usage_title), s.get(R.string.task_usage_body), s.get(R.string.action_turn_on))
     }
-    if (!battery) {
+    if (paired && !battery) {
         out += Task(
             TaskKind.BATTERY, Tone.WARN, s.get(R.string.task_battery_title),
             s.get(R.string.task_battery_body),

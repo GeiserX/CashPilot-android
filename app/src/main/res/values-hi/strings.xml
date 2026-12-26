@@ -104,6 +104,10 @@
         <item quantity="one">ऐक्सेस फिर से चालू होने तक CashPilotClub बाकी %1$d ऐप नहीं देख सकता।</item>
         <item quantity="other">ऐक्सेस फिर से चालू होने तक CashPilotClub बाकी %1$d ऐप नहीं देख सकता।</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d ऐप से कोई साफ़ संकेत नहीं मिल रहा। पक्का करने के लिए इसे खोलें।</item>
+        <item quantity="other">%1$d ऐप से कोई साफ़ संकेत नहीं मिल रहा। पक्का करने के लिए इन्हें खोलें।</item>
+    </plurals>
     <string name="verdict_server_sub">लेकिन आपके सर्वर को इस फ़ोन की रिपोर्ट नहीं मिल रही हैं।</string>
     <string name="verdict_late_sub">लेकिन %1$s कोई रिपोर्ट नहीं भेजी गई।</string>
     <string name="verdict_ok_sub">अभी आपको कुछ करने की ज़रूरत नहीं है।</string>
@@ -168,6 +172,7 @@
     </plurals>
     <string name="detail_stopped">रुका हुआ। आख़िरी बार %1$s खोला गया।</string>
     <string name="detail_unknown">CashPilotClub नहीं देख सकता कि यह चल रहा है या नहीं।</string>
+    <string name="detail_unsure">साफ़ संकेत नहीं है कि यह चल रहा है या नहीं। पक्का करने के लिए इसे खोलें।</string>
     <string name="detail_hint">जब Android इन ऐप को मेमोरी से हटा देता है, तो ये अक्सर रुक जाते हैं। ऐप खोलने से यह आम तौर पर फिर से चालू हो जाता है।</string>
     <plurals name="detail_server_reports">
         <item quantity="one">सर्वर की रिपोर्ट, पिछला %1$d दिन</item>
@@ -255,8 +260,8 @@
     <string name="disclose_reads">CashPilotClub क्या पढ़ता है</string>
     <string name="disclose_never">यह क्या कभी नहीं पढ़ता</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं।</item>
-        <item quantity="other">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं।</item>
+        <item quantity="one">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं। अगर वह हट जाए, तो CashPilotClub यह भी देखता है कि उसे आपने हटाया या नहीं।</item>
+        <item quantity="other">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं। अगर वह हट जाए, तो CashPilotClub यह भी देखता है कि उसे आपने हटाया या नहीं।</item>
     </plurals>
     <string name="disclose_notif_never">किसी भी सूचना का टेक्स्ट, और किसी दूसरे ऐप की कोई भी चीज़। यह जो पढ़ता है वह इसी फ़ोन पर रहता है, जब तक आप अपना सर्वर नहीं जोड़ते।</string>
     <plurals name="disclose_usage_reads">

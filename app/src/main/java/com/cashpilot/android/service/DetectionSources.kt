@@ -4,6 +4,7 @@ import android.app.usage.NetworkStats
 import android.app.usage.NetworkStatsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import com.cashpilot.android.util.Permissions
 import java.io.Closeable
@@ -38,8 +39,18 @@ internal interface DetectionSources {
      */
     fun ongoingNotifications(): Set<String>?
 
+    /** When the app itself ended its ongoing notification, or null when that was not seen or it is back. */
+    fun notificationEndedAt(packageName: String): Long?
+
     /** The app's uid, or null when the package is not installed. */
     fun uidOf(packageName: String): Int?
+
+    /**
+     * Android holds the package in its stopped state: force-stopped, or never
+     * opened since it was installed. It runs nothing until someone opens it.
+     * Needs neither access. False when the package is not installed.
+     */
+    fun isForceStopped(packageName: String): Boolean
 
     /** One device-wide usage-stats query. Null when the service is missing. */
     fun queryUsage(intervalType: Int, start: Long, end: Long): List<UsageRecord>?
@@ -61,9 +72,16 @@ internal class AndroidDetectionSources(private val context: Context) : Detection
 
     override fun ongoingNotifications(): Set<String>? = AppNotificationListener.snapshot()
 
-    override fun uidOf(packageName: String): Int? =
+    override fun notificationEndedAt(packageName: String): Long? = AppNotificationListener.endedAt(packageName)
+
+    override fun uidOf(packageName: String): Int? = infoOf(packageName)?.uid
+
+    override fun isForceStopped(packageName: String): Boolean =
+        (infoOf(packageName)?.flags ?: 0) and ApplicationInfo.FLAG_STOPPED != 0
+
+    private fun infoOf(packageName: String): ApplicationInfo? =
         try {
-            packageManager.getApplicationInfo(packageName, 0).uid
+            packageManager.getApplicationInfo(packageName, 0)
         } catch (_: PackageManager.NameNotFoundException) {
             null
         }

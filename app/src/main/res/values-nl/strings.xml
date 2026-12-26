@@ -104,6 +104,10 @@
         <item quantity="one">CashPilotClub kan de andere %1$d niet zien tot de toegang weer aan staat.</item>
         <item quantity="other">CashPilotClub kan de andere %1$d niet zien tot de toegang weer aan staat.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d app geeft geen duidelijk teken. Open hem om zeker te zijn.</item>
+        <item quantity="other">%1$d apps geven geen duidelijk teken. Open ze om zeker te zijn.</item>
+    </plurals>
     <string name="verdict_server_sub">Maar je server ontvangt de rapporten van deze telefoon niet.</string>
     <string name="verdict_late_sub">Maar er is %1$s geen rapport verstuurd.</string>
     <string name="verdict_ok_sub">Er hoeft nu niets te gebeuren.</string>
@@ -168,6 +172,7 @@
     </plurals>
     <string name="detail_stopped">Gestopt. Laatst geopend %1$s.</string>
     <string name="detail_unknown">CashPilotClub kan niet zien of hij actief is.</string>
+    <string name="detail_unsure">Geen duidelijk teken of hij actief is. Open hem om zeker te zijn.</string>
     <string name="detail_hint">Deze apps stoppen vaak als Android ze uit het geheugen haalt. De app openen start hem meestal weer.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Serverrapporten, afgelopen %1$d dag</item>
@@ -255,8 +260,8 @@
     <string name="disclose_reads">CashPilotClub leest</string>
     <string name="disclose_never">Het leest nooit</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Alleen of de %1$d app hieronder nu een doorlopende melding toont. Met die melding laat die app zien dat hij actief is.</item>
-        <item quantity="other">Alleen of een van de %1$d apps hieronder nu een doorlopende melding toont. Met die melding laten die apps zien dat ze actief zijn.</item>
+        <item quantity="one">Alleen of de %1$d app hieronder nu een doorlopende melding toont. Met die melding laat die app zien dat hij actief is. Verdwijnt die melding, dan ziet CashPilotClub ook of jij die hebt gesloten.</item>
+        <item quantity="other">Alleen of een van de %1$d apps hieronder nu een doorlopende melding toont. Met die melding laten die apps zien dat ze actief zijn. Verdwijnt die melding, dan ziet CashPilotClub ook of jij die hebt gesloten.</item>
     </plurals>
     <string name="disclose_notif_never">De tekst van meldingen, of wat dan ook van andere apps. Wat het leest blijft op deze telefoon, tenzij je je eigen server toevoegt.</string>
     <plurals name="disclose_usage_reads">

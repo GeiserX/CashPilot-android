@@ -4,6 +4,7 @@ import com.cashpilot.android.BuildConfig
 import com.cashpilot.android.R
 import com.cashpilot.android.board.Situations.NOW
 import com.cashpilot.android.model.AppCategory
+import com.cashpilot.android.model.AppStatus
 import com.cashpilot.android.model.InstallSource
 import com.cashpilot.android.model.KnownApps
 import com.cashpilot.android.model.Settings
@@ -190,6 +191,27 @@ class BoardTest {
     fun `a single non-app problem is shown on its own`() {
         val b = Situations.board(Situations.apps(mapOf("trees-app" to Situations.running("trees-app", 1, 1)), setOf("trees-app")), battery = false)
         assertEquals(listOf(TaskKind.BATTERY), b.tasksToShow(English).map { it.kind })
+    }
+
+    @Test
+    fun `battery optimisation is no problem without a server, and is one again with it`() {
+        val apps = Situations.apps(mapOf("trees-app" to Situations.running("trees-app", 1, 1)), setOf("trees-app"))
+        val alone = Situations.board(apps, settings = Settings(setupCompleted = true), lastHeartbeat = 0, battery = false)
+        assertEquals("No server · everything stays on this phone", alone.serverLine(English).text)
+        assertEquals(emptyList<TaskKind>(), alone.tasks(English).map { it.kind })
+        assertEquals(listOf(TaskKind.BATTERY), Situations.board(apps, battery = false).tasks(English).map { it.kind })
+    }
+
+    @Test
+    fun `with both accesses on, an unknown app is not blamed on a missing access`() {
+        val apps = Situations.apps(
+            mapOf("trees-app" to Situations.running("trees-app", 1, 1), "grass" to AppStatus("grass", running = null)),
+            setOf("trees-app", "grass"),
+        )
+        val v = Situations.board(apps).verdict(English)
+        assertEquals("1 of 2 apps running", v.title)
+        assertEquals("1 app gives no clear sign. Open it to be sure.", v.sub)
+        assertEquals("CashPilotClub can't see the other 1 until its access is back on.", Situations.board(apps, notif = false).verdict(English).sub)
     }
 
     @Test

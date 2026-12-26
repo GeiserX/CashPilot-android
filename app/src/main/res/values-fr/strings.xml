@@ -115,6 +115,11 @@
         <item quantity="many">CashPilotClub ne peut pas voir les %1$d autres tant que son accès n\'est pas rétabli.</item>
         <item quantity="other">CashPilotClub ne peut pas voir les %1$d autres tant que son accès n\'est pas rétabli.</item>
     </plurals>
+    <plurals name="verdict_unsure_sub">
+        <item quantity="one">%1$d application ne donne aucun signe clair. Ouvrez-la pour en être sûr.</item>
+        <item quantity="many">%1$d d\'applications ne donnent aucun signe clair. Ouvrez-les pour en être sûr.</item>
+        <item quantity="other">%1$d applications ne donnent aucun signe clair. Ouvrez-les pour en être sûr.</item>
+    </plurals>
     <string name="verdict_server_sub">Mais votre serveur ne reçoit pas les rapports de ce téléphone.</string>
     <string name="verdict_late_sub">Mais aucun rapport n\'est parti %1$s.</string>
     <string name="verdict_ok_sub">Rien ne demande votre attention pour le moment.</string>
@@ -182,6 +187,7 @@
     </plurals>
     <string name="detail_stopped">Arrêtée. Ouverte pour la dernière fois %1$s.</string>
     <string name="detail_unknown">CashPilotClub ne peut pas voir si elle est en marche.</string>
+    <string name="detail_unsure">Aucun signe clair pour savoir si elle est en marche. Ouvrez-la pour en être sûr.</string>
     <string name="detail_hint">Ces applications s\'arrêtent souvent quand Android les retire de la mémoire. Ouvrir l\'application suffit souvent à la relancer.</string>
     <plurals name="detail_server_reports">
         <item quantity="one">Rapports du serveur, dernier %1$d jour</item>
@@ -273,9 +279,9 @@
     <string name="disclose_reads">Ce que CashPilotClub lit</string>
     <string name="disclose_never">Ce qu\'il ne lit jamais</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">Seulement si l\'application ci-dessous (%1$d) affiche ou non en ce moment une notification permanente. Cette notification est la façon dont elle montre qu\'elle est en marche.</item>
-        <item quantity="many">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche.</item>
-        <item quantity="other">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche.</item>
+        <item quantity="one">Seulement si l\'application ci-dessous (%1$d) affiche ou non en ce moment une notification permanente. Cette notification est la façon dont elle montre qu\'elle est en marche. Si elle disparaît, CashPilotClub voit aussi si c\'est vous qui l\'avez fermée.</item>
+        <item quantity="many">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche. Si elle disparaît, CashPilotClub voit aussi si c\'est vous qui l\'avez fermée.</item>
+        <item quantity="other">Seulement si l\'une des %1$d applications ci-dessous affiche ou non en ce moment une notification permanente. Cette notification est la façon dont ces applications montrent qu\'elles sont en marche. Si elle disparaît, CashPilotClub voit aussi si c\'est vous qui l\'avez fermée.</item>
     </plurals>
     <string name="disclose_notif_never">Le texte des notifications, ni quoi que ce soit d\'une autre application. Ce qu\'il lit reste sur ce téléphone, sauf si vous ajoutez votre propre serveur.</string>
     <plurals name="disclose_usage_reads">

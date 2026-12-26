@@ -155,7 +155,7 @@ fun SettingsScreen(
             Gap(20)
             SectionLabel(stringResource(R.string.settings_section_apps))
             Panel(pad = PaddingValues(0.dp)) {
-                b.installed.forEachIndexed { i, a ->
+                b.switches.forEachIndexed { i, a ->
                     if (i > 0) Divider()
                     // The whole row is the switch: one 56 dp target, one TalkBack stop.
                     Row(
@@ -170,7 +170,7 @@ fun SettingsScreen(
                         Switch(checked = a.state != AppState.DISABLED, onCheckedChange = null)
                     }
                 }
-                if (b.installed.isNotEmpty()) Divider()
+                if (b.switches.isNotEmpty()) Divider()
                 SettingRow(
                     pluralStringResource(R.plurals.settings_all_supported, b.apps.size, b.apps.size),
                     stringResource(R.string.settings_installed_count, b.installed.size, b.notInstalled.size),

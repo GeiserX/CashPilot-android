@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **A force-stopped app shows Stopped at the next check.** Before, its older traffic kept it at Running for hours, and the home screen said that all apps were running.
+- **When an app's notification ends, its older traffic no longer counts as proof that it runs.** The app shows **Can't see it**, and asks you to open the app to be sure. A notification that you swipe away does not count, and an app that never shows one is judged as before.
+- **Without a server, the home screen no longer warns that reports may arrive late.** The warning returns when you add a server.
+- **Settings > Apps to watch keeps its order while you tap.** The list is in order of name. Before, an app that you switched off moved to the end, and a second tap switched off a different app.
+
 ## [1.3.2] - 2026-12-25
 
 ### Removed

@@ -8,9 +8,21 @@ Symptom, cause, fix. The texts in bold are what the app shows.
 
 **Fix:** tap **Allow notification access** and **Allow usage access** on the home screen (or **Turn on** in the list of what needs you), or find CashPilotClub under Android's Settings, Apps, Special app access, and switch both on. Come back to the app; it checks again when it opens.
 
+## An app shows Can't see it, and both accesses are on
+
+**Cause:** the app gave no clear sign. Usually its ongoing notification ended a short time ago. The app moved data in the last hours, but Android does not tell if that was before or after the notification ended. CashPilotClub can also need a moment to connect to Android's notifications after it starts.
+
+**Fix:** open the app. If its notification comes back, it shows Running again. If you do nothing, the state usually becomes Running or Stopped by itself in 4.5 hours or less.
+
+## An app shows Running but I stopped it
+
+**Cause:** an app that you force-stop shows **Stopped** the next time CashPilotClub checks. If the app died in another way and CashPilotClub did not see its notification end, traffic from before keeps it at Running for up to about 4 hours. [How it works](how-it-works.md#running-stopped-or-cant-tell) lists these cases.
+
+**Fix:** pull the home screen down to check again. Turn on both accesses, so that CashPilotClub sees notifications end.
+
 ## An app shows Stopped but it is running
 
-**Cause:** Stopped means that with both accesses granted, the app had no ongoing notification, no foreground use in the last 15 minutes and no more than 1 KB of traffic in the last 2 hours. Android's traffic counters are grouped in blocks of about two hours, so an app that only just started may not show traffic yet.
+**Cause:** Stopped means one of two things. Android marks the app as force-stopped, or, with both accesses granted, the app had no ongoing notification, no foreground use in the last 15 minutes and no more than 1 KB of traffic in the last 2 hours. Android's traffic counters are grouped in blocks of about two hours, so an app that only just started may not show traffic yet.
 
 **Fix:** pull the home screen down to check again after a few minutes. If it stays Stopped while the app is earning, open an issue with the app's name and version.
 

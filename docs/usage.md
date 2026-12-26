@@ -8,7 +8,7 @@ From top to bottom:
 
 - **The verdict.** One line that answers "is everything running?": **All 6 apps running**, **2 of 6 apps stopped**, or **4 of 6 apps running** when CashPilotClub can't see the rest. The ring beside it is green, amber or red to match.
 - **The server line.** **No server · everything stays on this phone** without a server. With one: **Last report 6 min ago · sent every 15 min**, **Paired with … · waiting for the first report** before the first, **No report has reached … for 25 min** in amber when reports fail, or **Last report 2 h ago · reports are late** in amber when none has gone out for over an hour.
-- **What needs you.** When more than one thing is wrong, a numbered list in the order to fix them: stopped apps (by name), then the server, then a missing access, then battery optimisation. Each item has its button. A single stopped app needs no list: its row has an **Open** button.
+- **What needs you.** When more than one thing is wrong, a numbered list in the order to fix them: stopped apps (by name), then the server, then a missing access, then battery optimisation (only with a server, because it only delays reports). Each item has its button. A single stopped app needs no list: its row has an **Open** button.
 - **The apps.** One row per installed, watched app, problems first. Tap a row for its details.
 - **The earnings strip** (below), and **N other supported apps** for the ones not installed.
 
@@ -19,8 +19,8 @@ Pull the screen down to check every app again. The app also checks each time you
 | State | Colour | Meaning | What to do |
 |---|---|---|---|
 | Running | green | One signal proved the app is alive: an ongoing notification, foreground use in the last 15 minutes, or more than 1 KB of traffic in the last 2 hours. The row shows its traffic over the last 24 hours. | Nothing. |
-| Stopped | red | Every signal was available and none showed life. The row says when it was last opened. Android records that, not when the app stopped. | Tap **Open**. Opening the app usually starts it again. |
-| Can't see it | amber | Nothing showed life, and one of the two accesses is missing, so the app cannot know. | Turn the missing access back on; do not restart the app. |
+| Stopped | red | Android marks the app as force-stopped, or every signal was available and none showed life. The row says when it was last opened. Android records that, not when the app stopped. | Tap **Open**. Opening the app usually starts it again. |
+| Can't see it | amber | Nothing showed life, and one of the two accesses is missing, so CashPilotClub cannot know. With both accesses on, it means that the app gave no clear sign: usually its notification ended, and its traffic can be older than that. | If an access is missing, turn it back on; do not restart the app. If both are on, open the app. |
 | Not watched | grey | You switched the app off. It leaves the home screen and the reports. | Switch it back on in Settings, Apps to watch. |
 
 Can't see it is not Stopped on purpose. A phone that cannot see used to report every app as stopped, and a restart does not fix a missing permission. The server gets the same three answers: `running`, `stopped` or `unknown`.
@@ -63,7 +63,7 @@ The gear icon on the home screen opens Settings, grouped by what you are checkin
 
 - **Server:** its state, the API key masked to its last four characters, the address and key fields, and **Test connection**, which saves the address and key, sends one report now and says what the server answered. Typing alone saves nothing, and an address that gets no reports yet gets the report disclosure first ([Configuration](configuration.md)).
 - **This phone:** notification access, usage access and battery optimisation, each with its current state. Tap one to change it.
-- **Apps to watch:** a switch per installed app, and the full list of supported apps.
+- **Apps to watch:** a switch per installed app, in order of name, and the full list of supported apps.
 - **About:** the version and source code, the CashPilotClub server project, the sponsor page, and demo mode.
 
 The app follows the phone's dark or light setting, with the CashPilotClub web dashboard's Classic night and Light colours.
