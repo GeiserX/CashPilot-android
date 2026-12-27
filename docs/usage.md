@@ -6,7 +6,7 @@ Day to day you open the app, read the first line, and leave it alone. It keeps c
 
 From top to bottom:
 
-- **The verdict.** One line that answers "is everything running?": **All 6 apps running**, **2 of 6 apps stopped**, or **4 of 6 apps running** when CashPilotClub can't see the rest. The ring beside it is green, amber or red to match.
+- **The verdict.** One line that answers "is everything running?": **All 6 apps running**, **2 of 6 apps stopped**, **Finish setup for URnetwork** when an app still needs setup steps, or **4 of 6 apps running** when CashPilotClub can't see the rest. The ring beside it is green, red, blue or amber to match.
 - **The server line.** **No server · everything stays on this phone** without a server. With one: **Last report 6 min ago · sent every 15 min**, **Paired with … · waiting for the first report** before the first, **No report has reached … for 25 min** in amber when reports fail, or **Last report 2 h ago · reports are late** in amber when none has gone out for over an hour.
 - **What needs you.** When more than one thing is wrong, a numbered list in the order to fix them: stopped apps (by name), then the server, then a missing access, then battery optimisation (only with a server, because it only delays reports). Each item has its button. A single stopped app needs no list: its row has an **Open** button.
 - **The apps.** One row per installed, watched app, problems first. Tap a row for its details.
@@ -20,14 +20,21 @@ Pull the screen down to check every app again. The app also checks each time you
 |---|---|---|---|
 | Running | green | One signal proved the app is alive: an ongoing notification, foreground use in the last 15 minutes, or more than 1 KB of traffic in the last 2 hours. The row shows its traffic over the last 24 hours. | Nothing. |
 | Stopped | red | Android marks the app as force-stopped, or every signal was available and none showed life. The row says when it was last opened. Android records that, not when the app stopped. | Tap **Open**. Opening the app usually starts it again. |
+| 3 steps left | blue | The app needs setup steps of its own before it earns, and you have not marked them as done. Today that is URnetwork, and ProxyBase Markets in the APK. | Tap the row, follow the steps, then tap **Done**. |
 | Can't see it | amber | Nothing showed life, and one of the two accesses is missing, so CashPilotClub cannot know. With both accesses on, it means that the app gave no clear sign: usually its notification ended, and its traffic can be older than that. | If an access is missing, turn it back on; do not restart the app. If both are on, open the app. |
 | Not watched | grey | You switched the app off. It leaves the home screen and the reports. | Switch it back on in Settings, Apps to watch. |
 
-Can't see it is not Stopped on purpose. A phone that cannot see used to report every app as stopped, and a restart does not fix a missing permission. The server gets the same three answers: `running`, `stopped` or `unknown`.
+Can't see it is not Stopped on purpose. A phone that cannot see used to report every app as stopped, and a restart does not fix a missing permission. The server gets three answers: `running`, `stopped` or `unknown`. An app with steps left is reported as `unknown`.
 
 ## An app's details
 
 Tap a row to see the app's state, an **Open** button, the server's figure for it, its data use over the last 24 hours, when it was last opened, and a **Watched by CashPilotClub** switch. If the app has no launcher entry, **Open** shows its page in Android's settings instead.
+
+### Apps that need setup steps
+
+Some apps share nothing after you install them and sign in. Their page shows **Finish setup to earn**: the steps in order, with the names that the other app uses, and what sharing your connection means. Tap **Done** when you finish. CashPilotClub cannot read the other app's settings, so it takes your word for it.
+
+After that, the app is judged like any other. **Show setup steps again** brings the steps back, and so does a new install of the app. Both clear your confirmation: the app shows its steps left and your server gets `unknown` until you tap **Done** again. If the app runs but uploads almost nothing in 24 hours, a day or more after you tapped Done, the page says that a step may still be off. This needs usage access.
 
 ## When the app cannot see
 

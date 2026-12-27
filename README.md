@@ -41,6 +41,7 @@ More details and help: [issue #202](https://github.com/GeiserX/CashPilot-android
 
 - Watches 17 earning apps: Trees App, MystNodes, Bytelixir, Wipter, URnetwork, Nodle Cash, Grass, Teneo, Honeygain, EarnApp, Earn.fm, PacketStream, ByteBenefit, Traffmonetizer, AntGain, ProxyBase Markets and Uprock. The APK here has all 17. The Google Play build watches the 8 carried on Google Play and leaves out the 9 off-Play / direct-APK apps
 - One line says whether every app is running; when one is not, the home screen says what and gives the button that fixes it, such as **Open**
+- Lists the steps that URnetwork and ProxyBase Markets need inside their own app before they earn
 - Detects each app from its ongoing notification, and confirms activity from its network traffic and recent use
 - Joins your fleet: a report every 15 minutes through WorkManager, so the phone appears next to Docker workers and CashPilotClub Desktop
 - Test connection sends one report and tells you whether the server answered and accepted your key
