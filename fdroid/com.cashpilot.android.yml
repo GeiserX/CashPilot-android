@@ -22,9 +22,9 @@ Binaries:
   https://github.com/GeiserX/CashPilot-android/releases/download/v%v/app-release.apk
 
 Builds:
-  - versionName: 1.3.2
-    versionCode: 10302
-    commit: f7e2753d4d8b433e975d76b4e7859a7da84bf652
+  - versionName: 1.4.0
+    versionCode: 10400
+    commit: d713a0cb4303e4d42d08ed8105f852c58d8d5ca0
     subdir: app
     gradle:
       - sideload
@@ -34,5 +34,5 @@ AllowedAPKSigningKeys: 6ecaaf97d35ea59e18a70cb88d8928bd9d3e6dd27f78ee0d859439b06
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v(\d+\.\d+\.\d+)$
 UpdateCheckData: gradle.properties|VERSION_CODE=(\d+)|gradle.properties|VERSION_NAME=(.+)
-CurrentVersion: 1.3.2
-CurrentVersionCode: 10302
+CurrentVersion: 1.4.0
+CurrentVersionCode: 10400
