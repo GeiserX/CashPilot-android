@@ -34,7 +34,7 @@ Tap a row to see the app's state, an **Open** button, the server's figure for it
 
 Some apps share nothing after you install them and sign in. Their page shows **Finish setup to earn**: the steps in order, with the names that the other app uses, and what sharing your connection means. Tap **Done** when you finish. CashPilotClub cannot read the other app's settings, so it takes your word for it.
 
-After that, the app is judged like any other. **Show setup steps again** brings the steps back, and so does a new install of the app. If the app runs but uploads almost nothing in 24 hours, a day or more after you tapped Done, the page says that a step may still be off.
+After that, the app is judged like any other. **Show setup steps again** brings the steps back, and so does a new install of the app. Both clear your confirmation: the app shows its steps left and your server gets `unknown` until you tap **Done** again. If the app runs but uploads almost nothing in 24 hours, a day or more after you tapped Done, the page says that a step may still be off. This needs usage access.
 
 ## When the app cannot see
 

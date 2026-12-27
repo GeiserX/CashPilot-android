@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Setup steps for apps that do not earn after sign-in alone.** URnetwork starts with Provide mode off, and ProxyBase Markets (only in the APK) starts as a buyer. Such an app now shows **3 steps left** or **2 steps left** instead of **Running**. Its page lists the steps in order and says what sharing your connection means. Tap **Done** when you finish. CashPilotClub cannot read the other app's settings, so your tap is the only confirmation.
 - **Your server gets `unknown` for such an app until you tap Done.** If you already use URnetwork or ProxyBase Markets, open its page after the update and tap **Done** once. If you install the app again, the steps come back.
-- **A hint when almost nothing is uploaded.** If the app runs but uploads less than 1 KB in 24 hours, a day or more after you tapped Done, its page says that a step may still be off.
+- **A hint when almost nothing is uploaded.** If the app runs but uploads less than 1 KB in 24 hours, a day or more after you tapped Done, its page says that a step may still be off. This needs usage access.
 - **Supported apps says it before you install.** URnetwork and ProxyBase Markets each show one line about the extra step.
 
 ### Removed
@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **A force-stopped app shows Stopped at the next check.** Before, its older traffic kept it at Running for hours, and the home screen said that all apps were running.
+- **A force-stopped app shows Stopped at the next check.** An app that still needs setup steps shows its steps left instead. Before, its older traffic kept it at Running for hours, and the home screen said that all apps were running.
 - **When an app's notification ends, its older traffic no longer counts as proof that it runs.** The app shows **Can't see it**, and asks you to open the app to be sure. A notification that you swipe away does not count (the notification access page now says that the app sees this), and an app that never shows one is judged as before.
 - **Without a server, the home screen no longer warns that reports may arrive late.** The warning returns when you add a server.
 - **Settings > Apps to watch keeps its order while you tap.** The list is in order of name. Before, an app that you switched off moved to the end, and a second tap switched off a different app.
