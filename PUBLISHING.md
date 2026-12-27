@@ -10,7 +10,7 @@ reaches each one. The listed name is **CashPilotClub**. The package is
 | Channel | State | What ships there |
 |---|---|---|
 | GitHub Releases | **Live.** Every `vX.Y.Z` tag. | `app-release.apk` (the `sideload` flavour) and `app-release.aab` (the `play` flavour), signed with our release key |
-| F-Droid | **In review.** fdroiddata MR !56196 is open. Its recipe builds 1.3.2 (10302). | Our signed APK, after F-Droid's own build matches it byte for byte |
+| F-Droid | **In review.** fdroiddata MR !56196 is open. Its recipe builds 1.4.0 (10400). | Our signed APK, after F-Droid's own build matches it byte for byte |
 | IzzyOnDroid | **Not requested.** | Would be our signed APK from GitHub Releases |
 | Google Play | **Closed testing.** Package `club.cashpilot.android`, track "Prueba cerrada - Alpha". | The AAB, re-signed by Google (Play App Signing) |
 
