@@ -66,7 +66,7 @@ class SettingsLinksTest {
         val opened = mutableListOf<String>()
         drawSettings(supportLinks = true, opened)
         rule.onNodeWithText("Sponsor the project").performScrollTo().performClick()
-        rule.onNodeWithText("Buy CashPilotClub a coffee").performScrollTo().performClick()
+        rule.onNodeWithText("Buy CashPilot Club a coffee").performScrollTo().performClick()
         assertEquals(listOf(SPONSOR_URL, COFFEE_URL), opened)
         assertEquals("https://www.buymeacoffee.com/geiser", COFFEE_URL)
     }
@@ -76,7 +76,7 @@ class SettingsLinksTest {
         // The play flavour: Google Play's Payments policy refuses donation links outside Play billing.
         drawSettings(supportLinks = false, mutableListOf())
         assertEquals(0, rule.onAllNodesWithText("Sponsor the project").fetchSemanticsNodes().size)
-        assertEquals(0, rule.onAllNodesWithText("Buy CashPilotClub a coffee").fetchSemanticsNodes().size)
+        assertEquals(0, rule.onAllNodesWithText("Buy CashPilot Club a coffee").fetchSemanticsNodes().size)
         rule.onNodeWithText("Privacy policy").performScrollTo()
     }
 

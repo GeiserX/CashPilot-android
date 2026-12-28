@@ -8,7 +8,7 @@ This is a record of one user-testing run, not a guide. It says what testers coul
 - **Baseline:** `main` at 475558d. The app under test in the first walks was the published v1.2.0 APK. The docs were the live docs site.
 - **Testers:** blinded agent walkers. Each one got a persona, a goal, a done condition and a budget of 20 actions per journey. They saw only the public README, the docs site and the release page. No walker read source code.
 - **Phone:** an Android 16 emulator. The walker drove it only through adb: tap, swipe, type, key, screenshot and `adb install`.
-- **Server:** a throwaway CashPilotClub 3.7.0 server in a local container. It held test data only and was destroyed afterwards.
+- **Server:** a throwaway CashPilot Club 3.7.0 server in a local container. It held test data only and was destroyed afterwards.
 - **Docs:** read in headless Chromium.
 - **Scoring:** a separate scorer read each transcript and capped any journey where the walker broke a rule. Examples: acting on something not shown in its last screenshot, or using the shell to search page text. An independent verifier then reproduced each finding. After the fixes, the same briefs were walked again, and a judge compared the two walks. The judge gave each fix one of PROVEN, NOT PROVEN or NOT EXERCISED.
 
@@ -141,16 +141,16 @@ Minor items the re-walks reported. Nothing in them is fixed, and the judge found
 
 ## Prompt for a person's walk
 
-Give this to a person with a real phone. Use Android 13 or newer, and if you can, also a phone from another maker such as Samsung or Xiaomi. They need a CashPilotClub server they installed themselves, with its owner account.
+Give this to a person with a real phone. Use Android 13 or newer, and if you can, also a phone from another maker such as Samsung or Xiaomi. They need a CashPilot Club server they installed themselves, with its owner account.
 
 ---
 
-You are trying the CashPilotClub Android app for the first time. Use only the README (https://github.com/GeiserX/CashPilot-android) and the docs site (https://geiserx.github.io/CashPilot-android/). Write down what you expected, what you saw (exact words) and how long each step took. Take a screenshot whenever something surprises you.
+You are trying the CashPilot Club Android app for the first time. Use only the README (https://github.com/GeiserX/CashPilot-android) and the docs site (https://geiserx.github.io/CashPilot-android/). Write down what you expected, what you saw (exact words) and how long each step took. Take a screenshot whenever something surprises you.
 
 1. **Install on the phone itself.** Open the latest release in the phone's browser, download `app-release.apk` and open it. Write down every question Android asks. If you can, check the file's SHA-256 against the digest on the release page, and say whether the docs helped.
-2. **First run.** Answer each step. When the app sends you to Android's settings, does it open CashPilotClub's own switch? Does one Back bring you back? Does Android block Notification access as a "restricted setting", and if so, could you get past it from the docs? Does Android ask to allow notifications?
+2. **First run.** Answer each step. When the app sends you to Android's settings, does it open CashPilot Club's own switch? Does one Back bring you back? Does Android block Notification access as a "restricted setting", and if so, could you get past it from the docs? Does Android ask to allow notifications?
 3. **Connect.** On your server's Fleet page, find the values the app asks for. Do the server's labels match the app's hints ("Reveal API Key", "the `CASHPILOT_UI_KEY` line")? Try your usual `http://` address first, then the `https://` address. Tap Test connection and copy the app's exact words.
 4. **Check the server.** On the Fleet page, is the phone listed? Is its name exactly the name the app showed you, including the short id in brackets? Save the same server again in the app, then check whether the name still matches after the next report.
 5. **Leave it alone.** Put the phone down for at least an hour with battery optimisation left as it is. Then check: what does the app say about its last report? Does the Fleet page ever show the phone in red?
-6. **Install an earning app you already use,** if you have one. Does CashPilotClub see it?
+6. **Install an earning app you already use,** if you have one. Does CashPilot Club see it?
 7. **Say how it felt.** Which screen worried you or confused you? Was anything about permissions or referral links unclear?

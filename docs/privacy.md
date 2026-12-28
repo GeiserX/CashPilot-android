@@ -1,12 +1,12 @@
 # Privacy policy
 
-CashPilotClub for Android is free software (GPL-3.0-or-later) by GeiserX. This page
+CashPilot Club for Android is free software (GPL-3.0-or-later) by GeiserX. This page
 says what the app reads on your phone, what it sends, and where it sends it.
 
 ## The short version
 
 - The app has no account, no analytics, no ads and no crash reporter.
-- The app sends monitoring data only to the CashPilotClub server **you** add.
+- The app sends monitoring data only to the CashPilot Club server **you** add.
   Without a server, that data stays on the phone.
 - In the Google Play build, you can leave an optional review through Play.
 
@@ -31,7 +31,7 @@ app instead of guessing.
 
 ## What the app sends, and to whom
 
-Only when you add a CashPilotClub server, the app sends a status report to that
+Only when you add a CashPilot Club server, the app sends a status report to that
 server. Before the first report to a new address, the app shows what a report
 holds, and sends nothing unless you tap Connect and send. Then it sends one
 every 15 minutes, one when you open the app, and one when you test or check the
@@ -63,7 +63,7 @@ connection. The report holds:
   once the server issues one, so the server knows the report is yours.
 
 The server is software you run yourself. The developer cannot see it or what it
-stores. To delete the data, delete this phone's worker in your CashPilotClub
+stores. To delete the data, delete this phone's worker in your CashPilot Club
 server.
 
 The app sends the API key, the phone's own key and reports over HTTPS only,
@@ -87,7 +87,7 @@ Releases has no review feature.
 ## Links you tap
 
 For an app you do not have, **Sign up** opens the provider's sign-up page in your
-browser (including CashPilotClub's referral code where available, disclosed at the
+browser (including CashPilot Club's referral code where available, disclosed at the
 top of the Supported apps screen), **Play Store** opens the app's Google Play
 page, and **Download** opens the provider's own download. After that, the provider's own
 privacy policy applies.

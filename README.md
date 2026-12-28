@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="CashPilotClub Android" width="900"/>
+  <img src="docs/images/banner.svg" alt="CashPilot Club Android" width="900"/>
 </p>
 
-# CashPilotClub Android
+# CashPilot Club Android
 
 [![Release](https://img.shields.io/github/v/release/GeiserX/CashPilot-android?style=flat-square)](https://github.com/GeiserX/CashPilot-android/releases/latest)
 [![CI](https://github.com/GeiserX/CashPilot-android/actions/workflows/ci.yml/badge.svg)](https://github.com/GeiserX/CashPilot-android/actions/workflows/ci.yml)
@@ -12,11 +12,11 @@
 
 **Every earner, every box, one view.** Website: https://cashpilot.club, on X: https://x.com/CashPilotClub
 
-> CashPilot is now **CashPilotClub**. Only the name changed: the app ID, this repository and your settings stay as they are, and updates install over your current app.
+> This app was called CashPilot, then CashPilotClub. It is now **CashPilot Club**. Only the name changed: the app ID, this repository and your settings stay as they are, and updates install over your current app.
 
 Questions and ideas: [GitHub Discussions](https://github.com/GeiserX/CashPilot/discussions) or [Discord](https://discord.gg/UzsZYAh2yk).
 
-CashPilotClub Android is the Android agent of [CashPilotClub](https://github.com/GeiserX/CashPilot), the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It checks, without root, which earning apps are installed and running on your phone, and reports them to your CashPilotClub fleet, so the phone shows up next to your servers and desktops.
+CashPilot Club Android is the Android agent of [CashPilot Club](https://github.com/GeiserX/CashPilot), the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. It checks, without root, which earning apps are installed and running on your phone, and reports them to your CashPilot Club fleet, so the phone shows up next to your servers and desktops.
 
 <p align="center">
   <img src="app/src/test/screenshots/screens/home_healthy_dark.png" alt="Home screen, dark: All 6 apps running" width="270"/>
@@ -24,12 +24,12 @@ CashPilotClub Android is the Android agent of [CashPilotClub](https://github.com
 </p>
 
 <p align="center">
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.cashpilot.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FGeiserX%2FCashPilot-android%22%2C%22author%22%3A%22GeiserX%22%2C%22name%22%3A%22CashPilotClub%20for%20Android%22%7D"><img src="docs/images/badge_obtainium.png" alt="Get CashPilotClub for Android on Obtainium" height="54"/></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.cashpilot.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FGeiserX%2FCashPilot-android%22%2C%22author%22%3A%22GeiserX%22%2C%22name%22%3A%22CashPilot%20Club%20for%20Android%22%7D"><img src="docs/images/badge_obtainium.png" alt="Get CashPilot Club for Android on Obtainium" height="54"/></a>
 </p>
 
 ## Android testers wanted
 
-**We need your help.** If you find CashPilotClub useful, please join the Google Play test. Google only lets us publish the app after 12 people have been in the test for 14 days in a row.
+**We need your help.** If you find CashPilot Club useful, please join the Google Play test. Google only lets us publish the app after 12 people have been in the test for 14 days in a row.
 
 1. Join the [testers group](https://groups.google.com/g/geiserx-android-testers) with the Google account you use in the Play Store.
 2. Open the [test page](https://play.google.com/apps/testing/club.cashpilot.android) with the same account and tap **Become a tester**.
@@ -43,21 +43,21 @@ More details and help: [issue #202](https://github.com/GeiserX/CashPilot-android
 - One line says whether every app is running; when one is not, the home screen says what and gives the button that fixes it, such as **Open**
 - Lists the steps that URnetwork and ProxyBase Markets need inside their own app before they earn
 - Detects each app from its ongoing notification, and confirms activity from its network traffic and recent use
-- Joins your fleet: a report every 15 minutes through WorkManager, so the phone appears next to Docker workers and CashPilotClub Desktop
+- Joins your fleet: a report every 15 minutes through WorkManager, so the phone appears next to Docker workers and CashPilot Club Desktop
 - Test connection sends one report and tells you whether the server answered and accepted your key
-- Sends monitoring data only to your own CashPilotClub server or CashPilotClub Desktop
+- Sends monitoring data only to your own CashPilot Club server or CashPilot Club Desktop
 - Setup explains each permission before Android asks, and you can skip the permissions or the server
 - Accessibility tested: 48 dp touch targets, TalkBack labels and order, text at 1.3x, WCAG AA contrast
 - No root, no permanent notification and no battery exemption request; Android 8.0 or later
 
 ## Quick start
 
-1. Download `app-release.apk` from the [latest release](https://github.com/GeiserX/CashPilot-android/releases/latest) and install it. To get updates without checking by hand, tap the **Get it on Obtainium** badge above on your phone instead. It adds CashPilotClub for Android to [Obtainium](https://github.com/ImranR98/Obtainium), which checks GitHub for each new release and offers it as an update. The badge only adds the app to Obtainium: confirm the import, then tap **Install** in Obtainium before you go on to step 2.
-2. Grant Notification Access and Usage Access. Turning battery optimisation off for CashPilotClub is optional and makes late reports less likely; Android can still delay them.
-3. In Settings, enter your CashPilotClub server’s `https://` URL and the fleet key (`CASHPILOT_API_KEY` on the server). Plain `http://` does not work, also on your own network, even where the server's docs say it does. [Set up HTTPS on a local network](docs/configuration.md#the-server-url-use-https) if your server still uses plain HTTP.
+1. Download `app-release.apk` from the [latest release](https://github.com/GeiserX/CashPilot-android/releases/latest) and install it. To get updates without checking by hand, tap the **Get it on Obtainium** badge above on your phone instead. It adds CashPilot Club for Android to [Obtainium](https://github.com/ImranR98/Obtainium), which checks GitHub for each new release and offers it as an update. The badge only adds the app to Obtainium: confirm the import, then tap **Install** in Obtainium before you go on to step 2.
+2. Grant Notification Access and Usage Access. Turning battery optimisation off for CashPilot Club is optional and makes late reports less likely; Android can still delay them.
+3. In Settings, enter your CashPilot Club server’s `https://` URL and the fleet key (`CASHPILOT_API_KEY` on the server). Plain `http://` does not work, also on your own network, even where the server's docs say it does. [Set up HTTPS on a local network](docs/configuration.md#the-server-url-use-https) if your server still uses plain HTTP.
 4. Tap **Test connection**. On the screen that lists what a report sends, tap **Connect and send**. Nothing is saved or sent before that.
 
-Needs Android 8.0 (API 26) or later. To report to a server, it needs a reachable CashPilotClub server, 1.73.2 or newer (including 2.x), or CashPilotClub Desktop 0.39.6 or newer (including 1.x).
+Needs Android 8.0 (API 26) or later. To report to a server, it needs a reachable CashPilot Club server, 1.73.2 or newer (including 2.x), or CashPilot Club Desktop 0.39.6 or newer (including 1.x).
 
 ## Documentation
 
@@ -69,15 +69,15 @@ Everything below is on the site, https://geiserx.github.io/CashPilot-android/.
 - [How it works](https://geiserx.github.io/CashPilot-android/how-it-works/): the three detection APIs, the running rule, what a heartbeat carries, privacy
 - [Troubleshooting](https://geiserx.github.io/CashPilot-android/troubleshooting/): symptom, cause, fix, and what to put in a bug report
 - [Development](https://geiserx.github.io/CashPilot-android/development/): building, tests, releases, the stack
-- [Related projects](https://geiserx.github.io/CashPilot-android/related/): the CashPilotClub server, desktop app and integrations
+- [Related projects](https://geiserx.github.io/CashPilot-android/related/): the CashPilot Club server, desktop app and integrations
 
 ## Related projects
 
-[CashPilotClub](https://github.com/GeiserX/CashPilot), [CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop), [cashpilot-ha](https://github.com/GeiserX/cashpilot-ha), [cashpilot-mcp](https://github.com/GeiserX/cashpilot-mcp).
+[CashPilot Club](https://github.com/GeiserX/CashPilot), [CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop), [cashpilot-ha](https://github.com/GeiserX/cashpilot-ha), [cashpilot-mcp](https://github.com/GeiserX/cashpilot-mcp).
 
 ## Useful tools & discounts
 
-If you are building or growing a CashPilotClub setup, these tools and discounts pair well with it:
+If you are building or growing a CashPilot Club setup, these tools and discounts pair well with it:
 
 - **[Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn)** — single-board computers and sensors to run earners at home.
 - **[FreshMiners](https://freshminers.com/?ref=35)** — mining hardware for the mining earners.
@@ -94,4 +94,4 @@ If you are building or growing a CashPilotClub setup, these tools and discounts 
 
 [GPL-3.0-or-later](LICENSE)
 
-The code license does not cover the "CashPilotClub" name, the earlier name "CashPilot" or the logo. See the [name and logo policy](TRADEMARK.md).
+The code license does not cover the "CashPilot Club" name, the earlier names "CashPilot" and "CashPilotClub", or the logo. See the [name and logo policy](TRADEMARK.md).

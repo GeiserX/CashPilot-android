@@ -1,7 +1,7 @@
-# Publishing CashPilotClub for Android
+# Publishing CashPilot Club for Android
 
 Where the app is published, what each channel still needs, and how a release
-reaches each one. The listed name is **CashPilotClub**. The package is
+reaches each one. The listed name is **CashPilot Club**. The package is
 `com.cashpilot.android` on GitHub, F-Droid and IzzyOnDroid, and
 `club.cashpilot.android` on Google Play.
 
@@ -219,7 +219,7 @@ Keep any keystore out of this repository.
 
 ### Data safety answers
 
-The app sends monitoring data only to the CashPilotClub server the user adds.
+The app sends monitoring data only to the CashPilot Club server the user adds.
 The report goes every 15 minutes, when the app opens and when the server details change.
 
 | Data type | Collected | Why |
@@ -257,7 +257,7 @@ this table together.
 
 | Form | Answer |
 |---|---|
-| App access | Nothing needs a login. A reviewer reaches the demo with sample data through Get started > Continue without them > Use without a server > Show a demo with sample data, or later through Settings > About > Demo mode. The demo cannot open or install apps and does not pair with a server. To review pairing and reports, the reviewer needs a CashPilotClub server; give Google a test server address and key in the review notes. |
+| App access | Nothing needs a login. A reviewer reaches the demo with sample data through Get started > Continue without them > Use without a server > Show a demo with sample data, or later through Settings > About > Demo mode. The demo cannot open or install apps and does not pair with a server. To review pairing and reports, the reviewer needs a CashPilot Club server; give Google a test server address and key in the review notes. |
 | Ads | The app has no ad SDK and shows no ad placements. An install link marked **Referral** opens the provider's sign-up page with our referral code. The full store description already says so in every language, and the disclosure applies only to links marked Referral. Answer the Ads question with that in mind. |
 | Advertising ID | No. The app does not declare `AD_ID` and has no ads or analytics SDK. |
 | Financial features | None. The app shows figures the user's own server reports. It grants no rewards, holds no wallet and makes no transactions. |

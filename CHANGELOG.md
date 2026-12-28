@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-29
+
+### Changed
+
+- **The app is now called CashPilot Club, in two words.** Its earlier names were CashPilot and CashPilotClub. Only the name changed, in the app, its store texts and its docs, in all 20 languages. The app ID and your settings stay the same, and this version installs over your current app.
+
 ## [1.4.0] - 2026-12-27
 
 ### Added

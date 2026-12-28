@@ -106,7 +106,7 @@ class BoardTest {
         assertEquals(ServerState.NEEDS_HTTPS, b.server)
         assertTrue(b.serverLine(English).text.contains("https://"))
         assertEquals(
-            "CashPilotClub requires HTTPS on every network, including your own. " +
+            "CashPilot Club requires HTTPS on every network, including your own. " +
                 "For 192.168.1.10, use the fleet port with its server key or an HTTPS proxy.",
             b.tasks(English).single().body,
         )
@@ -211,7 +211,7 @@ class BoardTest {
         val v = Situations.board(apps).verdict(English)
         assertEquals("1 of 2 apps running", v.title)
         assertEquals("1 app gives no clear sign. Open it to be sure.", v.sub)
-        assertEquals("CashPilotClub can't see the other 1 until its access is back on.", Situations.board(apps, notif = false).verdict(English).sub)
+        assertEquals("CashPilot Club can't see the other 1 until its access is back on.", Situations.board(apps, notif = false).verdict(English).sub)
     }
 
     @Test
