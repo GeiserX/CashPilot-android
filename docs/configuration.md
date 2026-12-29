@@ -6,7 +6,7 @@ Everything the app stores, where you set it, and what it does. There are no conf
 
 | Setting | Where you set it | Stored as | Default | What it does |
 |---|---|---|---|---|
-| Server address | Setup step 3, or Settings, Server | `server_url` | empty | Base URL of your CashPilotClub server. Heartbeats go to `<url>/api/workers/heartbeat`; a trailing `/` is ignored. Empty means standalone: no heartbeats, no earnings. |
+| Server address | Setup step 3, or Settings, Server | `server_url` | empty | Base URL of your CashPilot Club server. Heartbeats go to `<url>/api/workers/heartbeat`; a trailing `/` is ignored. Empty means standalone: no heartbeats, no earnings. |
 | API key | Setup step 3, or Settings, Server | `api_key` | empty | The server's `CASHPILOT_API_KEY`. Used only until the phone has its own key (next section). |
 | Server key | Setup step 3, or Settings, Server | `ui_key` | empty | Optional. The server's endpoint id, the `CASHPILOT_UI_KEY` line on its Fleet page. With it, reports go only to a server that proves it holds that key ([next section](#the-server-key-pinning-the-fleet-port)). |
 | Per-worker key | Nothing to set: the server issues it | `worker_key` | empty | This phone's own key, received on its first heartbeat and used for every heartbeat after that. Saving a different API key or another server with **Test connection** drops it, so the next heartbeat enrolls again with the key you entered. The same server written with a trailing `/` or the host in capitals keeps it. |
@@ -20,7 +20,7 @@ The Play build keeps a separate local DataStore called `review_days`. It holds t
 
 ## The server key: pinning the fleet port
 
-A CashPilotClub server from 3.5.0 on also listens on its fleet port, `8443` by default, for boxes and phones. The port speaks TLS 1.3 only and sends a self-signed certificate made from the server's own key. To use it, copy two lines from the server's Fleet page, under **Add a box**:
+A CashPilot Club server from 3.5.0 on also listens on its fleet port, `8443` by default, for boxes and phones. The port speaks TLS 1.3 only and sends a self-signed certificate made from the server's own key. To use it, copy two lines from the server's Fleet page, under **Add a box**:
 
 - `CASHPILOT_UI_FLEET_URL`, for example `https://192.168.1.10:8443`, goes in **Server address**;
 - `CASHPILOT_UI_KEY`, 64 hex characters, goes in **Server key**.
@@ -32,7 +32,7 @@ With a server key, each report checks the server before it sends anything. The s
 - The field accepts exactly the 64 characters, in either case. Anything else turns it red, and no report is sent.
 - A server key needs an `https://` address. With an `http://` address the field turns red, and no report is sent.
 - Changing the server key drops the per-worker key, so the next report enrolls again with the API key.
-- The phone must reach the fleet port: on the same network, or over your VPN. With the server's defaults it cannot. The server owner sets these on the server, as CashPilotClub's [A phone on the fleet port](https://geiserx.github.io/CashPilot/fleet/#a-phone-on-the-fleet-port) shows:
+- The phone must reach the fleet port: on the same network, or over your VPN. With the server's defaults it cannot. The server owner sets these on the server, as CashPilot Club's [A phone on the fleet port](https://geiserx.github.io/CashPilot/fleet/#a-phone-on-the-fleet-port) shows:
     - `CASHPILOT_BIND_ADDR` defaults to `127.0.0.1`, which no phone can reach. Set it in the server's `.env` to the server's LAN or Tailscale address.
     - `CASHPILOT_BIND_ADDR` sets the host address for both the fleet port and the dashboard port `8080`. So a reverse proxy that targets `127.0.0.1:8080` stops reaching the dashboard after this change. Either point the proxy at the new address on port `8080`, or bind the dashboard alone to `127.0.0.1` in the UI `ports:` line of the server's compose file and leave the fleet port on `CASHPILOT_BIND_ADDR`.
     - In the `CASHPILOT_UI_FLEET_URL` line, replace `<this host>` with that same address.
@@ -44,21 +44,21 @@ With a server key, each report checks the server before it sends anything. The s
 
 All server addresses need `https://`, including LAN addresses, local names and addresses reached over a VPN. Reports stop if an older version saved an `http://` address. Enter an HTTPS address in Settings and test the connection to start reporting again.
 
-**The server's docs disagree with this app, and for the phone they are out of date.** CashPilotClub's fleet page has a list of LAN addresses and local names where [plain `http://` works](https://geiserx.github.io/CashPilot/fleet/#plain-http-only-on-your-own-network), and says the Android app uses the same list. That was true before 1.2.0. Since 1.2.0 this app refuses `http://` on every network, so an address from that list does not work here. For the phone, follow this page, not the server's. The server owner has two ways to give the phone an `https://` address:
+**The server's docs disagree with this app, and for the phone they are out of date.** CashPilot Club's fleet page has a list of LAN addresses and local names where [plain `http://` works](https://geiserx.github.io/CashPilot/fleet/#plain-http-only-on-your-own-network), and says the Android app uses the same list. That was true before 1.2.0. Since 1.2.0 this app refuses `http://` on every network, so an address from that list does not work here. For the phone, follow this page, not the server's. The server owner has two ways to give the phone an `https://` address:
 
-- **CashPilotClub 3.5.0 or later.** Use the [fleet port address and server key](#the-server-key-pinning-the-fleet-port). A private IP works, and the server can stay on your LAN or VPN.
-- **An HTTP-only server, including the CashPilotClub Desktop hub.** Run an HTTPS reverse proxy on the server host. Use a certificate Android trusts for the name the phone will use. Keep the proxy reachable only on your LAN or VPN and forward to the server's HTTP port over loopback. In the app, enter the proxy's `https://` address and the API key, and leave **Server key** blank. A name that resolves to a private IP on your network can use a certificate issued via DNS validation, without opening an inbound port to the internet.
+- **CashPilot Club 3.5.0 or later.** Use the [fleet port address and server key](#the-server-key-pinning-the-fleet-port). A private IP works, and the server can stay on your LAN or VPN.
+- **An HTTP-only server, including the CashPilot Club Desktop hub.** Run an HTTPS reverse proxy on the server host. Use a certificate Android trusts for the name the phone will use. Keep the proxy reachable only on your LAN or VPN and forward to the server's HTTP port over loopback. In the app, enter the proxy's `https://` address and the API key, and leave **Server key** blank. A name that resolves to a private IP on your network can use a certificate issued via DNS validation, without opening an inbound port to the internet.
 
 ## The fleet key and enrollment
 
-CashPilotClub servers from 1.0.0 give every worker its own key; the shared `CASHPILOT_API_KEY` is only for a worker's first contact.
+CashPilot Club servers from 1.0.0 give every worker its own key; the shared `CASHPILOT_API_KEY` is only for a worker's first contact.
 
 1. The first heartbeat authenticates with the API key you entered (the fleet key).
 2. The server answers with a key for this phone. The app stores it as `worker_key` and uses it from the next heartbeat on. The server repeats the key in its answers until the phone has used it once.
 3. The per-worker key lasts only while the saved API key stays the same. Saving a different API key with **Test connection** drops it, and an empty key counts as different. With a new key, the next heartbeat enrolls again with that key. With an empty key, the phone has no key left and stops reporting. Clearing the field without **Test connection** saves nothing, so the phone keeps reporting with the saved keys.
 4. If the server answers **401** to the per-worker key (for example after the worker was removed on the server), the app deletes that key and enrolls again on the next heartbeat with the fleet key.
 
-The server side of this is on CashPilotClub's [fleet page](https://geiserx.github.io/CashPilot/fleet/#authentication).
+The server side of this is on CashPilot Club's [fleet page](https://geiserx.github.io/CashPilot/fleet/#authentication).
 
 ## Heartbeat timing
 
@@ -69,7 +69,7 @@ The server side of this is on CashPilotClub's [fleet page](https://geiserx.githu
 
 ## Monitored apps
 
-The app knows these apps. The slug is the name the CashPilotClub server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases watches all 17. The Google Play build watches the first 8 and leaves out the remaining 9, which Google Play does not carry or Play Protect removes.
+The app knows these apps. The slug is the name the CashPilot Club server uses for the service; the package name is what the phone looks for. The APK from GitHub Releases watches all 17. The Google Play build watches the first 8 and leaves out the remaining 9, which Google Play does not carry or Play Protect removes.
 
 | App | Slug | Package | Builds |
 |---|---|---|---|
@@ -91,7 +91,7 @@ The app knows these apps. The slug is the name the CashPilotClub server uses for
 | ProxyBase Markets | `proxybase-xyz` | `xyz.proxybase.desktop` | APK only |
 | Uprock | `uprock` | `com.uprock.mining` | APK only |
 
-IPRoyal Pawns and Repocket (both ended bandwidth sharing) are no longer watched. Neither is Noderr: its app's code does things its site does not explain. Neither is Titan Network: Titan's own guide opens its Android app only for China ([Titan's guide](https://titannet.gitbook.io/titan-network-en/galileo-testnet/titan-agent-installation-guide/android/install-titan-agent-on-android-phone)). Neither is Nodepay: its Android app no longer earns on the phone and only sends you to the website. Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilotClub catalog does not list them.
+IPRoyal Pawns and Repocket (both ended bandwidth sharing) are no longer watched. Neither is Noderr: its app's code does things its site does not explain. Neither is Titan Network: Titan's own guide opens its Android app only for China ([Titan's guide](https://titannet.gitbook.io/titan-network-en/galileo-testnet/titan-agent-installation-guide/android/install-titan-agent-on-android-phone)). Neither is Nodepay: its Android app no longer earns on the phone and only sends you to the website. Neither are Acurast Lite, Money SMS, McMoney and SMS Profit: the CashPilot Club catalog does not list them.
 
 An app added in an update starts switched on, also for people who saved settings before. Traffmonetizer, which came back in 1.3.1, is the exception. It stays off if you switched it off before, and it can be off if you first installed the app with 1.3.0. Switch it on in Settings > Apps to watch.
 

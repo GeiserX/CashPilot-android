@@ -1,6 +1,6 @@
 # How it works
 
-CashPilotClub Android detects which passive income apps are installed and running on the phone with three Android APIs. None of them needs root.
+CashPilot Club Android detects which passive income apps are installed and running on the phone with three Android APIs. None of them needs root.
 
 | API | Signal | Latency |
 |-----|--------|---------|
@@ -10,14 +10,14 @@ CashPilotClub Android detects which passive income apps are installed and runnin
 
 The latency is how long the signal can stay on after the app dies. Android counts traffic in blocks of two hours and hands out part of a block in proportion, so the last 2 hours can include bytes that are almost 4 hours old.
 
-It sends periodic heartbeats to your CashPilotClub server, so the fleet view shows phones next to the Docker workers.
+It sends periodic heartbeats to your CashPilot Club server, so the fleet view shows phones next to the Docker workers.
 
 ```
-CashPilotClub Server (fleet dashboard)
+CashPilot Club Server (fleet dashboard)
         ^
         | POST /api/workers/heartbeat (Bearer auth, HTTPS only)
         |
-CashPilotClub Android
+CashPilot Club Android
 ├── HeartbeatWorker (WorkManager, POST every 15 min)
 ├── AppNotificationListener (instant app detection)
 ├── AppDetector (UsageStats + NetworkStats)
@@ -42,8 +42,8 @@ Two things outweigh traffic, because traffic only shows that the app was alive a
 An app that never shows a notification keeps its running state on traffic alone. Some deaths leave no sign, and then old traffic can keep an app at running for up to about 4 hours:
 
 - the phone killed an app that showed no notification;
-- Notification Access is off, so CashPilotClub did not see the notification end;
-- CashPilotClub was not running when the notification ended;
+- Notification Access is off, so CashPilot Club did not see the notification end;
+- CashPilot Club was not running when the notification ended;
 - the phone restarted and the app did not start again.
 
 Usage Access covers two of the three signals (foreground time and traffic), so without it most bandwidth apps, which run in the background without a visible notification, cannot be judged. The heartbeat sends the same three answers as `running`, `stopped` and `unknown`, so the fleet page does not report a stopped app the phone never saw.
@@ -55,13 +55,13 @@ Usage Access covers two of the three signals (foreground time and traffic), so w
 - A phone updated from app 1.1.0 or older sends the server it was set to at the update its earlier name instead of `client_id`, so that server keeps seeing the same worker. The name holds the first 8 characters of the phone's Android ID: the app copied it once, at the first start after the update, and once it has saved its install id it never reads the Android ID again (a failed save means the next try reads it once more). Clearing the app's data drops the copy. Any other server gets the install id.
 - With the old name, the phone sends its install id as `new_client_id`. A CashPilot server that supports it moves the worker to the install id when the phone reports with its own key, and keeps the row, its key, settings and history. The reply's `client_id` tells the phone the worker moved. Once the phone has that reply and has saved the change, it deletes the copied name and reports under the install id from then on. Until then, as when a reply is lost, the next report to that server carries the old name again (any other server gets the install id), and the server answers it under the install id. An older server, or CashPilot Desktop, ignores the field, and the phone keeps the old name for it.
 - For each installed, switched-on app: its slug, the running answer, whether its ongoing notification is showing, bytes uploaded and downloaded over the last 24 hours, and its last foreground time.
-- The same apps again as `containers`, the shape older CashPilotClub servers read, so they still list the phone.
+- The same apps again as `containers`, the shape older CashPilot Club servers read, so they still list the phone.
 - `system_info`: `Android`, the Android version and API level, the CPU architecture, `device_type: android` and this app's version, which lets the fleet page flag phones on an old build.
 
 The server's answer can carry this phone's own key (see [Configuration](configuration.md#the-fleet-key-and-enrollment)) and the earnings figures the home screen shows.
 
 ## Privacy
 
-The app sends reports only to your own CashPilotClub server, once you add one. Links you tap in the app (GitHub, signup pages, the Play Store) open in your browser. The Play build can also ask Google Play to offer an [optional review](privacy.md#google-play-reviews).
+The app sends reports only to your own CashPilot Club server, once you add one. Links you tap in the app (GitHub, signup pages, the Play Store) open in your browser. The Play build can also ask Google Play to offer an [optional review](privacy.md#google-play-reviews).
 
 The app sends reports and bearer tokens only over HTTPS, including on your own network. See [how to connect to a local server](configuration.md#the-server-url-use-https).

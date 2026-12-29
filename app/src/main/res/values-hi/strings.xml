@@ -101,8 +101,8 @@
         <item quantity="other">चल रहे ऐप: %2$d में से %1$d</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="one">ऐक्सेस फिर से चालू होने तक CashPilotClub बाकी %1$d ऐप नहीं देख सकता।</item>
-        <item quantity="other">ऐक्सेस फिर से चालू होने तक CashPilotClub बाकी %1$d ऐप नहीं देख सकता।</item>
+        <item quantity="one">ऐक्सेस फिर से चालू होने तक CashPilot Club बाकी %1$d ऐप नहीं देख सकता।</item>
+        <item quantity="other">ऐक्सेस फिर से चालू होने तक CashPilot Club बाकी %1$d ऐप नहीं देख सकता।</item>
     </plurals>
     <plurals name="verdict_unsure_sub">
         <item quantity="one">%1$d ऐप से कोई साफ़ संकेत नहीं मिल रहा। पक्का करने के लिए इसे खोलें।</item>
@@ -120,13 +120,13 @@
     <string name="task_late_title">रिपोर्ट देर से जा रही हैं</string>
     <string name="task_late_body">%1$s कोई रिपोर्ट नहीं भेजी गई। Android बैकग्राउंड काम को रोक कर रखता है, ख़ासकर तब जब बैटरी ऑप्टिमाइज़ेशन चालू हो या नेटवर्क न हो।</string>
     <string name="task_https_title">रिपोर्ट नहीं भेजी जा रही हैं</string>
-    <string name="task_https_body">CashPilotClub को हर नेटवर्क पर HTTPS चाहिए, आपके अपने नेटवर्क पर भी। %1$s के लिए सर्वर कुंजी के साथ फ़्लीट पोर्ट या HTTPS प्रॉक्सी इस्तेमाल करें।</string>
+    <string name="task_https_body">CashPilot Club को हर नेटवर्क पर HTTPS चाहिए, आपके अपने नेटवर्क पर भी। %1$s के लिए सर्वर कुंजी के साथ फ़्लीट पोर्ट या HTTPS प्रॉक्सी इस्तेमाल करें।</string>
     <string name="task_notif_title">सूचना का ऐक्सेस बंद है</string>
-    <string name="task_notif_body">इसके फिर से चालू होने तक CashPilotClub नहीं बता सकता कि कौन-से ऐप चल रहे हैं।</string>
+    <string name="task_notif_body">इसके फिर से चालू होने तक CashPilot Club नहीं बता सकता कि कौन-से ऐप चल रहे हैं।</string>
     <string name="task_usage_title">इस्तेमाल का ऐक्सेस बंद है</string>
     <string name="task_usage_body">इसके फिर से चालू होने तक आख़िरी बार दिखने का समय और डेटा इस्तेमाल नहीं दिखेगा।</string>
     <string name="task_battery_title">रिपोर्ट देर से पहुँच सकती हैं</string>
-    <string name="task_battery_body">CashPilotClub के लिए बैटरी ऑप्टिमाइज़ेशन चालू है, इसलिए स्क्रीन बंद होने पर Android रिपोर्ट रोक सकता है।</string>
+    <string name="task_battery_body">CashPilot Club के लिए बैटरी ऑप्टिमाइज़ेशन चालू है, इसलिए स्क्रीन बंद होने पर Android रिपोर्ट रोक सकता है।</string>
     <plurals name="earnings_label">
         <item quantity="one">आपके सर्वर की रिपोर्ट, पिछला %1$d दिन</item>
         <item quantity="other">आपके सर्वर की रिपोर्ट, पिछले %1$d दिन</item>
@@ -154,9 +154,9 @@
     <string name="pair_unreachable_body">पता जाँचें, और यह भी कि यह फ़ोन उस तक पहुँच सकता है: एक ही नेटवर्क पर, या आपके VPN से।</string>
     <string name="pair_url_refused_title">इस पते के लिए https:// ज़रूरी है</string>
     <string name="pair_rejected_title">सर्वर ने एक गड़बड़ी के साथ जवाब दिया</string>
-    <string name="pair_rejected_body">सर्वर तक पहुँचा जा सकता है, लेकिन उसने रिपोर्ट स्वीकार नहीं की। जाँचें कि उस पर CashPilotClub का हाल का रिलीज़ चल रहा है।</string>
-    <string name="pair_not_cashpilot_title">%1$s ने जवाब दिया, लेकिन CashPilotClub के रूप में नहीं</string>
-    <string name="pair_not_cashpilot_body">इस पते पर कुछ और जवाब दे रहा है, जैसे कोई लॉगिन पेज या दूसरा ऐप। वही पता इस्तेमाल करें जिससे आप CashPilotClub डैशबोर्ड खोलते हैं।</string>
+    <string name="pair_rejected_body">सर्वर तक पहुँचा जा सकता है, लेकिन उसने रिपोर्ट स्वीकार नहीं की। जाँचें कि उस पर CashPilot Club का हाल का रिलीज़ चल रहा है।</string>
+    <string name="pair_not_cashpilot_title">%1$s ने जवाब दिया, लेकिन CashPilot Club के रूप में नहीं</string>
+    <string name="pair_not_cashpilot_body">इस पते पर कुछ और जवाब दे रहा है, जैसे कोई लॉगिन पेज या दूसरा ऐप। वही पता इस्तेमाल करें जिससे आप CashPilot Club डैशबोर्ड खोलते हैं।</string>
     <string name="pair_save_failed_title">जानकारी सेव नहीं हो सकी</string>
     <string name="pair_save_failed_body">Android ने पता और कुंजी सेव नहीं की, इसलिए कुछ नहीं भेजा गया। फिर से कोशिश करें।</string>
     <string name="pair_pin_refused_title">%1$s इस कुंजी वाला सर्वर नहीं है</string>
@@ -171,7 +171,7 @@
         <item quantity="other">%1$d और समर्थित ऐप</item>
     </plurals>
     <string name="detail_stopped">रुका हुआ। आख़िरी बार %1$s खोला गया।</string>
-    <string name="detail_unknown">CashPilotClub नहीं देख सकता कि यह चल रहा है या नहीं।</string>
+    <string name="detail_unknown">CashPilot Club नहीं देख सकता कि यह चल रहा है या नहीं।</string>
     <string name="detail_unsure">साफ़ संकेत नहीं है कि यह चल रहा है या नहीं। पक्का करने के लिए इसे खोलें।</string>
     <string name="detail_hint">जब Android इन ऐप को मेमोरी से हटा देता है, तो ये अक्सर रुक जाते हैं। ऐप खोलने से यह आम तौर पर फिर से चालू हो जाता है।</string>
     <plurals name="detail_server_reports">
@@ -180,25 +180,25 @@
     </plurals>
     <string name="detail_data_moved">डेटा का लेन-देन, पिछले 24 घंटे</string>
     <string name="detail_last_opened">आख़िरी बार खोला गया</string>
-    <string name="detail_watched">CashPilotClub निगरानी करता है</string>
-    <string name="blind_title">CashPilotClub अभी आपके ऐप नहीं देख सकता</string>
+    <string name="detail_watched">CashPilot Club निगरानी करता है</string>
+    <string name="blind_title">CashPilot Club अभी आपके ऐप नहीं देख सकता</string>
     <plurals name="blind_body">
-        <item quantity="one">आपका इस्तेमाल किया जाने वाला %1$d ऐप इंस्टॉल है, लेकिन जब तक आप दो चीज़ों की अनुमति नहीं देते, Android CashPilotClub को नहीं दिखाएगा कि वह चल रहा है या नहीं। हर अनुमति पहले बताती है कि वह क्या पढ़ती है।</item>
-        <item quantity="other">आपके इस्तेमाल किए जाने वाले %1$d ऐप इंस्टॉल हैं, लेकिन जब तक आप दो चीज़ों की अनुमति नहीं देते, Android CashPilotClub को नहीं दिखाएगा कि वे चल रहे हैं या नहीं। हर अनुमति पहले बताती है कि वह क्या पढ़ती है।</item>
+        <item quantity="one">आपका इस्तेमाल किया जाने वाला %1$d ऐप इंस्टॉल है, लेकिन जब तक आप दो चीज़ों की अनुमति नहीं देते, Android CashPilot Club को नहीं दिखाएगा कि वह चल रहा है या नहीं। हर अनुमति पहले बताती है कि वह क्या पढ़ती है।</item>
+        <item quantity="other">आपके इस्तेमाल किए जाने वाले %1$d ऐप इंस्टॉल हैं, लेकिन जब तक आप दो चीज़ों की अनुमति नहीं देते, Android CashPilot Club को नहीं दिखाएगा कि वे चल रहे हैं या नहीं। हर अनुमति पहले बताती है कि वह क्या पढ़ती है।</item>
     </plurals>
     <string name="no_apps_title">इस फ़ोन पर अभी कोई समर्थित ऐप नहीं है</string>
-    <string name="no_apps_body">CashPilotClub उन निष्क्रिय आय वाले ऐप की निगरानी करता है जिन्हें आप पहले से इस्तेमाल करते हैं, जैसे MystNodes या Grass, और कोई ऐप रुकने पर आपको बताता है। कोई ऐप इंस्टॉल होते ही वह अपने-आप यहाँ दिखने लगता है।</string>
+    <string name="no_apps_body">CashPilot Club उन निष्क्रिय आय वाले ऐप की निगरानी करता है जिन्हें आप पहले से इस्तेमाल करते हैं, जैसे MystNodes या Grass, और कोई ऐप रुकने पर आपको बताता है। कोई ऐप इंस्टॉल होते ही वह अपने-आप यहाँ दिखने लगता है।</string>
     <string name="no_apps_standalone_title">सर्वर के बिना भी काम करता है</string>
-    <string name="no_apps_standalone_body">अकेले भी CashPilotClub दिखाता है कि कौन-से ऐप चल रहे हैं, कौन-से रुक गए हैं, और उन्हें आपके लिए खोल देता है। CashPilotClub सर्वर कमाई के आँकड़े जोड़ता है और इस फ़ोन को आपकी दूसरी मशीनों के साथ दिखाता है।</string>
+    <string name="no_apps_standalone_body">अकेले भी CashPilot Club दिखाता है कि कौन-से ऐप चल रहे हैं, कौन-से रुक गए हैं, और उन्हें आपके लिए खोल देता है। CashPilot Club सर्वर कमाई के आँकड़े जोड़ता है और इस फ़ोन को आपकी दूसरी मशीनों के साथ दिखाता है।</string>
     <string name="demo_start">सैंपल डेटा के साथ डेमो देखें</string>
     <plurals name="no_apps_see_supported">
         <item quantity="one">%1$d समर्थित ऐप देखें</item>
         <item quantity="other">%1$d समर्थित ऐप देखें</item>
     </plurals>
     <string name="supported_title">समर्थित ऐप</string>
-    <string name="supported_intro_all">वे ऐप जिनकी CashPilotClub निगरानी कर सकता है। कोई भी ऐप कितना देता है, यह प्रदाता, आपके कनेक्शन और आपके इलाके पर निर्भर करता है।</string>
-    <string name="supported_intro_missing">अगर आप ये ऐप इंस्टॉल करते हैं, तो CashPilotClub इनकी निगरानी कर सकता है। कोई भी ऐप कितना देता है, यह प्रदाता, आपके कनेक्शन और आपके इलाके पर निर्भर करता है।</string>
-    <string name="supported_referral_note">“साइन अप करें” CashPilotClub के रेफ़रल कोड के साथ प्रदाता की वेबसाइट खोलता है, जिससे CashPilotClub के विकास में मदद मिलती है। “Play Store” और “डाउनलोड करें” बिना रेफ़रल कोड के सीधे ऐप पर ले जाते हैं।</string>
+    <string name="supported_intro_all">वे ऐप जिनकी CashPilot Club निगरानी कर सकता है। कोई भी ऐप कितना देता है, यह प्रदाता, आपके कनेक्शन और आपके इलाके पर निर्भर करता है।</string>
+    <string name="supported_intro_missing">अगर आप ये ऐप इंस्टॉल करते हैं, तो CashPilot Club इनकी निगरानी कर सकता है। कोई भी ऐप कितना देता है, यह प्रदाता, आपके कनेक्शन और आपके इलाके पर निर्भर करता है।</string>
+    <string name="supported_referral_note">“साइन अप करें” CashPilot Club के रेफ़रल कोड के साथ प्रदाता की वेबसाइट खोलता है, जिससे CashPilot Club के विकास में मदद मिलती है। “Play Store” और “डाउनलोड करें” बिना रेफ़रल कोड के सीधे ऐप पर ले जाते हैं।</string>
     <string name="supported_installed">इंस्टॉल है</string>
     <string name="supported_section_bandwidth">बैंडविड्थ शेयरिंग</string>
     <string name="supported_section_depin">DePIN और नेटवर्क नोड्स</string>
@@ -218,30 +218,30 @@
     <string name="demo_banner">डेमो · सैंपल डेटा, यहाँ कुछ भी असली नहीं है</string>
     <string name="onboard_step">चरण %1$d / %2$d</string>
     <string name="welcome_title">जानें कि कमाई ऐप कब रुकता है</string>
-    <string name="welcome_lead">CashPilotClub इस फ़ोन पर निष्क्रिय आय वाले ऐप जाँचता है और आपको दिखाता है कि कौन-से रुक गए हैं, और उन्हें फिर से कैसे चालू करें।</string>
+    <string name="welcome_lead">CashPilot Club इस फ़ोन पर निष्क्रिय आय वाले ऐप जाँचता है और आपको दिखाता है कि कौन-से रुक गए हैं, और उन्हें फिर से कैसे चालू करें।</string>
     <string name="welcome_start">शुरू करें</string>
     <string name="welcome_fact_running_title">कौन-से ऐप चल रहे हैं</string>
-    <string name="welcome_fact_running_body">%1$s: जब भी आप CashPilotClub खोलते हैं, इनकी जाँच होती है।</string>
+    <string name="welcome_fact_running_body">%1$s: जब भी आप CashPilot Club खोलते हैं, इनकी जाँच होती है।</string>
     <string name="welcome_fact_stops_title">कोई ऐप रुक जाए तो क्या करें</string>
     <string name="welcome_fact_stops_body">एक टैप से ऐप खुल जाता है, ताकि आप उसे फिर से चालू कर सकें।</string>
     <string name="welcome_fact_server_title">आपके सर्वर से आँकड़े, अगर आपके पास है</string>
-    <string name="welcome_fact_server_body">CashPilotClub सर्वर बताता है कि हर ऐप का खाता क्या दिखाता है। यह ज़रूरी नहीं है; रिपोर्ट हर 15 मिनट में जाती हैं।</string>
+    <string name="welcome_fact_server_body">CashPilot Club सर्वर बताता है कि हर ऐप का खाता क्या दिखाता है। यह ज़रूरी नहीं है; रिपोर्ट हर 15 मिनट में जाती हैं।</string>
     <string name="welcome_fact_private_title">इस फ़ोन से कुछ भी बाहर नहीं जाता</string>
     <string name="welcome_fact_private_body">सिवाय आपके अपने सर्वर के, अगर आप उसे जोड़ते हैं। न विज्ञापन, न ट्रैकिंग।</string>
-    <string name="permissions_title">CashPilotClub को अपने ऐप देखने दें</string>
+    <string name="permissions_title">CashPilot Club को अपने ऐप देखने दें</string>
     <string name="permissions_lead">Android दूसरे ऐप की स्थिति छिपाता है। सिस्टम सेटिंग में दो स्विच इसे ठीक कर देते हैं। फिर यहाँ लौटने के लिए वापस दबाएँ।</string>
-    <string name="permissions_without">दोनों के बिना CashPilotClub यह नहीं बता सकता कि कौन-सा ऐप चल रहा है और कौन-सा रुका है। आप बाद में सेटिंग से अनुमति दे सकते हैं।</string>
+    <string name="permissions_without">दोनों के बिना CashPilot Club यह नहीं बता सकता कि कौन-सा ऐप चल रहा है और कौन-सा रुका है। आप बाद में सेटिंग से अनुमति दे सकते हैं।</string>
     <string name="permissions_continue">जारी रखें</string>
     <string name="permissions_continue_without">इनके बिना जारी रखें</string>
     <plurals name="permissions_notif_why">
-        <item quantity="one">ये ऐप चलते समय एक सूचना दिखाए रखते हैं। CashPilotClub सिर्फ़ %1$d समर्थित ऐप के लिए जाँचता है कि वह सूचना मौजूद है या नहीं।</item>
-        <item quantity="other">ये ऐप चलते समय एक सूचना दिखाए रखते हैं। CashPilotClub सिर्फ़ %1$d समर्थित ऐप के लिए जाँचता है कि वह सूचना मौजूद है या नहीं।</item>
+        <item quantity="one">ये ऐप चलते समय एक सूचना दिखाए रखते हैं। CashPilot Club सिर्फ़ %1$d समर्थित ऐप के लिए जाँचता है कि वह सूचना मौजूद है या नहीं।</item>
+        <item quantity="other">ये ऐप चलते समय एक सूचना दिखाए रखते हैं। CashPilot Club सिर्फ़ %1$d समर्थित ऐप के लिए जाँचता है कि वह सूचना मौजूद है या नहीं।</item>
     </plurals>
     <string name="permissions_notif_not_read">सूचना का टेक्स्ट कभी नहीं पढ़ता। Android के पूछने से पहले आप देखेंगे कि यह ठीक-ठीक क्या पढ़ता है।</string>
     <string name="permissions_usage_why">दिखाता है कि हर समर्थित ऐप आख़िरी बार कब चला और पिछले 24 घंटों में उसने कितना डेटा भेजा-पाया, जिससे पता चलता है कि वह काम कर रहा है।</string>
     <string name="permissions_usage_not_read">दूसरे ऐप या वेबसाइटें कभी नहीं देखता। आप पहले देखेंगे कि यह ठीक-ठीक क्या पढ़ता है।</string>
-    <string name="permissions_battery_why">CashPilotClub हर 15 मिनट में रिपोर्ट भेजता है। बैटरी ऑप्टिमाइज़ेशन चालू होने पर, स्क्रीन बंद रहते Android उन रिपोर्ट को रोक सकता है।</string>
-    <string name="permissions_battery_not_read">ज़रूरी नहीं। Android की बैटरी सूची खुलेगी: सभी ऐप्लिकेशन चुनें, फिर CashPilotClub, फिर ऑप्टिमाइज़ न करें।</string>
+    <string name="permissions_battery_why">CashPilot Club हर 15 मिनट में रिपोर्ट भेजता है। बैटरी ऑप्टिमाइज़ेशन चालू होने पर, स्क्रीन बंद रहते Android उन रिपोर्ट को रोक सकता है।</string>
+    <string name="permissions_battery_not_read">ज़रूरी नहीं। Android की बैटरी सूची खुलेगी: सभी ऐप्लिकेशन चुनें, फिर CashPilot Club, फिर ऑप्टिमाइज़ न करें।</string>
     <string name="server_address">सर्वर का पता</string>
     <string name="api_key">API कुंजी</string>
     <string name="api_key_where">आपके सर्वर पर: फ़्लीट → API कुंजी दिखाएँ। सिर्फ़ इसी फ़ोन पर सेव रहती है।</string>
@@ -256,12 +256,12 @@
     <string name="server_skip">सर्वर के बिना इस्तेमाल करें</string>
     <string name="disclose_title_notifications">सूचना का ऐक्सेस चालू करने से पहले</string>
     <string name="disclose_title_usage">इस्तेमाल का ऐक्सेस चालू करने से पहले</string>
-    <string name="disclose_lead">इसके बाद Android अपनी सेटिंग खोलेगा। CashPilotClub इसके साथ यह करता है।</string>
-    <string name="disclose_reads">CashPilotClub क्या पढ़ता है</string>
+    <string name="disclose_lead">इसके बाद Android अपनी सेटिंग खोलेगा। CashPilot Club इसके साथ यह करता है।</string>
+    <string name="disclose_reads">CashPilot Club क्या पढ़ता है</string>
     <string name="disclose_never">यह क्या कभी नहीं पढ़ता</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="one">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं। अगर वह हट जाए, तो CashPilotClub यह भी देखता है कि उसे आपने हटाया या नहीं।</item>
-        <item quantity="other">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं। अगर वह हट जाए, तो CashPilotClub यह भी देखता है कि उसे आपने हटाया या नहीं।</item>
+        <item quantity="one">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं। अगर वह हट जाए, तो CashPilot Club यह भी देखता है कि उसे आपने हटाया या नहीं।</item>
+        <item quantity="other">सिर्फ़ यह कि नीचे दिए %1$d ऐप में से कोई अभी लगातार चलने वाली सूचना दिखा रहा है या नहीं। इसी सूचना से ये ऐप दिखाते हैं कि वे चल रहे हैं। अगर वह हट जाए, तो CashPilot Club यह भी देखता है कि उसे आपने हटाया या नहीं।</item>
     </plurals>
     <string name="disclose_notif_never">किसी भी सूचना का टेक्स्ट, और किसी दूसरे ऐप की कोई भी चीज़। यह जो पढ़ता है वह इसी फ़ोन पर रहता है, जब तक आप अपना सर्वर नहीं जोड़ते।</string>
     <plurals name="disclose_usage_reads">
@@ -287,9 +287,9 @@
     <string name="settings_section_phone">यह फ़ोन</string>
     <string name="settings_notif_off">बंद · चल रहे ऐप नहीं दिखते</string>
     <string name="settings_usage_off">बंद · आख़िरी बार दिखने का समय नहीं</string>
-    <string name="settings_battery_off">CashPilotClub के लिए बंद</string>
+    <string name="settings_battery_off">CashPilot Club के लिए बंद</string>
     <string name="settings_battery_on">चालू · रिपोर्ट देर से पहुँच सकती हैं</string>
-    <string name="settings_battery_on_no_server">CashPilotClub के लिए चालू</string>
+    <string name="settings_battery_on_no_server">CashPilot Club के लिए चालू</string>
     <string name="language">भाषा</string>
     <string name="language_system">सिस्टम डिफ़ॉल्ट</string>
     <string name="language_system_body">आपके फ़ोन की भाषा के हिसाब से</string>
@@ -300,14 +300,14 @@
     </plurals>
     <string name="settings_installed_count">इंस्टॉल: %1$d · इंस्टॉल नहीं: %2$d</string>
     <string name="settings_section_about">ऐप के बारे में</string>
-    <string name="settings_about_app">Android के लिए CashPilotClub %1$s</string>
+    <string name="settings_about_app">Android के लिए CashPilot Club %1$s</string>
     <string name="settings_about_source">सोर्स कोड और लाइसेंस (GPL-3.0)</string>
     <string name="settings_about_privacy">गोपनीयता नीति</string>
     <string name="settings_about_privacy_body">ऐप क्या पढ़ता है, और क्या कहाँ भेजता है</string>
-    <string name="settings_about_server">CashPilotClub सर्वर</string>
+    <string name="settings_about_server">CashPilot Club सर्वर</string>
     <string name="settings_about_server_body">सेल्फ़-होस्टेड डैशबोर्ड, जिसे यह ऐप रिपोर्ट भेजता है</string>
     <string name="settings_about_sponsor">प्रोजेक्ट को स्पॉन्सर करें</string>
-    <string name="settings_about_coffee">CashPilotClub को एक कॉफ़ी पिलाएँ</string>
+    <string name="settings_about_coffee">CashPilot Club को एक कॉफ़ी पिलाएँ</string>
     <string name="settings_demo">डेमो मोड</string>
     <string name="settings_demo_body">सैंपल डेटा के साथ स्क्रीन दिखाता है</string>
     <plurals name="state_needs_setup">
@@ -321,8 +321,8 @@
     <string name="verdict_setup_one_title">%1$s का सेटअप पूरा करें</string>
     <string name="verdict_setup_sub">कमाई शुरू करने के लिए ऐप के अंदर शेयरिंग चालू करें। चरण देखने के लिए टैप करें।</string>
     <string name="setup_card_title">कमाई के लिए सेटअप पूरा करें</string>
-    <string name="setup_honest_note">CashPilotClub %1$s की सेटिंग नहीं पढ़ सकता। ये चरण पूरे करने के बाद हो गया पर टैप करें।</string>
-    <string name="setup_done_note">आपने सेटअप पूरा चिह्नित किया है। CashPilotClub %1$s की सेटिंग नहीं पढ़ सकता।</string>
+    <string name="setup_honest_note">CashPilot Club %1$s की सेटिंग नहीं पढ़ सकता। ये चरण पूरे करने के बाद हो गया पर टैप करें।</string>
+    <string name="setup_done_note">आपने सेटअप पूरा चिह्नित किया है। CashPilot Club %1$s की सेटिंग नहीं पढ़ सकता।</string>
     <string name="setup_low_upload_hint">पिछले 24 घंटों में लगभग कोई डेटा अपलोड नहीं हुआ। नेटवर्क शांत हो सकता है, या कोई सेटअप चरण अभी बंद हो सकता है।</string>
     <string name="setup_show_again">सेटअप चरण फिर से दिखाएं</string>
     <string name="setup_hint_urnetwork">साइन इन के बाद प्रदान मोड चालू करें, वरना कमाई नहीं होगी।</string>

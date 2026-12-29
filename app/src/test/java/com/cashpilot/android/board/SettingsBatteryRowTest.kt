@@ -43,12 +43,12 @@ class SettingsBatteryRowTest {
         fun late() = rule.onNodeWithText("reports may arrive late", substring = true)
 
         late().assertDoesNotExist()
-        rule.onNodeWithText("On for CashPilotClub").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("On for CashPilot Club").performScrollTo().assertIsDisplayed()
 
         board = Situations.board(apps, battery = false)
         rule.waitForIdle()
         late().performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("On for CashPilotClub").assertDoesNotExist()
+        rule.onNodeWithText("On for CashPilot Club").assertDoesNotExist()
 
         board = alone
         rule.waitForIdle()

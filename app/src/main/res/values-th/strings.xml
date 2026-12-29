@@ -91,7 +91,7 @@
         <item quantity="other">%1$d จาก %2$d แอปกำลังทำงาน</item>
     </plurals>
     <plurals name="verdict_unknown_sub">
-        <item quantity="other">CashPilotClub มองไม่เห็นอีก %1$d แอปจนกว่าจะเปิดสิทธิ์เข้าถึงอีกครั้ง</item>
+        <item quantity="other">CashPilot Club มองไม่เห็นอีก %1$d แอปจนกว่าจะเปิดสิทธิ์เข้าถึงอีกครั้ง</item>
     </plurals>
     <plurals name="verdict_unsure_sub">
         <item quantity="other">%1$d แอปไม่มีสัญญาณชัดเจน เปิดแอปเพื่อให้แน่ใจ</item>
@@ -108,13 +108,13 @@
     <string name="task_late_title">รายงานล่าช้า</string>
     <string name="task_late_body">ไม่มีรายงานส่งออกไป %1$s Android จะชะลองานเบื้องหลัง โดยเฉพาะเมื่อเปิดการเพิ่มประสิทธิภาพแบตเตอรี่หรือไม่มีเครือข่าย</string>
     <string name="task_https_title">ไม่ได้ส่งรายงาน</string>
-    <string name="task_https_body">CashPilotClub ต้องใช้ HTTPS ในทุกเครือข่าย รวมถึงเครือข่ายของคุณเอง สำหรับ %1$s ให้ใช้พอร์ตกลุ่มเครื่องพร้อมคีย์เซิร์ฟเวอร์ หรือใช้พร็อกซี HTTPS</string>
+    <string name="task_https_body">CashPilot Club ต้องใช้ HTTPS ในทุกเครือข่าย รวมถึงเครือข่ายของคุณเอง สำหรับ %1$s ให้ใช้พอร์ตกลุ่มเครื่องพร้อมคีย์เซิร์ฟเวอร์ หรือใช้พร็อกซี HTTPS</string>
     <string name="task_notif_title">การเข้าถึงการแจ้งเตือนปิดอยู่</string>
-    <string name="task_notif_body">CashPilotClub บอกไม่ได้ว่าแอปใดกำลังทำงานจนกว่าจะเปิดสิทธิ์นี้อีกครั้ง</string>
+    <string name="task_notif_body">CashPilot Club บอกไม่ได้ว่าแอปใดกำลังทำงานจนกว่าจะเปิดสิทธิ์นี้อีกครั้ง</string>
     <string name="task_usage_title">การเข้าถึงข้อมูลการใช้งานปิดอยู่</string>
     <string name="task_usage_body">ไม่มีเวลาที่เห็นล่าสุดหรือปริมาณข้อมูลที่ใช้จนกว่าจะเปิดสิทธิ์นี้อีกครั้ง</string>
     <string name="task_battery_title">รายงานอาจมาถึงช้า</string>
-    <string name="task_battery_body">การเพิ่มประสิทธิภาพแบตเตอรี่เปิดอยู่สำหรับ CashPilotClub ดังนั้น Android อาจชะลอรายงานขณะที่หน้าจอปิด</string>
+    <string name="task_battery_body">การเพิ่มประสิทธิภาพแบตเตอรี่เปิดอยู่สำหรับ CashPilot Club ดังนั้น Android อาจชะลอรายงานขณะที่หน้าจอปิด</string>
     <plurals name="earnings_label">
         <item quantity="other">รายงานจากเซิร์ฟเวอร์ %1$d วันที่ผ่านมา</item>
     </plurals>
@@ -141,9 +141,9 @@
     <string name="pair_unreachable_body">ตรวจสอบที่อยู่ และดูว่าโทรศัพท์เครื่องนี้เข้าถึงได้ โดยอยู่ในเครือข่ายเดียวกันหรือผ่าน VPN</string>
     <string name="pair_url_refused_title">ที่อยู่นี้ต้องใช้ https://</string>
     <string name="pair_rejected_title">เซิร์ฟเวอร์ตอบกลับพร้อมข้อผิดพลาด</string>
-    <string name="pair_rejected_body">เข้าถึงเซิร์ฟเวอร์ได้แต่เซิร์ฟเวอร์ไม่รับรายงาน ตรวจสอบว่าเซิร์ฟเวอร์ใช้ CashPilotClub รุ่นล่าสุด</string>
-    <string name="pair_not_cashpilot_title">%1$s ตอบกลับ แต่ไม่ใช่ CashPilotClub</string>
-    <string name="pair_not_cashpilot_body">มีบางอย่างอื่นตอบกลับที่ที่อยู่นี้ เช่น หน้าเข้าสู่ระบบหรือแอปอื่น ใช้ที่อยู่เดียวกับที่ใช้เปิดแดชบอร์ด CashPilotClub</string>
+    <string name="pair_rejected_body">เข้าถึงเซิร์ฟเวอร์ได้แต่เซิร์ฟเวอร์ไม่รับรายงาน ตรวจสอบว่าเซิร์ฟเวอร์ใช้ CashPilot Club รุ่นล่าสุด</string>
+    <string name="pair_not_cashpilot_title">%1$s ตอบกลับ แต่ไม่ใช่ CashPilot Club</string>
+    <string name="pair_not_cashpilot_body">มีบางอย่างอื่นตอบกลับที่ที่อยู่นี้ เช่น หน้าเข้าสู่ระบบหรือแอปอื่น ใช้ที่อยู่เดียวกับที่ใช้เปิดแดชบอร์ด CashPilot Club</string>
     <string name="pair_save_failed_title">บันทึกรายละเอียดไม่ได้</string>
     <string name="pair_save_failed_body">Android ไม่ได้บันทึกที่อยู่และคีย์ จึงยังไม่มีการส่งข้อมูล ลองอีกครั้ง</string>
     <string name="pair_pin_refused_title">%1$s ไม่ใช่เซิร์ฟเวอร์ของคีย์นี้</string>
@@ -156,7 +156,7 @@
         <item quantity="other">แอปอื่นที่รองรับ %1$d แอป</item>
     </plurals>
     <string name="detail_stopped">หยุดแล้ว เปิดล่าสุด %1$s</string>
-    <string name="detail_unknown">CashPilotClub มองไม่เห็นว่าแอปนี้ทำงานอยู่หรือไม่</string>
+    <string name="detail_unknown">CashPilot Club มองไม่เห็นว่าแอปนี้ทำงานอยู่หรือไม่</string>
     <string name="detail_unsure">ไม่มีสัญญาณชัดเจนว่าแอปนี้ทำงานอยู่หรือไม่ เปิดแอปเพื่อให้แน่ใจ</string>
     <string name="detail_hint">แอปเหล่านี้มักหยุดเมื่อ Android ล้างแอปออกจากหน่วยความจำ การเปิดแอปมักจะทำให้แอปเริ่มทำงานอีกครั้ง</string>
     <plurals name="detail_server_reports">
@@ -164,23 +164,23 @@
     </plurals>
     <string name="detail_data_moved">ข้อมูลที่รับส่ง 24 ชม. ที่ผ่านมา</string>
     <string name="detail_last_opened">เปิดล่าสุด</string>
-    <string name="detail_watched">ติดตามโดย CashPilotClub</string>
-    <string name="blind_title">CashPilotClub ยังมองไม่เห็นแอปของคุณ</string>
+    <string name="detail_watched">ติดตามโดย CashPilot Club</string>
+    <string name="blind_title">CashPilot Club ยังมองไม่เห็นแอปของคุณ</string>
     <plurals name="blind_body">
-        <item quantity="other">มีแอปที่ใช้อยู่ติดตั้งไว้ %1$d แอป แต่ Android จะไม่บอก CashPilotClub ว่าแอปทำงานอยู่หรือไม่จนกว่าจะอนุญาตสองอย่าง แต่ละอย่างจะอธิบายก่อนว่าอ่านอะไรบ้าง</item>
+        <item quantity="other">มีแอปที่ใช้อยู่ติดตั้งไว้ %1$d แอป แต่ Android จะไม่บอก CashPilot Club ว่าแอปทำงานอยู่หรือไม่จนกว่าจะอนุญาตสองอย่าง แต่ละอย่างจะอธิบายก่อนว่าอ่านอะไรบ้าง</item>
     </plurals>
     <string name="no_apps_title">ยังไม่มีแอปที่รองรับในโทรศัพท์เครื่องนี้</string>
-    <string name="no_apps_body">CashPilotClub ติดตามแอปรายได้แบบพาสซีฟที่ใช้อยู่แล้ว เช่น MystNodes หรือ Grass และแจ้งเมื่อแอปใดหยุดทำงาน เมื่อติดตั้งแอปแล้ว แอปจะปรากฏที่นี่เอง</string>
+    <string name="no_apps_body">CashPilot Club ติดตามแอปรายได้แบบพาสซีฟที่ใช้อยู่แล้ว เช่น MystNodes หรือ Grass และแจ้งเมื่อแอปใดหยุดทำงาน เมื่อติดตั้งแอปแล้ว แอปจะปรากฏที่นี่เอง</string>
     <string name="no_apps_standalone_title">ใช้ได้โดยไม่ต้องมีเซิร์ฟเวอร์</string>
-    <string name="no_apps_standalone_body">เมื่อใช้งานเดี่ยว CashPilotClub จะแสดงว่าแอปใดทำงาน แอปใดหยุดแล้ว และเปิดแอปให้ได้ทันที เซิร์ฟเวอร์ CashPilotClub จะเพิ่มตัวเลขรายได้และแสดงโทรศัพท์เครื่องนี้รวมกับเครื่องอื่นๆ</string>
+    <string name="no_apps_standalone_body">เมื่อใช้งานเดี่ยว CashPilot Club จะแสดงว่าแอปใดทำงาน แอปใดหยุดแล้ว และเปิดแอปให้ได้ทันที เซิร์ฟเวอร์ CashPilot Club จะเพิ่มตัวเลขรายได้และแสดงโทรศัพท์เครื่องนี้รวมกับเครื่องอื่นๆ</string>
     <string name="demo_start">แสดงเดโมด้วยข้อมูลตัวอย่าง</string>
     <plurals name="no_apps_see_supported">
         <item quantity="other">ดูแอปที่รองรับ %1$d แอป</item>
     </plurals>
     <string name="supported_title">แอปที่รองรับ</string>
-    <string name="supported_intro_all">แอปที่ CashPilotClub ติดตามได้ จำนวนเงินที่แต่ละแอปจ่ายขึ้นอยู่กับผู้ให้บริการ การเชื่อมต่อ และภูมิภาคของคุณ</string>
-    <string name="supported_intro_missing">CashPilotClub ติดตามแอปเหล่านี้ได้หากติดตั้งไว้ จำนวนเงินที่แต่ละแอปจ่ายขึ้นอยู่กับผู้ให้บริการ การเชื่อมต่อ และภูมิภาคของคุณ</string>
-    <string name="supported_referral_note">“สมัครใช้งาน” จะเปิดเว็บไซต์ของผู้ให้บริการพร้อมรหัสแนะนำของ CashPilotClub ซึ่งช่วยสนับสนุนการพัฒนา CashPilotClub ส่วน “Play Store” และ “ดาวน์โหลด” จะไปที่แอปโดยตรงโดยไม่มีรหัสแนะนำ</string>
+    <string name="supported_intro_all">แอปที่ CashPilot Club ติดตามได้ จำนวนเงินที่แต่ละแอปจ่ายขึ้นอยู่กับผู้ให้บริการ การเชื่อมต่อ และภูมิภาคของคุณ</string>
+    <string name="supported_intro_missing">CashPilot Club ติดตามแอปเหล่านี้ได้หากติดตั้งไว้ จำนวนเงินที่แต่ละแอปจ่ายขึ้นอยู่กับผู้ให้บริการ การเชื่อมต่อ และภูมิภาคของคุณ</string>
+    <string name="supported_referral_note">“สมัครใช้งาน” จะเปิดเว็บไซต์ของผู้ให้บริการพร้อมรหัสแนะนำของ CashPilot Club ซึ่งช่วยสนับสนุนการพัฒนา CashPilot Club ส่วน “Play Store” และ “ดาวน์โหลด” จะไปที่แอปโดยตรงโดยไม่มีรหัสแนะนำ</string>
     <string name="supported_installed">ติดตั้งแล้ว</string>
     <string name="supported_section_bandwidth">แชร์แบนด์วิดท์</string>
     <string name="supported_section_depin">DePIN และโหนดเครือข่าย</string>
@@ -200,29 +200,29 @@
     <string name="demo_banner">เดโม · ข้อมูลตัวอย่าง ไม่มีข้อมูลจริงในหน้านี้</string>
     <string name="onboard_step">ขั้นตอนที่ %1$d จาก %2$d</string>
     <string name="welcome_title">รู้ทันทีเมื่อแอปหารายได้หยุดทำงาน</string>
-    <string name="welcome_lead">CashPilotClub ตรวจสอบแอปรายได้แบบพาสซีฟในโทรศัพท์เครื่องนี้ และแสดงว่าแอปใดหยุดทำงาน พร้อมวิธีเริ่มใหม่</string>
+    <string name="welcome_lead">CashPilot Club ตรวจสอบแอปรายได้แบบพาสซีฟในโทรศัพท์เครื่องนี้ และแสดงว่าแอปใดหยุดทำงาน พร้อมวิธีเริ่มใหม่</string>
     <string name="welcome_start">เริ่มต้นใช้งาน</string>
     <string name="welcome_fact_running_title">แอปใดกำลังทำงาน</string>
-    <string name="welcome_fact_running_body">%1$s ตรวจสอบทุกครั้งที่เปิด CashPilotClub</string>
+    <string name="welcome_fact_running_body">%1$s ตรวจสอบทุกครั้งที่เปิด CashPilot Club</string>
     <string name="welcome_fact_stops_title">ต้องทำอย่างไรเมื่อแอปหยุด</string>
     <string name="welcome_fact_stops_body">แตะครั้งเดียวเพื่อเปิดแอปและเริ่มทำงานอีกครั้ง</string>
     <string name="welcome_fact_server_title">ตัวเลขจากเซิร์ฟเวอร์ ถ้ามี</string>
-    <string name="welcome_fact_server_body">เซิร์ฟเวอร์ CashPilotClub รายงานสิ่งที่บัญชีของแต่ละแอปแสดง ไม่บังคับ รายงานจะส่งทุก 15 นาที</string>
+    <string name="welcome_fact_server_body">เซิร์ฟเวอร์ CashPilot Club รายงานสิ่งที่บัญชีของแต่ละแอปแสดง ไม่บังคับ รายงานจะส่งทุก 15 นาที</string>
     <string name="welcome_fact_private_title">ไม่มีข้อมูลใดออกจากโทรศัพท์เครื่องนี้</string>
     <string name="welcome_fact_private_body">ยกเว้นไปยังเซิร์ฟเวอร์ของคุณเอง ถ้าเพิ่มไว้ ไม่มีโฆษณา ไม่มีการติดตาม</string>
-    <string name="permissions_title">ให้ CashPilotClub มองเห็นแอปของคุณ</string>
+    <string name="permissions_title">ให้ CashPilot Club มองเห็นแอปของคุณ</string>
     <string name="permissions_lead">Android ซ่อนสถานะของแอปอื่น สวิตช์สองตัวในการตั้งค่าระบบจะแก้ปัญหานี้ จากนั้นกดกลับเพื่อกลับมาที่นี่</string>
-    <string name="permissions_without">หากไม่มีทั้งสองอย่าง CashPilotClub จะแยกไม่ออกว่าแอปทำงานอยู่หรือหยุดแล้ว อนุญาตภายหลังได้ในการตั้งค่า</string>
+    <string name="permissions_without">หากไม่มีทั้งสองอย่าง CashPilot Club จะแยกไม่ออกว่าแอปทำงานอยู่หรือหยุดแล้ว อนุญาตภายหลังได้ในการตั้งค่า</string>
     <string name="permissions_continue">ดำเนินการต่อ</string>
     <string name="permissions_continue_without">ข้ามไปก่อน</string>
     <plurals name="permissions_notif_why">
-        <item quantity="other">แอปเหล่านี้แสดงการแจ้งเตือนค้างไว้ขณะทำงาน CashPilotClub ตรวจสอบว่ามีการแจ้งเตือนนั้นหรือไม่ เฉพาะแอปที่รองรับ %1$d แอปเท่านั้น</item>
+        <item quantity="other">แอปเหล่านี้แสดงการแจ้งเตือนค้างไว้ขณะทำงาน CashPilot Club ตรวจสอบว่ามีการแจ้งเตือนนั้นหรือไม่ เฉพาะแอปที่รองรับ %1$d แอปเท่านั้น</item>
     </plurals>
     <string name="permissions_notif_not_read">ไม่อ่านข้อความในการแจ้งเตือน จะได้เห็นว่าอ่านอะไรบ้างก่อนที่ Android จะขอสิทธิ์</string>
     <string name="permissions_usage_why">แสดงเวลาที่แอปที่รองรับแต่ละแอปทำงานล่าสุด และปริมาณข้อมูลที่รับส่งใน 24 ชั่วโมงที่ผ่านมา ซึ่งบอกว่าแอปกำลังทำงาน</string>
     <string name="permissions_usage_not_read">ไม่ดูแอปหรือเว็บไซต์อื่น จะได้เห็นก่อนว่าอ่านอะไรบ้าง</string>
-    <string name="permissions_battery_why">CashPilotClub ส่งรายงานทุก 15 นาที หากเปิดการเพิ่มประสิทธิภาพแบตเตอรี่ Android อาจชะลอรายงานเหล่านั้นขณะที่หน้าจอปิด</string>
-    <string name="permissions_battery_not_read">ไม่บังคับ เปิดรายการแบตเตอรี่ของ Android แล้วเลือก แอปทั้งหมด จากนั้นเลือก CashPilotClub แล้วเลือก ไม่ต้องเพิ่มประสิทธิภาพ</string>
+    <string name="permissions_battery_why">CashPilot Club ส่งรายงานทุก 15 นาที หากเปิดการเพิ่มประสิทธิภาพแบตเตอรี่ Android อาจชะลอรายงานเหล่านั้นขณะที่หน้าจอปิด</string>
+    <string name="permissions_battery_not_read">ไม่บังคับ เปิดรายการแบตเตอรี่ของ Android แล้วเลือก แอปทั้งหมด จากนั้นเลือก CashPilot Club แล้วเลือก ไม่ต้องเพิ่มประสิทธิภาพ</string>
     <string name="server_address">ที่อยู่เซิร์ฟเวอร์</string>
     <string name="api_key">คีย์ API</string>
     <string name="api_key_where">บนเซิร์ฟเวอร์: กลุ่มเครื่อง → แสดงคีย์ API เก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น</string>
@@ -237,11 +237,11 @@
     <string name="server_skip">ใช้โดยไม่มีเซิร์ฟเวอร์</string>
     <string name="disclose_title_notifications">ก่อนเปิดการเข้าถึงการแจ้งเตือน</string>
     <string name="disclose_title_usage">ก่อนเปิดการเข้าถึงข้อมูลการใช้งาน</string>
-    <string name="disclose_lead">ถัดไป Android จะเปิดการตั้งค่าของระบบ นี่คือสิ่งที่ CashPilotClub ทำกับสิทธิ์นี้</string>
-    <string name="disclose_reads">สิ่งที่ CashPilotClub อ่าน</string>
+    <string name="disclose_lead">ถัดไป Android จะเปิดการตั้งค่าของระบบ นี่คือสิ่งที่ CashPilot Club ทำกับสิทธิ์นี้</string>
+    <string name="disclose_reads">สิ่งที่ CashPilot Club อ่าน</string>
     <string name="disclose_never">สิ่งที่ไม่อ่านเลย</string>
     <plurals name="disclose_notif_reads">
-        <item quantity="other">อ่านเพียงว่าแอปใดใน %1$d แอปด้านล่างกำลังแสดงการแจ้งเตือนต่อเนื่องอยู่ในขณะนี้หรือไม่ การแจ้งเตือนนั้นคือวิธีที่แอปเหล่านี้แสดงว่ากำลังทำงาน หากการแจ้งเตือนหายไป CashPilotClub จะเห็นด้วยว่าคุณเป็นคนปิดหรือไม่</item>
+        <item quantity="other">อ่านเพียงว่าแอปใดใน %1$d แอปด้านล่างกำลังแสดงการแจ้งเตือนต่อเนื่องอยู่ในขณะนี้หรือไม่ การแจ้งเตือนนั้นคือวิธีที่แอปเหล่านี้แสดงว่ากำลังทำงาน หากการแจ้งเตือนหายไป CashPilot Club จะเห็นด้วยว่าคุณเป็นคนปิดหรือไม่</item>
     </plurals>
     <string name="disclose_notif_never">ข้อความของการแจ้งเตือนใดๆ และข้อมูลใดๆ จากแอปอื่น สิ่งที่อ่านจะอยู่ในโทรศัพท์เครื่องนี้ เว้นแต่จะเพิ่มเซิร์ฟเวอร์ของคุณเอง</string>
     <plurals name="disclose_usage_reads">
@@ -266,9 +266,9 @@
     <string name="settings_section_phone">โทรศัพท์เครื่องนี้</string>
     <string name="settings_notif_off">ปิด · มองไม่เห็นแอปที่กำลังทำงาน</string>
     <string name="settings_usage_off">ปิด · ไม่มีเวลาที่เห็นล่าสุด</string>
-    <string name="settings_battery_off">ปิดสำหรับ CashPilotClub</string>
+    <string name="settings_battery_off">ปิดสำหรับ CashPilot Club</string>
     <string name="settings_battery_on">เปิด · รายงานอาจมาถึงช้า</string>
-    <string name="settings_battery_on_no_server">เปิดสำหรับ CashPilotClub</string>
+    <string name="settings_battery_on_no_server">เปิดสำหรับ CashPilot Club</string>
     <string name="language">ภาษา</string>
     <string name="language_system">ค่าเริ่มต้นของระบบ</string>
     <string name="language_system_body">ใช้ภาษาเดียวกับโทรศัพท์</string>
@@ -278,14 +278,14 @@
     </plurals>
     <string name="settings_installed_count">ติดตั้งแล้ว: %1$d · ยังไม่ติดตั้ง: %2$d</string>
     <string name="settings_section_about">เกี่ยวกับ</string>
-    <string name="settings_about_app">CashPilotClub สำหรับ Android %1$s</string>
+    <string name="settings_about_app">CashPilot Club สำหรับ Android %1$s</string>
     <string name="settings_about_source">ซอร์สโค้ดและสัญญาอนุญาต (GPL-3.0)</string>
     <string name="settings_about_privacy">นโยบายความเป็นส่วนตัว</string>
     <string name="settings_about_privacy_body">แอปอ่านอะไร และส่งอะไรไปที่ไหน</string>
-    <string name="settings_about_server">เซิร์ฟเวอร์ CashPilotClub</string>
+    <string name="settings_about_server">เซิร์ฟเวอร์ CashPilot Club</string>
     <string name="settings_about_server_body">แดชบอร์ดแบบโฮสต์เองที่แอปนี้ส่งรายงานไป</string>
     <string name="settings_about_sponsor">สนับสนุนโปรเจกต์</string>
-    <string name="settings_about_coffee">เลี้ยงกาแฟ CashPilotClub</string>
+    <string name="settings_about_coffee">เลี้ยงกาแฟ CashPilot Club</string>
     <string name="settings_demo">โหมดเดโม</string>
     <string name="settings_demo_body">แสดงหน้าจอด้วยข้อมูลตัวอย่าง</string>
     <plurals name="state_needs_setup">
@@ -297,8 +297,8 @@
     <string name="verdict_setup_one_title">ตั้งค่า %1$s ให้เสร็จ</string>
     <string name="verdict_setup_sub">เปิดการแชร์ภายในแอปเพื่อให้เริ่มสร้างรายได้ แตะเพื่อดูขั้นตอน</string>
     <string name="setup_card_title">ตั้งค่าให้เสร็จเพื่อเริ่มสร้างรายได้</string>
-    <string name="setup_honest_note">CashPilotClub ไม่สามารถอ่านการตั้งค่าของ %1$s ได้ แตะเสร็จสิ้นเมื่อทำตามขั้นตอนเหล่านี้แล้ว</string>
-    <string name="setup_done_note">คุณทำเครื่องหมายว่าตั้งค่าเสร็จแล้ว CashPilotClub ไม่สามารถอ่านการตั้งค่าของ %1$s ได้</string>
+    <string name="setup_honest_note">CashPilot Club ไม่สามารถอ่านการตั้งค่าของ %1$s ได้ แตะเสร็จสิ้นเมื่อทำตามขั้นตอนเหล่านี้แล้ว</string>
+    <string name="setup_done_note">คุณทำเครื่องหมายว่าตั้งค่าเสร็จแล้ว CashPilot Club ไม่สามารถอ่านการตั้งค่าของ %1$s ได้</string>
     <string name="setup_low_upload_hint">แทบไม่มีการอัปโหลดข้อมูลใน 24 ชม. ที่ผ่านมา เครือข่ายอาจเงียบ หรืออาจยังมีขั้นตอนที่ปิดอยู่</string>
     <string name="setup_show_again">แสดงขั้นตอนการตั้งค่าอีกครั้ง</string>
     <string name="setup_hint_urnetwork">หลังลงชื่อเข้าใช้ ให้เปิดโหมดการให้บริการ มิฉะนั้นจะไม่สร้างรายได้</string>
