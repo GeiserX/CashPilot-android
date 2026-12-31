@@ -73,7 +73,7 @@ Everything below is on the site, https://geiserx.github.io/CashPilot-android/.
 
 ## Related projects
 
-[CashPilot Club](https://github.com/GeiserX/CashPilot), [CashPilot-Desktop](https://github.com/GeiserX/CashPilot-Desktop), [cashpilot-ha](https://github.com/GeiserX/cashpilot-ha), [cashpilot-mcp](https://github.com/GeiserX/cashpilot-mcp).
+[CashPilot Club](https://github.com/GeiserX/CashPilot), [CashPilot Club Desktop](https://cashpilot.club/download/), [cashpilot-ha](https://github.com/GeiserX/cashpilot-ha), [cashpilot-mcp](https://github.com/GeiserX/cashpilot-mcp).
 
 ## Useful tools & discounts
 
